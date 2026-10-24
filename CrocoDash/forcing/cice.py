@@ -198,6 +198,7 @@ class CICEConfigurator(BaseConfigurator):
                 "stand-in."
             ),
             optional=True,
+            choices=product_choices(CICEForcingProduct),
         ),
         InputValueParam(
             "cice_function_name",
@@ -207,6 +208,7 @@ class CICEConfigurator(BaseConfigurator):
                 "there is no implicit default. See cice_product_name."
             ),
             optional=True,
+            choices=access_method_choices("cice_product_name"),
         ),
         InputValueParam(
             "cice_function_args",
