@@ -213,6 +213,9 @@ def generate_configure_forcing_args(forcing_config, remove_configs=None):
         }
         if overrides:
             configure_forcing_args["function_overrides"] = overrides
+    regridding_method = forcing_config["conditions"]["inputs"].get("regridding_method")
+    if regridding_method not in (None, "bilinear"):
+        configure_forcing_args["regridding_method"] = regridding_method
     for key, _ in iter_configurator_entries(forcing_config):
         if key == "conditions" or key in remove_configs:
             continue

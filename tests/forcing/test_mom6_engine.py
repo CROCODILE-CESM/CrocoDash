@@ -52,6 +52,24 @@ def test_conditions_configurator_rejects_non_mom6_product():
         _conditions("not_a_real_product")
 
 
+def test_conditions_configurator_regridding_method():
+    kwargs = dict(
+        boundaries=["north"],
+        product_name="glorys",
+        function_name="get_glorys_data_script_for_cli",
+        compset="1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV",
+        start_date="20200101",
+        end_date="20200102",
+    )
+    cfg = mom6.ConditionsConfigurator(**kwargs)
+    assert cfg.get_input_param("regridding_method") == "bilinear"
+    cfg = mom6.ConditionsConfigurator(**kwargs, regridding_method="patch")
+    assert cfg.get_input_param("regridding_method") == "patch"
+    # Conservative needs cell bounds on the output, which a segment hasn't got.
+    with pytest.raises(ValueError, match="regridding_method 'conservative'"):
+        mom6.ConditionsConfigurator(**kwargs, regridding_method="conservative")
+
+
 def test_conditions_configurator_accepts_mom6_products():
     # Doesn't raise -- GLORYS plus the CESM POP/MOM output readers all feed the
     # MOM6 IC/OBC pipeline.
@@ -255,7 +273,10 @@ def test_process_bc_hands_the_engine_mom6s_own_pieces(tmp_path, monkeypatch):
     # has no topo), so rm6 can mask the segment and thin its dz.
     fn = captured["regrid_chunk_fn"]
     assert fn.func is mom6._regrid_obc_chunk
-    assert fn.keywords == {"bathymetry_path": ctx.topo_path}
+    assert fn.keywords == {
+        "bathymetry_path": ctx.topo_path,
+        "regridding_method": "bilinear",
+    }
     assert captured["variables"] == ["uo", "vo", "zos", "thetao", "so"]
     assert split == [
         {
@@ -526,6 +547,25 @@ def test_regrid_ic_leaves_the_mapping_the_boundaries_use_unchanged(
     mapping = {"depth_coord": ["z_t", "z_t_150m"]}
     _regrid_ic_until_setup(get_rect_grid, tmp_path, mapping)
     assert mapping == {"depth_coord": ["z_t", "z_t_150m"]}
+
+
+def test_regrid_ic_passes_the_regridding_method(get_rect_grid, tmp_path, monkeypatch):
+    seen = {}
+    real_create_empty = mom6.rm6.experiment.create_empty
+
+    def setup(raw_file, varnames, **kwargs):
+        seen.update(kwargs)
+        raise RuntimeError("stop")
+
+    def create_empty():
+        expt = real_create_empty()
+        expt._make_vgrid = lambda dz: None
+        expt.setup_initial_condition = setup
+        return expt
+
+    monkeypatch.setattr(mom6.rm6.experiment, "create_empty", create_empty)
+    _regrid_ic_until_setup(get_rect_grid, tmp_path, {})
+    assert seen["regridding_method"] == "bilinear"
 
 
 def test_conditions_turns_off_legacy_bugs(monkeypatch):

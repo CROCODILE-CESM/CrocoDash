@@ -548,6 +548,9 @@ class Case:
             key raises a ValueError. Without this, the function's own defaults are used,
             which previously could only be changed by hand-editing `config.json` between
             `configure_forcings()` and `process_forcings()`.
+        regridding_method : str, optional, passed through kwargs
+            xESMF method for regridding the initial and boundary conditions:
+            "bilinear" (default), "patch", "nearest_s2d" or "nearest_d2s".
         kwargs :
             These are the configuration options (please see accepted arguments in the configuration classes)
         Raises

@@ -88,6 +88,7 @@ def _regrid_obc_chunk(
     start_date,
     regridders,
     bathymetry_path=None,
+    regridding_method="bilinear",
 ):
     """Regrid one OBC chunk via regional_mom6's Segment. Writes to
     ``outfolder / f"forcing_obc_segment_{seg_id:03d}.nc"`` -- the filename
@@ -138,7 +139,7 @@ def _regrid_obc_chunk(
             startdate=start_date,
             repeat_year_forcing=False,
             arakawa_grid=None,
-            regridding_method="bilinear",
+            regridding_method=regridding_method,
             fill_method=rm6.regridding.fill_missing_data,
             regridders=regridders,
             calendar=dataset_varnames["calendar"]["mom6"],
@@ -329,6 +330,7 @@ def _regrid_ic(
     hgrid_path,
     vgrid_path,
     bathymetry_path,
+    regridding_method="bilinear",
 ):
     """MOM6's IC regrid step. hgrid_path/vgrid_path/bathymetry_path aren't
     part of ic.py's generic engine signature -- process_ic below binds them
@@ -357,7 +359,10 @@ def _regrid_ic(
         # process_bc hands to the boundaries, where tracers on z_t_150m then
         # lose their vertical encoding and dz, so rm6 gets a copy.
         expt.setup_initial_condition(
-            raw_file, copy.deepcopy(dataset_varnames), arakawa_grid=None
+            raw_file,
+            copy.deepcopy(dataset_varnames),
+            arakawa_grid=None,
+            regridding_method=regridding_method,
         )
 
     if _all_written([output_dir / f"{n}_filled.nc" for n in names]):
@@ -441,6 +446,11 @@ class ConditionsConfigurator(BaseConfigurator):
 
     _DATE_FORMAT = "%Y%m%d"
 
+    # The xESMF methods that can regrid onto a boundary segment, which xESMF
+    # treats as a list of points: the conservative methods need cell bounds on
+    # the output and can't. The initial condition uses the same method.
+    REGRIDDING_METHODS = ("bilinear", "patch", "nearest_s2d", "nearest_d2s")
+
     input_params = [
         InputValueParam("start_date", comment="Forcing start date"),
         InputValueParam("end_date", comment="Forcing end date"),
@@ -455,6 +465,10 @@ class ConditionsConfigurator(BaseConfigurator):
         InputValueParam(
             "function_args",
             comment="Resolved (defaults + overrides) args for the download function",
+        ),
+        InputValueParam(
+            "regridding_method",
+            comment="xESMF method for regridding the initial and boundary conditions",
         ),
     ]
 
@@ -525,6 +539,7 @@ class ConditionsConfigurator(BaseConfigurator):
         start_date=None,
         end_date=None,
         function_args=None,
+        regridding_method="bilinear",
     ):
         if date_range is not None:
             start_date = date_range[0].strftime(self._DATE_FORMAT)
@@ -537,6 +552,7 @@ class ConditionsConfigurator(BaseConfigurator):
             function_name=function_name,
             compset=compset,
             function_args=function_args or {},
+            regridding_method=regridding_method,
         )
 
     def validate_args(self, **kwargs):
@@ -560,6 +576,12 @@ class ConditionsConfigurator(BaseConfigurator):
                 f"Product '{product_name}' ({ProductRegistry.get_product(product_name).__name__}) "
                 "is not a MOM6ForcingProduct, so it can't be used as the conditions configurator's product_name "
                 "(MOM6's initial/boundary condition forcing). If this is a CICE forcing product, pass it as cice_product_name instead."
+            )
+
+        if kwargs["regridding_method"] not in self.REGRIDDING_METHODS:
+            raise ValueError(
+                f"regridding_method {kwargs['regridding_method']!r} isn't supported; "
+                f"use one of {list(self.REGRIDDING_METHODS)}."
             )
 
     @staticmethod
@@ -867,7 +889,11 @@ class ConditionsConfigurator(BaseConfigurator):
             raw_dataset_path=ctx.raw_data_dir,
             regridded_dataset_path=ctx.regridded_data_dir,
             output_path=ctx.output_path,
-            regrid_chunk_fn=partial(_regrid_obc_chunk, bathymetry_path=ctx.topo_path),
+            regrid_chunk_fn=partial(
+                _regrid_obc_chunk,
+                bathymetry_path=ctx.topo_path,
+                regridding_method=self.get_input_param("regridding_method"),
+            ),
             bathymetry_path=ctx.topo_path,
             get_step_days=int(self.get_output_param("get_step_days")),
             regrid_step_days=int(self.get_output_param("regrid_step_days")),
@@ -900,6 +926,7 @@ class ConditionsConfigurator(BaseConfigurator):
             hgrid_path=ctx.supergrid_path,
             vgrid_path=ctx.vgrid_path,
             bathymetry_path=ctx.topo_path,
+            regridding_method=self.get_input_param("regridding_method"),
         )
 
         if preview:
