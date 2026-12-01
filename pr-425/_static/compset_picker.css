@@ -17,3 +17,6 @@
 .cp-off { color: var(--pst-color-text-muted); }
 .cp-tabs { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
 .cp-copy { margin-left: auto; }
+.cp-dim select { border: 1px solid var(--pst-color-border); border-radius: 0.3rem; padding: 0.15rem 0.4rem; max-width: 100%; background: var(--pst-color-surface); color: var(--pst-color-text-base); }
+.cp-more { font-size: 0.9em; color: var(--pst-color-text-muted); }
+.cp-note { color: var(--pst-color-warning); }

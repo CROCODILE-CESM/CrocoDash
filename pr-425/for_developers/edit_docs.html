@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=9d4ef8dd" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +51,7 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_developers/edit_docs';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=9c2a5eba"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -162,7 +162,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../explore/index.html">
-    Explore options
+    Explore
   </a>
 </li>
 
@@ -292,7 +292,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../explore/index.html">
-    Explore options
+    Explore
   </a>
 </li>
 
@@ -500,7 +500,7 @@ answers &quot;how do I use CrocoDash, or a part of it?&quot; belongs here instea
 </div>
 <p>Generated files are gitignored and rewritten before each build, so a new configurator, argument,
 data product, access method or compset appears in the docs without editing a page.</p>
-<p>The compset picker is the only JavaScript on the site, about 140 lines that only display the data
+<p>The compset picker is the only JavaScript on the site, about 170 lines that only display the data
 <code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> writes; all logic stays in Python. CI checks it with
 <code class="docutils literal notranslate"><span class="pre">docs/check_compset_picker.py</span></code>, which clicks through every compset and optional forcing in a
 headless browser and fails on any JavaScript error. Run it locally with
