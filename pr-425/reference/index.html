@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,11 +51,12 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/index';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="API reference" href="api.html" />
-    <link rel="prev" title="Additional Resources" href="../for_users/additional_resources.html" />
+    <link rel="prev" title="Writing documentation" href="../for_developers/edit_docs.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -152,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -167,7 +169,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -175,13 +177,6 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -289,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -304,7 +299,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -312,13 +307,6 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -427,6 +415,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cli.html">Command-line reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="forcing_configurators.html">Forcing configurators</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../for_users/datasets.html">Data products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/additional_resources.html">Talks and videos</a></li>
 </ul>
 </div>
 </nav></div>
@@ -486,49 +475,14 @@
                   
   <section id="reference">
 <span id="id1"></span><h1>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h1>
-<p>Look things up here. Everything on these pages is generated from the code, so it matches
-the version of CrocoDash these docs were built from.</p>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Python API</div>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Case</span></code>, the YAML recipe functions, grids and topography, the forcing and data-product
-registries.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="api.html#api-reference"><span class="std std-ref">API reference</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Command line</div>
-<p class="sd-card-text">Every <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> subcommand and option.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="cli.html#cli-reference"><span class="std std-ref">Command-line reference</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Forcing configurators</div>
-<p class="sd-card-text">Each forcing type: when it applies, the arguments it takes, and what it writes.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Data products</div>
-<p class="sd-card-text">Datasets CrocoDash can read, and how to fetch each one.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="../for_users/datasets.html"><span class="doc">Data products</span></a></div>
-</div>
-</div>
-</div>
+<p>Generated from the code, so it matches this version of CrocoDash.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="api.html#api-reference"><span class="std std-ref">Python API</span></a></p></li>
+<li><p><a class="reference internal" href="cli.html#cli-reference"><span class="std std-ref">The crocodash command</span></a></p></li>
+<li><p><a class="reference internal" href="forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators and their arguments</span></a></p></li>
+<li><p><a class="reference internal" href="../for_users/datasets.html"><span class="doc">Data products</span></a></p></li>
+<li><p><a class="reference internal" href="../for_users/additional_resources.html"><span class="doc">Talks and videos</span></a></p></li>
+</ul>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -544,12 +498,12 @@ Data products</div>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../for_users/additional_resources.html"
+       href="../for_developers/edit_docs.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Additional Resources</p>
+        <p class="prev-next-title">Writing documentation</p>
       </div>
     </a>
     <a class="right-next"

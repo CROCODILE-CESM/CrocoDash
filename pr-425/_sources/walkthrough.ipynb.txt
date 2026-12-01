@@ -2,10 +2,11 @@
  "cells": [
   {
    "cell_type": "markdown",
-   "id": "8d2ea74a",
+   "id": "a44a0d4b",
    "metadata": {},
    "source": [
-    "# Your first regional case\n",
+    "(walkthrough)=\n",
+    "# Walkthrough: your first regional case\n",
     "\n",
     "This page builds a small regional MOM6 case in the North Atlantic, step by step:\n",
     "\n",
@@ -19,7 +20,12 @@
     "\n",
     "It uses a synthetic bowl-shaped bathymetry and CrocoDash's synthetic `reference_ocean` data\n",
     "instead of GEBCO and GLORYS, so it runs anywhere in a few minutes. Swapping in real data\n",
-    "changes one call per step; each step links to the page that shows how.\n",
+    "changes one call per step; each step links to the page that shows how. The page runs every\n",
+    "time these docs are built, so the plots and listings below are what the code produced.\n",
+    "\n",
+    "For a real domain with GEBCO and GLORYS, built and run on Derecho, follow\n",
+    "[A real case on Derecho](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/tutorial-ocn/)\n",
+    "in the Gallery after this page.\n",
     "\n",
     "To run it yourself you need CrocoDash and the CESM version it builds against (see\n",
     "{doc}`/installation`). Set the values below for your system."
@@ -28,7 +34,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "d1626407",
+   "id": "f0d31de2",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -46,15 +52,14 @@
   },
   {
    "cell_type": "markdown",
-   "id": "2f412966",
+   "id": "2e604d82",
    "metadata": {},
    "source": [
     "## 1. Horizontal grid\n",
     "\n",
     "A {py:class}`~CrocoDash.grid.Grid` is the model's horizontal mesh. This one is a regular\n",
     "latitude–longitude grid, 8° by 6° at 0.25°, starting at 60°W, 32°N. Grids can also come\n",
-    "from a file, be cut out of a larger grid, or sit near a pole: see {ref}`grids-horizontal`\n",
-    "and {ref}`explore-domain`.\n",
+    "from a file, be cut out of a larger grid, or sit near a pole: see {ref}`grids-horizontal`.\n",
     "\n",
     ":::{dropdown} The same step in a YAML recipe\n",
     "```yaml\n",
@@ -72,7 +77,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "7752adda",
+   "id": "20d49ca1",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -84,7 +89,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "559db5a1",
+   "id": "22de442f",
    "metadata": {},
    "source": [
     "## 2. Bathymetry\n",
@@ -110,7 +115,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "501f35da",
+   "id": "4f641635",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -123,7 +128,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "fa7914b2",
+   "id": "71f0494e",
    "metadata": {
     "tags": [
      "hide-input"
@@ -142,7 +147,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "9e9f0e78",
+   "id": "1acdcfb4",
    "metadata": {},
    "source": [
     "## 3. Vertical grid\n",
@@ -164,7 +169,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "5e823724",
+   "id": "b6419787",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -176,7 +181,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "ac923695",
+   "id": "a4674558",
    "metadata": {
     "tags": [
      "hide-input"
@@ -193,7 +198,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "c56346cb",
+   "id": "ebbbc8cc",
    "metadata": {},
    "source": [
     "## 4. The CESM case\n",
@@ -223,7 +228,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "c1dbdc9e",
+   "id": "bf061b9b",
    "metadata": {
     "tags": [
      "hide-output"
@@ -249,7 +254,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "c7665b5d",
+   "id": "4f7789a3",
    "metadata": {},
    "source": [
     "The compset decides which forcings the case needs. This one needs only `conditions`, the\n",
@@ -260,7 +265,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "54d37457",
+   "id": "9ff1bdb4",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -274,7 +279,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "aad50b7f",
+   "id": "fc127121",
    "metadata": {},
    "source": [
     "## 5. Configure the forcings\n",
@@ -297,7 +302,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "1d712718",
+   "id": "53b228c7",
    "metadata": {
     "tags": [
      "hide-output"
@@ -314,7 +319,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "36af527d",
+   "id": "21f051d4",
    "metadata": {},
    "source": [
     "## 6. Process the forcings\n",
@@ -327,7 +332,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "b119da2f",
+   "id": "61729716",
    "metadata": {
     "tags": [
      "hide-output"
@@ -341,7 +346,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "5c097f14",
+   "id": "6f147c9b",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -351,7 +356,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "44322269",
+   "id": "dfd6c835",
    "metadata": {},
    "source": [
     "The initial temperature at the surface, and the temperature along the southern open\n",
@@ -361,7 +366,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "816e7b10",
+   "id": "4c291810",
    "metadata": {
     "tags": [
      "hide-input"
@@ -390,7 +395,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "637011b9",
+   "id": "201f66c1",
    "metadata": {},
    "source": [
     "## 7. The same case as a YAML recipe\n",
@@ -404,7 +409,7 @@
   {
    "cell_type": "code",
    "execution_count": null,
-   "id": "306cd0c8",
+   "id": "632fcedf",
    "metadata": {},
    "outputs": [],
    "source": [
@@ -417,7 +422,7 @@
   },
   {
    "cell_type": "markdown",
-   "id": "ddee8b61",
+   "id": "3f2aac0b",
    "metadata": {},
    "source": [
     "## Next steps\n",

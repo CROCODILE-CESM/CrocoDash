@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,11 +51,12 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'explore/index';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Build a domain" href="domain.html" />
-    <link rel="prev" title="Your first regional case" href="../walkthrough/first_case.html" />
+    <link rel="next" title="Advanced" href="../for_users/index.html" />
+    <link rel="prev" title="Walkthrough: your first regional case" href="../walkthrough.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -152,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -167,7 +169,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -175,13 +177,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -289,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -304,7 +299,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -312,13 +307,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -372,31 +360,7 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="domain.html">Build a domain</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="compsets/index.html">Compsets and forcings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cr_jra.html">CR_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cwr_jra.html">CWR_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cr_jra_ryf.html">CR_JRA_RYF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cwr_jra_ryf.html">CWR_JRA_RYF</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cr1850marbl_jra.html">CR1850MARBL_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cr_jra_glofas.html">CR_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cr1850marbl_jra_glofas.html">CR1850MARBL_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cwr1850marbl_jra.html">CWR1850MARBL_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cwr_jra_glofas.html">CWR_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/cwr1850marbl_jra_glofas.html">CWR1850MARBL_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gr_jra.html">GR_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gwr_jra.html">GWR_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gr1850marbl_jra.html">GR1850MARBL_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gr_jra_glofas.html">GR_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gr1850marbl_jra_glofas.html">GR1850MARBL_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gwr1850marbl_jra.html">GWR1850MARBL_JRA</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gwr_jra_glofas.html">GWR_JRA_GLOFAS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compsets/gwr1850marbl_jra_glofas.html">GWR1850MARBL_JRA_GLOFAS</a></li>
-</ul>
-</details></li>
-</ul>
-</div>
+  <div class="bd-toc-item navbar-nav"></div>
 </nav></div>
     </div>
   
@@ -453,39 +417,118 @@
                 <article class="bd-article">
                   
   <section id="explore-options">
-<span id="explore"></span><h1>Explore options<a class="headerlink" href="#explore-options" title="Link to this heading">#</a></h1>
-<p>Not sure what's possible? These pages lay out every choice you make when you set up a case
-and give you the code for the one you pick. They are built from CrocoDash's own code, so a
-new compset, forcing type or argument appears here as soon as it exists.</p>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Build a domain</div>
-<p class="sd-card-text">Horizontal grid → topography → vertical grid. Every way to make each one, with a snippet
-and its full list of arguments.</p>
+<span id="explore-compsets"></span><span id="explore"></span><h1>Explore options<a class="headerlink" href="#explore-options" title="Link to this heading">#</a></h1>
+<p>Pick your components. You get the compset to pass to <code class="docutils literal notranslate"><span class="pre">Case</span></code>, the forcings it needs, and a
+<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> call to start from. Tick an optional forcing to add its arguments.</p>
+<!-- Generated by docs/source/_generate/explorer.py from the forcing and product registries. Do not edit by hand. -->
+<div id="compset-picker"><noscript>The picker needs JavaScript; every compset is listed below.</noscript></div>
+<script type="application/json" id="compset-picker-data">{"dimensions": [{"key": "atm", "label": "Atmosphere", "options": [{"value": "DATM%JRA-1p5-2023", "label": "JRA55-do, 1958-2023"}, {"value": "DATM%JRA-RYF9091", "label": "JRA55-do repeat year"}]}, {"key": "ice", "label": "Sea ice", "options": [{"value": "CICE", "label": "CICE"}, {"value": "DICE%SSMI", "label": "Data ice"}]}, {"key": "wav", "label": "Waves", "options": [{"value": "SWAV", "label": "None"}, {"value": "WW3", "label": "WW3"}]}, {"key": "bgc", "label": "Biogeochemistry", "options": [{"value": "none", "label": "None"}, {"value": "MARBL", "label": "MARBL"}]}, {"key": "rof", "label": "Runoff", "options": [{"value": "SROF", "label": "None"}, {"value": "DROF%GLOFAS", "label": "GLOFAS"}]}], "forcings": {"bgc": {"name": "BGC", "url": "../reference/forcing_configurators.html#forcing-ref-bgc", "switch": "on automatically", "code": null}, "bgcic": {"name": "BGCIC", "url": "../reference/forcing_configurators.html#forcing-ref-bgcic", "switch": "pass marbl_ic_filepath", "code": {"py": "    # BGCIC\n    marbl_ic_filepath='<marbl_ic_filepath>',  # NetCDF file containing MARBL initial conditions", "yaml": "  # BGCIC\n  marbl_ic_filepath: \"<marbl_ic_filepath>\"  # NetCDF file containing MARBL initial conditions"}}, "bgcironforcing": {"name": "BGCIronForcing", "url": "../reference/forcing_configurators.html#forcing-ref-bgcironforcing", "switch": "on automatically", "code": null}, "bgcrivernutrients": {"name": "BGCRiverNutrients", "url": "../reference/forcing_configurators.html#forcing-ref-bgcrivernutrients", "switch": "pass global_river_nutrients_filepath", "code": {"py": "    # BGCRiverNutrients\n    global_river_nutrients_filepath='<global_river_nutrients_filepath>',  # NetCDF file containing global river nutrients data", "yaml": "  # BGCRiverNutrients\n  global_river_nutrients_filepath: \"<global_river_nutrients_filepath>\"  # NetCDF file containing global river nutrients data"}}, "chl": {"name": "Chl", "url": "../reference/forcing_configurators.html#forcing-ref-chl", "switch": "pass chl_processed_filepath", "code": {"py": "    # Chl\n    chl_processed_filepath='<chl_processed_filepath>',  # NetCDF file containing processed chlorophyll data", "yaml": "  # Chl\n  chl_processed_filepath: \"<chl_processed_filepath>\"  # NetCDF file containing processed chlorophyll data"}}, "cice": {"name": "CICE", "url": "../reference/forcing_configurators.html#forcing-ref-cice", "switch": "on automatically", "code": {"py": "    # CICE\n    # cice_product_name=None,  # Name of the CICE forcing data product, mirroring Case.con...\n    # cice_function_name=None,  # Name of the raw_data_access function to call for the CICE...\n    # cice_function_args=None,  # Extra kwargs the chosen product's access function needs (e.g\n    # restore_ice=False,  # Whether to restore the boundary-adjacent ghost cells towa...", "yaml": "  # CICE\n  # cice_product_name: null  # Name of the CICE forcing data product, mirroring Case.con...\n  # cice_function_name: null  # Name of the raw_data_access function to call for the CICE...\n  # cice_function_args: null  # Extra kwargs the chosen product's access function needs (e.g\n  # restore_ice: false  # Whether to restore the boundary-adjacent ghost cells towa..."}}, "conditions": {"name": "conditions", "url": "../reference/forcing_configurators.html#forcing-ref-conditions", "switch": "on automatically", "code": null}, "runoff": {"name": "Runoff", "url": "../reference/forcing_configurators.html#forcing-ref-runoff", "switch": "on automatically", "code": {"py": "    # Runoff\n    # rmax=None,  # Smoothing radius (in meters) for runoff mapping generation\n    # fold=None,  # Smoothing fold parameter for runoff mapping generation\n    # rof_grid_name=None,  # Name of the runoff grid used in the case\n    # rof_esmf_mesh_filepath=None,  # Runoff ESMF Mesh File Path", "yaml": "  # Runoff\n  # rmax: null  # Smoothing radius (in meters) for runoff mapping generation\n  # fold: null  # Smoothing fold parameter for runoff mapping generation\n  # rof_grid_name: null  # Name of the runoff grid used in the case\n  # rof_esmf_mesh_filepath: null  # Runoff ESMF Mesh File Path"}}, "streamyears": {"name": "StreamYears", "url": "../reference/forcing_configurators.html#forcing-ref-streamyears", "switch": "on automatically", "code": {"py": "    # StreamYears\n    # stream_year_padding=1,  # Extra years of forcing kept either side of the run\n    # narrow_stream_files=True,  # Restrict each stream's file list to the years the run needs", "yaml": "  # StreamYears\n  # stream_year_padding: 1  # Extra years of forcing kept either side of the run\n  # narrow_stream_files: true  # Restrict each stream's file list to the years the run needs"}}, "tides": {"name": "tides", "url": "../reference/forcing_configurators.html#forcing-ref-tides", "switch": "pass tpxo_elevation_filepath, tpxo_velocity_filepath, tidal_constituents", "code": {"py": "    # tides\n    tpxo_elevation_filepath='<tpxo_elevation_filepath>',  # NetCDF file containing tidal elevation data\n    tpxo_velocity_filepath='<tpxo_velocity_filepath>',  # NetCDF file containing tidal velocity data\n    tidal_constituents=['M2', 'S2', 'K1', 'O1'],  # List of tidal constituents to include", "yaml": "  # tides\n  tpxo_elevation_filepath: \"<tpxo_elevation_filepath>\"  # NetCDF file containing tidal elevation data\n  tpxo_velocity_filepath: \"<tpxo_velocity_filepath>\"  # NetCDF file containing tidal velocity data\n  tidal_constituents: [\"M2\", \"S2\", \"K1\", \"O1\"]  # List of tidal constituents to include"}}, "ww3": {"name": "WW3", "url": "../reference/forcing_configurators.html#forcing-ref-ww3", "switch": "on automatically", "code": {"py": "    # WW3\n    # ww3_obc_product_name=None,  # WW3 boundary-spectra product, together with ww3_obc_funct...\n    # ww3_obc_function_name=None,  # Name of the raw_data_access function to call for download...\n    # ww3_obc_function_overrides=None,  # Overrides for ww3_obc_function_name's defaulted arguments...\n    # get_step_days=None,  # Chunk the GET step by this many days per request (e.g\n    # regrid_step_days=None,  # Chunk the REGRID step by this many days per request", "yaml": "  # WW3\n  # ww3_obc_product_name: null  # WW3 boundary-spectra product, together with ww3_obc_funct...\n  # ww3_obc_function_name: null  # Name of the raw_data_access function to call for download...\n  # ww3_obc_function_overrides: null  # Overrides for ww3_obc_function_name's defaulted arguments...\n  # get_step_days: null  # Chunk the GET step by this many days per request (e.g\n  # regrid_step_days: null  # Chunk the REGRID step by this many days per request"}}}, "head": {"py": "case.configure_forcings(\n    date_range=['2020-01-01 00:00:00', '2020-02-01 00:00:00'],\n    boundaries=['south', 'north', 'west', 'east'],\n    product_name='GLORYS',\n    function_name='get_glorys_data_script_for_cli',\n    # function_overrides=None,", "yaml": "forcings:\n  date_range: [\"2020-01-01 00:00:00\", \"2020-02-01 00:00:00\"]\n  boundaries: [\"south\", \"north\", \"west\", \"east\"]\n  product_name: \"GLORYS\"\n  function_name: \"get_glorys_data_script_for_cli\"\n  # function_overrides: null"}, "compsets": [{"alias": "CR_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "SWAV", "bgc": "none", "rof": "SROF"}, "required": ["conditions", "streamyears"], "optional": ["chl", "tides"]}, {"alias": "CWR_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "WW3", "bgc": "none", "rof": "SROF"}, "required": ["conditions", "streamyears", "ww3"], "optional": ["chl", "tides"]}, {"alias": "CR_JRA_RYF", "lname": "2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV", "choice": {"atm": "DATM%JRA-RYF9091", "ice": "DICE%SSMI", "wav": "SWAV", "bgc": "none", "rof": "SROF"}, "required": ["conditions", "streamyears"], "optional": ["chl", "tides"]}, {"alias": "CWR_JRA_RYF", "lname": "2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3", "choice": {"atm": "DATM%JRA-RYF9091", "ice": "DICE%SSMI", "wav": "WW3", "bgc": "none", "rof": "SROF"}, "required": ["conditions", "streamyears", "ww3"], "optional": ["chl", "tides"]}, {"alias": "CR1850MARBL_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "SWAV", "bgc": "MARBL", "rof": "SROF"}, "required": ["bgc", "bgcic", "bgcironforcing", "conditions", "streamyears"], "optional": ["tides"]}, {"alias": "CR_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "SWAV", "bgc": "none", "rof": "DROF%GLOFAS"}, "required": ["conditions", "runoff", "streamyears"], "optional": ["chl", "tides"]}, {"alias": "CR1850MARBL_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "SWAV", "bgc": "MARBL", "rof": "DROF%GLOFAS"}, "required": ["bgc", "bgcic", "bgcironforcing", "conditions", "runoff", "streamyears"], "optional": ["bgcrivernutrients", "tides"]}, {"alias": "CWR1850MARBL_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "WW3", "bgc": "MARBL", "rof": "SROF"}, "required": ["bgc", "bgcic", "bgcironforcing", "conditions", "streamyears", "ww3"], "optional": ["tides"]}, {"alias": "CWR_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "WW3", "bgc": "none", "rof": "DROF%GLOFAS"}, "required": ["conditions", "runoff", "streamyears", "ww3"], "optional": ["chl", "tides"]}, {"alias": "CWR1850MARBL_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "DICE%SSMI", "wav": "WW3", "bgc": "MARBL", "rof": "DROF%GLOFAS"}, "required": ["bgc", "bgcic", "bgcironforcing", "conditions", "runoff", "streamyears", "ww3"], "optional": ["bgcrivernutrients", "tides"]}, {"alias": "GR_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "SWAV", "bgc": "none", "rof": "SROF"}, "required": ["cice", "conditions", "streamyears"], "optional": ["chl", "tides"]}, {"alias": "GWR_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "WW3", "bgc": "none", "rof": "SROF"}, "required": ["cice", "conditions", "streamyears", "ww3"], "optional": ["chl", "tides"]}, {"alias": "GR1850MARBL_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "SWAV", "bgc": "MARBL", "rof": "SROF"}, "required": ["bgc", "bgcic", "bgcironforcing", "cice", "conditions", "streamyears"], "optional": ["tides"]}, {"alias": "GR_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "SWAV", "bgc": "none", "rof": "DROF%GLOFAS"}, "required": ["cice", "conditions", "runoff", "streamyears"], "optional": ["chl", "tides"]}, {"alias": "GR1850MARBL_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "SWAV", "bgc": "MARBL", "rof": "DROF%GLOFAS"}, "required": ["bgc", "bgcic", "bgcironforcing", "cice", "conditions", "runoff", "streamyears"], "optional": ["bgcrivernutrients", "tides"]}, {"alias": "GWR1850MARBL_JRA", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "WW3", "bgc": "MARBL", "rof": "SROF"}, "required": ["bgc", "bgcic", "bgcironforcing", "cice", "conditions", "streamyears", "ww3"], "optional": ["tides"]}, {"alias": "GWR_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "WW3", "bgc": "none", "rof": "DROF%GLOFAS"}, "required": ["cice", "conditions", "runoff", "streamyears", "ww3"], "optional": ["chl", "tides"]}, {"alias": "GWR1850MARBL_JRA_GLOFAS", "lname": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3", "choice": {"atm": "DATM%JRA-1p5-2023", "ice": "CICE", "wav": "WW3", "bgc": "MARBL", "rof": "DROF%GLOFAS"}, "required": ["bgc", "bgcic", "bgcironforcing", "cice", "conditions", "runoff", "streamyears", "ww3"], "optional": ["bgcrivernutrients", "tides"]}]}</script><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">All compsets</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Compset</p></th>
+<th class="head"><p>Long name</p></th>
+<th class="head"><p>Required forcings</p></th>
+<th class="head"><p>Optional forcings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CR_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV</span></code></p></td>
+<td><p>conditions, StreamYears</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3</span></code></p></td>
+<td><p>conditions, StreamYears, WW3</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CR_JRA_RYF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV</span></code></p></td>
+<td><p>conditions, StreamYears</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CWR_JRA_RYF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3</span></code></p></td>
+<td><p>conditions, StreamYears, WW3</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, conditions, StreamYears</p></td>
+<td><p>tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CR_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV</span></code></p></td>
+<td><p>conditions, Runoff, StreamYears</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, conditions, Runoff, StreamYears</p></td>
+<td><p>BGCRiverNutrients, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CWR1850MARBL_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, conditions, StreamYears, WW3</p></td>
+<td><p>tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CWR_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3</span></code></p></td>
+<td><p>conditions, Runoff, StreamYears, WW3</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CWR1850MARBL_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, conditions, Runoff, StreamYears, WW3</p></td>
+<td><p>BGCRiverNutrients, tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GR_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_SWAV</span></code></p></td>
+<td><p>CICE, conditions, StreamYears</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GWR_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_WW3</span></code></p></td>
+<td><p>CICE, conditions, StreamYears, WW3</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GR1850MARBL_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, CICE, conditions, StreamYears</p></td>
+<td><p>tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GR_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV</span></code></p></td>
+<td><p>CICE, conditions, Runoff, StreamYears</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GR1850MARBL_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, CICE, conditions, Runoff, StreamYears</p></td>
+<td><p>BGCRiverNutrients, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GWR1850MARBL_JRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, CICE, conditions, StreamYears, WW3</p></td>
+<td><p>tides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GWR_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3</span></code></p></td>
+<td><p>CICE, conditions, Runoff, StreamYears, WW3</p></td>
+<td><p>Chl, tides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GWR1850MARBL_JRA_GLOFAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3</span></code></p></td>
+<td><p>BGC, BGCIC, BGCIronForcing, CICE, conditions, Runoff, StreamYears, WW3</p></td>
+<td><p>BGCRiverNutrients, tides</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="domain.html#explore-domain"><span class="std std-ref">Build a domain</span></a></div>
 </div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Compsets and forcings</div>
-<p class="sd-card-text">Every regional compset, which forcings it requires or allows, and a <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>
-call to start from, in Python and YAML.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="compsets/index.html#explore-compsets"><span class="std std-ref">Compsets and forcings</span></a></div>
-</div>
-</div>
-</div>
-<p>When you know what you want, the <a class="reference internal" href="../for_users/index.html#user-guide"><span class="std std-ref">user guide</span></a> explains each step in depth,
-and the <a class="reference internal" href="../walkthrough/index.html#walkthrough"><span class="std std-ref">walkthrough</span></a> shows a whole case being built.</p>
-<div class="toctree-wrapper compound">
-</div>
-</section>
+</details></section>
 
 
                 </article>
@@ -498,20 +541,20 @@ and the <a class="reference internal" href="../walkthrough/index.html#walkthroug
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../walkthrough/first_case.html"
+       href="../walkthrough.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Your first regional case</p>
+        <p class="prev-next-title">Walkthrough: your first regional case</p>
       </div>
     </a>
     <a class="right-next"
-       href="domain.html"
+       href="../for_users/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Build a domain</p>
+        <p class="prev-next-title">Advanced</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

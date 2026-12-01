@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>3a. Configure forcings &#8212; CrocoDash</title>
+    <title>Forcings &#8212; CrocoDash</title>
   
   
   
@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,11 +51,12 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_users/3a_configure_forcings';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="3b. Process forcings" href="3b_process_forcings.html" />
-    <link rel="prev" title="2. Case setup" href="2_case_setup.html" />
+    <link rel="next" title="Command line and sharing" href="cli.html" />
+    <link rel="prev" title="Case setup" href="2_case_setup.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -152,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -167,7 +169,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -175,13 +177,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -289,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -304,7 +299,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -312,13 +307,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -372,21 +360,21 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Steps</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="1_grids.html">1. Grids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="1b_bathymetry.html">1b. Bathymetry</a></li>
-<li class="toctree-l1"><a class="reference internal" href="2_case_setup.html">2. Case setup</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">3a. Configure forcings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="3b_process_forcings.html">3b. Process forcings</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_grids.html">Domain: grid, bathymetry and vertical grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_case_setup.html">Case setup</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line and sharing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../for_developers/index.html">Developers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/adding_data_access.html">Adding Data to the Data Access Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/config_compatibility.html">config.json Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/submodule_api_usage.html">Submodule API Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/edit_docs.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">More</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line</a></li>
-<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
-<li class="toctree-l1"><a class="reference internal" href="compsets_and_inputs.html">Regional compsets &amp; input parameters</a></li>
-<li class="toctree-l1"><a class="reference internal" href="additional_resources.html">Additional Resources</a></li>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -428,9 +416,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Advanced</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">3a. Configure forcings</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Forcings</span></li>
   </ul>
 </nav>
 </div>
@@ -447,48 +435,25 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="a-configure-forcings">
-<h1>3a. Configure forcings<a class="headerlink" href="#a-configure-forcings" title="Link to this heading">#</a></h1>
-<p><a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.configure_forcings" title="CrocoDash.case.Case.configure_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.configure_forcings(...)</span></code></a>
-declares every forcing your case needs: initial and open boundary conditions, plus tides,
-chlorophyll, runoff, biogeochemistry, sea ice and waves when you use them. It checks your
-choices, writes the CESM settings, and records the plan for
-<a class="reference internal" href="3b_process_forcings.html"><span class="std std-doc">process forcings</span></a>, which fetches and regrids the data. Call it
-after creating the <code class="docutils literal notranslate"><span class="pre">Case</span></code> and before <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code>.</p>
+  <section id="forcings">
+<h1>Forcings<a class="headerlink" href="#forcings" title="Link to this heading">#</a></h1>
+<p>After <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code>, two calls make the forcings.
+<a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.configure_forcings" title="CrocoDash.case.Case.configure_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.configure_forcings(...)</span></code></a> declares them
+and writes the CESM settings; <a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.process_forcings" title="CrocoDash.case.Case.process_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.process_forcings()</span></code></a>
+writes the files (<a class="reference internal" href="#process-oneshot"><span class="std std-ref">below</span></a>). <a class="reference internal" href="../explore/index.html#explore-compsets"><span class="std std-ref">Explore options</span></a> gives a
+ready-to-paste call for your compset, and <a class="reference internal" href="../reference/forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a> lists every argument.</p>
 <section id="how-it-works">
 <h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
-<p>Your compset decides which forcing types are required and which are optional. Every keyword
-argument you pass goes to whichever forcing type takes it. A required type that is missing
-an argument stops the call with an error naming it. An optional type turns on when you pass
-all of its required arguments, and stays off otherwise. A few types are ruled out by the
-compset: chlorophyll is not allowed with MARBL.</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../explore/compsets/index.html#explore-compsets"><span class="std std-ref">Compsets and forcings</span></a>: see exactly what your compset needs and get a ready-to-paste call.</p></li>
-<li><p><a class="reference internal" href="../reference/forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a>: every argument of every forcing type, with its default.</p></li>
+<li><p>The compset decides which forcing types are required (<a class="reference internal" href="2_case_setup.html#case-compset-requires"><span class="std std-ref">What your compset requires</span></a>).</p></li>
+<li><p>Each keyword argument goes to whichever forcing type takes it.</p></li>
+<li><p>A required type missing an argument stops the call with an error; an optional type turns
+on when you pass all of its arguments.</p></li>
+<li><p>Misspelled arguments are ignored. The log shows which types turned on:
+<code class="docutils literal notranslate"><span class="pre">[REQUIRED]</span> <span class="pre">Activating</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">[OPTIONAL]</span> <span class="pre">Activating</span> <span class="pre">...</span></code> or <code class="docutils literal notranslate"><span class="pre">[SKIP]</span> <span class="pre">...</span></code>.</p></li>
+<li><p>In YAML, the arguments go in the <code class="docutils literal notranslate"><span class="pre">forcings:</span></code> section of a <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span></code> config
+(<a class="reference internal" href="cli.html"><span class="doc">Command line and sharing</span></a>).</p></li>
 </ul>
-</div>
-<p>Each section below shows the same call in Python and as the <code class="docutils literal notranslate"><span class="pre">forcings:</span></code> section of a
-<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span></code> YAML config (see <a class="reference internal" href="cli.html"><span class="std std-doc">the CLI page</span></a>). The YAML keys are passed to
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> unchanged.</p>
-<p>When you create a <code class="docutils literal notranslate"><span class="pre">Case</span></code>, CrocoDash prints the forcing types your compset requires. To list
-them, and the optional ones, yourself:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.forcing.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForcingConfigRegistry</span>
-
-<span class="n">compset</span> <span class="o">=</span> <span class="n">case</span><span class="o">.</span><span class="n">compset_lname</span>
-<span class="n">required</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-<span class="n">optional</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_valid_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">required</span>
-<span class="p">]</span>
-<span class="k">for</span> <span class="n">cfg</span> <span class="ow">in</span> <span class="n">required</span> <span class="o">+</span> <span class="n">optional</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">get_user_args</span><span class="p">(</span><span class="n">cfg</span><span class="p">))</span>
-</pre></div>
-</div>
-<p>These lists name only arguments without a default. Some of them, such as <code class="docutils literal notranslate"><span class="pre">boundaries</span></code> and
-<code class="docutils literal notranslate"><span class="pre">product_name</span></code>, already have defaults on <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>, and a few defaulted ones are
-checked later (WW3 needs <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code>). <a class="reference internal" href="../explore/compsets/index.html#explore-compsets"><span class="std std-ref">Compsets and forcings</span></a> has the full
-picture.</p>
 </section>
 <section id="date-range-and-boundaries">
 <span id="forcings-date-range"></span><h2>Date range and boundaries<a class="headerlink" href="#date-range-and-boundaries" title="Link to this heading">#</a></h2>
@@ -499,6 +464,8 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="s2">"south"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">],</span>
+    <span class="n">product_name</span><span class="o">=</span><span class="s2">"GLORYS"</span><span class="p">,</span>
+    <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_glorys_data_from_rda"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -509,49 +476,24 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">boundaries</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">south</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">west</span><span class="p p-Indicator">]</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">date_range</span></code> is the one argument every case needs: the start and end of the forcing, as two
-date strings. The initial condition is taken at the start date and the boundary conditions
-cover the whole range. It also sets the run itself: <code class="docutils literal notranslate"><span class="pre">RUN_STARTDATE</span></code>, <code class="docutils literal notranslate"><span class="pre">STOP_OPTION=&quot;ndays&quot;</span></code>
-and <code class="docutils literal notranslate"><span class="pre">STOP_N</span></code> (the number of days in the range), and <code class="docutils literal notranslate"><span class="pre">CALENDAR</span></code> from the data product. Tides
-and the DATM stream years take their reference dates from it.</p>
-<p><code class="docutils literal notranslate"><span class="pre">boundaries</span></code> lists the open sides of your domain, from <code class="docutils literal notranslate"><span class="pre">south</span></code>, <code class="docutils literal notranslate"><span class="pre">north</span></code>, <code class="docutils literal notranslate"><span class="pre">west</span></code> and <code class="docutils literal notranslate"><span class="pre">east</span></code>.
-The default is all four; leave out sides that are entirely land. Tides and WW3 use the same
-sides.</p>
-<p>Without product arguments, the ocean data comes from GLORYS through
-<code class="docutils literal notranslate"><span class="pre">get_glorys_data_script_for_cli</span></code> (see the next section).
-Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-conditions"><span class="std std-ref">conditions</span></a>.</p>
-</section>
-<section id="initial-and-boundary-conditions-choosing-a-data-product">
-<span id="forcings-data-products"></span><h2>Initial and boundary conditions: choosing a data product<a class="headerlink" href="#initial-and-boundary-conditions-choosing-a-data-product" title="Link to this heading">#</a></h2>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
-    <span class="n">product_name</span><span class="o">=</span><span class="s2">"GLORYS"</span><span class="p">,</span>
-    <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_glorys_data_from_rda"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GLORYS</span>
 <span class="w">  </span><span class="nt">function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_glorys_data_from_rda</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">product_name</span></code> picks the dataset and <code class="docutils literal notranslate"><span class="pre">function_name</span></code> picks how CrocoDash gets it (the access
-method). Product names are not case-sensitive.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">date_range</span></code> (required): start and end. The initial condition is at the start; boundary
+conditions cover the range. It also sets the run length and <code class="docutils literal notranslate"><span class="pre">CALENDAR</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">boundaries</span></code>: open sides; default all four. Leave out all-land sides. Tides and WW3 use
+the same sides.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">function_name</span></code>: the ocean data (next section). Reference:
+<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-conditions"><span class="std std-ref">conditions</span></a>.</p></li>
+</ul>
+</section>
+<section id="initial-and-boundary-conditions-choosing-a-data-product">
+<span id="forcings-data-products"></span><h2>Initial and boundary conditions: choosing a data product<a class="headerlink" href="#initial-and-boundary-conditions-choosing-a-data-product" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">product_name</span></code> picks the dataset and <code class="docutils literal notranslate"><span class="pre">function_name</span></code> how to get it.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">product_name</span></code></p></th>
@@ -562,70 +504,41 @@ method). Product names are not case-sensitive.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GLORYS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_glorys_data_script_for_cli</span></code> (default)</p></td>
-<td><p>A Copernicus Marine account. <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> writes <code class="docutils literal notranslate"><span class="pre">get_glorys_data.sh</span></code> and stops; log in once with <code class="docutils literal notranslate"><span class="pre">copernicusmarine</span> <span class="pre">login</span></code>, run the script in the CrocoDash environment, then run <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> again</p></td>
+<td><p>Copernicus Marine account. Processing writes <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings/raw_data/get_glorys_data.sh</span></code> and stops: run <code class="docutils literal notranslate"><span class="pre">copernicusmarine</span> <span class="pre">login</span></code> once, run the script, then process again</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GLORYS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_cds_api</span></code></p></td>
-<td><p>A Copernicus Marine account (<code class="docutils literal notranslate"><span class="pre">copernicusmarine</span> <span class="pre">login</span></code> once). Downloads directly</p></td>
+<td><p>Copernicus Marine account. Downloads directly</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GLORYS</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_rda</span></code></p></td>
-<td><p>NCAR GLADE only: reads NCAR's copy of GLORYS. No account</p></td>
+<td><p>NCAR GLADE only. No account, no download</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_cesm_single_variable_data</span></code></p></td>
-<td><p>CESM POP time-series output. The default <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> is a CESM-HR FOSI-BGC run on GLADE. Carries MARBL tracers</p></td>
+<td><p>CESM POP output; default is a CESM-HR FOSI-BGC run on GLADE. Has MARBL tracers</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cesm_mom_output</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_mom6_output_data</span></code>, <code class="docutils literal notranslate"><span class="pre">get_mom6_single_variable_data</span></code></p></td>
-<td><p>Output of a parent MOM6 run, for nesting. Pass <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> and <code class="docutils literal notranslate"><span class="pre">data_freq</span></code> in <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code></p></td>
+<td><p>A parent MOM6 run, for nesting. Pass <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> and <code class="docutils literal notranslate"><span class="pre">data_freq</span></code> in <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_reference_ocean_data</span></code></p></td>
-<td><p>Nothing. Synthetic data, fast, works anywhere. Carries MARBL tracers</p></td>
+<td><p>Nothing: synthetic, instant. Has MARBL tracers</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><a class="reference internal" href="datasets.html"><span class="std std-doc">Datasets</span></a> lists every product and access method.</p>
-<section id="quick-test-with-synthetic-data">
-<h3>Quick test with synthetic data<a class="headerlink" href="#quick-test-with-synthetic-data" title="Link to this heading">#</a></h3>
-<p>For a first run, or to test the workflow without waiting for downloads, use the synthetic
-<code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code> product. It needs no network, no account and no GLADE access:</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
-    <span class="n">product_name</span><span class="o">=</span><span class="s2">"reference_ocean"</span><span class="p">,</span>
-    <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_reference_ocean_data"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-5">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference_ocean</span>
-<span class="w">  </span><span class="nt">function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_reference_ocean_data</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>The same goes for the other components: <code class="docutils literal notranslate"><span class="pre">reference_ice</span></code> for CICE and <code class="docutils literal notranslate"><span class="pre">reference_waves</span></code> for
-WW3 (see below).</p>
-</section>
+<p>For a quick test, use <code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code> (and <code class="docutils literal notranslate"><span class="pre">reference_ice</span></code>, <code class="docutils literal notranslate"><span class="pre">reference_waves</span></code> for CICE and
+WW3). All products: <a class="reference internal" href="datasets.html"><span class="doc">Data products</span></a>.</p>
 <section id="changing-an-access-method-s-defaults">
 <h3>Changing an access method's defaults<a class="headerlink" href="#changing-an-access-method-s-defaults" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> changes an access method's optional arguments, for example to read a
-CESM2 Large Ensemble member instead of the default CESM-HR run:</p>
+<p><code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> sets an access method's optional arguments. Here, a CESM2 Large
+Ensemble member:</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-6">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-02-01 00:00:00"</span><span class="p">],</span>
     <span class="n">product_name</span><span class="o">=</span><span class="s2">"cesm_pop_output"</span><span class="p">,</span>
@@ -638,9 +551,9 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-7">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2000-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2000-02-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cesm_pop_output</span>
@@ -652,31 +565,18 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 </div>
 </div>
 </div>
-<p>Only arguments that have a default can be overridden; any other key raises an error.</p>
-</section>
-<section id="finding-products-and-access-methods">
-<h3>Finding products and access methods<a class="headerlink" href="#finding-products-and-access-methods" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.registry.ProductRegistry.html#CrocoDash.raw_data_access.registry.ProductRegistry" title="CrocoDash.raw_data_access.registry.ProductRegistry"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProductRegistry</span></code></a> lists what is available:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.raw_data_access.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProductRegistry</span>
-
-<span class="n">ProductRegistry</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-<span class="n">ProductRegistry</span><span class="o">.</span><span class="n">list_products</span><span class="p">()</span>                <span class="c1"># every registered product</span>
-<span class="n">ProductRegistry</span><span class="o">.</span><span class="n">list_access_methods</span><span class="p">(</span><span class="s2">"GLORYS"</span><span class="p">)</span>  <span class="c1"># the access methods of one product</span>
-<span class="n">ProductRegistry</span><span class="o">.</span><span class="n">get_function_default_args</span><span class="p">(</span>     <span class="c1"># what function_overrides can change</span>
-    <span class="s2">"cesm_pop_output"</span><span class="p">,</span> <span class="s2">"get_cesm_single_variable_data"</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<p>The same module downloads data that is not forcing, such as GEBCO bathymetry or the
-SeaWIFS chlorophyll used below. See <a class="reference internal" href="datasets.html"><span class="std std-doc">Datasets</span></a>.</p>
+<p>Any other key raises an error. To list the allowed ones, run <code class="docutils literal notranslate"><span class="pre">ProductRegistry.load()</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">ProductRegistry.get_function_default_args(product_name,</span> <span class="pre">function_name)</span></code>
+(from <code class="docutils literal notranslate"><span class="pre">CrocoDash.raw_data_access.registry</span></code>).</p>
 </section>
 </section>
 <section id="tides">
 <span id="forcings-tides"></span><h2>Tides<a class="headerlink" href="#tides" title="Link to this heading">#</a></h2>
+<p>Optional; turns on when you pass all three arguments (<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-tides"><span class="std std-ref">reference</span></a>).</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
-<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-8">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">tidal_constituents</span><span class="o">=</span><span class="p">[</span><span class="s2">"M2"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">,</span> <span class="s2">"K1"</span><span class="p">,</span> <span class="s2">"O1"</span><span class="p">],</span>
@@ -686,9 +586,9 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
-<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-9">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-5">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">tidal_constituents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">M2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">S2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">K1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">O1</span><span class="p p-Indicator">]</span>
@@ -698,111 +598,49 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
 </div>
 </div>
 </div>
-<p>Tides are optional for every compset and turn on when you pass all three arguments.
-CrocoDash regrids the TPXO tidal elevation and velocity onto each open boundary and turns
-on MOM6's tidal forcing, with the start of <code class="docutils literal notranslate"><span class="pre">date_range</span></code> as the tidal reference date. The
-supported constituents are <code class="docutils literal notranslate"><span class="pre">M2</span></code>, <code class="docutils literal notranslate"><span class="pre">S2</span></code>, <code class="docutils literal notranslate"><span class="pre">N2</span></code>, <code class="docutils literal notranslate"><span class="pre">K2</span></code>, <code class="docutils literal notranslate"><span class="pre">K1</span></code>, <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">P1</span></code>, <code class="docutils literal notranslate"><span class="pre">Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">MM</span></code> and <code class="docutils literal notranslate"><span class="pre">MF</span></code>.</p>
-<p>TPXO files are available on request from <a class="reference external" href="https://www.tpxo.net/global">tpxo.net</a>. On NCAR
-GLADE (Derecho and Casper), use
-<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/tpxo/h_tpxo9.v1.nc</span></code>
-and <code class="docutils literal notranslate"><span class="pre">.../tpxo/u_tpxo9.v1.nc</span></code>.
-Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-tides"><span class="std std-ref">tides</span></a>.</p>
+<ul class="simple">
+<li><p>Constituents: <code class="docutils literal notranslate"><span class="pre">M2</span></code>, <code class="docutils literal notranslate"><span class="pre">S2</span></code>, <code class="docutils literal notranslate"><span class="pre">N2</span></code>, <code class="docutils literal notranslate"><span class="pre">K2</span></code>, <code class="docutils literal notranslate"><span class="pre">K1</span></code>, <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">P1</span></code>, <code class="docutils literal notranslate"><span class="pre">Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">MM</span></code>, <code class="docutils literal notranslate"><span class="pre">MF</span></code>.</p></li>
+<li><p>TPXO files: on request from <a class="reference external" href="https://www.tpxo.net/global">tpxo.net</a>; on GLADE, in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/tpxo/</span></code>.</p></li>
+</ul>
 </section>
 <section id="chlorophyll">
 <span id="forcings-chlorophyll"></span><h2>Chlorophyll<a class="headerlink" href="#chlorophyll" title="Link to this heading">#</a></h2>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
-<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-10">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
-    <span class="n">chl_processed_filepath</span><span class="o">=</span><span class="s2">"/path/to/SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
-<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-11">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">chl_processed_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>Chlorophyll sets how deep shortwave radiation penetrates. CrocoDash interpolates a
-processed global SeaWIFS climatology onto your grid and sets <code class="docutils literal notranslate"><span class="pre">CHL_FROM_FILE</span></code>, <code class="docutils literal notranslate"><span class="pre">CHL_FILE</span></code>,
-<code class="docutils literal notranslate"><span class="pre">VAR_PEN_SW</span></code> and <code class="docutils literal notranslate"><span class="pre">PEN_SW_NBANDS</span></code> in MOM6. It is optional, and not allowed with MARBL.</p>
-<p>On GLADE the global file is
-<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/chl/data/SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc</span></code>.
-Elsewhere, write a download script (it needs only <code class="docutils literal notranslate"><span class="pre">curl</span></code>):</p>
+<p>Optional; sets how deep shortwave light penetrates. Pass a chlorophyll climatology as
+<code class="docutils literal notranslate"><span class="pre">chl_processed_filepath</span></code>. Not allowed with MARBL (<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-chl"><span class="std std-ref">reference</span></a>).</p>
+<ul>
+<li><p>On GLADE, use <code class="docutils literal notranslate"><span class="pre">SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc</span></code> in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/chl/data/</span></code>.</p></li>
+<li><p>Elsewhere, write a download script (needs only <code class="docutils literal notranslate"><span class="pre">curl</span></code>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.raw_data_access.datasets.seawifs</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeaWIFS</span>
 
 <span class="n">SeaWIFS</span><span class="o">.</span><span class="n">get_processed_global_seawifs_script_for_cli</span><span class="p">(</span>
     <span class="n">output_folder</span><span class="o">=</span><span class="s2">"/path/to/data"</span><span class="p">,</span>
     <span class="n">output_filename</span><span class="o">=</span><span class="s2">"SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="c1"># then run /path/to/data/get_processed_seawifs.sh</span>
+<span class="p">)</span>  <span class="c1"># then run /path/to/data/get_processed_seawifs.sh</span>
 </pre></div>
 </div>
-<div class="admonition caution">
-<p class="admonition-title">Caution</p>
-<p>The climatology resolves estuaries and similar small features poorly. If you have a better
-product, replace the generated file that <code class="docutils literal notranslate"><span class="pre">CHL_FILE</span></code> names.</p>
-</div>
-<p>Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-chl"><span class="std std-ref">Chl</span></a>.</p>
+</li>
+<li><p>The climatology resolves estuaries poorly; for a better product, replace the file
+<code class="docutils literal notranslate"><span class="pre">CHL_FILE</span></code> names.</p></li>
+</ul>
 </section>
 <section id="runoff">
 <span id="forcings-runoff"></span><h2>Runoff<a class="headerlink" href="#runoff" title="Link to this heading">#</a></h2>
-<p>River runoff adds fresh water at the ocean surface. There are two routes:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="#forcings-runoff-compset"><span class="std std-ref">GLOFAS runoff through the compset</span></a>: GLOFAS runoff, which ships with CESM. Start here.</p></li>
-<li><p><a class="reference internal" href="#forcings-runoff-custom"><span class="std std-ref">Custom runoff product (advanced)</span></a>: your own runoff dataset (advanced).</p></li>
-</ul>
+<p>GLOFAS runoff comes with the compset; your own dataset takes more work.</p>
 <section id="glofas-runoff-through-the-compset">
 <span id="forcings-runoff-compset"></span><h3>GLOFAS runoff through the compset<a class="headerlink" href="#glofas-runoff-through-the-compset" title="Link to this heading">#</a></h3>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
-<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-12">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
-    <span class="c1"># Optional: smoothing of the runoff-to-ocean map, in km. Give both or neither.</span>
-    <span class="n">rmax</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
-    <span class="n">fold</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
-<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-13">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">rmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
-<span class="w">  </span><span class="nt">fold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>Runoff is required for any compset with data runoff (<code class="docutils literal notranslate"><span class="pre">DROF</span></code>). Every regional compset
-alias uses GLOFAS (<code class="docutils literal notranslate"><span class="pre">DROF%GLOFAS</span></code>); choose the compset when you create the <code class="docutils literal notranslate"><span class="pre">Case</span></code> (see
-<a class="reference internal" href="../explore/compsets/index.html#explore-compsets"><span class="std std-ref">Compsets and forcings</span></a>). There is nothing you must pass: CrocoDash builds the
-runoff-to-ocean map from the runoff grid's ESMF mesh, which it takes from the compset.</p>
-<p><code class="docutils literal notranslate"><span class="pre">rmax</span></code> and <code class="docutils literal notranslate"><span class="pre">fold</span></code> are the smoothing radius and e-folding length of that map, in km. Left
-out, CrocoDash picks them from your ocean grid's resolution (<code class="docutils literal notranslate"><span class="pre">rmax</span></code> about five grid cells,
-<code class="docutils literal notranslate"><span class="pre">fold</span></code> twice that). On a large or fine grid, a smaller <code class="docutils literal notranslate"><span class="pre">rmax</span></code> keeps the map small enough to
-build. Pass <code class="docutils literal notranslate"><span class="pre">rof_esmf_mesh_filepath</span></code> only to build the map from another mesh.
-Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-runoff"><span class="std std-ref">Runoff</span></a>.</p>
+<p>Pick a <code class="docutils literal notranslate"><span class="pre">*_GLOFAS</span></code> compset (such as <code class="docutils literal notranslate"><span class="pre">CR_JRA_GLOFAS</span></code>); <code class="docutils literal notranslate"><span class="pre">Runoff</span></code> is then required, with nothing
+you must pass (<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-runoff"><span class="std std-ref">reference</span></a>). Optional <code class="docutils literal notranslate"><span class="pre">rmax</span></code> and <code class="docutils literal notranslate"><span class="pre">fold</span></code> (km, both
+or neither) smooth the runoff-to-ocean map; left out, they follow your grid's resolution. On
+a large or fine grid, a smaller <code class="docutils literal notranslate"><span class="pre">rmax</span></code> keeps the map small enough to build.</p>
 </section>
 <section id="custom-runoff-product-advanced">
 <span id="forcings-runoff-custom"></span><h3>Custom runoff product (advanced)<a class="headerlink" href="#custom-runoff-product-advanced" title="Link to this heading">#</a></h3>
-<p>To force with your own runoff data, keep a GLOFAS compset and point its DROF stream at your
-files. This is CESM configuration that CrocoDash does not check, so expect to iterate.</p>
+<p>Keep a <code class="docutils literal notranslate"><span class="pre">*_GLOFAS</span></code> compset and point its DROF stream at your files. CrocoDash doesn't check
+this, so expect to iterate.</p>
 <ol class="arabic">
-<li><p><strong>Make an ESMF mesh for your data's grid.</strong> For a regular lat-lon grid, build a matching
-<code class="docutils literal notranslate"><span class="pre">Grid</span></code> and write its mesh:</p>
+<li><p><strong>Make an ESMF mesh for your data's grid</strong>, here a regular lat-lon grid:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
 
@@ -813,9 +651,8 @@ files. This is CESM configuration that CrocoDash does not check, so expect to it
 </pre></div>
 </div>
 </li>
-<li><p><strong>Point the DROF stream at your data.</strong> CESM builds <code class="docutils literal notranslate"><span class="pre">drof.streams.xml</span></code> from its own stream
-definitions on every build, so override the GLOFAS stream in <code class="docutils literal notranslate"><span class="pre">user_nl_drof_streams</span></code> in the
-case directory. The data variable must be liquid runoff in kg m-2 s-1:</p>
+<li><p><strong>Point the stream at your data</strong> (liquid runoff, kg m-2 s-1) in the case's
+<code class="docutils literal notranslate"><span class="pre">user_nl_drof_streams</span></code>; these lines override CrocoDash's stream years:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rof.glofas:meshfile = /path/to/myrunoff_mesh.nc
 rof.glofas:datafiles = /path/to/myrunoff_2020.nc
 rof.glofas:datavars = my_runoff_var Forr_rofl
@@ -824,61 +661,41 @@ rof.glofas:year_last = 2020
 rof.glofas:year_align = 2020
 </pre></div>
 </div>
-<p>Lines you write outside CrocoDash's marked blocks take precedence over the stream years
-CrocoDash sets.</p>
 </li>
-<li><p><strong>Make the runoff grid your mesh</strong>, from the case directory:</p>
+<li><p><strong>Make your mesh the runoff grid</strong>, in the case directory:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./xmlchange<span class="w"> </span><span class="nv">ROF_DOMAIN_MESH</span><span class="o">=</span>/path/to/myrunoff_mesh.nc
 ./xmlchange<span class="w"> </span><span class="nv">ROF_NX</span><span class="o">=</span><span class="m">3600</span>,ROF_NY<span class="o">=</span><span class="m">1500</span>
 </pre></div>
 </div>
 </li>
-<li><p><strong>Build the runoff-to-ocean map from your mesh:</strong></p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
-<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-14">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
-    <span class="n">rof_esmf_mesh_filepath</span><span class="o">=</span><span class="s2">"/path/to/myrunoff_mesh.nc"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
-<label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-15">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">rof_esmf_mesh_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/myrunoff_mesh.nc</span>
-</pre></div>
-</div>
-</div>
-</div>
-</li>
+<li><p><strong>Build the runoff-to-ocean map from your mesh:</strong> pass
+<code class="docutils literal notranslate"><span class="pre">rof_esmf_mesh_filepath=&quot;/path/to/myrunoff_mesh.nc&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>.</p></li>
 </ol>
 </section>
 </section>
 <section id="biogeochemistry-marbl">
 <span id="forcings-bgc"></span><h2>Biogeochemistry (MARBL)<a class="headerlink" href="#biogeochemistry-marbl" title="Link to this heading">#</a></h2>
+<p>Needs a MARBL compset (<a class="reference internal" href="2_case_setup.html#case-marbl"><span class="std std-ref">Biogeochemistry (MARBL)</span></a>). Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgc"><span class="std std-ref">BGC</span></a>,
+<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcic"><span class="std std-ref">BGCIC</span></a>, <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcironforcing"><span class="std std-ref">BGCIronForcing</span></a>,
+<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcrivernutrients"><span class="std std-ref">BGCRiverNutrients</span></a>.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-16" name="sd-tab-set-8" type="radio">
-<label aria-controls="sd-tab-item-16-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-16">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-16-content">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-6">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-02-01 00:00:00"</span><span class="p">],</span>
     <span class="n">product_name</span><span class="o">=</span><span class="s2">"cesm_pop_output"</span><span class="p">,</span>
     <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_cesm_single_variable_data"</span><span class="p">,</span>
     <span class="n">marbl_ic_filepath</span><span class="o">=</span><span class="s2">"/path/to/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc"</span><span class="p">,</span>
-    <span class="c1"># Optional, needs GLOFAS runoff in the compset:</span>
+    <span class="c1"># Optional, needs a *_GLOFAS compset:</span>
     <span class="n">global_river_nutrients_filepath</span><span class="o">=</span><span class="s2">"/path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-17" name="sd-tab-set-8" type="radio">
-<label aria-controls="sd-tab-item-17-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-17">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-7">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2000-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2000-02-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cesm_pop_output</span>
@@ -889,37 +706,24 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
 </div>
 </div>
 </div>
-<p>With MARBL in the compset (<code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code>, see
-<a class="reference internal" href="2_case_setup.html#case-marbl"><span class="std std-ref">choosing a MARBL compset</span></a>), the forcing covers four more things:</p>
 <ul class="simple">
-<li><p><strong>Boundary tracers.</strong> The <code class="docutils literal notranslate"><span class="pre">product_name</span></code> you choose for the initial and boundary
-conditions must provide the MARBL tracers too. <code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code> does (real data), and so
-does <code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code> (synthetic, for tests). GLORYS does not, and is rejected.</p></li>
-<li><p><strong>Initial tracers</strong> (<code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code>, required): a global MARBL initial-condition
-file, copied into the case.</p></li>
-<li><p><strong>Iron sources</strong> (nothing to pass): CrocoDash writes the iron source file MARBL reads,
-with every source (sediment, reductive sediment, vents) set to zero.</p></li>
-<li><p><strong>River nutrients</strong> (<code class="docutils literal notranslate"><span class="pre">global_river_nutrients_filepath</span></code>, optional): river nutrient fluxes,
-regridded with the runoff map. It needs a compset with both MARBL and DROF, and a file on
-the runoff grid (the file below is on the GLOFAS grid). Without it, MOM6 reads no river
-fluxes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">product_name</span></code> must carry MARBL tracers (<code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code>, <code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code>); GLORYS is
+rejected. Off GLADE, give <code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code> your own <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> in <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code> (required): a global MARBL initial condition. On GLADE, in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/bgc/</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">global_river_nutrients_filepath</span></code> (optional): a file on the runoff grid. On GLADE, in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/rof/river_nutrients/</span></code>.</p></li>
+<li><p>Iron sources need nothing; CrocoDash writes them as zero.</p></li>
 </ul>
-<p>Chlorophyll is not allowed with MARBL.</p>
-<p>On GLADE, the files are
-<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/bgc/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc</span></code>
-(initial tracers) and
-<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/rof/river_nutrients/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc</span></code>
-(river nutrients). The default <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> of <code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code> is a monthly CESM-HR
-FOSI-BGC run on GLADE; elsewhere, pass your own in <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code>.
-Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgc"><span class="std std-ref">BGC</span></a>, <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcic"><span class="std std-ref">BGCIC</span></a>,
-<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcironforcing"><span class="std std-ref">BGCIronForcing</span></a>, <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcrivernutrients"><span class="std std-ref">BGCRiverNutrients</span></a>.</p>
 </section>
 <section id="sea-ice-cice">
 <span id="forcings-cice"></span><h2>Sea ice (CICE)<a class="headerlink" href="#sea-ice-cice" title="Link to this heading">#</a></h2>
+<p>Needs a CICE compset (<a class="reference internal" href="2_case_setup.html#case-cice"><span class="std std-ref">Sea ice (CICE)</span></a>). Boundaries are always zero-gradient; restoring is
+optional (<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-cice"><span class="std std-ref">reference</span></a>).</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-18" name="sd-tab-set-9" type="radio">
-<label aria-controls="sd-tab-item-18-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-18">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-18-content">
+<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-8">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">restore_ice</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -933,9 +737,9 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-18-content">
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-19" name="sd-tab-set-9" type="radio">
-<label aria-controls="sd-tab-item-19-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-19">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
+<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-9">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">restore_ice</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -948,40 +752,24 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
 </div>
 </div>
 </div>
-<p>With CICE in the compset (see <a class="reference internal" href="2_case_setup.html#case-cice"><span class="std std-ref">choosing a CICE compset</span></a>), CrocoDash always sets regional boundaries
-in <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code> (zero-gradient, upwind advection). Restoring at the boundaries is
-optional. To turn it on, pass all three of <code class="docutils literal notranslate"><span class="pre">restore_ice=True</span></code>, <code class="docutils literal notranslate"><span class="pre">cice_product_name</span></code> and
-<code class="docutils literal notranslate"><span class="pre">cice_function_name</span></code>; passing only some of them is an error. CrocoDash then writes one
-static file: your domain plus a one-cell halo, taken from the product. CICE starts from it
-and restores the halo toward it. Pass none of the three and CICE starts from its default
-state, with no restoring.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">cice_product_name</span></code></p></th>
-<th class="head"><p><code class="docutils literal notranslate"><span class="pre">cice_function_name</span></code></p></th>
-<th class="head"><p>What you need</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cice_restart</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">get_cice_restart_subset</span></code></p></td>
-<td><p>A global CICE restart (<code class="docutils literal notranslate"><span class="pre">*.cice.r.*.nc</span></code>) and its CICE grid file, passed in <code class="docutils literal notranslate"><span class="pre">cice_function_args</span></code> as <code class="docutils literal notranslate"><span class="pre">restart_path</span></code> and <code class="docutils literal notranslate"><span class="pre">grid_path</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference_ice</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">get_reference_ice_data</span></code></p></td>
-<td><p>Nothing. Synthetic ice, for tests and demos; leave out <code class="docutils literal notranslate"><span class="pre">cice_function_args</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-cice"><span class="std std-ref">CICE</span></a>.</p>
+<ul class="simple">
+<li><p>Pass all of <code class="docutils literal notranslate"><span class="pre">restore_ice=True</span></code>, <code class="docutils literal notranslate"><span class="pre">cice_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">cice_function_name</span></code>, or none
+(CICE then starts from its default state); some is an error.</p></li>
+<li><p>CrocoDash writes your domain plus a one-cell halo; CICE starts from it and restores the
+halo toward it.</p></li>
+<li><p>Products: <code class="docutils literal notranslate"><span class="pre">cice_restart</span></code> (a global restart and its grid file, as above) or
+<code class="docutils literal notranslate"><span class="pre">reference_ice</span></code> / <code class="docutils literal notranslate"><span class="pre">get_reference_ice_data</span></code> (synthetic; no <code class="docutils literal notranslate"><span class="pre">cice_function_args</span></code>).</p></li>
+</ul>
 </section>
 <section id="waves-ww3">
 <span id="forcings-ww3"></span><h2>Waves (WW3)<a class="headerlink" href="#waves-ww3" title="Link to this heading">#</a></h2>
+<p>Needs a WW3 compset (<a class="reference internal" href="2_case_setup.html#case-ww3"><span class="std std-ref">Waves (WW3)</span></a>). <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> is required: the source of
+the boundary wave spectra, or <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> for calm boundaries
+(<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-ww3"><span class="std std-ref">reference</span></a>).</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-20" name="sd-tab-set-10" type="radio">
-<label aria-controls="sd-tab-item-20-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-20">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-20-content">
+<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-10">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">ww3_obc_product_name</span><span class="o">=</span><span class="s2">"CESM-WW3-JRA"</span><span class="p">,</span>
@@ -990,9 +778,9 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-20-content">
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-21" name="sd-tab-set-10" type="radio">
-<label aria-controls="sd-tab-item-21-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-21">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-21-content">
+<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-11">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">ww3_obc_product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CESM-WW3-JRA</span>
@@ -1001,10 +789,6 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-21-content">
 </div>
 </div>
 </div>
-<p>With WW3 in the compset (see <a class="reference internal" href="2_case_setup.html#case-ww3"><span class="std std-ref">choosing a WW3 compset</span></a>), <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> is required: it names
-where the wave spectra on the open boundaries come from. Pass <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> (and no function
-name) to run without boundary spectra; the boundary then stays calm. Spectra are made for
-the same <code class="docutils literal notranslate"><span class="pre">boundaries</span></code> as the ocean.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code></p></th>
@@ -1015,113 +799,176 @@ the same <code class="docutils literal notranslate"><span class="pre">boundaries
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CESM-WW3-JRA</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_cesm_ww3_jra_spectra</span></code></p></td>
-<td><p>NCAR GLADE only. Reads a global JRA-forced CESM/WW3 run, so its winds match a JRA-forced regional case. No account. The default run is useful from about 2018-12-01</p></td>
+<td><p>NCAR GLADE only. A JRA-forced global run, so winds match a JRA case. Useful from about 2018-12-01</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">era5_wave_spectra</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_era5_2d_spectra</span></code></p></td>
-<td><p>A Copernicus Climate Data Store (CDS) API key with access to <code class="docutils literal notranslate"><span class="pre">reanalysis-era5-complete</span></code>, in <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc_era5</span></code></p></td>
+<td><p>Its own CDS API key, separate from GLOFAS's, with the <code class="docutils literal notranslate"><span class="pre">reanalysis-era5-complete</span></code> licence accepted, in <code class="docutils literal notranslate"><span class="pre">~/.cdsapirc_era5</span></code> (setup: <a class="reference internal" href="datasets.html"><span class="doc">Data products</span></a>)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference_waves</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">get_reference_wave_spectra</span></code></p></td>
-<td><p>Nothing. Synthetic spectra, for tests and demos</p></td>
+<td><p>Nothing: synthetic</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
 <td><p>(leave out)</p></td>
-<td><p>Nothing. No boundary spectra</p></td>
+<td><p>Nothing. Calm boundaries</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ww3_obc_function_overrides</span></code> changes the access method's optional arguments, as
-<code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> does for the ocean. <code class="docutils literal notranslate"><span class="pre">get_step_days</span></code> and <code class="docutils literal notranslate"><span class="pre">regrid_step_days</span></code> split the
-fetch and regrid steps into chunks of that many days; small chunks help with slow,
-rate-limited services such as CDS, and a rerun skips chunks already on disk:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
-    <span class="n">ww3_obc_product_name</span><span class="o">=</span><span class="s2">"era5_wave_spectra"</span><span class="p">,</span>
-    <span class="n">ww3_obc_function_name</span><span class="o">=</span><span class="s2">"get_era5_2d_spectra"</span><span class="p">,</span>
-    <span class="n">ww3_obc_function_overrides</span><span class="o">=</span><span class="p">{</span><span class="s2">"cdsapi_rc_path"</span><span class="p">:</span> <span class="s2">"~/.cdsapirc_cds"</span><span class="p">},</span>
-    <span class="n">get_step_days</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">era5_wave_spectra</span></code> needs its own CDS key, separate from the one GLOFAS downloads use.
-Register at <a class="reference external" href="https://cds.climate.copernicus.eu">cds.climate.copernicus.eu</a>, accept the
-<code class="docutils literal notranslate"><span class="pre">reanalysis-era5-complete</span></code> licence under &quot;Terms of use&quot;, and write your credentials to
-<code class="docutils literal notranslate"><span class="pre">~/.cdsapirc_era5</span></code> (or another file named by <code class="docutils literal notranslate"><span class="pre">cdsapi_rc_path</span></code>):</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>url: https://cds.climate.copernicus.eu/api
-key: &lt;UID&gt;:&lt;API-key&gt;
-</pre></div>
-</div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> points <code class="docutils literal notranslate"><span class="pre">WW3_GRID_INP_DIR</span></code> at the case's wave input directory
-(<code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav</span></code>). <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> writes one spectrum file per boundary station
-there, with the <code class="docutils literal notranslate"><span class="pre">spec.list</span></code> and <code class="docutils literal notranslate"><span class="pre">ww3_bounc.nml</span></code> that read them.
-Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-ww3"><span class="std std-ref">WW3</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ww3_obc_function_overrides</span></code> works like <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code>. <code class="docutils literal notranslate"><span class="pre">get_step_days</span></code> and
+<code class="docutils literal notranslate"><span class="pre">regrid_step_days</span></code> split the work into chunks of days, which helps with rate-limited CDS; a
+rerun skips finished chunks.</p>
 </section>
 <section id="atmosphere-and-runoff-stream-years">
 <span id="forcings-stream-years"></span><h2>Atmosphere and runoff stream years<a class="headerlink" href="#atmosphere-and-runoff-stream-years" title="Link to this heading">#</a></h2>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-22" name="sd-tab-set-11" type="radio">
-<label aria-controls="sd-tab-item-22-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-22">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-22-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-03-01 00:00:00"</span><span class="p">],</span>
-    <span class="n">stream_year_padding</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>     <span class="c1"># default</span>
-    <span class="n">narrow_stream_files</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># default</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-23" name="sd-tab-set-11" type="radio">
-<label aria-controls="sd-tab-item-23-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-23">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-23-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-03-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">stream_year_padding</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">  </span><span class="nt">narrow_stream_files</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>With a JRA atmosphere (<code class="docutils literal notranslate"><span class="pre">DATM%JRA</span></code>), CrocoDash aligns the DATM and DROF data streams with
-<code class="docutils literal notranslate"><span class="pre">date_range</span></code> automatically, so model year 2020 reads 2020 data. There is nothing to pass;
-it writes <code class="docutils literal notranslate"><span class="pre">user_nl_datm_streams</span></code> and <code class="docutils literal notranslate"><span class="pre">user_nl_drof_streams</span></code> for you.
-<code class="docutils literal notranslate"><span class="pre">stream_year_padding</span></code> keeps extra years of data either side of the run, and
-<code class="docutils literal notranslate"><span class="pre">narrow_stream_files</span></code> limits each stream's file list to the years the run needs.
-Single-year forcing (normal-year NYF, JRA repeat-year RYF) and runs outside the data's
-years are left at CESM's defaults, with a warning.
-Reference: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-streamyears"><span class="std std-ref">StreamYears</span></a>.</p>
+<p>With a JRA atmosphere (<code class="docutils literal notranslate"><span class="pre">DATM%JRA</span></code>), CrocoDash aligns the DATM and DROF stream years with
+<code class="docutils literal notranslate"><span class="pre">date_range</span></code>; nothing to pass (<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-streamyears"><span class="std std-ref">reference</span></a>). Single-year
+forcing (NYF, RYF) and runs outside the data's years keep CESM's defaults, with a warning.</p>
 </section>
 <section id="good-to-know">
 <h2>Good to know<a class="headerlink" href="#good-to-know" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Running it again is safe.</strong> A new call replaces the earlier configuration. Its
-<code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code> entries sit in <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code> blocks that every call
-rewrites; lines you add outside those blocks are kept and take precedence. Forcing files
-that <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> made for a different configuration are removed, so it regenerates
-them. On a <code class="docutils literal notranslate"><span class="pre">Case</span></code> created with <code class="docutils literal notranslate"><span class="pre">override=True</span></code>, a new call also deletes
+<li><p><strong>Rerunning is safe.</strong> A new call rewrites only its <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code>
+blocks in <code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code>; your lines outside them are kept and win. Forcing files made for
+the old configuration are removed.</p></li>
+<li><p><strong>On a <code class="docutils literal notranslate"><span class="pre">Case</span></code> created with <code class="docutils literal notranslate"><span class="pre">override=True</span></code></strong>, a new call also deletes
 <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings</span></code>, downloaded data included.</p></li>
-<li><p><strong>Several cases in one session:</strong> call <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> on each case right after
-creating it, before creating the next. Otherwise it raises an error rather than write
-into the wrong case.</p></li>
-<li><p><strong>Misspelled arguments are not caught.</strong> An argument no forcing type takes is ignored,
-and an optional type missing an argument stays off. The log says which types turned on:
-<code class="docutils literal notranslate"><span class="pre">[REQUIRED]</span> <span class="pre">Activating</span> <span class="pre">...</span></code>, <code class="docutils literal notranslate"><span class="pre">[OPTIONAL]</span> <span class="pre">Activating</span> <span class="pre">...</span></code>, or <code class="docutils literal notranslate"><span class="pre">[SKIP]</span> <span class="pre">...</span></code> with the reason.</p></li>
-<li><p><strong>The plan is saved</strong> to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings/config.json</span></code>, which
-<code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> reads.</p></li>
-<li><p><strong>To add a new forcing type</strong>, see
-<a class="reference internal" href="../for_developers/adding_forcing_configurations.html"><span class="std std-doc">Adding forcing configurations</span></a>.</p></li>
+<li><p><strong>Several cases in one session:</strong> call <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> on each right after creating it.</p></li>
 </ul>
 </section>
-<section id="next-steps">
-<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
+<section id="processing">
+<h2>Processing<a class="headerlink" href="#processing" title="Link to this heading">#</a></h2>
+<p>Processing fetches the data and writes the forcing files into <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>, where the
+namelists already point.</p>
+<section id="run-it-from-python">
+<span id="process-oneshot"></span><h3>Run it from Python<a class="headerlink" href="#run-it-from-python" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">process_forcings</span><span class="p">()</span>                                          <span class="c1"># every configured component</span>
+<span class="k">case</span><span class="o">.</span><span class="n">process_forcings</span><span class="p">(</span><span class="n">process_tides</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">process_bgcic</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># leave some out</span>
+</pre></div>
+</div>
+<p>It ends with <code class="docutils literal notranslate"><span class="pre">Case</span> <span class="pre">is</span> <span class="pre">ready</span> <span class="pre">to</span> <span class="pre">be</span> <span class="pre">built:</span> <span class="pre">&lt;caseroot&gt;</span></code>; then run <code class="docutils literal notranslate"><span class="pre">./case.build</span></code> and
+<code class="docutils literal notranslate"><span class="pre">./case.submit</span></code> there.</p>
+</section>
+<section id="run-it-from-a-shell-or-batch-job">
+<span id="process-offline"></span><h3>Run it from a shell or batch job<a class="headerlink" href="#run-it-from-a-shell-or-batch-job" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> does the same without Python, for example in a batch job or after a
+failure. It reads <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings/config.json</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>process<span class="w"> </span>--caseroot<span class="w"> </span>/path/to/croc_cases/panama<span class="w"> </span>--all
+</pre></div>
+</div>
+<p>Flags and a PBS batch script: <a class="reference internal" href="cli.html#cli-process"><span class="std std-ref">crocodash process</span></a>. Large domains can take hours: run them on a
+compute node, not a login node.</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="3b_process_forcings.html"><span class="std std-doc">3b. Process forcings</span></a>: generate the forcing files.</p></li>
-<li><p><a class="reference internal" href="../walkthrough/index.html#walkthrough"><span class="std std-ref">Walkthrough</span></a>: a whole case from start to finish.</p></li>
-<li><p><a class="reference internal" href="../reference/api.html#api-reference"><span class="std std-ref">API reference</span></a>: the full Python API.</p></li>
+<li><p>Boundary data is fetched and regridded in chunks of days by parallel workers: every core
+of a batch job, at most 4 on a login node (<code class="docutils literal notranslate"><span class="pre">CROCODASH_MAX_WORKERS</span></code> overrides). The PBS
+template asks for one core: raise <code class="docutils literal notranslate"><span class="pre">ncpus</span></code> and <code class="docutils literal notranslate"><span class="pre">mem</span></code>.</p></li>
+<li><p>Chunk sizes (<code class="docutils literal notranslate"><span class="pre">get_step_days</span></code>, default 7; <code class="docutils literal notranslate"><span class="pre">regrid_step_days</span></code>, default 30) are in
+<code class="docutils literal notranslate"><span class="pre">config.json</span></code> under <code class="docutils literal notranslate"><span class="pre">conditions</span></code> → <code class="docutils literal notranslate"><span class="pre">outputs</span></code>; a smaller <code class="docutils literal notranslate"><span class="pre">regrid_step_days</span></code> uses less memory.
+Change them before the first run, or first delete <code class="docutils literal notranslate"><span class="pre">extract_forcings/raw_data/</span></code> and
+<code class="docutils literal notranslate"><span class="pre">regridded_data/</span></code>, or old and new chunks clash.</p></li>
+<li><p>Copernicus Marine (<code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_cds_api</span></code>) may answer &quot;Too many requests&quot;;
+GLADE (<code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_rda</span></code>) has no limit.</p></li>
+</ul>
+</section>
+<section id="components">
+<span id="process-components"></span><h3>Components<a class="headerlink" href="#components" title="Link to this heading">#</a></h3>
+<p>Leave one out with <code class="docutils literal notranslate"><span class="pre">process_&lt;name&gt;=False</span></code> in Python; pick them with <code class="docutils literal notranslate"><span class="pre">--&lt;name&gt;</span></code> in
+<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Generates</p></th>
+<th class="head"><p>When</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ic</span></code></p></td>
+<td><p>Initial temperature, salinity, sea surface height, velocities</p></td>
+<td><p>Always</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc</span></code></p></td>
+<td><p>Open boundary conditions, one file per boundary</p></td>
+<td><p>Always</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tides</span></code></p></td>
+<td><p>Tidal boundary forcing from TPXO</p></td>
+<td><p>Tides arguments passed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chl</span></code></p></td>
+<td><p>Chlorophyll for shortwave penetration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chl_processed_filepath</span></code> passed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">runoff</span></code></p></td>
+<td><p>Runoff-to-ocean map</p></td>
+<td><p>Compsets with <code class="docutils literal notranslate"><span class="pre">DROF</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bgcic</span></code></p></td>
+<td><p>MARBL initial condition</p></td>
+<td><p>MARBL compsets</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bgcironforcing</span></code></p></td>
+<td><p>MARBL iron sources</p></td>
+<td><p>MARBL compsets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bgcrivernutrients</span></code></p></td>
+<td><p>MARBL river nutrient fluxes</p></td>
+<td><p>MARBL and <code class="docutils literal notranslate"><span class="pre">DROF</span></code>, with <code class="docutils literal notranslate"><span class="pre">global_river_nutrients_filepath</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cice</span></code></p></td>
+<td><p>CICE boundary restoring file</p></td>
+<td><p>CICE compsets with restoring on</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ww3</span></code></p></td>
+<td><p>WW3 boundary spectra</p></td>
+<td><p>WW3 compsets, unless <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name=&quot;none&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>A component the case didn't configure is skipped with a message.</p></li>
+<li><p>MARBL is three components; there is no <code class="docutils literal notranslate"><span class="pre">bgc</span></code>.</p></li>
+<li><p>A component another needs runs anyway: <code class="docutils literal notranslate"><span class="pre">bgcrivernutrients</span></code> also runs <code class="docutils literal notranslate"><span class="pre">runoff</span></code>.</p></li>
+</ul>
+</section>
+<section id="run-it-again">
+<h3>Run it again<a class="headerlink" href="#run-it-again" title="Link to this heading">#</a></h3>
+<p>Rerunning is safe: a failed or timed-out run resumes where it stopped.</p>
+<ul class="simple">
+<li><p>Initial and boundary conditions skip files that exist: chunks in
+<code class="docutils literal notranslate"><span class="pre">extract_forcings/raw_data/</span></code> and <code class="docutils literal notranslate"><span class="pre">regridded_data/</span></code>, final files in <code class="docutils literal notranslate"><span class="pre">ocn/</span></code>. To remake them
+with the same settings, delete all three first.</p></li>
+<li><p>WW3 reuses its chunks in <code class="docutils literal notranslate"><span class="pre">extract_forcings/ww3/</span></code>, and the runoff map is reused if it exists.</p></li>
+<li><p>Tides, chlorophyll, MARBL and CICE files are remade every time.</p></li>
+<li><p>To redo one component, run it alone, e.g. <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span> <span class="pre">--caseroot</span> <span class="pre">&lt;caseroot&gt;</span> <span class="pre">--tides</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> with new settings deletes the old condition files and caches itself.</p></li>
+</ul>
+</section>
+<section id="where-the-files-go">
+<h3>Where the files go<a class="headerlink" href="#where-the-files-go" title="Link to this heading">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;inputdir&gt;/
+├── ocn/                  MOM6 grid files (from Case), ic, bc, tides, chl, MARBL files
+├── ice/                  CICE grid (from Case), cice_forcing.nc
+├── wav/                  WW3 grid inputs (from Case), boundary spectra
+├── mapping/              runoff-to-ocean map
+└── extract_forcings/
+    ├── config.json       the plan, written by configure_forcings
+    ├── raw_data/         downloaded chunks (ic, bc)
+    ├── regridded_data/   regridded chunks (bc)
+    └── cice/, ww3/       CICE and WW3 working files
+</pre></div>
+</div>
+</section>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../walkthrough.html#walkthrough"><span class="std std-ref">Walkthrough: your first regional case</span></a>: a whole case from start to finish.</p></li>
+<li><p><a class="reference internal" href="datasets.html"><span class="doc">Data products</span></a>: the data sources CrocoDash reads.</p></li>
+<li><p><a class="reference internal" href="../for_developers/architecture.html#architecture-process-pipeline"><span class="std std-ref">Forcing processing pipeline</span></a>: how processing works inside, and the
+<a class="reference external" href="https://regional-mom6.readthedocs.io/en/latest/">regional-mom6 documentation</a> for how
+boundary conditions are regridded.</p></li>
 </ul>
 </section>
 </section>
@@ -1142,15 +989,15 @@ and an optional type missing an argument stays off. The log says which types tur
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">2. Case setup</p>
+        <p class="prev-next-title">Case setup</p>
       </div>
     </a>
     <a class="right-next"
-       href="3b_process_forcings.html"
+       href="cli.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">3b. Process forcings</p>
+        <p class="prev-next-title">Command line and sharing</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1176,9 +1023,7 @@ and an optional type missing an argument stays off. The log says which types tur
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#date-range-and-boundaries">Date range and boundaries</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initial-and-boundary-conditions-choosing-a-data-product">Initial and boundary conditions: choosing a data product</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-test-with-synthetic-data">Quick test with synthetic data</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-an-access-method-s-defaults">Changing an access method's defaults</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-products-and-access-methods">Finding products and access methods</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tides">Tides</a></li>
@@ -1193,7 +1038,15 @@ and an optional type missing an argument stays off. The log says which types tur
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waves-ww3">Waves (WW3)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#atmosphere-and-runoff-stream-years">Atmosphere and runoff stream years</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#good-to-know">Good to know</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processing">Processing</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it-from-python">Run it from Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it-from-a-shell-or-batch-job">Run it from a shell or batch job</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#components">Components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-it-again">Run it again</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-files-go">Where the files go</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>
 

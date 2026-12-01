@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,11 +51,11 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_users/additional_resources';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Reference" href="../reference/index.html" />
-    <link rel="prev" title="Regional compsets &amp; input parameters" href="compsets_and_inputs.html" />
+    <link rel="prev" title="Data products" href="datasets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -152,7 +153,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -165,23 +166,16 @@
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -289,7 +283,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -302,23 +296,16 @@
 </li>
 
 
-<li class="nav-item current active">
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -372,21 +359,62 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Steps</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="1_grids.html">1. Grids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="1b_bathymetry.html">1b. Bathymetry</a></li>
-<li class="toctree-l1"><a class="reference internal" href="2_case_setup.html">2. Case setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="3a_configure_forcings.html">3a. Configure forcings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="3b_process_forcings.html">3b. Process forcings</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/api.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html">CrocoDash.case.Case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.load_config.html">CrocoDash.recipe.load_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.validate_config_structure.html">CrocoDash.recipe.validate_config_structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.create_case_from_yaml.html">CrocoDash.recipe.create_case_from_yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.case_to_yaml.html">CrocoDash.recipe.case_to_yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.generate_configure_forcing_args.html">CrocoDash.recipe.generate_configure_forcing_args</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.build_grid.html">CrocoDash.recipe.build_grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.build_topo.html">CrocoDash.recipe.build_topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.recipe.build_vgrid.html">CrocoDash.recipe.build_vgrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html">CrocoDash.grid.Grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html">CrocoDash.topo.Topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.vgrid.VGrid.html">CrocoDash.vgrid.VGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.grid_creator.GridCreator.html">CrocoDash.grid_creator.GridCreator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.topo_editor.TopoEditor.html">CrocoDash.topo_editor.TopoEditor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.vgrid_creator.VGridCreator.html">CrocoDash.vgrid_creator.VGridCreator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.base.ForcingConfigRegistry.html">CrocoDash.forcing.base.ForcingConfigRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.base.BaseConfigurator.html">CrocoDash.forcing.base.BaseConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.mom6.ConditionsConfigurator.html">CrocoDash.forcing.mom6.ConditionsConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.tides.TidesConfigurator.html">CrocoDash.forcing.tides.TidesConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.chl.ChlConfigurator.html">CrocoDash.forcing.chl.ChlConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.runoff.RunoffConfigurator.html">CrocoDash.forcing.runoff.RunoffConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.bgc.BGCConfigurator.html">CrocoDash.forcing.bgc.BGCConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.bgc.BGCICConfigurator.html">CrocoDash.forcing.bgc.BGCICConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.bgc.BGCIronForcingConfigurator.html">CrocoDash.forcing.bgc.BGCIronForcingConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator.html">CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.cice.CICEConfigurator.html">CrocoDash.forcing.cice.CICEConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.ww3.WW3Configurator.html">CrocoDash.forcing.ww3.WW3Configurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.atm.StreamYearConfigurator.html">CrocoDash.forcing.atm.StreamYearConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.registry.ProductRegistry.html">CrocoDash.raw_data_access.registry.ProductRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.accessmethod.html">CrocoDash.raw_data_access.base.accessmethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.BaseProduct.html">CrocoDash.raw_data_access.base.BaseProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.DatedBaseProduct.html">CrocoDash.raw_data_access.base.DatedBaseProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.ForcingProduct.html">CrocoDash.raw_data_access.base.ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.VelocityTracerForcingProduct.html">CrocoDash.raw_data_access.base.VelocityTracerForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.MOM6ForcingProduct.html">CrocoDash.raw_data_access.base.MOM6ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.CICEForcingProduct.html">CrocoDash.raw_data_access.base.CICEForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.raw_data_access.base.WW3ForcingProduct.html">CrocoDash.raw_data_access.base.WW3ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.shareable.CaseBundle.html">CrocoDash.shareable.CaseBundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.shareable.ForkBundle.html">CrocoDash.shareable.ForkBundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.shareable.duplicate_case.html">CrocoDash.shareable.duplicate_case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.logging.setup_logger.html">CrocoDash.logging.setup_logger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.driver.html">CrocoDash.forcing.driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.ic.html">CrocoDash.forcing.ic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.obc.html">CrocoDash.forcing.obc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.utils.html">CrocoDash.forcing.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.user_nl_blocks.html">CrocoDash.forcing.user_nl_blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.forcing.cdeps_streams.html">CrocoDash.forcing.cdeps_streams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/generated/CrocoDash.case_state.html">CrocoDash.case_state</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">More</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line</a></li>
-<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
-<li class="toctree-l1"><a class="reference internal" href="compsets_and_inputs.html">Regional compsets &amp; input parameters</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Additional Resources</a></li>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/cli.html">Command-line reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/forcing_configurators.html">Forcing configurators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">Data products</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Talks and videos</a></li>
 </ul>
 </div>
 </nav></div>
@@ -428,7 +456,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    <li class="breadcrumb-item"><a href="../reference/index.html" class="nav-link">Reference</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Additional Resources</span></li>
   </ul>
@@ -449,7 +477,7 @@
                   
   <section id="additional-resources">
 <h1>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h1>
-<p>This page contains links to video presentations, tutorials, and other external materials related to the project. Each entry includes the date it was presented or published so users can assess how current the resource is.</p>
+<p>Talks, tutorials and other material, dated so you can judge how current each one is.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 25.0%" />
@@ -537,22 +565,13 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="compsets_and_inputs.html"
+       href="datasets.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Regional compsets &amp; input parameters</p>
+        <p class="prev-next-title">Data products</p>
       </div>
-    </a>
-    <a class="right-next"
-       href="../reference/index.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Reference</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

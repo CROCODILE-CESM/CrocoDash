@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,10 +51,11 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'installation';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="_static/crocodile.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Walkthrough" href="walkthrough/index.html" />
+    <link rel="next" title="Walkthrough: your first regional case" href="walkthrough.html" />
     <link rel="prev" title="CrocoDash" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -152,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="walkthrough/index.html">
+  <a class="nav-link nav-internal" href="walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -167,7 +169,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -175,13 +177,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -289,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="walkthrough/index.html">
+  <a class="nav-link nav-internal" href="walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -304,7 +299,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -312,13 +307,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -430,48 +418,45 @@
                   
   <section id="installation">
 <span id="id1"></span><h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
-<p>CrocoDash needs two things: the CrocoDash Python package with its conda environment, and a
-CESM checkout to create cases in. CrocoDash builds against the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> branch of
-<a class="reference external" href="https://github.com/CROCODILE-CESM/CESM">CROCODILE's CESM</a>.</p>
-<p>Pick where you are installing. The tabs on this page switch together.</p>
+<p>You need a CESM checkout (the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> branch of
+<a class="reference external" href="https://github.com/CROCODILE-CESM/CESM">CROCODILE's CESM</a>) and the CrocoDash conda
+environment. Pick your platform; the tabs switch together.</p>
 <section id="install-cesm">
 <h2>Install CESM<a class="headerlink" href="#install-cesm" title="Link to this heading">#</a></h2>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="ncar" for="sd-tab-item-0">
 NCAR (Derecho, Casper)</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<p>Clone CESM into your work directory, which has more space than your home directory, and
-check out its components. The checkout takes a while.</p>
+<p>Clone into your work directory, which has more space than home. The checkout takes a while.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/glade/work/<span class="nv">$USER</span>
 git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>crocodash<span class="w"> </span>https://github.com/CROCODILE-CESM/CESM
 <span class="nb">cd</span><span class="w"> </span>CESM
 ./bin/git-fleximod<span class="w"> </span>update
 </pre></div>
 </div>
-<p>CESM is already set up for Derecho and Casper: give your cases <code class="docutils literal notranslate"><span class="pre">machine:</span> <span class="pre">derecho</span></code> or
-<code class="docutils literal notranslate"><span class="pre">machine:</span> <span class="pre">casper</span></code>.</p>
+<p>Give your cases <code class="docutils literal notranslate"><span class="pre">machine:</span> <span class="pre">derecho</span></code> or <code class="docutils literal notranslate"><span class="pre">machine:</span> <span class="pre">casper</span></code>.</p>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="other" for="sd-tab-item-1">
 Laptop or other HPC</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<p>Clone CESM and check out its components. The checkout takes a while.</p>
+<p>The checkout takes a while.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>crocodash<span class="w"> </span>https://github.com/CROCODILE-CESM/CESM
 <span class="nb">cd</span><span class="w"> </span>CESM
 ./bin/git-fleximod<span class="w"> </span>update
 </pre></div>
 </div>
-<p>CESM builds and runs cases only on machines it has been ported to. If yours isn't one,
-port it (see the <a class="reference external" href="https://esmci.github.io/cime/">CIME documentation</a>) or use the
-container. On a Mac, use the container.</p>
+<p>CESM runs only on machines it is ported to: port yours (see the
+<a class="reference external" href="https://esmci.github.io/cime/">CIME documentation</a>) or use the container. On a Mac, use
+the container.</p>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="container" for="sd-tab-item-2">
 Container</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<p>Nothing to install: the container's <code class="docutils literal notranslate"><span class="pre">latest</span></code> image has CESM in <code class="docutils literal notranslate"><span class="pre">/workspace/CESM</span></code>. See
+<p>Nothing to install: the <code class="docutils literal notranslate"><span class="pre">latest</span></code> image has CESM in <code class="docutils literal notranslate"><span class="pre">/workspace/CESM</span></code>. See
 <a class="reference internal" href="#install-container"><span class="std std-ref">Run in a container</span></a>.</p>
 </div>
 </div>
-<p>The path to your CESM checkout is the <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> you give CrocoDash.</p>
+<p>Your CESM path is the <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> you give CrocoDash.</p>
 </section>
 <section id="install-crocodash">
 <h2>Install CrocoDash<a class="headerlink" href="#install-crocodash" title="Link to this heading">#</a></h2>
@@ -503,15 +488,16 @@ conda<span class="w"> </span>activate<span class="w"> </span>CrocoDash
 <input id="sd-tab-item-5" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="platform" data-sync-id="container" for="sd-tab-item-5">
 Container</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<p>Nothing to install: the <code class="docutils literal notranslate"><span class="pre">latest</span></code> image has CrocoDash and its environment, and the
-<code class="docutils literal notranslate"><span class="pre">crocodash</span></code> command is ready. See <a class="reference internal" href="#install-container"><span class="std std-ref">Run in a container</span></a>.</p>
+<p>Nothing to install: the <code class="docutils literal notranslate"><span class="pre">latest</span></code> image has CrocoDash, its environment and the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code>
+command. See <a class="reference internal" href="#install-container"><span class="std std-ref">Run in a container</span></a>.</p>
 </div>
 </div>
-<p>Clone with <code class="docutils literal notranslate"><span class="pre">--recurse-submodules</span></code>: the environment installs regional-mom6, visualCaseGen
-and the CrocoGallery from CrocoDash's submodules, and <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">env</span> <span class="pre">create</span></code> fails without them.
-If you cloned without it, run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--init</span> <span class="pre">--recursive</span></code> in the clone. To
-install a release instead of the latest code, add <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">&lt;tag&gt;</span></code> to the clone, with a tag from
-the <a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/releases">releases page</a>.</p>
+<ul class="simple">
+<li><p>Clone with <code class="docutils literal notranslate"><span class="pre">--recurse-submodules</span></code>: <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">env</span> <span class="pre">create</span></code> fails without the submodules. To
+fix a plain clone, run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--init</span> <span class="pre">--recursive</span></code> in it.</p></li>
+<li><p>For a release instead of the latest code, add <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">&lt;tag&gt;</span></code> to the clone, with a tag from the
+<a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/releases">releases page</a>.</p></li>
+</ul>
 </section>
 <section id="test-the-install">
 <h2>Test the install<a class="headerlink" href="#test-the-install" title="Link to this heading">#</a></h2>
@@ -524,7 +510,7 @@ crocodash<span class="w"> </span>--help
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>The <a class="reference internal" href="walkthrough/index.html#walkthrough"><span class="std std-ref">Walkthrough</span></a> builds a small case from start to finish.</p></li>
+<li><p>The <a class="reference internal" href="walkthrough.html#walkthrough"><span class="std std-ref">Walkthrough: your first regional case</span></a> builds a small case from start to finish.</p></li>
 <li><p><a class="reference internal" href="for_users/cli.html"><span class="std std-doc">The command line</span></a> sets up a case from a YAML file.</p></li>
 <li><p>The <a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/">CrocoGallery</a> has full examples and
 science use cases.</p></li>
@@ -533,14 +519,16 @@ science use cases.</p></li>
 <section id="run-in-a-container">
 <span id="install-container"></span><h2>Run in a container<a class="headerlink" href="#run-in-a-container" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDashContainer">CrocoDashContainer</a> builds and runs
-CrocoDash cases in CESM without a CESM machine port or a batch queue: on a laptop with
-Podman or Docker, or on Derecho with Apptainer. Its images are published as
-<code class="docutils literal notranslate"><span class="pre">ghcr.io/crocodile-cesm/crocodashcontainer</span></code>. The <code class="docutils literal notranslate"><span class="pre">latest</span></code> image has CESM, CrocoDash and
-its environment, and cases inside it use <code class="docutils literal notranslate"><span class="pre">machine:</span> <span class="pre">ubuntu-latest</span></code>.</p>
-<p>The container is a development and testing tool. It changes often and assumes you know
-your way around CESM and CIME, so it isn't part of the standard CrocoDash workflow. To use
-it, follow CrocoDashContainer's
-<a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDashContainer#readme">README</a>.</p>
+CrocoDash cases without a CESM port or a batch queue: with Podman or Docker on a laptop, or
+Apptainer on Derecho.</p>
+<ul class="simple">
+<li><p>Images: <code class="docutils literal notranslate"><span class="pre">ghcr.io/crocodile-cesm/crocodashcontainer</span></code>. <code class="docutils literal notranslate"><span class="pre">latest</span></code> has CESM, CrocoDash and its
+environment.</p></li>
+<li><p>Cases inside it use <code class="docutils literal notranslate"><span class="pre">machine:</span> <span class="pre">ubuntu-latest</span></code>.</p></li>
+<li><p>It is a development and testing tool: it changes often and assumes you know CESM and
+CIME.</p></li>
+</ul>
+<p>To use it, follow its <a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDashContainer#readme">README</a>.</p>
 </section>
 </section>
 
@@ -564,11 +552,11 @@ it, follow CrocoDashContainer's
       </div>
     </a>
     <a class="right-next"
-       href="walkthrough/index.html"
+       href="walkthrough.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Walkthrough</p>
+        <p class="prev-next-title">Walkthrough: your first regional case</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

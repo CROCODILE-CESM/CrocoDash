@@ -1,18 +1,7 @@
-# 2. Case setup
+# Case setup
 
-Once your grid, bathymetry and vertical grid are ready ({doc}`1_grids`), you create a
-{py:class}`CrocoDash.case.Case`. The `Case` ties your domain to a CESM regional MOM6 case,
-and the rest of the workflow runs through it:
-
-1. `Case(...)` creates the CESM case and writes your grid files (this page).
-2. {py:meth}`case.configure_forcings(...) <CrocoDash.case.Case.configure_forcings>` declares
-   the forcings the case needs ({doc}`3a_configure_forcings`).
-3. {py:meth}`case.process_forcings() <CrocoDash.case.Case.process_forcings>` generates the
-   forcing files ({doc}`3b_process_forcings`).
-
-The compset you choose decides which forcings step 2 asks for, and the last sections of
-this page cover the coupled components: sea ice (CICE), biogeochemistry (MARBL) and waves
-(WW3).
+A {py:class}`CrocoDash.case.Case` turns your domain ({doc}`1_grids`) into a CESM regional
+MOM6 case. Its forcings come next, in {doc}`3a_configure_forcings`.
 
 (case-standalone)=
 ## Create a case
@@ -57,103 +46,76 @@ case:
 :::
 ::::
 
-In a YAML config, the `case` section holds the `Case` arguments. The grid, bathymetry and
-vertical grid come from the file's `grid`, `topo` and `vgrid` sections, and
-`crocodash create --config case.yaml` runs this step together with both forcing steps (see
-{ref}`cli-reference`). Overwriting an existing case is the `--override` flag of
-`crocodash create`, not a YAML key. CrocoDash doesn't expand `~` in paths, so write
-absolute ones.
+- In YAML, the domain comes from the `grid`, `topo` and `vgrid` sections, and
+  `crocodash create --config case.yaml` runs every step ({ref}`cli-reference`). Overwriting
+  is the `--override` flag, not a YAML key.
+- Write absolute paths: CrocoDash doesn't expand `~`.
+- On GLADE, keep cases under `/glade/u/home/$USER` or `/glade/work/$USER`, and input
+  directories under `/glade/work/$USER` or scratch (purged when unused).
 
-`Case(...)`:
-
-- checks the arguments, the compset and the grid name;
-- writes the grid files into `<inputdir>/ocn/` (horizontal grid, bathymetry, vertical grid,
-  SCRIP grid and ESMF mesh), plus a CICE grid in `<inputdir>/ice/` and the WW3 grid inputs in
-  `<inputdir>/wav/` when the compset has those components;
-- runs CESM's `create_newcase` and `case.setup` through
-  [visualCaseGen](https://github.com/ESMCI/visualCaseGen), so the case directory is ready
-  for `configure_forcings`;
-- writes the grid settings to `user_nl_mom`, including the time steps `DT` and `DT_THERM`,
-  which it picks from the grid spacing (see {doc}`compsets_and_inputs`);
-- applies `job_queue`, `job_wallclock_time` and `ntasks_ocn`, if you gave them;
-- prints the forcing configurations the compset requires (see
-  {ref}`below <case-compset-requires>`).
-
-If `Case(...)` fails, it removes the directories it created, so you can fix the problem and
-run it again with the same paths.
-
-On NCAR's GLADE file system, the CESM checkout and case directories usually live under
-`/glade/u/home/$USER` or `/glade/work/$USER`, and input directories under
-`/glade/work/$USER` or `/glade/derecho/scratch/$USER` (scratch is purged after a period
-without use).
+`Case(...)` writes the grid files to `<inputdir>/ocn/` (plus `ice/` and `wav/`), creates the
+CESM case through [visualCaseGen](https://github.com/ESMCI/visualCaseGen), writes grid
+settings and time steps to `user_nl_mom` ({ref}`case-mom6-parameters`), and prints the
+forcings the compset requires ({ref}`case-compset-requires`). If it fails, it removes what it
+created, so you can rerun with the same paths.
 
 ### Arguments
 
 | Argument | Default | Meaning |
 |---|---|---|
-| `cesmroot` | required | Your CESM checkout. It must have the regional compsets: clone the `crocodash` branch of [CROCODILE-CESM/CESM](https://github.com/CROCODILE-CESM/CESM) ({ref}`installation`). |
-| `caseroot` | required | The CESM case directory to create. It must not exist yet, unless `override=True`. |
-| `inputdir` | required | Where CrocoDash writes grid and forcing files. It must not exist yet, unless `override=True`. It can't be the `caseroot` or inside it: put the two side by side. |
-| `compset` | required | A compset alias such as `"CR_JRA"`, or a full long name. See [Choose a compset](#choose-a-compset). |
-| `ocn_grid`, `ocn_topo`, `ocn_vgrid` | required | The `Grid`, `Topo` and `VGrid` from {doc}`1_grids`. The grid needs a `name`; CESM registers the grid under it. |
-| `machine` | required | A CESM machine name, such as `"derecho"` or `"casper"`. |
-| `project` | `None` | The project (account) code. Required on machines that charge jobs to a project, such as Derecho and Casper. |
-| `atm_grid_name` | `"TL319"` | The data atmosphere grid. `TL319` fits the JRA compsets; other data atmospheres need their own (for example `"T62"` for `DATM%NYF`). |
-| `rof_grid_name` | `None` | The runoff grid. Leave it out unless CrocoDash says the compset allows several; the error lists the valid ones. Only for compsets with a runoff model. |
-| `ntasks_ocn` | `None` | MPI tasks for MOM6. Leave it out to let CrocoDash size the layout (next section). |
-| `job_queue` | `None` | Batch queue for the run, one of the machine's queues. Ignored, with a warning, on machines without a batch system. |
-| `job_wallclock_time` | `None` | Run wallclock limit, `"hh:mm:ss"`. |
+| `cesmroot` | required | Your CESM checkout: the `crocodash` branch of [CROCODILE-CESM/CESM](https://github.com/CROCODILE-CESM/CESM) ({ref}`installation`). |
+| `caseroot` | required | Case directory. Must not exist, unless `override=True`. |
+| `inputdir` | required | Where grid and forcing files go. Must not exist, unless `override=True`. Not inside `caseroot`. |
+| `compset` | required | An alias such as `"CR_JRA"`, or a long name ([Choose a compset](#choose-a-compset)). |
+| `ocn_grid`, `ocn_topo`, `ocn_vgrid` | required | From {doc}`1_grids`. The grid's `name` is registered in CESM. |
+| `machine` | required | A CESM machine, such as `"derecho"` or `"casper"`. |
+| `project` | `None` | Project code. Required where jobs are charged, such as Derecho and Casper. |
+| `atm_grid_name` | `"TL319"` | Data atmosphere grid. `TL319` fits JRA; `DATM%NYF` needs `"T62"`. |
+| `rof_grid_name` | `None` | Runoff grid. Only when the error asks for one; it lists the options. |
+| `ntasks_ocn` | `None` | MOM6 MPI tasks. Leave out to let CrocoDash size the layout. |
+| `job_queue` | `None` | Batch queue. Ignored, with a warning, without a batch system. |
+| `job_wallclock_time` | `None` | Wallclock limit, `"hh:mm:ss"`. |
 | `ninst` | `1` | Number of model instances (ensemble members). |
-| `override` | `False` | Delete an existing `caseroot`, `inputdir` and the case's build and run directory before creating the case. |
+| `override` | `False` | Delete an existing `caseroot`, `inputdir` and build/run directory first. |
 
 :::{warning}
-`override=True` deletes the whole `inputdir`, including forcing files that
-`process_forcings` already generated, which can take hours to make again. Give a
-recreated case a fresh `inputdir`, or back up `<inputdir>/extract_forcings/raw_data/`
-first. Copying those files into the new case's `extract_forcings/raw_data/` after
-`configure_forcings` and before `process_forcings` skips the downloads, as long as the date
-range is the same.
+`override=True` deletes the whole `inputdir`, including forcing files that can take hours to
+remake. Use a fresh `inputdir`, or back up `<inputdir>/extract_forcings/raw_data/` and copy it
+into the new case before `process_forcings` (same date range) to skip the downloads.
 :::
 
 ### Processor layout
 
-Unless you pass `ntasks_ocn`, CrocoDash sizes the processor (PE) layout from your domain:
+Without `ntasks_ocn`, CrocoDash sizes the layout from your domain: about 170 ocean points per
+core (60 with MARBL), rounded up to whole nodes, then CESM's `S` (1 node), `M` (2–3) or `L`
+(4+) layout. With `ntasks_ocn`, it sets only `NTASKS_OCN`.
 
-1. It counts the ocean points in your bathymetry.
-2. It allows about 170 ocean points per core (60 with MARBL, which costs more per point) and
-   rounds up to whole nodes, using the machine's cores per node (`MAX_TASKS_PER_NODE`).
-3. It asks CESM for the matching layout size: `S` for one node, `M` for two or three, `L`
-   for four or more.
-
-The task counts behind each size come from the PE layout file in your CESM checkout
-(`components/mom/cime_config/config_pes.xml`). If CESM doesn't know the machine's node
-size, the case keeps CESM's default layout.
-
-With `ntasks_ocn`, CrocoDash skips this sizing, sets `NTASKS_OCN` and runs
-`./case.setup --reset`; the other components keep CESM's default layout.
-
-To see the layout, run `./pelayout` in the case directory. To change it, use `./xmlchange`
-(for example `./xmlchange NTASKS_OCN=256`) and then `./case.setup --reset`, before the first
-build: a layout change after building forces a full rebuild. For a small test domain, one
-task is enough: `./xmlchange NTASKS=1,ROOTPE=0 && ./case.setup --reset`.
+- See it: `./pelayout` in the case directory.
+- Change it before the first build (after, it forces a full rebuild):
+  `./xmlchange NTASKS_OCN=256 && ./case.setup --reset`.
+- Small test domain: `./xmlchange NTASKS=1,ROOTPE=0 && ./case.setup --reset`.
 
 ## Choose a compset
 
-The compset sets which models run. Pass a regional alias or a full long name; aliases are
-resolved against your CESM checkout. The regional aliases follow a pattern: `CR_` has data
-sea ice, `GR_` has CICE, a `W` (`CWR_`, `GWR_`) adds WW3 waves, `1850MARBL` adds MARBL
-biogeochemistry, and `_RYF` uses repeat-year (1990–91) JRA forcing. {ref}`explore-compsets`
-lists every regional alias with its long name and the forcings it needs.
+Pass a regional alias or a full long name; {ref}`explore-compsets` lists every alias and the
+forcings it needs. The aliases follow a pattern:
 
-CrocoDash only supports compsets with MOM6, stub land (`SLND`) and stub land ice (`SGLC`).
-Waves can be stub (`SWAV`) or WW3; data waves (`DWAV`) aren't supported.
+| Part | Adds |
+|---|---|
+| `CR_` / `GR_` | data sea ice / CICE |
+| `W` (`CWR_`, `GWR_`) | WW3 waves |
+| `1850MARBL` | MARBL biogeochemistry |
+| `_GLOFAS` | GLOFAS data runoff (plain `_JRA` has none) |
+| `_RYF` | repeat-year (1990–91) JRA |
+
+CrocoDash supports compsets with MOM6, stub land (`SLND`) and stub land ice (`SGLC`); waves
+must be `SWAV` or WW3, not `DWAV`.
 
 (case-compset-requires)=
 ## What your compset requires
 
-After `Case(...)` succeeds, it prints the forcing configurations the compset requires,
-each with the arguments you must give `configure_forcings`. For a compset with MARBL and
-GLOFAS runoff:
+`Case(...)` prints the required forcings and the arguments each needs. For
+`CR1850MARBL_JRA_GLOFAS`:
 
 ```text
 The following additional configuration options are required to run and must be provided with any listed arguments in configure_forcings:
@@ -165,148 +127,113 @@ The following additional configuration options are required to run and must be p
   - Runoff: no arguments
 ```
 
-Two entries appear for nearly every case:
-
-- `conditions` (any MOM6 compset) makes the initial and boundary conditions. Its listed
-  arguments all have defaults on `configure_forcings`, or come from the case, so you only
-  owe it `date_range`.
-- `StreamYears` (any `DATM%JRA` compset) lines up the data atmosphere's years with your
-  `date_range`. It takes no arguments.
-
-Compset components pull in configurators, not data products: any `DROF` compset requires
-`Runoff`, with or without `%GLOFAS`. Optional forcings such as tides and chlorophyll are
-never listed: they turn on when you pass their arguments (see {doc}`3a_configure_forcings`).
-
-:::{note}
-For a WW3 compset the list shows `WW3: boundaries`, but WW3 also needs
-`ww3_obc_product_name` and `ww3_obc_function_name` (see {ref}`case-ww3`).
-:::
-
-You can run the same check on any compset long name without creating a case:
-
-```python
-from CrocoDash.forcing.base import ForcingConfigRegistry
-
-def print_required(compset):
-    print(compset)
-    for config_class in ForcingConfigRegistry.find_required_configurators(compset):
-        user_args = ForcingConfigRegistry.get_user_args(config_class)
-        print(f"  Required: {config_class.name}  (needs: {user_args or 'no arguments'})")
-
-print_required("1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV")
-```
-
-Swap `DROF%GLOFAS` for the stub `SROF` and `Runoff` drops out of the list.
-
-On a case, `case.compset_lname` holds the resolved long name:
-`ForcingConfigRegistry.find_required_configurators(case.compset_lname)`.
-`ForcingConfigRegistry.find_valid_configurators(compset)` lists every configurator the
-compset allows, required or optional. {ref}`explore-compsets` shows the same information
-for every alias, and {ref}`forcing-reference` describes each configurator's arguments.
-
-`Case` also has four properties for scripts that branch on the compset:
-
-| Property | True when the compset long name… |
-|---|---|
-| `case.cice_in_compset` | contains `CICE` |
-| `case.runoff_in_compset` | does not contain `SROF` (data or active runoff) |
-| `case.bgc_in_compset` | contains `%MARBL` |
-| `case.ww3_in_compset` | contains `WW3` |
+- `conditions` (every case): its arguments have defaults, so you only owe it `date_range`.
+- Optional forcings such as tides are never listed; they turn on when you pass their arguments.
+- WW3 lists only `boundaries`, but also needs `ww3_obc_product_name` ({ref}`case-ww3`).
 
 (case-cice)=
 ## Sea ice (CICE)
 
-Use a compset with `CICE` in place of data or stub sea ice, such as `GR_JRA`. Everything
-else (grid, bathymetry, vertical grid, ocean forcings) is the same as for an ocean-only case.
+Use a compset with `CICE`, such as `GR_JRA`.
 
 ```python
-case = Case(
-    ...,  # the same arguments as above
-    compset="GR_JRA",
-)
+case = Case(..., compset="GR_JRA")  # other arguments as above
 ```
 
-`Case(...)` writes a CICE grid file to `<inputdir>/ice/` and sets CICE's dynamics substeps
-(`ndtd` in `user_nl_cice`) from your smallest grid cell and the ice time step.
-`configure_forcings` then sets up the `CICE` configurator: zero-gradient boundaries, and
-CICE's own initial state (`ice_ic = 'default'`, which it builds from latitude and SST).
-Restoring the ice at the open boundaries is optional; see {ref}`forcings-cice` and
-{ref}`forcing-ref-cice`.
+`Case(...)` writes a CICE grid to `<inputdir>/ice/` and sets the substeps `ndtd` in
+`user_nl_cice`. CICE starts from its default state; boundary restoring is optional
+({ref}`forcings-cice`).
 
 ### Optional: Warm start from CICE restart files
 
-After a first run, you can start a new run from that run's CICE restart file instead of
-CICE's default initial state, for a more realistic sea ice state at the start. The restart
-must come from a case on the same grid.
+Start from an earlier run's CICE restart file (same grid) instead of the default state:
 
-1. Find the restart file in the earlier case's short-term archive, under
-   `rest/<date>/` (run `./xmlquery DOUT_S_ROOT` in that case's directory to get the archive
-   path). CICE restart files are named `<case>.cice.r.<date>.nc`.
-2. In the new case's `user_nl_cice`, add a line at the end of the file, outside the
+1. Find `<case>.cice.r.<date>.nc` under `rest/<date>/` in that case's archive
+   (`./xmlquery DOUT_S_ROOT`).
+2. Add a line at the end of the new case's `user_nl_cice`, outside the
    `! >>> CrocoDash configure_forcings` block:
 
    ```text
    ice_ic = '/path/to/archive/rest/0002-01-01-00000/mycase.cice.r.0002-01-01-00000.nc'
    ```
 
-   CICE reads the last `ice_ic` in the file, and the next `configure_forcings` call keeps
-   your line and leaves `ice_ic` out of its own block.
+   CICE reads the last `ice_ic`, and `configure_forcings` keeps your line.
 
-Only restart files (`.r.`) work as initial conditions; history files (`.h.`) don't. If you
-turned on boundary restoring, `ice_ic` already names the file CrocoDash generated, which is
-also what CICE restores toward, so replacing it changes the restoring target too.
+- Only restart files (`.r.`) work, not history files (`.h.`).
+- With boundary restoring on, `ice_ic` is also the restoring target; replacing it changes both.
 
 (case-marbl)=
 ## Biogeochemistry (MARBL)
 
-MARBL (the Marine Biogeochemistry Library) comes with CESM. To run it:
-
-1. Use a compset with `MOM6%REGIONAL%MARBL-BIO`, such as `CR1850MARBL_JRA`.
-2. Give `configure_forcings` a MARBL initial condition file as `marbl_ic_filepath`. On
-   GLADE, a global January file is at
-   `/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/bgc/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc`.
+Use a compset with `MOM6%REGIONAL%MARBL-BIO`, such as `CR1850MARBL_JRA`.
 
 ```python
-case = Case(
-    ...,  # the same arguments as above
-    compset="CR1850MARBL_JRA",
-)
+case = Case(..., compset="CR1850MARBL_JRA")  # other arguments as above
 ```
 
-A MARBL compset requires the `BGC`, `BGCIC` and `BGCIronForcing` configurators; only
-`BGCIC` needs an argument (`marbl_ic_filepath`). With a runoff compset (`DROF`) you can
-add river nutrients by passing `global_river_nutrients_filepath`. Chlorophyll forcing is
-not available with MARBL, which computes its own. MARBL also changes the
-[processor layout](#processor-layout): CrocoDash allows fewer ocean points per core. See
-{ref}`forcings-bgc` for the arguments and data sources.
+- `configure_forcings` then needs `marbl_ic_filepath` and an ocean product with MARBL
+  tracers ({ref}`forcings-bgc`).
+- MARBL lowers the points per core in the [processor layout](#processor-layout).
 
 (case-ww3)=
 ## Waves (WW3)
 
-Use a compset with `WW3` in place of the stub `SWAV`: `CWR_JRA` (ocean and waves),
-`GWR_JRA` (ocean, CICE and waves), or their MARBL variants. `CW_JRA` and `GW_JRA` are
-global MOM6 compsets, not regional ones.
+Use a compset with `WW3`, such as `CWR_JRA` or `GWR_JRA` (with CICE). `CW_JRA` and `GW_JRA`
+are global, not regional.
 
 ```python
-case = Case(
-    ...,  # the same arguments as above
-    compset="CWR_JRA",
-)
-print("WW3 in compset:", case.ww3_in_compset)
+case = Case(..., compset="CWR_JRA")  # other arguments as above
 ```
 
-WW3 runs on your ocean grid and land mask, so there is no wave grid to build. `Case(...)`
-writes WW3's grid inputs to `<inputdir>/wav/` (`ww3_grid.inp`, plus `<grid name>_x.inp`,
-`_y.inp`, `_bottom.inp` and `_mapsta.inp`, all from your `Topo`), which WW3's grid
-preprocessor reads before the run. It also sets WW3's time steps (`dtmax`, `dtcfl`,
-`dtcfli`, `dtmin` in `user_nl_ww3`) from your smallest grid cell and the wave coupling
-interval.
+WW3 runs on your ocean grid and land mask: `Case(...)` writes its grid inputs to
+`<inputdir>/wav/` and its time steps to `user_nl_ww3`. `configure_forcings` needs
+`ww3_obc_product_name`, or `"none"` for calm boundaries ({ref}`forcings-ww3`).
 
-`configure_forcings` needs the source of the wave spectra at the open boundaries:
-`ww3_obc_product_name` with `ww3_obc_function_name`, for example `"CESM-WW3-JRA"` with
-`"get_cesm_ww3_jra_spectra"` (spectra from a JRA-forced global WW3 run, on GLADE). Pass
-`ww3_obc_product_name="none"` to run with calm boundaries. See {ref}`forcings-ww3` and
-{ref}`forcing-ref-ww3`.
+(case-mom6-parameters)=
+## MOM6 parameters
+
+CESM writes MOM6's `MOM_input` and `diag_table` with defaults for your grid and compset.
+Change a parameter by adding its line to the case's `user_nl_mom`; no rebuild is needed.
+
+```text
+ENERGYSAVEDAYS = 1.0
+
+KPP%
+N_SMOOTH = 3
+%KPP
+```
+
+- A module's parameters go inside its block, like `KPP%` … `%KPP` above.
+- List each parameter once: a duplicate stops MOM_interface with an error. To change a value
+  CrocoDash wrote, such as `DT`, edit its line.
+- Keep your lines outside the `! >>> CrocoDash configure_forcings` blocks, which each
+  `configure_forcings` call rewrites. To override a line in a block, move it out; CrocoDash
+  then leaves it out.
+- Change tide, MARBL or runoff settings through `configure_forcings` arguments instead.
+- Check the result with `./preview_namelists`, in `CaseDocs/MOM_input` (whose comments say
+  what each parameter does, as does the [MOM6 documentation](https://mom6.readthedocs.io/)).
+
+### Time step
+
+`DT` is the dynamics time step and `DT_THERM` the thermodynamics and tracer time step, in
+seconds. `Case(...)` sets `DT` to about 7200 s per degree of grid spacing (600 s at 1/12°)
+and `DT_THERM` to a multiple of it, both dividing 1800 s. Edit both lines:
+
+```text
+DT = 300.0
+DT_THERM = 1200.0
+```
+
+`DT_THERM` should be a multiple of `DT` and no longer than the coupling interval. MOM6
+shortens `DT` if needed to divide the coupling interval.
+
+### Replace a whole file
+
+To control a whole file, such as `diag_table`, run `./preview_namelists`, copy it from
+`CaseDocs/` to `SourceMods/src.mom/` and edit the copy. `user_nl_mom` still applies on top of
+a copied `MOM_input`, but a copy misses later changes to the defaults. Don't add a
+`MOM_override` there: MOM_interface refuses it alongside `user_nl_mom` changes, and CrocoDash
+always writes some.
 
 ## Common errors
 
@@ -315,25 +242,16 @@ interval.
 
 `ocn_grid name '...' is already registered in CESM's grid config.`
 : A case with this grid name was deleted without `override=True`. Recreate it with
-  `override=True`, or give the grid a new name.
+  `override=True`, or rename the grid.
 
 `compset must be a valid CESM compset long name or alias.`
-: The alias isn't in your CESM checkout. Check `cesmroot` points at the `crocodash` branch
-  of CROCODILE-CESM/CESM.
+: Point `cesmroot` at the `crocodash` branch of CROCODILE-CESM/CESM.
 
 `Based on the compset, the valid atmosphere grid name is ..., but got ...`
 : Pass that grid as `atm_grid_name`.
 
 `Runoff grid name (rof_grid_name) must be provided.`
-: The compset allows several runoff grids. Pass one of the listed options as
-  `rof_grid_name`.
+: Pass one of the listed grids as `rof_grid_name`.
 
 `configure_forcings() was called on ..., but ... was created after it in this session`
-: With several cases in one Python session, call `configure_forcings` on each case right
-  after creating it.
-
-## Next steps
-
-- {doc}`3a_configure_forcings`: give the arguments your compset requires.
-- {doc}`3b_process_forcings`: generate the forcing files.
-- {doc}`compsets_and_inputs`: change MOM6 parameters with `user_nl_mom`.
+: With several cases in one session, call `configure_forcings` on each right after creating it.

@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,11 +51,12 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_developers/index';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Architecture" href="architecture.html" />
-    <link rel="prev" title="Data products" href="../for_users/datasets.html" />
+    <link rel="prev" title="Command line and sharing" href="../for_users/cli.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -152,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -165,9 +167,9 @@
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -175,13 +177,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    Developers
   </a>
 </li>
 
@@ -289,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -302,9 +297,9 @@
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -312,13 +307,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#">
-    Developers
   </a>
 </li>
 
@@ -372,14 +360,21 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="edit_docs.html">Writing documentation</a></li>
-<li class="toctree-l1"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../for_users/1_grids.html">Domain: grid, bathymetry and vertical grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/2_case_setup.html">Case setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/3a_configure_forcings.html">Forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/cli.html">Command line and sharing</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Developers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edit_docs.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -420,6 +415,9 @@
         <i class="fa-solid fa-home"></i>
       </a>
     </li>
+    
+    <li class="breadcrumb-item"><a href="../for_users/index.html" class="nav-link">Advanced</a></li>
+    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Developer Guide</span></li>
   </ul>
 </nav>
@@ -507,12 +505,12 @@ these docs.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../for_users/datasets.html"
+       href="../for_users/cli.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Data products</p>
+        <p class="prev-next-title">Command line and sharing</p>
       </div>
     </a>
     <a class="right-next"

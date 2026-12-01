@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2. Case setup &#8212; CrocoDash</title>
+    <title>Case setup &#8212; CrocoDash</title>
   
   
   
@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,11 +51,12 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_users/2_case_setup';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="3a. Configure forcings" href="3a_configure_forcings.html" />
-    <link rel="prev" title="1b. Bathymetry" href="1b_bathymetry.html" />
+    <link rel="next" title="Forcings" href="3a_configure_forcings.html" />
+    <link rel="prev" title="Domain: grid, bathymetry and vertical grid" href="1_grids.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -152,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -167,7 +169,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -175,13 +177,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -289,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -304,7 +299,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -312,13 +307,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_developers/index.html">
-    Developers
   </a>
 </li>
 
@@ -372,21 +360,21 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Steps</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="1_grids.html">1. Grids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="1b_bathymetry.html">1b. Bathymetry</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Case setup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="3a_configure_forcings.html">3a. Configure forcings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="3b_process_forcings.html">3b. Process forcings</a></li>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_grids.html">Domain: grid, bathymetry and vertical grid</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Case setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3a_configure_forcings.html">Forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line and sharing</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../for_developers/index.html">Developers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/adding_data_access.html">Adding Data to the Data Access Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/config_compatibility.html">config.json Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/submodule_api_usage.html">Submodule API Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_developers/edit_docs.html">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">More</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Command line</a></li>
-<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
-<li class="toctree-l1"><a class="reference internal" href="compsets_and_inputs.html">Regional compsets &amp; input parameters</a></li>
-<li class="toctree-l1"><a class="reference internal" href="additional_resources.html">Additional Resources</a></li>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -428,9 +416,9 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User guide</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Advanced</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">2. Case setup</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Case setup</span></li>
   </ul>
 </nav>
 </div>
@@ -448,20 +436,9 @@
                 <article class="bd-article">
                   
   <section id="case-setup">
-<h1>2. Case setup<a class="headerlink" href="#case-setup" title="Link to this heading">#</a></h1>
-<p>Once your grid, bathymetry and vertical grid are ready (<a class="reference internal" href="1_grids.html"><span class="doc">1. Grids</span></a>), you create a
-<a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case" title="CrocoDash.case.Case"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrocoDash.case.Case</span></code></a>. The <code class="docutils literal notranslate"><span class="pre">Case</span></code> ties your domain to a CESM regional MOM6 case,
-and the rest of the workflow runs through it:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> creates the CESM case and writes your grid files (this page).</p></li>
-<li><p><a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.configure_forcings" title="CrocoDash.case.Case.configure_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.configure_forcings(...)</span></code></a> declares
-the forcings the case needs (<a class="reference internal" href="3a_configure_forcings.html"><span class="doc">3a. Configure forcings</span></a>).</p></li>
-<li><p><a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.process_forcings" title="CrocoDash.case.Case.process_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.process_forcings()</span></code></a> generates the
-forcing files (<a class="reference internal" href="3b_process_forcings.html"><span class="doc">3b. Process forcings</span></a>).</p></li>
-</ol>
-<p>The compset you choose decides which forcings step 2 asks for, and the last sections of
-this page cover the coupled components: sea ice (CICE), biogeochemistry (MARBL) and waves
-(WW3).</p>
+<h1>Case setup<a class="headerlink" href="#case-setup" title="Link to this heading">#</a></h1>
+<p>A <a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case" title="CrocoDash.case.Case"><code class="xref py py-class docutils literal notranslate"><span class="pre">CrocoDash.case.Case</span></code></a> turns your domain (<a class="reference internal" href="1_grids.html"><span class="doc">Domain: grid, bathymetry and vertical grid</span></a>) into a CESM regional
+MOM6 case. Its forcings come next, in <a class="reference internal" href="3a_configure_forcings.html"><span class="doc">Forcings</span></a>.</p>
 <section id="create-a-case">
 <span id="case-standalone"></span><h2>Create a case<a class="headerlink" href="#create-a-case" title="Link to this heading">#</a></h2>
 <div class="sd-tab-set docutils">
@@ -502,33 +479,19 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </div>
 </div>
 </div>
-<p>In a YAML config, the <code class="docutils literal notranslate"><span class="pre">case</span></code> section holds the <code class="docutils literal notranslate"><span class="pre">Case</span></code> arguments. The grid, bathymetry and
-vertical grid come from the file's <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> sections, and
-<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span> <span class="pre">--config</span> <span class="pre">case.yaml</span></code> runs this step together with both forcing steps (see
-<a class="reference internal" href="../reference/cli.html#cli-reference"><span class="std std-ref">Command-line reference</span></a>). Overwriting an existing case is the <code class="docutils literal notranslate"><span class="pre">--override</span></code> flag of
-<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span></code>, not a YAML key. CrocoDash doesn't expand <code class="docutils literal notranslate"><span class="pre">~</span></code> in paths, so write
-absolute ones.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code>:</p>
 <ul class="simple">
-<li><p>checks the arguments, the compset and the grid name;</p></li>
-<li><p>writes the grid files into <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ocn/</span></code> (horizontal grid, bathymetry, vertical grid,
-SCRIP grid and ESMF mesh), plus a CICE grid in <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ice/</span></code> and the WW3 grid inputs in
-<code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav/</span></code> when the compset has those components;</p></li>
-<li><p>runs CESM's <code class="docutils literal notranslate"><span class="pre">create_newcase</span></code> and <code class="docutils literal notranslate"><span class="pre">case.setup</span></code> through
-<a class="reference external" href="https://github.com/ESMCI/visualCaseGen">visualCaseGen</a>, so the case directory is ready
-for <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>;</p></li>
-<li><p>writes the grid settings to <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code>, including the time steps <code class="docutils literal notranslate"><span class="pre">DT</span></code> and <code class="docutils literal notranslate"><span class="pre">DT_THERM</span></code>,
-which it picks from the grid spacing (see <a class="reference internal" href="compsets_and_inputs.html"><span class="doc">Regional compsets &amp; input parameters</span></a>);</p></li>
-<li><p>applies <code class="docutils literal notranslate"><span class="pre">job_queue</span></code>, <code class="docutils literal notranslate"><span class="pre">job_wallclock_time</span></code> and <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>, if you gave them;</p></li>
-<li><p>prints the forcing configurations the compset requires (see
-<a class="reference internal" href="#case-compset-requires"><span class="std std-ref">below</span></a>).</p></li>
+<li><p>In YAML, the domain comes from the <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> sections, and
+<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span> <span class="pre">--config</span> <span class="pre">case.yaml</span></code> runs every step (<a class="reference internal" href="../reference/cli.html#cli-reference"><span class="std std-ref">Command-line reference</span></a>). Overwriting
+is the <code class="docutils literal notranslate"><span class="pre">--override</span></code> flag, not a YAML key.</p></li>
+<li><p>Write absolute paths: CrocoDash doesn't expand <code class="docutils literal notranslate"><span class="pre">~</span></code>.</p></li>
+<li><p>On GLADE, keep cases under <code class="docutils literal notranslate"><span class="pre">/glade/u/home/$USER</span></code> or <code class="docutils literal notranslate"><span class="pre">/glade/work/$USER</span></code>, and input
+directories under <code class="docutils literal notranslate"><span class="pre">/glade/work/$USER</span></code> or scratch (purged when unused).</p></li>
 </ul>
-<p>If <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> fails, it removes the directories it created, so you can fix the problem and
-run it again with the same paths.</p>
-<p>On NCAR's GLADE file system, the CESM checkout and case directories usually live under
-<code class="docutils literal notranslate"><span class="pre">/glade/u/home/$USER</span></code> or <code class="docutils literal notranslate"><span class="pre">/glade/work/$USER</span></code>, and input directories under
-<code class="docutils literal notranslate"><span class="pre">/glade/work/$USER</span></code> or <code class="docutils literal notranslate"><span class="pre">/glade/derecho/scratch/$USER</span></code> (scratch is purged after a period
-without use).</p>
+<p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes the grid files to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ocn/</span></code> (plus <code class="docutils literal notranslate"><span class="pre">ice/</span></code> and <code class="docutils literal notranslate"><span class="pre">wav/</span></code>), creates the
+CESM case through <a class="reference external" href="https://github.com/ESMCI/visualCaseGen">visualCaseGen</a>, writes grid
+settings and time steps to <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code> (<a class="reference internal" href="#case-mom6-parameters"><span class="std std-ref">MOM6 parameters</span></a>), and prints the
+forcings the compset requires (<a class="reference internal" href="#case-compset-requires"><span class="std std-ref">What your compset requires</span></a>). If it fails, it removes what it
+created, so you can rerun with the same paths.</p>
 <section id="arguments">
 <h3>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -541,51 +504,51 @@ without use).</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cesmroot</span></code></p></td>
 <td><p>required</p></td>
-<td><p>Your CESM checkout. It must have the regional compsets: clone the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> branch of <a class="reference external" href="https://github.com/CROCODILE-CESM/CESM">CROCODILE-CESM/CESM</a> (<a class="reference internal" href="../installation.html#installation"><span class="std std-ref">Installation</span></a>).</p></td>
+<td><p>Your CESM checkout: the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> branch of <a class="reference external" href="https://github.com/CROCODILE-CESM/CESM">CROCODILE-CESM/CESM</a> (<a class="reference internal" href="../installation.html#installation"><span class="std std-ref">Installation</span></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">caseroot</span></code></p></td>
 <td><p>required</p></td>
-<td><p>The CESM case directory to create. It must not exist yet, unless <code class="docutils literal notranslate"><span class="pre">override=True</span></code>.</p></td>
+<td><p>Case directory. Must not exist, unless <code class="docutils literal notranslate"><span class="pre">override=True</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inputdir</span></code></p></td>
 <td><p>required</p></td>
-<td><p>Where CrocoDash writes grid and forcing files. It must not exist yet, unless <code class="docutils literal notranslate"><span class="pre">override=True</span></code>. It can't be the <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> or inside it: put the two side by side.</p></td>
+<td><p>Where grid and forcing files go. Must not exist, unless <code class="docutils literal notranslate"><span class="pre">override=True</span></code>. Not inside <code class="docutils literal notranslate"><span class="pre">caseroot</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compset</span></code></p></td>
 <td><p>required</p></td>
-<td><p>A compset alias such as <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code>, or a full long name. See <a class="reference internal" href="#choose-a-compset">Choose a compset</a>.</p></td>
+<td><p>An alias such as <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code>, or a long name (<a class="reference internal" href="#choose-a-compset">Choose a compset</a>).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ocn_grid</span></code>, <code class="docutils literal notranslate"><span class="pre">ocn_topo</span></code>, <code class="docutils literal notranslate"><span class="pre">ocn_vgrid</span></code></p></td>
 <td><p>required</p></td>
-<td><p>The <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Topo</span></code> and <code class="docutils literal notranslate"><span class="pre">VGrid</span></code> from <a class="reference internal" href="1_grids.html"><span class="doc">1. Grids</span></a>. The grid needs a <code class="docutils literal notranslate"><span class="pre">name</span></code>; CESM registers the grid under it.</p></td>
+<td><p>From <a class="reference internal" href="1_grids.html"><span class="doc">Domain: grid, bathymetry and vertical grid</span></a>. The grid's <code class="docutils literal notranslate"><span class="pre">name</span></code> is registered in CESM.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">machine</span></code></p></td>
 <td><p>required</p></td>
-<td><p>A CESM machine name, such as <code class="docutils literal notranslate"><span class="pre">&quot;derecho&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;casper&quot;</span></code>.</p></td>
+<td><p>A CESM machine, such as <code class="docutils literal notranslate"><span class="pre">&quot;derecho&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;casper&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">project</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The project (account) code. Required on machines that charge jobs to a project, such as Derecho and Casper.</p></td>
+<td><p>Project code. Required where jobs are charged, such as Derecho and Casper.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">atm_grid_name</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;TL319&quot;</span></code></p></td>
-<td><p>The data atmosphere grid. <code class="docutils literal notranslate"><span class="pre">TL319</span></code> fits the JRA compsets; other data atmospheres need their own (for example <code class="docutils literal notranslate"><span class="pre">&quot;T62&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">DATM%NYF</span></code>).</p></td>
+<td><p>Data atmosphere grid. <code class="docutils literal notranslate"><span class="pre">TL319</span></code> fits JRA; <code class="docutils literal notranslate"><span class="pre">DATM%NYF</span></code> needs <code class="docutils literal notranslate"><span class="pre">&quot;T62&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rof_grid_name</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>The runoff grid. Leave it out unless CrocoDash says the compset allows several; the error lists the valid ones. Only for compsets with a runoff model.</p></td>
+<td><p>Runoff grid. Only when the error asks for one; it lists the options.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>MPI tasks for MOM6. Leave it out to let CrocoDash size the layout (next section).</p></td>
+<td><p>MOM6 MPI tasks. Leave out to let CrocoDash size the layout.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">job_queue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Batch queue for the run, one of the machine's queues. Ignored, with a warning, on machines without a batch system.</p></td>
+<td><p>Batch queue. Ignored, with a warning, without a batch system.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">job_wallclock_time</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Run wallclock limit, <code class="docutils literal notranslate"><span class="pre">&quot;hh:mm:ss&quot;</span></code>.</p></td>
+<td><p>Wallclock limit, <code class="docutils literal notranslate"><span class="pre">&quot;hh:mm:ss&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ninst</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
@@ -593,57 +556,67 @@ without use).</p>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">override</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p>Delete an existing <code class="docutils literal notranslate"><span class="pre">caseroot</span></code>, <code class="docutils literal notranslate"><span class="pre">inputdir</span></code> and the case's build and run directory before creating the case.</p></td>
+<td><p>Delete an existing <code class="docutils literal notranslate"><span class="pre">caseroot</span></code>, <code class="docutils literal notranslate"><span class="pre">inputdir</span></code> and build/run directory first.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code class="docutils literal notranslate"><span class="pre">override=True</span></code> deletes the whole <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>, including forcing files that
-<code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> already generated, which can take hours to make again. Give a
-recreated case a fresh <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>, or back up <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings/raw_data/</span></code>
-first. Copying those files into the new case's <code class="docutils literal notranslate"><span class="pre">extract_forcings/raw_data/</span></code> after
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> and before <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> skips the downloads, as long as the date
-range is the same.</p>
+<p><code class="docutils literal notranslate"><span class="pre">override=True</span></code> deletes the whole <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>, including forcing files that can take hours to
+remake. Use a fresh <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>, or back up <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings/raw_data/</span></code> and copy it
+into the new case before <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> (same date range) to skip the downloads.</p>
 </div>
 </section>
 <section id="processor-layout">
 <h3>Processor layout<a class="headerlink" href="#processor-layout" title="Link to this heading">#</a></h3>
-<p>Unless you pass <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>, CrocoDash sizes the processor (PE) layout from your domain:</p>
-<ol class="arabic simple">
-<li><p>It counts the ocean points in your bathymetry.</p></li>
-<li><p>It allows about 170 ocean points per core (60 with MARBL, which costs more per point) and
-rounds up to whole nodes, using the machine's cores per node (<code class="docutils literal notranslate"><span class="pre">MAX_TASKS_PER_NODE</span></code>).</p></li>
-<li><p>It asks CESM for the matching layout size: <code class="docutils literal notranslate"><span class="pre">S</span></code> for one node, <code class="docutils literal notranslate"><span class="pre">M</span></code> for two or three, <code class="docutils literal notranslate"><span class="pre">L</span></code>
-for four or more.</p></li>
-</ol>
-<p>The task counts behind each size come from the PE layout file in your CESM checkout
-(<code class="docutils literal notranslate"><span class="pre">components/mom/cime_config/config_pes.xml</span></code>). If CESM doesn't know the machine's node
-size, the case keeps CESM's default layout.</p>
-<p>With <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>, CrocoDash skips this sizing, sets <code class="docutils literal notranslate"><span class="pre">NTASKS_OCN</span></code> and runs
-<code class="docutils literal notranslate"><span class="pre">./case.setup</span> <span class="pre">--reset</span></code>; the other components keep CESM's default layout.</p>
-<p>To see the layout, run <code class="docutils literal notranslate"><span class="pre">./pelayout</span></code> in the case directory. To change it, use <code class="docutils literal notranslate"><span class="pre">./xmlchange</span></code>
-(for example <code class="docutils literal notranslate"><span class="pre">./xmlchange</span> <span class="pre">NTASKS_OCN=256</span></code>) and then <code class="docutils literal notranslate"><span class="pre">./case.setup</span> <span class="pre">--reset</span></code>, before the first
-build: a layout change after building forces a full rebuild. For a small test domain, one
-task is enough: <code class="docutils literal notranslate"><span class="pre">./xmlchange</span> <span class="pre">NTASKS=1,ROOTPE=0</span> <span class="pre">&amp;&amp;</span> <span class="pre">./case.setup</span> <span class="pre">--reset</span></code>.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>, CrocoDash sizes the layout from your domain: about 170 ocean points per
+core (60 with MARBL), rounded up to whole nodes, then CESM's <code class="docutils literal notranslate"><span class="pre">S</span></code> (1 node), <code class="docutils literal notranslate"><span class="pre">M</span></code> (2–3) or <code class="docutils literal notranslate"><span class="pre">L</span></code>
+(4+) layout. With <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>, it sets only <code class="docutils literal notranslate"><span class="pre">NTASKS_OCN</span></code>.</p>
+<ul class="simple">
+<li><p>See it: <code class="docutils literal notranslate"><span class="pre">./pelayout</span></code> in the case directory.</p></li>
+<li><p>Change it before the first build (after, it forces a full rebuild):
+<code class="docutils literal notranslate"><span class="pre">./xmlchange</span> <span class="pre">NTASKS_OCN=256</span> <span class="pre">&amp;&amp;</span> <span class="pre">./case.setup</span> <span class="pre">--reset</span></code>.</p></li>
+<li><p>Small test domain: <code class="docutils literal notranslate"><span class="pre">./xmlchange</span> <span class="pre">NTASKS=1,ROOTPE=0</span> <span class="pre">&amp;&amp;</span> <span class="pre">./case.setup</span> <span class="pre">--reset</span></code>.</p></li>
+</ul>
 </section>
 </section>
 <section id="choose-a-compset">
 <h2>Choose a compset<a class="headerlink" href="#choose-a-compset" title="Link to this heading">#</a></h2>
-<p>The compset sets which models run. Pass a regional alias or a full long name; aliases are
-resolved against your CESM checkout. The regional aliases follow a pattern: <code class="docutils literal notranslate"><span class="pre">CR_</span></code> has data
-sea ice, <code class="docutils literal notranslate"><span class="pre">GR_</span></code> has CICE, a <code class="docutils literal notranslate"><span class="pre">W</span></code> (<code class="docutils literal notranslate"><span class="pre">CWR_</span></code>, <code class="docutils literal notranslate"><span class="pre">GWR_</span></code>) adds WW3 waves, <code class="docutils literal notranslate"><span class="pre">1850MARBL</span></code> adds MARBL
-biogeochemistry, and <code class="docutils literal notranslate"><span class="pre">_RYF</span></code> uses repeat-year (1990–91) JRA forcing. <a class="reference internal" href="../explore/compsets/index.html#explore-compsets"><span class="std std-ref">Compsets and forcings</span></a>
-lists every regional alias with its long name and the forcings it needs.</p>
-<p>CrocoDash only supports compsets with MOM6, stub land (<code class="docutils literal notranslate"><span class="pre">SLND</span></code>) and stub land ice (<code class="docutils literal notranslate"><span class="pre">SGLC</span></code>).
-Waves can be stub (<code class="docutils literal notranslate"><span class="pre">SWAV</span></code>) or WW3; data waves (<code class="docutils literal notranslate"><span class="pre">DWAV</span></code>) aren't supported.</p>
+<p>Pass a regional alias or a full long name; <a class="reference internal" href="../explore/index.html#explore-compsets"><span class="std std-ref">Explore options</span></a> lists every alias and the
+forcings it needs. The aliases follow a pattern:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Adds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CR_</span></code> / <code class="docutils literal notranslate"><span class="pre">GR_</span></code></p></td>
+<td><p>data sea ice / CICE</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">W</span></code> (<code class="docutils literal notranslate"><span class="pre">CWR_</span></code>, <code class="docutils literal notranslate"><span class="pre">GWR_</span></code>)</p></td>
+<td><p>WW3 waves</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1850MARBL</span></code></p></td>
+<td><p>MARBL biogeochemistry</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_GLOFAS</span></code></p></td>
+<td><p>GLOFAS data runoff (plain <code class="docutils literal notranslate"><span class="pre">_JRA</span></code> has none)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_RYF</span></code></p></td>
+<td><p>repeat-year (1990–91) JRA</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CrocoDash supports compsets with MOM6, stub land (<code class="docutils literal notranslate"><span class="pre">SLND</span></code>) and stub land ice (<code class="docutils literal notranslate"><span class="pre">SGLC</span></code>); waves
+must be <code class="docutils literal notranslate"><span class="pre">SWAV</span></code> or WW3, not <code class="docutils literal notranslate"><span class="pre">DWAV</span></code>.</p>
 </section>
 <section id="what-your-compset-requires">
 <span id="case-compset-requires"></span><h2>What your compset requires<a class="headerlink" href="#what-your-compset-requires" title="Link to this heading">#</a></h2>
-<p>After <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> succeeds, it prints the forcing configurations the compset requires,
-each with the arguments you must give <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>. For a compset with MARBL and
-GLOFAS runoff:</p>
+<p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> prints the required forcings and the arguments each needs. For
+<code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA_GLOFAS</span></code>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>The following additional configuration options are required to run and must be provided with any listed arguments in configure_forcings:
   - StreamYears: no arguments
   - BGC: no arguments
@@ -653,148 +626,106 @@ GLOFAS runoff:</p>
   - Runoff: no arguments
 </pre></div>
 </div>
-<p>Two entries appear for nearly every case:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">conditions</span></code> (any MOM6 compset) makes the initial and boundary conditions. Its listed
-arguments all have defaults on <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>, or come from the case, so you only
-owe it <code class="docutils literal notranslate"><span class="pre">date_range</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">StreamYears</span></code> (any <code class="docutils literal notranslate"><span class="pre">DATM%JRA</span></code> compset) lines up the data atmosphere's years with your
-<code class="docutils literal notranslate"><span class="pre">date_range</span></code>. It takes no arguments.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conditions</span></code> (every case): its arguments have defaults, so you only owe it <code class="docutils literal notranslate"><span class="pre">date_range</span></code>.</p></li>
+<li><p>Optional forcings such as tides are never listed; they turn on when you pass their arguments.</p></li>
+<li><p>WW3 lists only <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>, but also needs <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> (<a class="reference internal" href="#case-ww3"><span class="std std-ref">Waves (WW3)</span></a>).</p></li>
 </ul>
-<p>Compset components pull in configurators, not data products: any <code class="docutils literal notranslate"><span class="pre">DROF</span></code> compset requires
-<code class="docutils literal notranslate"><span class="pre">Runoff</span></code>, with or without <code class="docutils literal notranslate"><span class="pre">%GLOFAS</span></code>. Optional forcings such as tides and chlorophyll are
-never listed: they turn on when you pass their arguments (see <a class="reference internal" href="3a_configure_forcings.html"><span class="doc">3a. Configure forcings</span></a>).</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For a WW3 compset the list shows <code class="docutils literal notranslate"><span class="pre">WW3:</span> <span class="pre">boundaries</span></code>, but WW3 also needs
-<code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">ww3_obc_function_name</span></code> (see <a class="reference internal" href="#case-ww3"><span class="std std-ref">Waves (WW3)</span></a>).</p>
-</div>
-<p>You can run the same check on any compset long name without creating a case:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.forcing.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForcingConfigRegistry</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">print_required</span><span class="p">(</span><span class="n">compset</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">config_class</span> <span class="ow">in</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">):</span>
-        <span class="n">user_args</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">get_user_args</span><span class="p">(</span><span class="n">config_class</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Required: </span><span class="si">{</span><span class="n">config_class</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">  (needs: </span><span class="si">{</span><span class="n">user_args</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'no arguments'</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-
-<span class="n">print_required</span><span class="p">(</span><span class="s2">"1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF</span><span class="si">%G</span><span class="s2">LOFAS_SGLC_SWAV"</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Swap <code class="docutils literal notranslate"><span class="pre">DROF%GLOFAS</span></code> for the stub <code class="docutils literal notranslate"><span class="pre">SROF</span></code> and <code class="docutils literal notranslate"><span class="pre">Runoff</span></code> drops out of the list.</p>
-<p>On a case, <code class="docutils literal notranslate"><span class="pre">case.compset_lname</span></code> holds the resolved long name:
-<code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.find_required_configurators(case.compset_lname)</span></code>.
-<code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.find_valid_configurators(compset)</span></code> lists every configurator the
-compset allows, required or optional. <a class="reference internal" href="../explore/compsets/index.html#explore-compsets"><span class="std std-ref">Compsets and forcings</span></a> shows the same information
-for every alias, and <a class="reference internal" href="../reference/forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a> describes each configurator's arguments.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Case</span></code> also has four properties for scripts that branch on the compset:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Property</p></th>
-<th class="head"><p>True when the compset long name…</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">case.cice_in_compset</span></code></p></td>
-<td><p>contains <code class="docutils literal notranslate"><span class="pre">CICE</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">case.runoff_in_compset</span></code></p></td>
-<td><p>does not contain <code class="docutils literal notranslate"><span class="pre">SROF</span></code> (data or active runoff)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">case.bgc_in_compset</span></code></p></td>
-<td><p>contains <code class="docutils literal notranslate"><span class="pre">%MARBL</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">case.ww3_in_compset</span></code></p></td>
-<td><p>contains <code class="docutils literal notranslate"><span class="pre">WW3</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
 </section>
 <section id="sea-ice-cice">
 <span id="case-cice"></span><h2>Sea ice (CICE)<a class="headerlink" href="#sea-ice-cice" title="Link to this heading">#</a></h2>
-<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">CICE</span></code> in place of data or stub sea ice, such as <code class="docutils literal notranslate"><span class="pre">GR_JRA</span></code>. Everything
-else (grid, bathymetry, vertical grid, ocean forcings) is the same as for an ocean-only case.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
-    <span class="o">...</span><span class="p">,</span>  <span class="c1"># the same arguments as above</span>
-    <span class="n">compset</span><span class="o">=</span><span class="s2">"GR_JRA"</span><span class="p">,</span>
-<span class="p">)</span>
+<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">CICE</span></code>, such as <code class="docutils literal notranslate"><span class="pre">GR_JRA</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">compset</span><span class="o">=</span><span class="s2">"GR_JRA"</span><span class="p">)</span>  <span class="c1"># other arguments as above</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes a CICE grid file to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ice/</span></code> and sets CICE's dynamics substeps
-(<code class="docutils literal notranslate"><span class="pre">ndtd</span></code> in <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>) from your smallest grid cell and the ice time step.
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> then sets up the <code class="docutils literal notranslate"><span class="pre">CICE</span></code> configurator: zero-gradient boundaries, and
-CICE's own initial state (<code class="docutils literal notranslate"><span class="pre">ice_ic</span> <span class="pre">=</span> <span class="pre">'default'</span></code>, which it builds from latitude and SST).
-Restoring the ice at the open boundaries is optional; see <a class="reference internal" href="3a_configure_forcings.html#forcings-cice"><span class="std std-ref">Sea ice (CICE)</span></a> and
-<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-cice"><span class="std std-ref">CICE</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes a CICE grid to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ice/</span></code> and sets the substeps <code class="docutils literal notranslate"><span class="pre">ndtd</span></code> in
+<code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>. CICE starts from its default state; boundary restoring is optional
+(<a class="reference internal" href="3a_configure_forcings.html#forcings-cice"><span class="std std-ref">Sea ice (CICE)</span></a>).</p>
 <section id="optional-warm-start-from-cice-restart-files">
 <h3>Optional: Warm start from CICE restart files<a class="headerlink" href="#optional-warm-start-from-cice-restart-files" title="Link to this heading">#</a></h3>
-<p>After a first run, you can start a new run from that run's CICE restart file instead of
-CICE's default initial state, for a more realistic sea ice state at the start. The restart
-must come from a case on the same grid.</p>
+<p>Start from an earlier run's CICE restart file (same grid) instead of the default state:</p>
 <ol class="arabic">
-<li><p>Find the restart file in the earlier case's short-term archive, under
-<code class="docutils literal notranslate"><span class="pre">rest/&lt;date&gt;/</span></code> (run <code class="docutils literal notranslate"><span class="pre">./xmlquery</span> <span class="pre">DOUT_S_ROOT</span></code> in that case's directory to get the archive
-path). CICE restart files are named <code class="docutils literal notranslate"><span class="pre">&lt;case&gt;.cice.r.&lt;date&gt;.nc</span></code>.</p></li>
-<li><p>In the new case's <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>, add a line at the end of the file, outside the
+<li><p>Find <code class="docutils literal notranslate"><span class="pre">&lt;case&gt;.cice.r.&lt;date&gt;.nc</span></code> under <code class="docutils literal notranslate"><span class="pre">rest/&lt;date&gt;/</span></code> in that case's archive
+(<code class="docutils literal notranslate"><span class="pre">./xmlquery</span> <span class="pre">DOUT_S_ROOT</span></code>).</p></li>
+<li><p>Add a line at the end of the new case's <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>, outside the
 <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code> block:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ice_ic = '/path/to/archive/rest/0002-01-01-00000/mycase.cice.r.0002-01-01-00000.nc'
 </pre></div>
 </div>
-<p>CICE reads the last <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> in the file, and the next <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> call keeps
-your line and leaves <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> out of its own block.</p>
+<p>CICE reads the last <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code>, and <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> keeps your line.</p>
 </li>
 </ol>
-<p>Only restart files (<code class="docutils literal notranslate"><span class="pre">.r.</span></code>) work as initial conditions; history files (<code class="docutils literal notranslate"><span class="pre">.h.</span></code>) don't. If you
-turned on boundary restoring, <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> already names the file CrocoDash generated, which is
-also what CICE restores toward, so replacing it changes the restoring target too.</p>
+<ul class="simple">
+<li><p>Only restart files (<code class="docutils literal notranslate"><span class="pre">.r.</span></code>) work, not history files (<code class="docutils literal notranslate"><span class="pre">.h.</span></code>).</p></li>
+<li><p>With boundary restoring on, <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> is also the restoring target; replacing it changes both.</p></li>
+</ul>
 </section>
 </section>
 <section id="biogeochemistry-marbl">
 <span id="case-marbl"></span><h2>Biogeochemistry (MARBL)<a class="headerlink" href="#biogeochemistry-marbl" title="Link to this heading">#</a></h2>
-<p>MARBL (the Marine Biogeochemistry Library) comes with CESM. To run it:</p>
-<ol class="arabic simple">
-<li><p>Use a compset with <code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code>, such as <code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA</span></code>.</p></li>
-<li><p>Give <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> a MARBL initial condition file as <code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code>. On
-GLADE, a global January file is at
-<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/bgc/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc</span></code>.</p></li>
-</ol>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
-    <span class="o">...</span><span class="p">,</span>  <span class="c1"># the same arguments as above</span>
-    <span class="n">compset</span><span class="o">=</span><span class="s2">"CR1850MARBL_JRA"</span><span class="p">,</span>
-<span class="p">)</span>
+<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code>, such as <code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">compset</span><span class="o">=</span><span class="s2">"CR1850MARBL_JRA"</span><span class="p">)</span>  <span class="c1"># other arguments as above</span>
 </pre></div>
 </div>
-<p>A MARBL compset requires the <code class="docutils literal notranslate"><span class="pre">BGC</span></code>, <code class="docutils literal notranslate"><span class="pre">BGCIC</span></code> and <code class="docutils literal notranslate"><span class="pre">BGCIronForcing</span></code> configurators; only
-<code class="docutils literal notranslate"><span class="pre">BGCIC</span></code> needs an argument (<code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code>). With a runoff compset (<code class="docutils literal notranslate"><span class="pre">DROF</span></code>) you can
-add river nutrients by passing <code class="docutils literal notranslate"><span class="pre">global_river_nutrients_filepath</span></code>. Chlorophyll forcing is
-not available with MARBL, which computes its own. MARBL also changes the
-<a class="reference internal" href="#processor-layout">processor layout</a>: CrocoDash allows fewer ocean points per core. See
-<a class="reference internal" href="3a_configure_forcings.html#forcings-bgc"><span class="std std-ref">Biogeochemistry (MARBL)</span></a> for the arguments and data sources.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> then needs <code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code> and an ocean product with MARBL
+tracers (<a class="reference internal" href="3a_configure_forcings.html#forcings-bgc"><span class="std std-ref">Biogeochemistry (MARBL)</span></a>).</p></li>
+<li><p>MARBL lowers the points per core in the <a class="reference internal" href="#processor-layout">processor layout</a>.</p></li>
+</ul>
 </section>
 <section id="waves-ww3">
 <span id="case-ww3"></span><h2>Waves (WW3)<a class="headerlink" href="#waves-ww3" title="Link to this heading">#</a></h2>
-<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">WW3</span></code> in place of the stub <code class="docutils literal notranslate"><span class="pre">SWAV</span></code>: <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> (ocean and waves),
-<code class="docutils literal notranslate"><span class="pre">GWR_JRA</span></code> (ocean, CICE and waves), or their MARBL variants. <code class="docutils literal notranslate"><span class="pre">CW_JRA</span></code> and <code class="docutils literal notranslate"><span class="pre">GW_JRA</span></code> are
-global MOM6 compsets, not regional ones.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
-    <span class="o">...</span><span class="p">,</span>  <span class="c1"># the same arguments as above</span>
-    <span class="n">compset</span><span class="o">=</span><span class="s2">"CWR_JRA"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"WW3 in compset:"</span><span class="p">,</span> <span class="n">case</span><span class="o">.</span><span class="n">ww3_in_compset</span><span class="p">)</span>
+<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">WW3</span></code>, such as <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> or <code class="docutils literal notranslate"><span class="pre">GWR_JRA</span></code> (with CICE). <code class="docutils literal notranslate"><span class="pre">CW_JRA</span></code> and <code class="docutils literal notranslate"><span class="pre">GW_JRA</span></code>
+are global, not regional.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">compset</span><span class="o">=</span><span class="s2">"CWR_JRA"</span><span class="p">)</span>  <span class="c1"># other arguments as above</span>
 </pre></div>
 </div>
-<p>WW3 runs on your ocean grid and land mask, so there is no wave grid to build. <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code>
-writes WW3's grid inputs to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav/</span></code> (<code class="docutils literal notranslate"><span class="pre">ww3_grid.inp</span></code>, plus <code class="docutils literal notranslate"><span class="pre">&lt;grid</span> <span class="pre">name&gt;_x.inp</span></code>,
-<code class="docutils literal notranslate"><span class="pre">_y.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">_bottom.inp</span></code> and <code class="docutils literal notranslate"><span class="pre">_mapsta.inp</span></code>, all from your <code class="docutils literal notranslate"><span class="pre">Topo</span></code>), which WW3's grid
-preprocessor reads before the run. It also sets WW3's time steps (<code class="docutils literal notranslate"><span class="pre">dtmax</span></code>, <code class="docutils literal notranslate"><span class="pre">dtcfl</span></code>,
-<code class="docutils literal notranslate"><span class="pre">dtcfli</span></code>, <code class="docutils literal notranslate"><span class="pre">dtmin</span></code> in <code class="docutils literal notranslate"><span class="pre">user_nl_ww3</span></code>) from your smallest grid cell and the wave coupling
-interval.</p>
-<p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> needs the source of the wave spectra at the open boundaries:
-<code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> with <code class="docutils literal notranslate"><span class="pre">ww3_obc_function_name</span></code>, for example <code class="docutils literal notranslate"><span class="pre">&quot;CESM-WW3-JRA&quot;</span></code> with
-<code class="docutils literal notranslate"><span class="pre">&quot;get_cesm_ww3_jra_spectra&quot;</span></code> (spectra from a JRA-forced global WW3 run, on GLADE). Pass
-<code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name=&quot;none&quot;</span></code> to run with calm boundaries. See <a class="reference internal" href="3a_configure_forcings.html#forcings-ww3"><span class="std std-ref">Waves (WW3)</span></a> and
-<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-ww3"><span class="std std-ref">WW3</span></a>.</p>
+<p>WW3 runs on your ocean grid and land mask: <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes its grid inputs to
+<code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav/</span></code> and its time steps to <code class="docutils literal notranslate"><span class="pre">user_nl_ww3</span></code>. <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> needs
+<code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> for calm boundaries (<a class="reference internal" href="3a_configure_forcings.html#forcings-ww3"><span class="std std-ref">Waves (WW3)</span></a>).</p>
+</section>
+<section id="mom6-parameters">
+<span id="case-mom6-parameters"></span><h2>MOM6 parameters<a class="headerlink" href="#mom6-parameters" title="Link to this heading">#</a></h2>
+<p>CESM writes MOM6's <code class="docutils literal notranslate"><span class="pre">MOM_input</span></code> and <code class="docutils literal notranslate"><span class="pre">diag_table</span></code> with defaults for your grid and compset.
+Change a parameter by adding its line to the case's <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code>; no rebuild is needed.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ENERGYSAVEDAYS = 1.0
+
+KPP%
+N_SMOOTH = 3
+%KPP
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A module's parameters go inside its block, like <code class="docutils literal notranslate"><span class="pre">KPP%</span></code> … <code class="docutils literal notranslate"><span class="pre">%KPP</span></code> above.</p></li>
+<li><p>List each parameter once: a duplicate stops MOM_interface with an error. To change a value
+CrocoDash wrote, such as <code class="docutils literal notranslate"><span class="pre">DT</span></code>, edit its line.</p></li>
+<li><p>Keep your lines outside the <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code> blocks, which each
+<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> call rewrites. To override a line in a block, move it out; CrocoDash
+then leaves it out.</p></li>
+<li><p>Change tide, MARBL or runoff settings through <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> arguments instead.</p></li>
+<li><p>Check the result with <code class="docutils literal notranslate"><span class="pre">./preview_namelists</span></code>, in <code class="docutils literal notranslate"><span class="pre">CaseDocs/MOM_input</span></code> (whose comments say
+what each parameter does, as does the <a class="reference external" href="https://mom6.readthedocs.io/">MOM6 documentation</a>).</p></li>
+</ul>
+<section id="time-step">
+<h3>Time step<a class="headerlink" href="#time-step" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">DT</span></code> is the dynamics time step and <code class="docutils literal notranslate"><span class="pre">DT_THERM</span></code> the thermodynamics and tracer time step, in
+seconds. <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> sets <code class="docutils literal notranslate"><span class="pre">DT</span></code> to about 7200 s per degree of grid spacing (600 s at 1/12°)
+and <code class="docutils literal notranslate"><span class="pre">DT_THERM</span></code> to a multiple of it, both dividing 1800 s. Edit both lines:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DT = 300.0
+DT_THERM = 1200.0
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">DT_THERM</span></code> should be a multiple of <code class="docutils literal notranslate"><span class="pre">DT</span></code> and no longer than the coupling interval. MOM6
+shortens <code class="docutils literal notranslate"><span class="pre">DT</span></code> if needed to divide the coupling interval.</p>
+</section>
+<section id="replace-a-whole-file">
+<h3>Replace a whole file<a class="headerlink" href="#replace-a-whole-file" title="Link to this heading">#</a></h3>
+<p>To control a whole file, such as <code class="docutils literal notranslate"><span class="pre">diag_table</span></code>, run <code class="docutils literal notranslate"><span class="pre">./preview_namelists</span></code>, copy it from
+<code class="docutils literal notranslate"><span class="pre">CaseDocs/</span></code> to <code class="docutils literal notranslate"><span class="pre">SourceMods/src.mom/</span></code> and edit the copy. <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code> still applies on top of
+a copied <code class="docutils literal notranslate"><span class="pre">MOM_input</span></code>, but a copy misses later changes to the defaults. Don't add a
+<code class="docutils literal notranslate"><span class="pre">MOM_override</span></code> there: MOM_interface refuses it alongside <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code> changes, and CrocoDash
+always writes some.</p>
+</section>
 </section>
 <section id="common-errors">
 <h2>Common errors<a class="headerlink" href="#common-errors" title="Link to this heading">#</a></h2>
@@ -802,28 +733,17 @@ interval.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">Given</span> <span class="pre">caseroot</span> <span class="pre">...</span> <span class="pre">already</span> <span class="pre">exists!</span></code></dt><dd><p>Pick a new path, or pass <code class="docutils literal notranslate"><span class="pre">override=True</span></code> (read the warning above first).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">ocn_grid</span> <span class="pre">name</span> <span class="pre">'...'</span> <span class="pre">is</span> <span class="pre">already</span> <span class="pre">registered</span> <span class="pre">in</span> <span class="pre">CESM's</span> <span class="pre">grid</span> <span class="pre">config.</span></code></dt><dd><p>A case with this grid name was deleted without <code class="docutils literal notranslate"><span class="pre">override=True</span></code>. Recreate it with
-<code class="docutils literal notranslate"><span class="pre">override=True</span></code>, or give the grid a new name.</p>
+<code class="docutils literal notranslate"><span class="pre">override=True</span></code>, or rename the grid.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">compset</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">CESM</span> <span class="pre">compset</span> <span class="pre">long</span> <span class="pre">name</span> <span class="pre">or</span> <span class="pre">alias.</span></code></dt><dd><p>The alias isn't in your CESM checkout. Check <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> points at the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> branch
-of CROCODILE-CESM/CESM.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">compset</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">CESM</span> <span class="pre">compset</span> <span class="pre">long</span> <span class="pre">name</span> <span class="pre">or</span> <span class="pre">alias.</span></code></dt><dd><p>Point <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> at the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> branch of CROCODILE-CESM/CESM.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Based</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">compset,</span> <span class="pre">the</span> <span class="pre">valid</span> <span class="pre">atmosphere</span> <span class="pre">grid</span> <span class="pre">name</span> <span class="pre">is</span> <span class="pre">...,</span> <span class="pre">but</span> <span class="pre">got</span> <span class="pre">...</span></code></dt><dd><p>Pass that grid as <code class="docutils literal notranslate"><span class="pre">atm_grid_name</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">Runoff</span> <span class="pre">grid</span> <span class="pre">name</span> <span class="pre">(rof_grid_name)</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">provided.</span></code></dt><dd><p>The compset allows several runoff grids. Pass one of the listed options as
-<code class="docutils literal notranslate"><span class="pre">rof_grid_name</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">Runoff</span> <span class="pre">grid</span> <span class="pre">name</span> <span class="pre">(rof_grid_name)</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">provided.</span></code></dt><dd><p>Pass one of the listed grids as <code class="docutils literal notranslate"><span class="pre">rof_grid_name</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">configure_forcings()</span> <span class="pre">was</span> <span class="pre">called</span> <span class="pre">on</span> <span class="pre">...,</span> <span class="pre">but</span> <span class="pre">...</span> <span class="pre">was</span> <span class="pre">created</span> <span class="pre">after</span> <span class="pre">it</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">session</span></code></dt><dd><p>With several cases in one Python session, call <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> on each case right
-after creating it.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">configure_forcings()</span> <span class="pre">was</span> <span class="pre">called</span> <span class="pre">on</span> <span class="pre">...,</span> <span class="pre">but</span> <span class="pre">...</span> <span class="pre">was</span> <span class="pre">created</span> <span class="pre">after</span> <span class="pre">it</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">session</span></code></dt><dd><p>With several cases in one session, call <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> on each right after creating it.</p>
 </dd>
 </dl>
-</section>
-<section id="next-steps">
-<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="3a_configure_forcings.html"><span class="doc">3a. Configure forcings</span></a>: give the arguments your compset requires.</p></li>
-<li><p><a class="reference internal" href="3b_process_forcings.html"><span class="doc">3b. Process forcings</span></a>: generate the forcing files.</p></li>
-<li><p><a class="reference internal" href="compsets_and_inputs.html"><span class="doc">Regional compsets &amp; input parameters</span></a>: change MOM6 parameters with <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code>.</p></li>
-</ul>
 </section>
 </section>
 
@@ -838,12 +758,12 @@ after creating it.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="1b_bathymetry.html"
+       href="1_grids.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">1b. Bathymetry</p>
+        <p class="prev-next-title">Domain: grid, bathymetry and vertical grid</p>
       </div>
     </a>
     <a class="right-next"
@@ -851,7 +771,7 @@ after creating it.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">3a. Configure forcings</p>
+        <p class="prev-next-title">Forcings</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -887,8 +807,12 @@ after creating it.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biogeochemistry-marbl">Biogeochemistry (MARBL)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waves-ww3">Waves (WW3)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mom6-parameters">MOM6 parameters</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-step">Time step</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#replace-a-whole-file">Replace a whole file</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-errors">Common errors</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
 </ul>
   </nav></div>
 

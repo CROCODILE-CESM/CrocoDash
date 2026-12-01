@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=e5ee6c78" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -50,9 +51,11 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_developers/edit_docs';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=91a03725"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference/index.html" />
     <link rel="prev" title="Submodule API Usage" href="submodule_api_usage.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -151,7 +154,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -164,9 +167,9 @@
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -174,13 +177,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
-    Developers
   </a>
 </li>
 
@@ -288,7 +284,7 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough/index.html">
+  <a class="nav-link nav-internal" href="../walkthrough.html">
     Walkthrough
   </a>
 </li>
@@ -301,9 +297,9 @@
 </li>
 
 
-<li class="nav-item ">
+<li class="nav-item current active">
   <a class="nav-link nav-internal" href="../for_users/index.html">
-    User guide
+    Advanced
   </a>
 </li>
 
@@ -311,13 +307,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../reference/index.html">
     Reference
-  </a>
-</li>
-
-
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="index.html">
-    Developers
   </a>
 </li>
 
@@ -372,13 +361,20 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Writing documentation</a></li>
-<li class="toctree-l1"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/1_grids.html">Domain: grid, bathymetry and vertical grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/2_case_setup.html">Case setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/3a_configure_forcings.html">Forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../for_users/cli.html">Command line and sharing</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Developers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Writing documentation</a></li>
+<li class="toctree-l2"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -420,6 +416,9 @@
       </a>
     </li>
     
+    <li class="breadcrumb-item"><a href="../for_users/index.html" class="nav-link">Advanced</a></li>
+    
+    
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Developer Guide</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Writing documentation</span></li>
@@ -460,43 +459,39 @@ answers &quot;how do I use CrocoDash, or a part of it?&quot; belongs here instea
 <td><p>Landing page and the top navigation bar (its toctree)</p></td>
 <td><p>hand</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">walkthrough/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">first_case.ipynb</span></code>, run on every build</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">explore/index.md</span></code></p></td>
+<td><p>The compset picker: its data is <strong>generated</strong>, <code class="docutils literal notranslate"><span class="pre">_static/compset_picker.js</span></code> shows it</p></td>
+<td><p>hand page + generated data</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">walkthrough.ipynb</span></code></p></td>
+<td><p>The walkthrough, run on every build</p></td>
 <td><p>hand (notebook without outputs)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">explore/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">domain.md</span></code>: the grid → topography → vertical grid choices</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for_users/</span></code></p></td>
+<td><p>Advanced: one page per step (domain, case, forcings, command line), plus the reference tables</p></td>
 <td><p>hand</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">explore/compsets/</span></code></p></td>
-<td><p>One page per regional compset with its forcings and a <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> call</p></td>
-<td><p><strong>generated</strong></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">for_users/</span></code></p></td>
-<td><p>The user guide: one page per step, plus the CLI, sharing and <code class="docutils literal notranslate"><span class="pre">user_nl</span></code> pages</p></td>
-<td><p>hand</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference/api.md</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference/api.md</span></code></p></td>
 <td><p>The curated list of public objects</p></td>
 <td><p>hand; pages under <code class="docutils literal notranslate"><span class="pre">reference/generated/</span></code> are <strong>generated</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference/cli.md</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference/cli.md</span></code></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> command</p></td>
 <td><p><strong>generated</strong> from <code class="docutils literal notranslate"><span class="pre">cli.build_parser()</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reference/forcing_configurators.md</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reference/forcing_configurators.md</span></code></p></td>
 <td><p>Every configurator's arguments</p></td>
 <td><p><strong>generated</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">for_users/datasets.md</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for_users/datasets.md</span></code></p></td>
 <td><p>Data products and access methods</p></td>
 <td><p>hand intro + <strong>generated</strong> tables</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">for_developers/</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">for_developers/</span></code></p></td>
 <td><p>Architecture and extension guides</p></td>
 <td><p>hand</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_generate/explorer.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_generate/explorer.py</span></code></p></td>
 <td><p>Writes the generated pages above from the forcing and product registries</p></td>
 <td><p>hand</p></td>
 </tr>
@@ -504,7 +499,12 @@ answers &quot;how do I use CrocoDash, or a part of it?&quot; belongs here instea
 </table>
 </div>
 <p>Generated files are gitignored and rewritten before each build, so a new configurator, argument,
-data product, access method or compset appears in the docs without editing a page. To change what
+data product, access method or compset appears in the docs without editing a page.</p>
+<p>The compset picker is the only JavaScript on the site, about 140 lines that only display the data
+<code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> writes; all logic stays in Python. CI checks it with
+<code class="docutils literal notranslate"><span class="pre">docs/check_compset_picker.py</span></code>, which clicks through every compset and optional forcing in a
+headless browser and fails on any JavaScript error. Run it locally with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/check_compset_picker.py</span> <span class="pre">_build</span></code> (needs playwright). To change what
 they say, change the code: a configurator's <code class="docutils literal notranslate"><span class="pre">input_params</span></code> comments, an <code class="docutils literal notranslate"><span class="pre">&#64;accessmethod</span></code>'s
 <code class="docutils literal notranslate"><span class="pre">description</span></code> and <code class="docutils literal notranslate"><span class="pre">how_to_use</span></code>, a product's <code class="docutils literal notranslate"><span class="pre">description</span></code>. Compsets come from CESM's MOM_interface
 (<code class="docutils literal notranslate"><span class="pre">$CESMROOT/components/mom/cime_config/config_compsets.xml</span></code>).</p>
@@ -616,6 +616,15 @@ hand-made folder such as <code class="docutils literal notranslate"><span class=
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Submodule API Usage</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="../reference/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
