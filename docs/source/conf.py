@@ -48,6 +48,7 @@ exclude_patterns = [
     "_generate",
     "raw_data_access",
     "for_users/_datasets_tables.md",  # included by datasets.md
+    "explore/_compset_picker.md",  # included by explore/index.md
 ]
 
 # -- Notebooks (myst-nb) -----------------------------------------------------
@@ -89,6 +90,11 @@ intersphinx_mapping = {
 
 redirects = {
     "for_users/container": "../installation.html#install-container",
+    "for_users/1b_bathymetry": "1_grids.html#topo-remap",
+    "for_users/compsets_and_inputs": "2_case_setup.html#case-mom6-parameters",
+    "for_users/3b_process_forcings": "3a_configure_forcings.html#processing",
+    "for_users/template": "cli.html#cli-templates",
+    "for_users/shareable": "cli.html#cli-sharing",
     "api-docs/modules": "../reference/api.html",
     "api-docs/CrocoDash": "../reference/api.html",
     "api-docs/CrocoDash.forcing": "../reference/api.html#forcing",
@@ -122,8 +128,11 @@ html_theme_options = {
     "navbar_align": "left",
     "show_toc_level": 2,
 }
-html_css_files = ["announcement.css"]
-html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
+html_css_files = ["announcement.css", "compset_picker.css"]
+html_js_files = [
+    ("announcement.js", {"data-key": ANNOUNCEMENT}),
+    ("compset_picker.js", {"defer": "defer"}),
+]
 
 
 # -- Generated pages ---------------------------------------------------------

@@ -11,10 +11,9 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 | Folder | What it holds | Written by |
 |---|---|---|
 | `index.md` | Landing page and the top navigation bar (its toctree) | hand |
-| `walkthrough/` | `first_case.ipynb`, run on every build | hand (notebook without outputs) |
-| `explore/` | `domain.md`: the grid → topography → vertical grid choices | hand |
-| `explore/compsets/` | One page per regional compset with its forcings and a `configure_forcings` call | **generated** |
-| `for_users/` | The user guide: one page per step, plus the CLI, sharing and `user_nl` pages | hand |
+| `explore/index.md` | The compset picker: its data is **generated**, `_static/compset_picker.js` shows it | hand page + generated data |
+| `walkthrough.ipynb` | The walkthrough, run on every build | hand (notebook without outputs) |
+| `for_users/` | Advanced: one page per step (domain, case, forcings, command line), plus the reference tables | hand |
 | `reference/api.md` | The curated list of public objects | hand; pages under `reference/generated/` are **generated** |
 | `reference/cli.md` | The `crocodash` command | **generated** from `cli.build_parser()` |
 | `reference/forcing_configurators.md` | Every configurator's arguments | **generated** |
@@ -23,7 +22,13 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 | `_generate/explorer.py` | Writes the generated pages above from the forcing and product registries | hand |
 
 Generated files are gitignored and rewritten before each build, so a new configurator, argument,
-data product, access method or compset appears in the docs without editing a page. To change what
+data product, access method or compset appears in the docs without editing a page.
+
+The compset picker is the only JavaScript on the site, about 140 lines that only display the data
+`explorer.py` writes; all logic stays in Python. CI checks it with
+`docs/check_compset_picker.py`, which clicks through every compset and optional forcing in a
+headless browser and fails on any JavaScript error. Run it locally with
+`python docs/check_compset_picker.py _build` (needs playwright). To change what
 they say, change the code: a configurator's `input_params` comments, an `@accessmethod`'s
 `description` and `how_to_use`, a product's `description`. Compsets come from CESM's MOM_interface
 (`$CESMROOT/components/mom/cime_config/config_compsets.xml`).

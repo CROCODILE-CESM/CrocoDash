@@ -1,20 +1,16 @@
-"""Write the option explorer and the forcing and dataset reference from CrocoDash's registries.
+"""Write the compset picker data and the forcing and dataset reference from CrocoDash's registries.
 
-conf.py runs ``write_all`` before every build. Everything here is read from the code, so a
-new forcing type, argument or data product shows up in the docs without editing a page:
+conf.py runs ``write_all`` before every build. Everything here is read from the code, so a new
+compset, forcing type, argument or data product shows up in the docs without editing a page:
 
-- ``explore/compsets/``: one page per regional compset alias, saying which forcings it
-  needs and giving a ready-to-paste ``configure_forcings`` call (Python and YAML).
+- ``explore/_compset_picker.md``: the data for the compset picker on ``explore/index.md`` (shown by
+  ``_static/compset_picker.js``) and a plain table of every compset.
 - ``reference/forcing_configurators.md``: every forcing configurator and its arguments.
-- ``for_users/_datasets_tables.md``: data products and their access methods (included by
-  ``datasets.md``).
+- ``for_users/_datasets_tables.md``: data products and their access methods.
 
-Compset aliases come from CESM (``$CESMROOT/components/mom/cime_config/config_compsets.xml``).
-Without ``CESMROOT`` the compset pages say how to get them.
-
-The generated files are gitignored. When ``ForcingConfigRegistry.param_specs`` lands, the
-argument lists below should come from it (it knows which arguments ``Case`` fills in, and
-each argument's choices) instead of from ``__init__`` signatures.
+Compsets come from CESM (``$CESMROOT/components/mom/cime_config/config_compsets.xml``).
+All generated files are gitignored. When ``ForcingConfigRegistry.param_specs`` lands, the argument
+lists should come from it instead of from ``__init__`` signatures, and ``FILLED_BY_CASE`` goes away.
 """
 
 import inspect
@@ -93,25 +89,6 @@ def arguments(cfg):
 
 def own_arguments(cfg):
     return [a for a in arguments(cfg) if a[0] not in COMMON]
-
-
-def you_pass(cfg):
-    """What a user passes for a configurator, for the compset tables."""
-    args = own_arguments(cfg)
-    req = ", ".join(f"`{a[0]}`" for a in args if a[1])
-    opt = ", ".join(f"`{a[0]}`" for a in args if not a[1])
-    parts = [p for p in (req, opt and f"optional: {opt}") if p]
-    if not parts and any(a[0] in COMMON for a in arguments(cfg)):
-        return "the arguments every case takes"
-    return "; ".join(parts) or "nothing"
-
-
-def by_status(lname):
-    """Configurators for a compset: required first, then optional, then unavailable."""
-    order = {"required": 0, "optional": 1, None: 2}
-    return sorted(
-        configurators(), key=lambda c: (order[status(c, lname)], c.name.lower())
-    )
 
 
 def status(cfg, lname):
@@ -193,187 +170,6 @@ def yaml_value(name, default, required):
     if required:
         return json.dumps(f"<{name}>")
     return json.dumps(default, default=str)
-
-
-def components(lname):
-    parts = lname.split("_")
-    ice = next((p for p in parts if p.startswith(("CICE", "DICE", "SICE"))), "")
-    rof = next((p for p in parts if p.startswith(("DROF", "SROF", "MOSART"))), "")
-    wav = next((p for p in parts if p.startswith(("WW3", "SWAV", "DWAV"))), "")
-    atm = next((p for p in parts if p.startswith("DATM")), "")
-    return {
-        "Atmosphere": atm,
-        "Sea ice": ice,
-        "Ocean": next(p for p in parts if p.startswith("MOM6")),
-        "Runoff": rof,
-        "Waves": wav,
-    }
-
-
-def group(lname):
-    has = [n for n, key in (("sea ice", "CICE"), ("waves", "WW3")) if key in lname]
-    name = "Ocean" + "".join(f" + {h}" for h in has) if has else "Ocean only"
-    if "MARBL" in lname:
-        name += " + BGC (MARBL)"
-    return name
-
-
-def call_block(lname):
-    """The configure_forcings call for a compset, as Python and YAML lines."""
-    py, yml = ["case.configure_forcings("], ["forcings:"]
-    py.append("    # Every case")
-    for name, default in COMMON.items():
-        required = default is inspect.Parameter.empty
-        py.append(f"    {name}={py_value(name, default, required)},")
-        yml.append(f"  {name}: {yaml_value(name, default, required)}")
-    for cfg in by_status(lname):
-        st = status(cfg, lname)
-        args = own_arguments(cfg)
-        if st is None or not args:
-            continue
-        on = st == "required" or not any(a[1] for a in args)
-        if st == "required" and not any(a[1] for a in args):
-            head = f"{cfg.name} (required; its arguments are optional)"
-        elif on:
-            head = f"{cfg.name} ({st})"
-        else:
-            head = f"{cfg.name} (optional; uncomment to use)"
-        py.append(f"    # {head}")
-        yml.append(f"  # {head}")
-        for name, req, default, comment in args:
-            off = "" if (on and req) else "# "
-            note = f"  # {cell(comment)}" if comment else ""
-            py.append(f"    {off}{name}={py_value(name, default, req)},{note}")
-            yml.append(f"  {off}{name}: {yaml_value(name, default, req)}{note}")
-    py.append(")")
-    return "\n".join(py), "\n".join(yml)
-
-
-def tabs(py, yml):
-    return (
-        "::::{tab-set}\n:sync-group: interface\n\n"
-        f":::{{tab-item}} Python\n:sync: python\n```python\n{py}\n```\n:::\n\n"
-        f":::{{tab-item}} YAML\n:sync: yaml\n```yaml\n{yml}\n```\n:::\n::::\n"
-    )
-
-
-# -- Pages -----------------------------------------------------------------------
-
-
-def compset_page(alias, lname):
-    lines = [GENERATED_NOTE, f"(explore-compset-{alias.lower()})=\n# {alias}\n"]
-    lines.append(f"`{lname}`\n")
-    lines.append("| Component | Model |\n|---|---|")
-    lines += [f"| {k} | `{v}` |" for k, v in components(lname).items() if v]
-    lines.append("\n## Create the case\n")
-    lines.append(
-        "```python\ncase = Case(\n"
-        '    cesmroot="<your CESM root>",\n'
-        '    caseroot="<new case directory>",\n'
-        '    inputdir="<new input directory>",\n'
-        f'    compset="{alias}",\n'
-        "    ocn_grid=grid,\n    ocn_topo=topo,\n    ocn_vgrid=vgrid,\n"
-        '    machine="derecho",\n    project="<your project code>",\n)\n```\n'
-    )
-    lines.append(
-        "See {ref}`explore-domain` for building `grid`, `topo` and `vgrid`, and "
-        "{ref}`case-standalone` for every `Case` argument.\n"
-    )
-    lines.append("## Forcings\n")
-    lines.append("| Forcing | With this compset | You pass |\n|---|---|---|")
-    unavailable = []
-    for cfg in by_status(lname):
-        st = status(cfg, lname)
-        if st is None:
-            unavailable.append(f"{{ref}}`{cfg.name} <{label(cfg)}>`")
-            continue
-        passes = you_pass(cfg)
-        when = "required" if st == "required" else f"optional: {switch(cfg)}"
-        lines.append(f"| {{ref}}`{cfg.name} <{label(cfg)}>` | {when} | {passes} |")
-    if unavailable:
-        lines.append(f"\nNot available with this compset: {', '.join(unavailable)}.\n")
-    lines.append("\n## The `configure_forcings` call\n")
-    lines.append(
-        "Required arguments with no default are shown as `<name>` placeholders. Optional "
-        "forcings are commented out; uncomment one's lines to turn it on.\n"
-    )
-    lines.append(tabs(*call_block(lname)))
-    lines.append("## Data products\n")
-    active_args = {
-        a[0] for c in configurators() if status(c, lname) for a in arguments(c)
-    }
-    for arg, kind in PRODUCT_ARGS.items():
-        if arg not in active_args:
-            continue
-        names = ", ".join(f"`{n}`" for n, _ in products_of(kind))
-        lines.append(f"- `{arg}`: {names}")
-    lines.append(
-        "\nEach product's access methods, and which need NCAR's GLADE or a login, are "
-        "listed in {doc}`/for_users/datasets`.\n"
-    )
-    return "\n".join(lines)
-
-
-def compsets_index(compsets):
-    lines = [GENERATED_NOTE, "(explore-compsets)=\n# Compsets and forcings\n"]
-    lines.append(
-        "A compset names the components your case runs. It also decides which forcings "
-        "CrocoDash needs: pick a compset below to see what it needs and get a "
-        "`configure_forcings` call to start from. You can also give `Case` a full compset "
-        "long name; the rules at the bottom of this page apply to any long name.\n"
-    )
-    if compsets is None:
-        lines.append(
-            ":::{note}\nThis build had no CESM checkout (`CESMROOT` unset), so the compset "
-            "list is missing. The published docs have it.\n:::\n"
-        )
-        compsets = []
-    groups = {}
-    for alias, lname in compsets:
-        groups.setdefault(group(lname), []).append((alias, lname))
-    for name, members in groups.items():
-        lines.append(f"## {name}\n\n::::{{grid}} 1 2 3 3\n:gutter: 2\n")
-        for alias, lname in members:
-            comp = components(lname)
-            blurb = " · ".join(
-                v for k, v in comp.items() if k in ("Atmosphere", "Runoff")
-            )
-            lines.append(
-                f":::{{grid-item-card}} {alias}\n:link: {alias.lower()}\n:link-type: doc\n\n"
-                f"{blurb}\n:::\n"
-            )
-        lines.append("::::\n")
-    if compsets:
-        cfgs = configurators()
-        lines.append("## Which forcings each compset uses\n")
-        lines.append("R = required, O = optional, blank = not available.\n")
-        lines.append("| Compset | " + " | ".join(c.name for c in cfgs) + " |")
-        lines.append("|---|" + "---|" * len(cfgs))
-        for alias, lname in compsets:
-            marks = [
-                {"required": "R", "optional": "O"}.get(status(c, lname), "")
-                for c in cfgs
-            ]
-            lines.append(
-                f"| {{doc}}`{alias} <{alias.lower()}>` | " + " | ".join(marks) + " |"
-            )
-    lines.append("\n## The rules\n")
-    lines.append(
-        "Each forcing type checks the compset long name for these pieces. An optional "
-        "forcing turns on when you pass the arguments in the last column.\n"
-    )
-    lines.append(
-        "| Forcing | Required when the long name has | Available with | Optional: how to turn it on |"
-    )
-    lines.append("|---|---|---|---|")
-    for cfg in configurators():
-        req, avail = rule_text(cfg)
-        lines.append(
-            f"| {{ref}}`{cfg.name} <{label(cfg)}>` | {req} | {avail} | {switch(cfg)} |"
-        )
-    toc = "\n".join(alias.lower() for alias, _ in compsets)
-    lines.append(f"\n```{{toctree}}\n:hidden:\n\n{toc}\n```\n")
-    return "\n".join(lines)
 
 
 def forcing_reference():
@@ -467,17 +263,155 @@ def _write(path, text):
         path.write_text(text)
 
 
+# -- Compset picker ------------------------------------------------------------
+
+# The component choices the picker offers, in order, and how each value reads.
+DIMENSIONS = [
+    ("atm", "Atmosphere"),
+    ("ice", "Sea ice"),
+    ("wav", "Waves"),
+    ("bgc", "Biogeochemistry"),
+    ("rof", "Runoff"),
+]
+OPTION_LABELS = {
+    "DATM%JRA-1p5-2023": "JRA55-do, 1958-2023",
+    "DATM%JRA-RYF9091": "JRA55-do repeat year",
+    "DATM%NYF": "Normal year",
+    "DICE%SSMI": "Data ice",
+    "CICE": "CICE",
+    "SICE": "None",
+    "SWAV": "None",
+    "WW3": "WW3",
+    "SROF": "None",
+    "DROF%GLOFAS": "GLOFAS",
+    "none": "None",
+    "MARBL": "MARBL",
+}
+
+
+def choice(lname):
+    """The picker's component values for a compset long name."""
+    parts = lname.split("_")
+
+    def first(*prefixes):
+        return next((p for p in parts if p.startswith(prefixes)), "none")
+
+    return {
+        "atm": first("DATM"),
+        "ice": first("CICE", "DICE", "SICE"),
+        "wav": first("WW3", "SWAV", "DWAV"),
+        "bgc": "MARBL" if "MARBL" in lname else "none",
+        "rof": first("DROF", "SROF"),
+    }
+
+
+def short(comment):
+    """A comment's first sentence, for a code line."""
+    text = cell(comment).split(". ")[0].rstrip(".")
+    return text if len(text) <= 60 else text[:57] + "..."
+
+
+def code_block(cfg):
+    """A configurator's lines in the configure_forcings call, or None if it takes nothing."""
+    args = own_arguments(cfg)
+    if not args:
+        return None
+    py, yml = [f"    # {cfg.name}"], [f"  # {cfg.name}"]
+    for name, required, default, comment in args:
+        off = "" if required else "# "
+        note = f"  # {short(comment)}" if comment else ""
+        py.append(f"    {off}{name}={py_value(name, default, required)},{note}")
+        yml.append(f"  {off}{name}: {yaml_value(name, default, required)}{note}")
+    return {"py": "\n".join(py), "yaml": "\n".join(yml)}
+
+
+def picker_data(compsets):
+    head_py, head_yml = ["case.configure_forcings("], ["forcings:"]
+    for name, default in COMMON.items():
+        required = default is inspect.Parameter.empty
+        off = "# " if default is None else ""
+        head_py.append(f"    {off}{name}={py_value(name, default, required)},")
+        head_yml.append(f"  {off}{name}: {yaml_value(name, default, required)}")
+    values = {key: [] for key, _ in DIMENSIONS}
+    for _, lname in compsets:
+        for key, value in choice(lname).items():
+            if value not in values[key]:
+                values[key].append(value)
+    dims = []
+    for key, title in DIMENSIONS:
+        ordered = sorted(
+            values[key], key=lambda v: (OPTION_LABELS.get(v, v) != "None", v)
+        )
+        options = [{"value": v, "label": OPTION_LABELS.get(v, v)} for v in ordered]
+        dims.append({"key": key, "label": title, "options": options})
+    forcings = {
+        cfg.name.lower(): {
+            "name": cfg.name,
+            "url": f"../reference/forcing_configurators.html#{label(cfg)}",
+            "switch": switch(cfg).replace("`", ""),
+            "code": code_block(cfg),
+        }
+        for cfg in configurators()
+    }
+    return {
+        "dimensions": dims,
+        "forcings": forcings,
+        "head": {"py": "\n".join(head_py), "yaml": "\n".join(head_yml)},
+        "compsets": [
+            {
+                "alias": alias,
+                "lname": lname,
+                "choice": choice(lname),
+                "required": [
+                    c.name.lower()
+                    for c in configurators()
+                    if status(c, lname) == "required"
+                ],
+                "optional": [
+                    c.name.lower()
+                    for c in configurators()
+                    if status(c, lname) == "optional"
+                ],
+            }
+            for alias, lname in compsets
+        ],
+    }
+
+
+def picker_page(compsets):
+    if not compsets:
+        return GENERATED_NOTE + (
+            ":::{note}\nThis build had no CESM checkout (`CESMROOT` unset), so there are no "
+            "compsets to pick from. The published docs have them.\n:::\n"
+        )
+    data = json.dumps(picker_data(compsets)).replace("</", "<\\/")
+    lines = [GENERATED_NOTE]
+    lines.append(
+        "```{raw} html\n"
+        '<div id="compset-picker"><noscript>The picker needs JavaScript; every compset is '
+        "listed below.</noscript></div>\n"
+        f'<script type="application/json" id="compset-picker-data">{data}</script>\n'
+        "```\n"
+    )
+    lines.append(":::{dropdown} All compsets\n")
+    lines.append("| Compset | Long name | Required forcings | Optional forcings |")
+    lines.append("|---|---|---|---|")
+    for alias, lname in compsets:
+        req = ", ".join(
+            c.name for c in configurators() if status(c, lname) == "required"
+        )
+        opt = ", ".join(
+            c.name for c in configurators() if status(c, lname) == "optional"
+        )
+        lines.append(f"| `{alias}` | `{lname}` | {req} | {opt} |")
+    lines.append(":::")
+    return "\n".join(lines) + "\n"
+
+
 def write_all(source_dir):
     source_dir = Path(source_dir)
-    compsets = regional_compsets()
-    out = source_dir / "explore" / "compsets"
-    pages = {"index.md": compsets_index(compsets)}
-    for alias, lname in compsets or []:
-        pages[f"{alias.lower()}.md"] = compset_page(alias, lname)
-    for stale in out.glob("*.md"):
-        if stale.name not in pages:
-            stale.unlink()
-    for name, text in pages.items():
-        _write(out / name, text)
+    _write(
+        source_dir / "explore" / "_compset_picker.md", picker_page(regional_compsets())
+    )
     _write(source_dir / "reference" / "forcing_configurators.md", forcing_reference())
     _write(source_dir / "for_users" / "_datasets_tables.md", datasets_tables())
