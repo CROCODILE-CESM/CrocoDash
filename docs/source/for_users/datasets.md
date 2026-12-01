@@ -1,35 +1,26 @@
-# Accessing Raw Data (raw_data_access)
+# Data products
 
-CrocoDash uses several datasets to setup the model. Data can be gathered directly from public datasources (including the CESM inputdata svn repository) or through helper functions in the CrocoDash Raw Data Access module. The Raw Data Access Module is an expandible, verifyable, object-oriented module with access functions to raw datasets used in CrocoDash. This document explains what it is and what you can do to add more to it, if you would like to!
+CrocoDash reads its raw data through the `raw_data_access` registry: each **product** is a
+dataset (GLORYS, CESM output, GEBCO, …), and each product has one or more **access methods**,
+the functions that fetch it. You pick them in `configure_forcings` with `product_name` and
+`function_name` (and `cice_product_name`, `ww3_obc_product_name` for sea ice and waves); see
+{ref}`forcings-data-products`. You can also call them yourself:
 
-Specific datasets can either be accessed directly through the data access module or be chosen by adding arguments to the case.configure_forcings function. Check out the demo
-[here](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/configure-forcings).
+```python
+from CrocoDash.raw_data_access.registry import ProductRegistry
 
-
-Users can check if datasets are accessible at this [link](https://crocodile-cesm.github.io/CrocoDash/reports/raw_data_status.html).
-
-Please see below for available datasets.
-
-```{eval-rst}
-.. csv-table:: Data Product Registry
-   :file: ../raw_data_access/products.csv
-   :header-rows: 1
-
-
+ProductRegistry.load()
+ProductRegistry.list_products()
+ProductRegistry.list_access_methods("glorys")
 ```
 
-## CrocoDash Data Access Module
+A nightly check of whether each source is reachable is published at
+[raw_data_status.html](https://crocodile-cesm.github.io/CrocoDash/reports/raw_data_status.html).
+The tables below are generated from the registry when these docs are built.
 
-CrocoDash has a data_access module for accessing various datasets. Please see below for a table of available methods.
-
-```{eval-rst}
-.. csv-table:: Data Access Registry
-   :file: ../raw_data_access/functions.csv
-   :header-rows: 1
-
+```{include} _datasets_tables.md
 ```
 
+## Adding a product
 
-## Want to add more? 
-
-Interested in adding your own spin on a dataset? Maybe with alternative metadata? Check our our additional docs: [Adding Raw Data Products](../for_developers/adding_data_access.md)
+See {doc}`/for_developers/adding_data_access`.

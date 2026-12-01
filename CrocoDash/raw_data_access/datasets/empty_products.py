@@ -3,7 +3,7 @@ from CrocoDash.raw_data_access.base import *
 
 class TPXO(BaseProduct):
     product_name = "tpxo"
-    description = "TPXO (TOPEX/POSEIDON Global Tidal Ocean I think) is a public tidal model dataset"
+    description = "TPXO is a global barotropic tide model (from TOPEX/Poseidon altimetry) giving tidal elevations and transports by constituent"
     link = "https://www.tpxo.net/global"
 
 
