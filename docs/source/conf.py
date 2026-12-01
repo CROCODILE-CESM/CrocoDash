@@ -1,62 +1,108 @@
-# Configuration file for the Sphinx documentation builder.
-#
-# For the full list of built-in configuration values, see the documentation:
+# Sphinx configuration for the CrocoDash docs.
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
-import sys
+#
+# Build locally (from the repo root):
+#   sphinx-build -D nb_execution_mode=off docs/source _build     # fast, notebooks not run
+#   sphinx-build docs/source _build                               # runs the walkthrough
+# The walkthrough needs CESMROOT and CIME_MACHINE (and PROJECT on NCAR machines);
+# see for_developers/edit_docs.md.
 import os
-import subprocess
+import sys
 from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../.."))
-
-
-# output_path_module = Path("_static/module_diagram.svg")
-# output_path_workflow = Path("_static/workflow_diagram.svg")
-# if not output_path_module.exists():
-#     subprocess.run(["bash", "diagrams/module_diagram.sh"], check=True)
-# if not output_path_workflow.exists():
-#     subprocess.run(["python", "diagrams/workflow_visualize.py"], check=True)
-# subprocess.run(["python", "raw_data_access/generate_info.py"], check=True)
-# Run the Bash script
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE / "_generate"))
 
 # -- Project information -----------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "CrocoDash"
-copyright = "2024, CROCODILE"
+copyright = "2024-2026, CROCODILE"
 author = "CROCODILE"
 
-# -- General configuration ---------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
+# -- Extensions --------------------------------------------------------------
 
 extensions = [
+    "myst_nb",  # Markdown (MyST) and notebooks; runs notebooks at build time
     "sphinx.ext.autodoc",
-    "sphinx.ext.napoleon",
-    "nbsphinx",
-    "myst_parser",
+    "sphinx.ext.autosummary",
+    "numpydoc",
+    "sphinx.ext.intersphinx",
+    "sphinx_design",  # cards, tabs, dropdowns
+    "sphinx_copybutton",
+    "sphinxarg.ext",  # CLI reference from the argparse parser
+    "sphinx_reredirects",
     "sphinxcontrib.mermaid",
 ]
 
-# Let MyST recognise ```{mermaid}``` fenced blocks as directives.
-myst_enable_extensions = ["colon_fence"]
-
-# Generate anchors for headings up to level 3 so cross-file links of the form
-# [text](some_page.md#a-heading-slug) resolve. Without this MyST only knows
-# about explicit (target)= labels and silently emits xref warnings.
+myst_enable_extensions = ["colon_fence", "deflist"]
+# Anchors for headings up to level 3, so [text](page.md#a-heading) links resolve.
 myst_heading_anchors = 3
+# Keep "--flag" and quotes in code-like text as typed (the CLI reference needs it).
+smartquotes = False
 
 templates_path = ["_templates"]
-exclude_patterns = []
+exclude_patterns = [
+    "_build",
+    "**.ipynb_checkpoints",
+    "_generate",
+    "raw_data_access",
+    "for_users/_datasets_tables.md",  # included by datasets.md
+]
 
+# -- Notebooks (myst-nb) -----------------------------------------------------
+# Notebooks are committed without outputs and run on every build. A cell that
+# fails stops the build, so the walkthrough on the site is always one that ran.
+# `-D nb_execution_mode=off` skips running them for a quick local build.
 
-# -- Options for HTML output -------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
+nb_execution_mode = "force"
+nb_execution_timeout = 900
+nb_execution_raise_on_error = True
+nb_execution_show_tb = True
+nb_merge_streams = True
+nb_kernel_rgx_aliases = {".*": "python3"}
 
-html_theme = "sphinx_book_theme"
+# -- API reference -----------------------------------------------------------
+
+autosummary_generate = True
+# Only documented members are shown: autodoc treats any "undoc-members" value as on.
+autodoc_default_options = {"members": True}
+autodoc_member_order = "bysource"
+autodoc_typehints = "none"
+numpydoc_show_class_members = False
+numpydoc_xref_param_type = False
+# Report public objects with no docstring, an undocumented parameter, or a
+# documented parameter that doesn't exist. Warnings for now; see edit_docs.md.
+numpydoc_validation_checks = {"GL08", "PR01", "PR02"}
+# Classes re-exported from mom6_forge are documented there.
+numpydoc_validation_exclude = {
+    r"^CrocoDash\.(grid|topo|vgrid|grid_creator|topo_editor|vgrid_creator)\.",
+}
+
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "xarray": ("https://docs.xarray.dev/en/stable/", None),
+}
+
+# -- Pages that moved --------------------------------------------------------
+
+redirects = {
+    "for_users/container": "../installation.html#install-container",
+    "api-docs/modules": "../reference/api.html",
+    "api-docs/CrocoDash": "../reference/api.html",
+    "api-docs/CrocoDash.forcing": "../reference/api.html#forcing",
+    "api-docs/CrocoDash.raw_data_access": "../reference/api.html#data-access",
+    "api-docs/CrocoDash.raw_data_access.datasets": "../reference/api.html#data-access",
+}
+
+# -- HTML output -------------------------------------------------------------
+
+html_theme = "pydata_sphinx_theme"
 html_static_path = ["_static"]
-nbsphinx_execute = "never"
 html_logo = "_static/crocodile.png"
 html_favicon = "_static/crocodile.png"
+html_title = "CrocoDash"
 
 # Banner on every page asking users to tell us how they use CrocoDash.
 # Readers can close it; announcement.js keeps it closed until this text changes.
@@ -65,6 +111,31 @@ ANNOUNCEMENT = (
     "<strong>Using CrocoDash?</strong> Tell us about your project in a "
     f'<a href="{USE_CASE_FORM_URL}" target="_blank" rel="noopener">2-minute form</a>.'
 )
-html_theme_options = {"announcement": ANNOUNCEMENT}
+html_theme_options = {
+    "announcement": ANNOUNCEMENT,
+    "logo": {"text": "CrocoDash"},
+    "github_url": "https://github.com/CROCODILE-CESM/CrocoDash",
+    "external_links": [
+        {"name": "Gallery", "url": "https://crocodile-cesm.github.io/CrocoGallery/"}
+    ],
+    "header_links_before_dropdown": 7,
+    "navbar_align": "left",
+    "show_toc_level": 2,
+}
 html_css_files = ["announcement.css"]
 html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
+
+
+# -- Generated pages ---------------------------------------------------------
+# The option explorer and the forcing reference are written from the forcing
+# and product registries before every build (see _generate/explorer.py).
+
+
+def _generate_pages(app):
+    import explorer
+
+    explorer.write_all(HERE)
+
+
+def setup(app):
+    app.connect("builder-inited", _generate_pages)
