@@ -1,89 +1,78 @@
-# User Guide
+(user-guide)=
+# User guide
 
-The CrocoDash workflow has four steps. Each step maps onto one module of the
-package, so you can read the docs in the same order you'd actually run the code.
-
-## The workflow at a glance
+How to do each step of setting up a regional case. The pages follow the order you run the
+code in; each one starts with the common case and then covers the options.
 
 ```{mermaid}
 flowchart LR
-    S1["Step 1: Grids<br/>hgrid, topo, vgrid<br/>mom6_forge"]
-    S2["Step 2: Case setup<br/>Case(...)<br/>visualCaseGen"]
-    S3a["Step 3a: Configure forcings<br/>case.configure_forcings(...)<br/>forcing_configurations"]
-    S3b["Step 3b: Process forcings<br/>case.process_forcings(...)<br/>extract_forcings"]
+    S1["1. Grids and bathymetry<br/>Grid, Topo, VGrid"]
+    S2["2. Case setup<br/>Case(...)"]
+    S3a["3a. Configure forcings<br/>case.configure_forcings(...)"]
+    S3b["3b. Process forcings<br/>case.process_forcings()"]
 
     S1 --> S2 --> S3a --> S3b
 ```
 
-1. **[Grids](1_grids.md)** — build the horizontal grid, bathymetry, and vertical
-   grid for your domain (using [mom6_forge](https://ncar.github.io/mom6_forge/)).
-2. **[Case setup](2_case_setup.md)** — create a `Case` object that ties your
-   grid to a CESM regional MOM6 case (using
-   [VisualCaseGen](https://github.com/ESMCI/VisualCaseGen) under the hood).
-3. **Forcings.** This step is split in two because the configuration is
-   lightweight but the processing is HPC-scale.
-    - **[3a. Configure forcings](3a_configure_forcings.md)** — declare which
-      forcings your case needs (tides, BGC, runoff, …) and validate the choices.
-    - **[3b. Process forcings](3b_process_forcings.md)** — run the extraction,
-      regridding, and formatting. Submittable as a standalone batch job.
+1. **{doc}`1_grids` and {doc}`1b_bathymetry`**: the horizontal grid, the vertical grid and
+   the ocean depth for your domain (built with [mom6_forge](https://ncar.github.io/mom6_forge/)).
+2. **{doc}`2_case_setup`**: create a `Case`, which ties your grid to a CESM regional MOM6
+   case and decides, through its compset, which forcings it needs.
+3. **Forcings**, in two parts, because configuring is quick and processing can take hours:
+    - **{doc}`3a_configure_forcings`**: choose the data and dates for each forcing your
+      case uses (initial and boundary conditions, tides, sea ice, waves, BGC, runoff, …).
+    - **{doc}`3b_process_forcings`**: fetch, regrid and write the input files, in your
+      session or as a batch job.
 
-## Reference pages
+Every step can also be written as a YAML recipe and run with the `crocodash` command: see
+{doc}`cli`. To see a whole case built from start to finish, follow the
+{ref}`walkthrough <walkthrough>`; to see every option a step has, use {ref}`explore`.
 
-These are not part of the linear workflow but you'll reach for them often:
+## Common questions
 
-- **[Compsets & Inputs](compsets_and_inputs.md)** — available CESM compsets, and how to customize MOM6 parameters via `user_nl_mom`.
-- **[Datasets](datasets.md)** — which raw datasets CrocoDash can download, and how the `raw_data_access` registry works.
-- **[Running in a container](container.md)** — CrocoDashContainer, a development and testing container for experienced users.
-- **[Additional resources](additional_resources.md)** — talks, videos, and external tutorials.
+**Which compset should I use, and what does it need?**
+: {ref}`explore-compsets` lists every regional compset, which forcings each requires, and a
+  `configure_forcings` call to start from.
+
+**Which datasets can CrocoDash read?**
+: {doc}`datasets` lists every product and how to fetch it, and which ones need NCAR's GLADE
+  file system or a login.
+
+**How do I change a MOM6 parameter?**
+: Through `user_nl_mom`; see {doc}`compsets_and_inputs`.
+
+**How do I share a case, or make a new one like it?**
+: See {doc}`shareable`.
+
+**Where are full examples?**
+: The [Gallery](https://crocodile-cesm.github.io/CrocoGallery/) has the CROCODILE tutorial
+  and science use cases.
+
+**Something failed.**
+: Search the [common errors thread](https://github.com/CROCODILE-CESM/CrocoDash/discussions/84)
+  and [Discussions](https://github.com/CROCODILE-CESM/CrocoDash/discussions), or open an
+  [issue](https://github.com/CROCODILE-CESM/CrocoDash/issues).
 
 ```{toctree}
-:caption: Workflow
+:caption: Steps
 :maxdepth: 1
+:hidden:
 
 1_grids
+1b_bathymetry
 2_case_setup
 3a_configure_forcings
 3b_process_forcings
 ```
 
 ```{toctree}
-:caption: Reference
+:caption: More
 :maxdepth: 1
+:hidden:
 
-compsets_and_inputs
-datasets
-shareable
-container
-template
-additional_resources
 cli
+template
+shareable
+compsets_and_inputs
+additional_resources
 ```
-
-## Frequently needed info
-
-### "How do I set up a regional MOM6 case?"
-Follow the four workflow pages in order, or see the [Tutorials & Gallery](https://crocodile-cesm.github.io/CrocoGallery/) for worked examples.
-
-### "What compset should I use?"
-See [Compsets & Inputs](compsets_and_inputs.md) for the aliases CrocoDash ships with.
-
-### "What forcing options does my compset require?"
-After you instantiate your `Case`, CrocoDash prints the required configurators.
-You can also query the registry directly — see [Configure Forcings](3a_configure_forcings.md).
-
-### "What raw datasets are available?"
-See [Datasets](datasets.md).
-
-### "How do I change a MOM6 input parameter?"
-See the `user_nl_mom` section of [Compsets & Inputs](compsets_and_inputs.md).
-
-### "Where are the working examples?"
-[CrocoGallery](https://crocodile-cesm.github.io/CrocoGallery/) — notebooks and
-end-to-end demos.
-
-## Community & help
-
-- **Issues:** [GitHub Issues](https://github.com/CROCODILE-CESM/CrocoDash/issues)
-- **Questions & discussion:** [GitHub Discussions](https://github.com/CROCODILE-CESM/CrocoDash/discussions)
-- **Common errors:** [discussion thread](https://github.com/CROCODILE-CESM/CrocoDash/discussions/84)
-- **Want to extend CrocoDash?** See the [developer docs](../for_developers/index.md).

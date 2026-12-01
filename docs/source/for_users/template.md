@@ -1,102 +1,56 @@
 # Templates
 
-The `crocodash template` command writes a ready-to-use starter file sourced from the gallery tutorial notebook. Use it as a starting point instead of writing from scratch. The `--kind` flag picks what you're generating:
+`crocodash template` writes a starter file to edit instead of starting from a blank page.
+The templates come from the [CrocoGallery](https://crocodile-cesm.github.io/CrocoGallery/),
+which is installed with CrocoDash. Every option is listed in the {ref}`cli-reference`.
 
-- `--kind case` (default) — a case definition: config, notebook, or script
-- `--kind pbs` — a PBS batch script for submitting forcing extraction to an HPC queue
+## Pick the format
 
----
+The suffix of `--output` decides what you get:
 
-## Case templates (`--kind case`)
+| `--output` | You get |
+|---|---|
+| `my_case.yaml` or `.yml` | A starter YAML recipe for `crocodash create` (see {ref}`cli-recipe`) |
+| `my_case.ipynb` | A notebook, copied from a gallery notebook |
+| `my_case.py`, or any other suffix | The same notebook as a Python script, with `# %%` cell markers |
+| `submit_forcings.pbs` | A PBS script that runs `crocodash process` as a batch job |
 
 ```bash
-# Jupyter notebook with <KEY> placeholders for manual editing
-crocodash template --output my_case.ipynb
-
-# Jupyter notebook with GLADE (Derecho/Casper) paths pre-filled
-crocodash template --output my_case.ipynb --machine glade
-
-# Python script with GLADE paths pre-filled
-crocodash template --output my_case.py --machine glade
-
-# YAML config with GLADE paths pre-filled
 crocodash template --output my_case.yaml --machine glade
-
-# Start from a different gallery notebook instead of the default tutorial
-crocodash template --output my_marbl_case.ipynb --machine glade \
-  --notebook crocodash.projects.marbl
-
-# See every notebook you can start from
-crocodash template --list-notebooks
-```
-
-For `--kind case`, the output *format* is picked by `--output`'s suffix: `.yaml`/`.yml` for a config, `.ipynb` for a notebook, anything else for a `.py` script.
-
-The `.py` output extracts code cells directly from the gallery tutorial notebook — no separate template file to maintain. Cell boundaries are marked with `# %%`, making the file compatible with Jupytext and VS Code interactive Python.
-
----
-
-## PBS submission script (`--kind pbs`)
-
-```bash
+crocodash template --output my_case.ipynb --machine glade
 crocodash template --output submit_forcings.pbs
 ```
 
-A `.pbs` output suffix selects the PBS template on its own, the same way `.yaml`/`.ipynb` do for `--kind case` — `--kind pbs` is only needed if you want a different output filename. This writes a batch submission script that runs `crocodash process --caseroot <caseroot> --all` on an HPC queue (e.g. Derecho) instead of interactively — useful for long-running forcing extraction. Edit the `#PBS -A <PROJECT_CODE>` and `caseroot` placeholders, then submit with `qsub submit_forcings.pbs`.
+`--kind pbs` writes the PBS script to an output path with any other suffix.
 
----
+## Fill in dataset paths: `--machine`
 
-## `--machine`
+Templates mark the paths you need to fill in with placeholders such as `<GEBCO>`,
+`<TPXO_H>` or `<CESM>`. `--machine glade` replaces the dataset placeholders with their
+locations on NCAR's GLADE file system (Derecho and Casper). Without `--machine`, every
+placeholder is left for you to fill in.
 
-The `--machine` flag replaces `<KEY>` placeholders (e.g. `<GEBCO>`, `<TPXO_H>`) with real dataset paths for the given machine. The only registry shipped today is `glade`, which covers both Derecho and Casper. Omit the flag to leave placeholders and fill them in manually. It only applies to `--kind case` — the pbs template's placeholders (`<PROJECT_CODE>`, `caseroot`) aren't dataset paths, so `--machine` has no effect on `--kind pbs` output.
+It leaves a few placeholders for you, because only you know them: `<CESM>` (your CESM
+checkout), `<casedir>` and `<inputdir>` (where your cases and their input files go). In
+notebook and script templates it also fills in the CROCODILE team's project code and
+queue: change the project to your own allocation. The PBS script's `<PROJECT_CODE>` and
+`<caseroot>` are always yours to fill in.
 
-A few `known_paths.json` keys (`CESM`, `inputdir`, `casedir`) are also placeholder tokens rather than real paths, so they're always left as `<KEY>` for manual editing regardless of `--machine`.
+The paths for each machine are in `crocogallery/known_paths.json` in the CrocoGallery
+repository. `glade` is the one for general use; the other entries are for CROCODILE
+workshops and testing. An unknown name prints the ones that exist.
 
----
+## Start from another notebook: `--notebook`
 
-## `--notebook` and `--list-notebooks`
-
-`--kind case` templates are rendered from a **gallery notebook**, so you can
-start from any of them rather than just the default tutorial
-(`crocodash.tutorial-ocn`):
+Notebook and script templates are copied from the gallery's basic tutorial
+(`crocodash.tutorial-ocn`) unless you name another notebook:
 
 ```bash
-crocodash template --list-notebooks          # print every available ID
-crocodash template --output my_case.ipynb --notebook crocodash.projects.ww3
+crocodash template --list-notebooks
+crocodash template --output my_marbl_case.ipynb --machine glade --notebook crocodash.projects.marbl
 ```
 
-IDs are the notebook's path in the CrocoGallery repo with `/` replaced by `.`
-and the extension dropped — `crocodash/projects/marbl.ipynb` is
-`crocodash.projects.marbl`.
-
-`--notebook` only affects `--kind case` output formats that are rendered from a
-notebook (`.ipynb` and `.py`). For `.yaml` and for `--kind pbs`, the template is
-a standalone file and `--notebook` is ignored, with a message saying so.
-
-`--output` is required unless you pass `--list-notebooks`.
-
----
-
-## Available machines
-
-Machine path registries are defined in `crocogallery/known_paths.json` inside the CrocoGallery repo. Today there is one: `glade`. To add a new environment (e.g. `"local"`, `"perlmutter"`), add a new top-level key with the relevant path mappings — no Python changes needed.
-
-Passing an unknown machine name prints the available options:
-
-```
-KeyError: Unknown machine 'bogus'. Available: glade
-```
-
----
-
-## What gets filled in
-
-| Placeholder | Description |
-|---|---|
-| `<GEBCO>` | GEBCO bathymetry file |
-| `<TPXO_H>`, `<TPXO_U>` | TPXO tidal constituent files |
-| `<CHL>` | Chlorophyll data file |
-| `<MARBL_IC>` | MARBL BGC initial condition |
-| ... | Other dataset paths in known_paths.json |
-
-`<CESM>`, `<inputdir>`, and `<casedir>` are never filled in — always edit those manually.
+A notebook's ID is its path in the CrocoGallery repository with `/` replaced by `.` and no
+extension: `crocodash/projects/marbl.ipynb` is `crocodash.projects.marbl`. The YAML and
+PBS templates are single files, so `--notebook` doesn't apply to them; `template` says so
+if you pass it.

@@ -2,52 +2,134 @@
 
 # Installation
 
-To use CrocoDash, we need to install both the CESM and CrocoDash! CrocoDash runs on Linux and Mac computers. See the steps below:
+CrocoDash needs two things: the CrocoDash Python package with its conda environment, and a
+CESM checkout to create cases in. CrocoDash builds against the `crocodash` branch of
+[CROCODILE's CESM](https://github.com/CROCODILE-CESM/CESM).
 
-## CESM Installation
+Pick where you are installing. The tabs on this page switch together.
 
-The first step in running an ocean model inside the CESM is setting up the CESM! Here's how to do it:
+## Install CESM
 
-1. Clone the CESM Repo
+::::{tab-set}
+:sync-group: platform
 
-   CROCODILE has its own fork of the CESM available here: <https://github.com/CROCODILE-CESM/CESM>. Go ahead and clone its `crocodash` branch as shown below: that's the branch CrocoDash is built and tested against. I'm gonna call mine CROCESM.
+:::{tab-item} NCAR (Derecho, Casper)
+:sync: ncar
 
-   ```bash
-   git clone https://github.com/CROCODILE-CESM/CESM CROCESM -b crocodash
-   ```
+Clone CESM into your work directory, which has more space than your home directory, and
+check out its components. The checkout takes a while.
 
-2. Checkout all the components
+```bash
+cd /glade/work/$USER
+git clone -b crocodash https://github.com/CROCODILE-CESM/CESM
+cd CESM
+./bin/git-fleximod update
+```
 
-   The original clone only clones the CESM code, we need to checkout all of the components as well, like the ocean model and the sea ice model. This will take some time.
+CESM is already set up for Derecho and Casper: give your cases `machine: derecho` or
+`machine: casper`.
+:::
 
-   ```bash
-   cd CROCESM
-   ./bin/git-fleximod update
-   ```
+:::{tab-item} Laptop or other HPC
+:sync: other
 
-## CrocoDash Installation
+Clone CESM and check out its components. The checkout takes a while.
 
-1. Clone the repository from GitHub
+```bash
+git clone -b crocodash https://github.com/CROCODILE-CESM/CESM
+cd CESM
+./bin/git-fleximod update
+```
 
-   ```bash
-   git clone --recurse-submodules https://github.com/CROCODILE-CESM/CrocoDash.git
-   ```
+CESM builds and runs cases only on machines it has been ported to. If yours isn't one,
+port it (see the [CIME documentation](https://esmci.github.io/cime/)) or use the
+container. On a Mac, use the container.
+:::
 
-2. Create the environment (called CrocoDash by default) using the provided environment.yml file
+:::{tab-item} Container
+:sync: container
 
-   ```bash
-   conda env create -f environment.yml --yes # Use Mamba if you have it installed! It's faster.
-   ```
+Nothing to install: the container's `latest` image has CESM in `/workspace/CESM`. See
+{ref}`install-container`.
+:::
+::::
 
-3. Activate the environment!
+The path to your CESM checkout is the `cesmroot` you give CrocoDash.
 
-   ```bash
-   conda activate CrocoDash
-   pytest tests/test_installation.py # If you'd like, run this to see if the package is installed correctly
-   ```
+## Install CrocoDash
 
-4. Check out the demos in the CrocoGallery!
+::::{tab-set}
+:sync-group: platform
 
-   ```python
-   import CrocoDash as cd
-   ```
+:::{tab-item} NCAR (Derecho, Casper)
+:sync: ncar
+
+```bash
+module load conda
+git clone --recurse-submodules https://github.com/CROCODILE-CESM/CrocoDash.git
+cd CrocoDash
+conda env create -f environment.yml
+conda activate CrocoDash
+```
+
+Run `module load conda` in each new shell before `conda activate CrocoDash`.
+:::
+
+:::{tab-item} Laptop or other HPC
+:sync: other
+
+You need conda or mamba, for example from
+[Miniforge](https://github.com/conda-forge/miniforge).
+
+```bash
+git clone --recurse-submodules https://github.com/CROCODILE-CESM/CrocoDash.git
+cd CrocoDash
+conda env create -f environment.yml   # mamba env create is faster
+conda activate CrocoDash
+```
+:::
+
+:::{tab-item} Container
+:sync: container
+
+Nothing to install: the `latest` image has CrocoDash and its environment, and the
+`crocodash` command is ready. See {ref}`install-container`.
+:::
+::::
+
+Clone with `--recurse-submodules`: the environment installs regional-mom6, visualCaseGen
+and the CrocoGallery from CrocoDash's submodules, and `conda env create` fails without them.
+If you cloned without it, run `git submodule update --init --recursive` in the clone. To
+install a release instead of the latest code, add `-b <tag>` to the clone, with a tag from
+the [releases page](https://github.com/CROCODILE-CESM/CrocoDash/releases).
+
+## Test the install
+
+From the CrocoDash directory, with the environment active:
+
+```bash
+pytest tests/test_installation.py
+crocodash --help
+```
+
+## Next steps
+
+- The {ref}`walkthrough` builds a small case from start to finish.
+- [The command line](for_users/cli.md) sets up a case from a YAML file.
+- The [CrocoGallery](https://crocodile-cesm.github.io/CrocoGallery/) has full examples and
+  science use cases.
+
+(install-container)=
+
+## Run in a container
+
+[CrocoDashContainer](https://github.com/CROCODILE-CESM/CrocoDashContainer) builds and runs
+CrocoDash cases in CESM without a CESM machine port or a batch queue: on a laptop with
+Podman or Docker, or on Derecho with Apptainer. Its images are published as
+`ghcr.io/crocodile-cesm/crocodashcontainer`. The `latest` image has CESM, CrocoDash and
+its environment, and cases inside it use `machine: ubuntu-latest`.
+
+The container is a development and testing tool. It changes often and assumes you know
+your way around CESM and CIME, so it isn't part of the standard CrocoDash workflow. To use
+it, follow CrocoDashContainer's
+[README](https://github.com/CROCODILE-CESM/CrocoDashContainer#readme).

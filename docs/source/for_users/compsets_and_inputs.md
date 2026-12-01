@@ -1,190 +1,113 @@
-# Regional Compsets & Input Parameters
+# Regional compsets & input parameters
 
-## Case State File
+## Available compset aliases
 
-At the end of `Case.__init__`, CrocoDash writes a `_crocodash_state.json` file into the caseroot. It records the construction parameters needed to reconstruct or inspect the case later:
+The regional compsets come with the `crocodash` branch of the
+[CROCODILE-CESM/CESM](https://github.com/CROCODILE-CESM/CESM) fork, which defines them in
+MOM_interface (`components/mom/cime_config/config_compsets.xml`). You can pass `Case` an
+alias or a full long name. {ref}`explore-compsets` lists every regional alias, generated
+from those compset definitions, with the forcings each one needs; {doc}`2_case_setup`
+explains how to choose one.
 
-```json
-{
-  "inputdir": "/path/to/croc_input/mycase",
-  "cesmroot": "/path/to/CROCESM",
-  "supergrid_path": "/path/to/.../ocean_hgrid_mygrid_abc123.nc",
-  "topo_path":      "/path/to/.../ocean_topog_mygrid_abc123.nc",
-  "vgrid_path":     "/path/to/.../ocean_vgrid_mygrid_abc123.nc",
-  "grid_name": "mygrid",
-  "session_id": "abc123",
-  "compset_lname": "1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV",
-  "machine": "derecho",
-  "project": "NCGD0011",
-  "atm_grid_name": "TL319"
-}
+The `%REGIONAL` option on MOM6 in these long names sets the case variable
+`MOM6_DOMAIN_TYPE=REGIONAL`, which switches MOM6's input parameters to their regional
+defaults. In the `CWR_*` and `GWR_*` aliases, the `W` adds the WW3 wave model in place of
+the stub `SWAV`; CrocoDash uses the regional ocean grid as the wave grid, so there is no
+separate wave grid to supply.
+
+## Input parameters
+
+MOM6 reads its settings from a parameter file (`MOM_input`) and its output settings from
+the diagnostic table (`diag_table`). CESM's MOM_interface (`components/mom` in your CESM
+checkout) generates both with defaults for your grid and compset, and the `%REGIONAL`
+option picks the regional ones.
+
+CrocoDash then adds the settings your case needs to the case's `user_nl_mom`:
+
+- `Case(...)` writes the grid settings (grid, bathymetry and vertical grid file names,
+  domain size, depth limits) and the time steps `DT` and `DT_THERM`, which it picks from the
+  grid spacing.
+- `configure_forcings` writes the initial condition, open boundary, tide and other forcing
+  settings inside blocks marked `! >>> CrocoDash configure_forcings`. Each call rewrites
+  these blocks.
+
+### Change a parameter in `user_nl_mom`
+
+Add your changes to `user_nl_mom` in the case directory. CESM applies them on top of the
+defaults (as `MOM_override` in the run directory):
+
+```text
+! In user_nl_mom
+ENERGYSAVEDAYS = 1.0
 ```
 
-This file is read by `crocodash dump` to reconstruct a YAML config, and by `bundle`/`fork`/`duplicate` to avoid re-parsing CIME. It is the paired counterpart to `inputdir/extract_forcings/config.json`, which records forcing configuration written by `configure_forcings`.
+A parameter that belongs to a module goes inside that module's block:
 
-Both files carry a `schema_version`, each versioned on its own. Reading a file whose MAJOR.MINOR doesn't match what the installed CrocoDash supports raises an error; recreate the case with the current CrocoDash. A `config.json` written before versioning has no `schema_version` and is read as `1.0.0`; a `_crocodash_state.json` without one is accepted with a warning.
-
-## Available Compset Aliases
-
-Regional compsets are available by checking out the `crocodash` branch of the CROCODILE-CESM/CESM fork. You can always use the long names of the compsets instead.
-
-The only job of the %REGIONAL flag on MOM6 in the compset longnames below is to set an xml variable MOM6_DOMAIN_TYPE=REGIONAL, which shifts input parameters to regional defaults.
-
-| Alias | Long name | Description |
-|---|---|---|
-| CR_JRA | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV | Standalone ocean with data sea ice from SSMI and data atmosphere from JRA |
-| CR_JRA_RYF | 2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV | Standalone ocean with data sea ice from SSMI and repeat-year (1990-91) data atmosphere from JRA |
-| CR1850MARBL_JRA | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV | Ocean coupled with MARBL BGC model with data sea ice from SSMI and data atmosphere from JRA |
-| CR_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV | Standalone ocean with data sea ice from SSMI, data atmosphere from JRA, and data runoff from GLOFAS |
-| CR1850MARBL_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV | Ocean coupled with MARBL BGC model with data sea ice from SSMI, data atmosphere from JRA, and data runoff from GLOFAS |
-| CWR_JRA | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3 | Ocean coupled with WW3 wave model with data sea ice from SSMI and data atmosphere from JRA |
-| CWR_JRA_RYF | 2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3 | Ocean coupled with WW3 wave model with data sea ice from SSMI and repeat-year (1990-91) data atmosphere from JRA |
-| CWR1850MARBL_JRA | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3 | Ocean coupled with MARBL BGC model and WW3 wave model with data sea ice from SSMI and data atmosphere from JRA |
-| CWR_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3 | Ocean coupled with WW3 wave model with data sea ice from SSMI, data atmosphere from JRA, and data runoff from GLOFAS |
-| CWR1850MARBL_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3 | Ocean coupled with MARBL BGC model and WW3 wave model with data sea ice from SSMI, data atmosphere from JRA, and data runoff from GLOFAS |
-| GR_JRA | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_SWAV | Ocean coupled with CICE sea ice model with data atmosphere from JRA |
-| GR1850MARBL_JRA | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV | Ocean coupled with MARBL BGC model and CICE sea ice model with data atmosphere from JRA |
-| GR_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV | Ocean coupled with CICE sea ice model with data atmosphere from JRA and data runoff from GLOFAS |
-| GR1850MARBL_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV | Ocean coupled with MARBL BGC model and CICE sea ice model with data atmosphere from JRA and data runoff from GLOFAS |
-| GWR_JRA | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_WW3 | Ocean coupled with CICE sea ice model and WW3 wave model with data atmosphere from JRA |
-| GWR1850MARBL_JRA | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3 | Ocean coupled with MARBL BGC model, CICE sea ice model, and WW3 wave model with data atmosphere from JRA |
-| GWR_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3 | Ocean coupled with CICE sea ice model and WW3 wave model with data atmosphere from JRA and data runoff from GLOFAS |
-| GWR1850MARBL_JRA_GLOFAS | 1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3 | Ocean coupled with MARBL BGC model, CICE sea ice model, and WW3 wave model with data atmosphere from JRA and data runoff from GLOFAS |
-
-
-The `W` in `CWR_*`/`GWR_*` denotes an active wave model (WW3) in place of the stub
-`SWAV`. For these compsets CrocoDash reuses the regional ocean grid as the wave grid
-and runs the WW3 grid preprocessor, so no separate wave grid needs to be supplied.
-
-## Input Parameters
-
-MOM6 behavior is controlled through parameter files (namelists) and the diagnostic table. CrocoDash uses CESM's MOM_interface to generate these files with sensible defaults.
-
-### Generated Files
-
-When you run case preview (or setup), CESM generates several MOM6 configuration files:
-
-- **`MOM_input`** - Main namelist controlling MOM6 parameters
-- **`diag_table`** - Diagnostic output configuration
-
-These files are initially placed in the case's `CaseDocs` directory for reference.
-
-### How Defaults Are Generated
-
-1. **MOM_interface** - CESM's bridge component for MOM6
-   - Located in: `components/mom` in CESM sandboxes
-   - Generates default files based on grid and component settings
-   - Files generated via `preview_namelists()` which calls MOM_interface to validate and generate files
-
-2. **Default Recommendations** - CrocoDash (and the %REGIONAL compset) provides tested defaults
-   - Grid-aware settings (domain size, resolution)
-   - Physics settings appropriate for regional domains
-   - Diagnostic settings for common use cases
-
-### Customizing Parameters
-
-There are two approaches to customizing MOM6 parameters:
-
-#### 1. User Namelist Modifications (What you should use!)
-
-Override specific parameters using `user_nl_mom`:
-
-```bash
-# In your case directory user_nl_mom 
-DT_BAROCLINIC = 1800  ! Change timestep
-TIDES = TRUE  ! Enable tides (internal)
-
+```text
+KPP%
+N_SMOOTH = 3
+%KPP
 ```
 
-Then regenerate namelists:
+Two rules keep this working with CrocoDash:
+
+- **List each parameter once.** MOM_interface stops with an error when `user_nl_mom` sets a
+  parameter twice. To change a value CrocoDash wrote outside its blocks, such as `DT`, edit
+  that line instead of adding another.
+- **Set your own values outside CrocoDash's blocks.** Lines inside a
+  `! >>> CrocoDash configure_forcings` block are replaced the next time `configure_forcings`
+  runs. To override a value from a block, move the line out of the block and change it
+  there; CrocoDash then leaves that parameter out of its block.
+
+You don't need to rebuild the case after changing parameters: CESM regenerates the
+parameter files when the run is submitted. To check the result first, run
+`./preview_namelists` and look at `CaseDocs/MOM_input` and `CaseDocs/diag_table`.
+
+### Change the time step
+
+`DT` is MOM6's baroclinic (dynamics) time step and `DT_THERM` its thermodynamic and tracer
+time step, both in seconds. `Case(...)` sets both in `user_nl_mom`: `DT` about 7200 s per
+degree of grid spacing (600 s at 1/12°), rounded to a divisor of 1800 s, and `DT_THERM` a
+multiple of `DT` that also divides 1800 s. To change them, edit those two lines:
+
+```text
+DT = 300.0
+DT_THERM = 1200.0
+```
+
+MOM6 shortens `DT` if needed so that it divides the ocean coupling interval evenly.
+`DT_THERM` should be a multiple of `DT` and no longer than the coupling interval.
+
+### Replace a whole file with SourceMods (not recommended)
+
+To take full control of a file, generate the defaults, copy them to `SourceMods`, and edit
+the copies:
+
 ```bash
 ./preview_namelists
+cp CaseDocs/MOM_input SourceMods/src.mom/
+cp CaseDocs/diag_table SourceMods/src.mom/
 ```
 
-**Advantages:**
-- Clean, trackable changes
-- Easy to see what you modified
-- Plays well with CESM workflows
-- Can be included in case scripts
+Use it to change the `diag_table` (output variables and frequencies), or to share a full
+parameter set outside CESM. The `user_nl_mom` changes, CrocoDash's included,
+still apply on top of a `MOM_input` copy. But a copy hides what you changed and doesn't
+pick up later changes to the defaults, so prefer `user_nl_mom` for parameters. Don't put a
+`MOM_override` file in `SourceMods/src.mom/`: MOM_interface refuses it alongside
+`user_nl_mom` changes, and CrocoDash always writes some.
 
-#### 2. SourceMods Overrides (Not Recommended)
+### Forcing parameters
 
-For more extensive customization (whole file replacement):
+Parameters that belong to a forcing, such as tides, biogeochemistry or runoff, come from
+`configure_forcings`: change its arguments rather than the lines it writes. See
+{doc}`3a_configure_forcings`.
 
-1. **Generate the default file:**
-   ```bash
-   ./preview_namelists
-   ```
+## Tips
 
-2. **Copy to SourceMods:**
-   ```bash
-   cp CaseDocs/MOM_input SourceMods/src.mom/
-   cp CaseDocs/diag_table SourceMods/src.mom/
-   ```
+- **Start from the defaults** and change only what you need.
+- **Comment your changes** in `user_nl_mom` (lines starting with `!`), saying why.
+- **Watch for interactions:** some parameters depend on others, so changing one may mean
+  changing another.
 
-3. **Edit the files in SourceMods:**
-   ```bash
-   # Edit SourceMods/src.mom/MOM_input as needed
-   # Edit SourceMods/src.mom/diag_table as needed
-   ```
-
-**Advantages:**
-- Complete control over file contents
-- Good for major parameter changes, or sharing parameters with other users outside of the CESM infrastructure
-
-**Disadvantages:**
-- Can miss updates to defaults
-- Much, much less transparent about what changed
-
-### Viewing/Verifying Generated Files
-
-After running `preview_namelists`, check:
-
-```bash
-# View generated defaults
-cat CaseDocs/MOM_input
-cat CaseDocs/diag_table
-
-# View your modifications
-cat user_nl_mom
-cat SourceMods/src.mom/MOM_input  # if using SourceMods
-```
-
-### Common Customizations
-
-#### Change Model Timestep
-```bash
-echo "DT_BAROCLINIC = 1800" >> user_nl_mom
-```
-
-#### Adjust Diagnostic Output Frequency
-Edit `diag_table` to change output intervals or variables.
-
-
-For detailed information about MOM6 parameters:
-
-- **MOM6 Manual:** [https://mom6.readthedocs.io/](https://mom6.readthedocs.io/)
-- **MOM6 Parameters:** MOM_input file comments and MOM6 documentation
-- **CESM MOM_interface:** See CESM documentation for default coupling parameters
-
-### Integration with CrocoDash
-
-When using CrocoDash, parameter customization happens after case creation:
-
-1. **CrocoDash creates the case and adjusts parameters** with grid and forcing configurations
-2. **You customize parameters beyond CrocoDash** via user_nl_mom or SourceMods
-3. **You build and run the case** with modified parameters
-
-For configuration of forcing-specific parameters (tides, BGC, rivers, etc.), see [Configure Forcings](3a_configure_forcings.md) instead.
-
-## Tips and Best Practices
-
-- **Start with defaults** - CrocoDash provides tested defaults; modify only what you need
-- **Document your changes** - Add comments to user_nl_mom explaining why you changed things
-- **Check compatibility** - Some parameters interact; changing one may require changing others
-
-
-
-
-You do not need to rebuild your case with parameter changes!!!
-
+For what each parameter does, see the [MOM6 documentation](https://mom6.readthedocs.io/)
+and the comments in `CaseDocs/MOM_input`.
