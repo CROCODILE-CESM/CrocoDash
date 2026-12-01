@@ -2,7 +2,7 @@
 
 This page explains how CrocoDash is wired together so you can understand,
 modify, or extend it. For the day-to-day user workflow see the
-[user guide](../for_users/index.md).
+[Advanced](../for_users/index.md) pages.
 
 ## The four-step workflow maps onto four modules
 

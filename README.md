@@ -34,10 +34,10 @@ CrocoDash also needs a CESM install. See the [installation](https://crocodile-ce
 
 ## Get started
 
-1. Follow the [walkthrough](https://crocodile-cesm.github.io/CrocoDash/latest/walkthrough/index.html): a small case built from start to finish.
-2. [Explore the options](https://crocodile-cesm.github.io/CrocoDash/latest/explore/index.html): every way to build a domain, and what each compset needs.
-3. Read the [user guide](https://crocodile-cesm.github.io/CrocoDash/latest/for_users/index.html) for each step in depth.
-4. Browse the [Gallery](https://crocodile-cesm.github.io/CrocoGallery/latest/) for the CROCODILE tutorial and science use cases.
+1. Follow the [walkthrough](https://crocodile-cesm.github.io/CrocoDash/latest/walkthrough.html): a small case built from start to finish.
+2. [Explore options](https://crocodile-cesm.github.io/CrocoDash/latest/explore/index.html): pick components to get a compset, its forcings and a `configure_forcings` call.
+3. See [Advanced](https://crocodile-cesm.github.io/CrocoDash/latest/for_users/index.html) for each step in depth.
+4. Browse the [Gallery](https://crocodile-cesm.github.io/CrocoGallery/latest/) for real cases on Derecho and science use cases.
 
 ## Tell us how you use CrocoDash
 

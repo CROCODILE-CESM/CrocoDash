@@ -116,7 +116,7 @@ class Case:
 
     Examples
     --------
-    With ``grid``, ``topo`` and ``vgrid`` built as in :doc:`/walkthrough/first_case`:
+    With ``grid``, ``topo`` and ``vgrid`` built as in :ref:`walkthrough`:
 
     >>> case = Case(
     ...     cesmroot="/path/to/cesm",
