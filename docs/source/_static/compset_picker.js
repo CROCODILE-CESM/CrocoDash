@@ -1,8 +1,8 @@
 // Compset picker on explore/index.html.
 //
 // All data and code text are written by docs/source/_generate/explorer.py into the page's
-// #compset-picker-data JSON; this file only shows them. Picking a component keeps the choices
-// valid by moving to the closest compset CESM defines (a tiny version of visualCaseGen's solver).
+// #compset-picker-data JSON: every combination of components it offers, with the long name,
+// alias (if CESM names it), atmosphere grid and forcings of each. This file only shows them.
 // docs/check_compset_picker.py clicks through it in a headless browser in CI.
 (function () {
   "use strict";
@@ -37,7 +37,7 @@
       return dims.filter(function (d) { return c.choice[d.key] === current.choice[d.key]; }).length;
     }
 
-    // The compset with this component value that changes the fewest other choices.
+    // The combination with this component value that changes the fewest other choices.
     function closest(key, value) {
       var best = null;
       compsets.forEach(function (c) {
@@ -52,54 +52,70 @@
       render();
     }
 
+    function active() {
+      return current.required.concat(current.auto,
+        current.optional.filter(function (n) { return chosen[n]; }));
+    }
+
     function code(which) {
       var parts = [data.head[which]];
-      current.required.concat(current.optional).forEach(function (name) {
-        var isOn = current.required.indexOf(name) >= 0 || chosen[name];
-        if (isOn && forcings[name].code) parts.push(forcings[name].code[which]);
+      active().forEach(function (name) {
+        if (forcings[name].code) parts.push(forcings[name].code[which]);
       });
       if (which === "py") parts.push(")");
       return parts.join("\n");
+    }
+
+    function link(name) {
+      return '<a href="' + esc(forcings[name].url) + '">' + esc(forcings[name].name) + "</a>";
     }
 
     function render() {
       var html = '<div class="cp-dims">';
       dims.forEach(function (d) {
         html += '<div class="cp-dim"><span class="cp-dim-label">' + esc(d.label) + "</span>";
-        d.options.forEach(function (o) {
-          var on = current.choice[d.key] === o.value;
-          var target = closest(d.key, o.value);
-          var moves = target && agreement(target) < dims.length - 1;
-          html += '<button type="button" class="cp-option' + (on ? " cp-on" : "") +
-            (moves ? " cp-moves" : "") + '" data-dim="' + esc(d.key) + '" data-value="' +
-            esc(o.value) + '" title="' + esc(o.value) + (moves ? " (changes other choices)" : "") +
-            '">' + esc(o.label) + "</button>";
-        });
+        if (d.options.length > 4) {
+          html += '<select data-dim="' + esc(d.key) + '">';
+          d.options.forEach(function (o) {
+            html += '<option value="' + esc(o.value) + '"' +
+              (current.choice[d.key] === o.value ? " selected" : "") + ">" + esc(o.label) + "</option>";
+          });
+          html += "</select>";
+        } else {
+          d.options.forEach(function (o) {
+            html += '<button type="button" class="cp-option' +
+              (current.choice[d.key] === o.value ? " cp-on" : "") + '" data-dim="' + esc(d.key) +
+              '" data-value="' + esc(o.value) + '">' + esc(o.label) + "</button>";
+          });
+        }
         html += "</div>";
       });
       html += "</div>";
 
-      html += '<p class="cp-result">Compset <code id="cp-alias">' + esc(current.alias) +
-        '</code><br>Long name <code id="cp-lname">' + esc(current.lname) + "</code></p>";
+      html += '<p class="cp-result">Compset <code id="cp-lname">' + esc(current.lname) + "</code>";
+      if (current.alias) html += ' (alias <code id="cp-alias">' + esc(current.alias) + "</code>)";
+      if (current.grid) {
+        html += '<br>Pass <code id="cp-grid">atm_grid_name="' + esc(current.grid) +
+          '"</code> to <code>Case</code>';
+      }
+      if (current.note) html += '<br><span class="cp-note">' + esc(current.note) + "</span>";
+      html += "</p>";
 
       html += '<ul class="cp-forcings">';
-      var off = [];
-      function link(name) {
-        return '<a href="' + esc(forcings[name].url) + '">' + esc(forcings[name].name) + "</a>";
-      }
       current.required.forEach(function (name) {
         html += '<li class="cp-required">' + link(name) + " <em>required</em></li>";
+      });
+      current.auto.forEach(function (name) {
+        html += '<li class="cp-required">' + link(name) + " <em>on automatically</em></li>";
       });
       current.optional.forEach(function (name) {
         html += '<li><label><input type="checkbox" data-forcing="' + esc(name) + '"' +
           (chosen[name] ? " checked" : "") + "> " + link(name) + " <em>optional: " +
           esc(forcings[name].switch) + "</em></label></li>";
       });
-      Object.keys(forcings).forEach(function (name) {
-        if (current.required.indexOf(name) < 0 && current.optional.indexOf(name) < 0) {
-          off.push(forcings[name].name);
-        }
-      });
+      var off = Object.keys(forcings).filter(function (name) {
+        return active().indexOf(name) < 0 && current.optional.indexOf(name) < 0;
+      }).map(function (name) { return forcings[name].name; });
       if (off.length) html += '<li class="cp-off">Not available: ' + esc(off.join(", ")) + "</li>";
       html += "</ul>";
 
@@ -113,6 +129,17 @@
         html += '<pre id="cp-code-' + which + '"' + (which === lang ? "" : " hidden") +
           "><code>" + esc(code(which)) + "</code></pre>";
       });
+
+      var more = [];
+      if (data.more.length) more.push("any case: " + data.more.join(", "));
+      active().forEach(function (name) {
+        if (forcings[name].more.length) {
+          more.push(forcings[name].name + ": " + forcings[name].more.join(", "));
+        }
+      });
+      if (more.length) {
+        html += '<p class="cp-more">Optional arguments: ' + esc(more.join("; ")) + "</p>";
+      }
       root.innerHTML = html;
     }
 
@@ -129,6 +156,8 @@
       if (e.target.dataset.forcing) {
         chosen[e.target.dataset.forcing] = e.target.checked;
         render();
+      } else if (e.target.dataset.dim) {
+        select(closest(e.target.dataset.dim, e.target.value));
       }
     });
     render();

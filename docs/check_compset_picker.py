@@ -47,25 +47,28 @@ with sync_playwright() as p:
     page.goto(url)
     data = json.loads(page.locator("#compset-picker-data").text_content())
 
+    def pick(key, value):
+        if page.locator(f'select[data-dim="{key}"]').count():
+            page.select_option(f'select[data-dim="{key}"]', value)
+        else:
+            page.click(f'[data-dim="{key}"][data-value="{value}"]')
+
     for compset in data["compsets"]:
-        # Picking can move other choices, so pick until the page shows this compset.
-        for _ in range(len(data["dimensions"])):
-            for dim in data["dimensions"]:
-                value = compset["choice"][dim["key"]]
-                page.click(f'[data-dim="{dim["key"]}"][data-value="{value}"]')
-            if page.text_content("#cp-alias") == compset["alias"]:
-                break
-        assert page.text_content("#cp-lname") == compset["lname"], compset["alias"]
+        for dim in data["dimensions"]:
+            pick(dim["key"], compset["choice"][dim["key"]])
+        assert page.text_content("#cp-lname") == compset["lname"], compset["lname"]
+        if compset["alias"]:
+            assert page.text_content("#cp-alias") == compset["alias"], compset["lname"]
 
         for name in compset["optional"]:
             page.check(f'[data-forcing="{name}"]')
         python = page.text_content("#cp-code-py")
         ast.parse(python)
         forcings = yaml.safe_load(page.text_content("#cp-code-yaml"))["forcings"]
-        assert "date_range" in forcings, compset["alias"]
-        for name in compset["required"] + compset["optional"]:
+        assert "date_range" in forcings, compset["lname"]
+        for name in compset["required"] + compset["auto"] + compset["optional"]:
             block = data["forcings"][name]["code"]
-            assert block is None or block["py"] in python, (compset["alias"], name)
+            assert block is None or block["py"] in python, (compset["lname"], name)
 
     browser.close()
 server.shutdown()

@@ -255,3 +255,7 @@ always writes some.
 
 `configure_forcings() was called on ..., but ... was created after it in this session`
 : With several cases in one session, call `configure_forcings` on each right after creating it.
+
+More, including errors from running the model: the
+[common regional MOM6 errors](https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/) thread,
+or ask in the [CESM Regional Configurations forum](https://bb.cgd.ucar.edu/cesm/forums/cesm-regional-configurations.170/).

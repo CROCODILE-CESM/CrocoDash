@@ -24,7 +24,7 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 Generated files are gitignored and rewritten before each build, so a new configurator, argument,
 data product, access method or compset appears in the docs without editing a page.
 
-The compset picker is the only JavaScript on the site, about 140 lines that only display the data
+The compset picker is the only JavaScript on the site, about 170 lines that only display the data
 `explorer.py` writes; all logic stays in Python. CI checks it with
 `docs/check_compset_picker.py`, which clicks through every compset and optional forcing in a
 headless browser and fails on any JavaScript error. Run it locally with
