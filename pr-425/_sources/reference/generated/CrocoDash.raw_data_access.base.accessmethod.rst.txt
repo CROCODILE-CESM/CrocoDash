@@ -1,0 +1,6 @@
+﻿CrocoDash.raw\_data\_access.base.accessmethod
+=============================================
+
+.. currentmodule:: CrocoDash.raw_data_access.base
+
+.. autofunction:: accessmethod

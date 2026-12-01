@@ -1,0 +1,8 @@
+﻿CrocoDash.vgrid\_creator.VGridCreator
+=====================================
+
+.. currentmodule:: CrocoDash.vgrid_creator
+
+.. autoclass:: VGridCreator
+   :show-inheritance:
+   :no-undoc-members:

@@ -1,0 +1,8 @@
+﻿CrocoDash.shareable.CaseBundle
+==============================
+
+.. currentmodule:: CrocoDash.shareable
+
+.. autoclass:: CaseBundle
+   :show-inheritance:
+   :no-undoc-members:

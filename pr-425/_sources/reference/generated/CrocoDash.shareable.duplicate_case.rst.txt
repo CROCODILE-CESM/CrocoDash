@@ -1,0 +1,6 @@
+﻿CrocoDash.shareable.duplicate\_case
+===================================
+
+.. currentmodule:: CrocoDash.shareable
+
+.. autofunction:: duplicate_case

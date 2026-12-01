@@ -1,0 +1,8 @@
+﻿CrocoDash.shareable.ForkBundle
+==============================
+
+.. currentmodule:: CrocoDash.shareable
+
+.. autoclass:: ForkBundle
+   :show-inheritance:
+   :no-undoc-members:

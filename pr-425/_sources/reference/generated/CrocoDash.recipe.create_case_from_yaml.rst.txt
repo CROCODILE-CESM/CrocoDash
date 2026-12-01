@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.create\_case\_from\_yaml
+=========================================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: create_case_from_yaml

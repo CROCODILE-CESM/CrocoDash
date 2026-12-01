@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.build\_grid
+============================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: build_grid

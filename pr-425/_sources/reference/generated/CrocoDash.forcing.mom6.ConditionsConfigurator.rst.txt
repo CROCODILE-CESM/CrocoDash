@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.mom6.ConditionsConfigurator
+=============================================
+
+.. currentmodule:: CrocoDash.forcing.mom6
+
+.. autoclass:: ConditionsConfigurator
+   :show-inheritance:
+   :no-undoc-members:

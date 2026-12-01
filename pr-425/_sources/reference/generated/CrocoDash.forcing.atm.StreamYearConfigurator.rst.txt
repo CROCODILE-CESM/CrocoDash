@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.atm.StreamYearConfigurator
+============================================
+
+.. currentmodule:: CrocoDash.forcing.atm
+
+.. autoclass:: StreamYearConfigurator
+   :show-inheritance:
+   :no-undoc-members:

@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.bgc.BGCIronForcingConfigurator
+================================================
+
+.. currentmodule:: CrocoDash.forcing.bgc
+
+.. autoclass:: BGCIronForcingConfigurator
+   :show-inheritance:
+   :no-undoc-members:

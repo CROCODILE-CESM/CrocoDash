@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.build\_topo
+============================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: build_topo

@@ -1,0 +1,8 @@
+﻿CrocoDash.case.Case
+===================
+
+.. currentmodule:: CrocoDash.case
+
+.. autoclass:: Case
+   :show-inheritance:
+   :no-undoc-members:

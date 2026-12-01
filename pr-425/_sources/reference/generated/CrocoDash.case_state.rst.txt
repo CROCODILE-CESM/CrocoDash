@@ -1,0 +1,5 @@
+﻿CrocoDash.case\_state
+=====================
+
+.. automodule:: CrocoDash.case_state
+   :no-undoc-members:

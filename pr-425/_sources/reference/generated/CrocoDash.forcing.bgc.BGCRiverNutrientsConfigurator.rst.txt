@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator
+===================================================
+
+.. currentmodule:: CrocoDash.forcing.bgc
+
+.. autoclass:: BGCRiverNutrientsConfigurator
+   :show-inheritance:
+   :no-undoc-members:

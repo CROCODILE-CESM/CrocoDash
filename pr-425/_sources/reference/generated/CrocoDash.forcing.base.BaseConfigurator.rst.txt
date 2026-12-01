@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.base.BaseConfigurator
+=======================================
+
+.. currentmodule:: CrocoDash.forcing.base
+
+.. autoclass:: BaseConfigurator
+   :show-inheritance:
+   :no-undoc-members:

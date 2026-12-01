@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CrocoDash.grid.Grid &#8212; CrocoDash</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/announcement.css?v=6bf2414c" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/generated/CrocoDash.grid.Grid';</script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../../_static/announcement.js?v=0d48301c"></script>
+    <link rel="icon" href="../../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="CrocoDash.topo.Topo" href="CrocoDash.topo.Topo.html" />
+    <link rel="prev" title="CrocoDash.recipe.build_vgrid" href="CrocoDash.recipe.build_vgrid.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../walkthrough/index.html">
+    Walkthrough
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explore/index.html">
+    Explore options
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_users/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../walkthrough/index.html">
+    Walkthrough
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explore/index.html">
+    Explore options
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_users/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.case.Case.html">CrocoDash.case.Case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.load_config.html">CrocoDash.recipe.load_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.validate_config_structure.html">CrocoDash.recipe.validate_config_structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.create_case_from_yaml.html">CrocoDash.recipe.create_case_from_yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.case_to_yaml.html">CrocoDash.recipe.case_to_yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.generate_configure_forcing_args.html">CrocoDash.recipe.generate_configure_forcing_args</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.build_grid.html">CrocoDash.recipe.build_grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.build_topo.html">CrocoDash.recipe.build_topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.build_vgrid.html">CrocoDash.recipe.build_vgrid</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">CrocoDash.grid.Grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.topo.Topo.html">CrocoDash.topo.Topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.vgrid.VGrid.html">CrocoDash.vgrid.VGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.grid_creator.GridCreator.html">CrocoDash.grid_creator.GridCreator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.topo_editor.TopoEditor.html">CrocoDash.topo_editor.TopoEditor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.vgrid_creator.VGridCreator.html">CrocoDash.vgrid_creator.VGridCreator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.base.ForcingConfigRegistry.html">CrocoDash.forcing.base.ForcingConfigRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.base.BaseConfigurator.html">CrocoDash.forcing.base.BaseConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.mom6.ConditionsConfigurator.html">CrocoDash.forcing.mom6.ConditionsConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.tides.TidesConfigurator.html">CrocoDash.forcing.tides.TidesConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.chl.ChlConfigurator.html">CrocoDash.forcing.chl.ChlConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.runoff.RunoffConfigurator.html">CrocoDash.forcing.runoff.RunoffConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCConfigurator.html">CrocoDash.forcing.bgc.BGCConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCICConfigurator.html">CrocoDash.forcing.bgc.BGCICConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCIronForcingConfigurator.html">CrocoDash.forcing.bgc.BGCIronForcingConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator.html">CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.cice.CICEConfigurator.html">CrocoDash.forcing.cice.CICEConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.ww3.WW3Configurator.html">CrocoDash.forcing.ww3.WW3Configurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.atm.StreamYearConfigurator.html">CrocoDash.forcing.atm.StreamYearConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.registry.ProductRegistry.html">CrocoDash.raw_data_access.registry.ProductRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.accessmethod.html">CrocoDash.raw_data_access.base.accessmethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.BaseProduct.html">CrocoDash.raw_data_access.base.BaseProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.DatedBaseProduct.html">CrocoDash.raw_data_access.base.DatedBaseProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.ForcingProduct.html">CrocoDash.raw_data_access.base.ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.VelocityTracerForcingProduct.html">CrocoDash.raw_data_access.base.VelocityTracerForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.MOM6ForcingProduct.html">CrocoDash.raw_data_access.base.MOM6ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.CICEForcingProduct.html">CrocoDash.raw_data_access.base.CICEForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.WW3ForcingProduct.html">CrocoDash.raw_data_access.base.WW3ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.shareable.CaseBundle.html">CrocoDash.shareable.CaseBundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.shareable.ForkBundle.html">CrocoDash.shareable.ForkBundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.shareable.duplicate_case.html">CrocoDash.shareable.duplicate_case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.logging.setup_logger.html">CrocoDash.logging.setup_logger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.driver.html">CrocoDash.forcing.driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.ic.html">CrocoDash.forcing.ic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.obc.html">CrocoDash.forcing.obc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.utils.html">CrocoDash.forcing.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.user_nl_blocks.html">CrocoDash.forcing.user_nl_blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.cdeps_streams.html">CrocoDash.forcing.cdeps_streams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.case_state.html">CrocoDash.case_state</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forcing_configurators.html">Forcing configurators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_users/datasets.html">Data products</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">CrocoDash.grid.Grid</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="crocodash-grid-grid">
+<h1>CrocoDash.grid.Grid<a class="headerlink" href="#crocodash-grid-grid" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">CrocoDash.grid.</span></span><span class="sig-name descname"><span class="pre">Grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lenx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leny</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xstart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ystart</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cyclic_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform_spherical'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Horizontal MOM6 grid. The first step of constructing a MOM6 grid within
+the CESM simpler models framework is to create a Grid instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tlon: xr.DataArray</strong></dt><dd><p>array of t-grid longitudes</p>
+</dd>
+<dt><strong>tlat: xr.DataArray</strong></dt><dd><p>array of t-grid latitudes</p>
+</dd>
+<dt><strong>ulon: xr.DataArray</strong></dt><dd><p>array of u-grid longitudes</p>
+</dd>
+<dt><strong>ulat: xr.DataArray</strong></dt><dd><p>array of u-grid latitudes</p>
+</dd>
+<dt><strong>vlon: xr.DataArray</strong></dt><dd><p>array of v-grid longitudes</p>
+</dd>
+<dt><strong>vlat: xr.DataArray</strong></dt><dd><p>array of v-grid latitudes</p>
+</dd>
+<dt><strong>qlon: xr.DataArray</strong></dt><dd><p>array of corner longitudes</p>
+</dd>
+<dt><strong>qlat: xr.DataArray</strong></dt><dd><p>array of corner latitudes</p>
+</dd>
+<dt><strong>dxt: xr.DataArray</strong></dt><dd><p>x-distance between U points, centered at t</p>
+</dd>
+<dt><strong>dyt: xr.DataArray</strong></dt><dd><p>y-distance between V points, centered at t</p>
+</dd>
+<dt><strong>dxCv: xr.DataArray</strong></dt><dd><p>x-distance between q points, centered at v</p>
+</dd>
+<dt><strong>dyCu: xr.DataArray</strong></dt><dd><p>y-distance between q points, centered at u</p>
+</dd>
+<dt><strong>dxCu: xr.DataArray</strong></dt><dd><p>x-distance between y points, centered at u</p>
+</dd>
+<dt><strong>dyCv: xr.DataArray</strong></dt><dd><p>y-distance between t points, centered at v</p>
+</dd>
+<dt><strong>angle: xr.DataArray</strong></dt><dd><p>angle grid makes with latitude line</p>
+</dd>
+<dt><strong>angle_q: xr.DataArray</strong></dt><dd><p>angle q-grid makes with latitude line</p>
+</dd>
+<dt><strong>tarea: xr.DataArray</strong></dt><dd><p>T-cell area</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.kdtree">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">kdtree</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.kdtree" title="Link to this definition">#</a></dt>
+<dd><p>KDTree for fast nearest neighbor search.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.name" title="Link to this definition">#</a></dt>
+<dd><p>Name of the grid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.check_supergrid">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">check_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">supergrid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.check_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Check if a given supergrid contains the necessary attributes
+and has consistent units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>supergrid</strong><span class="classifier">xarray.Dataset</span></dt><dd><p>MOM6 Supergrid dataset</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.is_cyclic_x">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_cyclic_x</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">supergrid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.is_cyclic_x" title="Link to this definition">#</a></dt>
+<dd><p>Check if a given supergrid x coordinate array is cyclic along the x-axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>supergrid</strong><span class="classifier">xr.DataArray or np.array or SupergridBase</span></dt><dd><p>Supergrid to check for cyclic x.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.is_tripolar">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_tripolar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">supergrid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.is_tripolar" title="Link to this definition">#</a></dt>
+<dd><p>Check if the given supergrid x coordinates form a tripolar grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>supergrid</strong><span class="classifier">xr.Dataset or xr.DataArray or np.array or SupergridBase</span></dt><dd><p>Supergrid to check if tripolar. Anything carrying a 2D <code class="docutils literal notranslate"><span class="pre">x</span></code>
+coordinate array will do, matching is_cyclic_x above.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.is_rectangular">
+<span class="sig-name descname"><span class="pre">is_rectangular</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.is_rectangular" title="Link to this definition">#</a></dt>
+<dd><p>Check if the grid is a rectangular lat-lon grid by comparing the
+first and last rows and columns of the tlon and tlat arrays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>atol</strong><span class="classifier">float, optional</span></dt><dd><p>Absolute tolerance in degrees for the lat/lon comparisons. An
+absolute (rather than relative) tolerance is used because the
+coordinates are angles: the acceptable deviation must not scale
+with longitude/latitude magnitude.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.get_bounding_boxes">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_bounding_boxes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hgrid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.get_bounding_boxes" title="Link to this definition">#</a></dt>
+<dd><p>Extract lat/lon bounding boxes for each edge of a regional MOM6 grid.
+This function is used when subsetting global datasets (e.g. GLORYS)
+down to the lat/lon ranges required for efficient regridding:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>north, south, east, west boundaries</p></li>
+<li><p>Entire domain initial condition files</p></li>
+</ul>
+</div></blockquote>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
+<p>hgrid : Grid or xarray.Dataset in the supergrid format</p>
+<dl class="field-list">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt>dict</dt><dd><dl class="simple">
+<dt>A dictionary containing bounding boxes for:</dt><dd><ul class="simple">
+<li><p>&quot;east&quot;</p></li>
+<li><p>&quot;west&quot;</p></li>
+<li><p>&quot;north&quot;</p></li>
+<li><p>&quot;south&quot;</p></li>
+<li><p>&quot;ic&quot; (full domain for initial conditions)</p></li>
+</ul>
+</dd>
+</dl>
+<p>Each box is <code class="docutils literal notranslate"><span class="pre">{&quot;lon_min&quot;,</span> <span class="pre">&quot;lon_max&quot;,</span> <span class="pre">&quot;lat_min&quot;,</span> <span class="pre">&quot;lat_max&quot;,</span>
+<span class="pre">&quot;crosses_antimeridian&quot;}</span></code>. <code class="docutils literal notranslate"><span class="pre">lon_min</span></code> is always a longitude in
+[-180, 180) and <code class="docutils literal notranslate"><span class="pre">lon_max</span></code> is <code class="docutils literal notranslate"><span class="pre">lon_min</span></code> plus the width of the
+box, so the pair always names a contiguous eastward arc and
+<code class="docutils literal notranslate"><span class="pre">lon_max</span> <span class="pre">-</span> <span class="pre">lon_min</span></code> is its width.</p>
+<p>A box straddling the antimeridian therefore carries
+<code class="docutils literal notranslate"><span class="pre">lon_max</span> <span class="pre">&gt;</span> <span class="pre">180</span></code> -- 170 to 190, say -- and sets
+<code class="docutils literal notranslate"><span class="pre">crosses_antimeridian</span></code>. A caller selecting with
+<code class="docutils literal notranslate"><span class="pre">lon_min</span> <span class="pre">&lt;=</span> <span class="pre">lon</span> <span class="pre">&lt;=</span> <span class="pre">lon_max</span></code> from a source on [-180, 180] has to
+branch on that flag and take the two pieces separately. Wrapping
+<code class="docutils literal notranslate"><span class="pre">lon_max</span></code> down to -170 first and comparing would select nothing.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_projection">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">crs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_min</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_projection" title="Link to this definition">#</a></dt>
+<dd><p>Create a Grid from projected coordinate extents.</p>
+<p>Builds a uniform grid in the given pyproj CRS (e.g., polar stereographic,
+Lambert conformal) and reprojects to geographic coordinates. Grid metrics
+are computed using exact great-circle geometry, making this accurate at high
+latitudes where RectilinearCartesianSupergrid degrades.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>crs</strong><span class="classifier">pyproj.CRS, int, or str</span></dt><dd><dl class="simple">
+<dt>Map projection. Examples:</dt><dd><p>&quot;EPSG:3995&quot;  — Arctic Polar Stereographic
+&quot;EPSG:3031&quot;  — Antarctic Polar Stereographic</p>
+</dd>
+</dl>
+</dd>
+<dt><strong>x_min, x_max</strong><span class="classifier">float</span></dt><dd><p>Projected x extent in metres.</p>
+</dd>
+<dt><strong>y_min, y_max</strong><span class="classifier">float</span></dt><dd><p>Projected y extent in metres.</p>
+</dd>
+<dt><strong>resolution_m</strong><span class="classifier">float</span></dt><dd><p>Grid resolution in metres.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the grid.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Grid</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_center">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center_lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_lon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution_m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_deg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_center" title="Link to this definition">#</a></dt>
+<dd><p>Create a rotated rectangular grid centred at a geographic point.</p>
+<p>Uses an azimuthal equidistant projection centred at (center_lat, center_lon)
+and rotates the domain by angle_deg clockwise from north. Useful for aligning
+a regional domain with a coastline feature — for example, placing one grid
+boundary perpendicular to an estuary mouth.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>center_lat, center_lon</strong><span class="classifier">float</span></dt><dd><p>Geographic centre of the domain in degrees.</p>
+</dd>
+<dt><strong>width_m, height_m</strong><span class="classifier">float</span></dt><dd><p>Domain width (x) and height (y) in metres.</p>
+</dd>
+<dt><strong>resolution_m</strong><span class="classifier">float</span></dt><dd><p>Grid resolution in metres.</p>
+</dd>
+<dt><strong>angle_deg</strong><span class="classifier">float, optional</span></dt><dd><p>Clockwise rotation from north in degrees. Default 0 (north-up).
+Example: angle_deg=45 places the x-axis along a NE–SW estuary mouth.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the grid.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Grid</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_supergrid">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Create a Grid instance from a supergrid file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>path</strong><span class="classifier">str</span></dt><dd><p>Path to the supergrid file to be written</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the new grid. If provided, it will be used as the name of the grid.
+If not provided, the name will be derived from the file name.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Grid</dt><dd><p>The Grid instance created from the supergrid file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_esmf_mesh">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_esmf_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_esmf_mesh" title="Link to this definition">#</a></dt>
+<dd><p>Create a Grid instance from a supergrid file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>path</strong><span class="classifier">str</span></dt><dd><p>Path to the supergrid file to be written</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the new grid. If provided, it will be used as the name of the grid.
+If not provided, the name will be derived from the file name.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Grid</dt><dd><p>The Grid instance created from the supergrid file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_supergrid_ds">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_supergrid_ds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid_ds" title="Link to this definition">#</a></dt>
+<dd><p>Create a Grid instance from a supergrid file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>ds</strong><span class="classifier">xr.Dataset</span></dt><dd><p>xarray Dataset of the supergrid file to be written</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the new grid. If provided, it will be used as the name of the grid.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Grid</dt><dd><p>The Grid instance created from the supergrid file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.subgrid_from_supergrid">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">subgrid_from_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">llc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.subgrid_from_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Create a Grid instance from a subset of a supergrid file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>path</strong><span class="classifier">str</span></dt><dd><p>Path to the full supergrid file to be carved out.</p>
+</dd>
+<dt><strong>llc</strong><span class="classifier">tuple[float, float]</span></dt><dd><p>Lower left corner coordinates (lat, lon) of the subdomain to extract</p>
+</dd>
+<dt><strong>urc</strong><span class="classifier">tuple[float, float]</span></dt><dd><p>Upper right corner coordinates (lat, lon) of the subset to extract</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Name of the subgrid</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Grid</dt><dd><p>The Grid instance created from the supergrid file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.lenx">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lenx</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.lenx" title="Link to this definition">#</a></dt>
+<dd><p>Length of the grid in the x-direction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.leny">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">leny</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.leny" title="Link to this definition">#</a></dt>
+<dd><p>Length of the grid in the y-direction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.supergrid">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">supergrid</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.supergrid" title="Link to this definition">#</a></dt>
+<dd><p>MOM6 supergrid contains the grid metrics and the areas at twice the
+nominal resolution (by default) of the actual computational grid.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.nx">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nx</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.nx" title="Link to this definition">#</a></dt>
+<dd><p>Number of cells in x-direction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.ny">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ny</span></span><a class="headerlink" href="#CrocoDash.grid.Grid.ny" title="Link to this definition">#</a></dt>
+<dd><p>Number of cells in y-direction.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.get_indices">
+<span class="sig-name descname"><span class="pre">get_indices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tlat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tlon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.get_indices" title="Link to this definition">#</a></dt>
+<dd><p>Get the i, j indices of a given tlat and tlon pair.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tlat</strong><span class="classifier">float</span></dt><dd><p>The latitude value.</p>
+</dd>
+<dt><strong>tlon</strong><span class="classifier">float</span></dt><dd><p>The longitude value.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>Tuple[int, int]</dt><dd><p>The j, i indices of the given tlat and tlon pair.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">property_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot a given grid property using cartopy.
+Warning: cartopy module must be installed seperately</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>property_name</strong><span class="classifier">str</span></dt><dd><p>The name of the grid property to plot, e.g., 'tlat'.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.plot_cross_section">
+<span class="sig-name descname"><span class="pre">plot_cross_section</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">property_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.plot_cross_section" title="Link to this definition">#</a></dt>
+<dd><p>Plot the cross-section of a given grid metric.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>property_name</strong><span class="classifier">str</span></dt><dd><p>The name of the grid property to plot, e.g., 'tlat'.</p>
+</dd>
+<dt><strong>iy: int</strong></dt><dd><p>y-index of the cross section</p>
+</dd>
+<dt><strong>ix: int</strong></dt><dd><p>x-inted of the cross section</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.update_supergrid">
+<span class="sig-name descname"><span class="pre">update_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xdat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ydat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.update_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Update the supergrid x and y coordinates. Running this method
+also updates the nominal grid coordinates and metrics.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>xdat: np.array</strong></dt><dd><p>2-dimensional array of the new x coordinates.</p>
+</dd>
+<dt><strong>ydat: np.array</strong></dt><dd><p>2-dimensional array of the new y coordinates.</p>
+</dd>
+<dt><strong>grid_type: str</strong></dt><dd><p>The grid type of the passed in x and y arrays</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.write_supergrid">
+<span class="sig-name descname"><span class="pre">write_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.write_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Write supergrid to a netcdf file. The supergrid file is to be read in by MOM6
+during runtime.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>path: str, optional</strong></dt><dd><p>Path to the supergrid file to be written.</p>
+</dd>
+<dt><strong>author: str, optional</strong></dt><dd><p>Name of the author. If provided, the name will appear in files as metadata.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.get_esmf_ready_tracer_ds">
+<span class="sig-name descname"><span class="pre">get_esmf_ready_tracer_ds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.get_esmf_ready_tracer_ds" title="Link to this definition">#</a></dt>
+<dd><p>This is to generate a ds that esmf/xesmf can use for regridding. It contains the tlat and tlon coordinates and the area variable (tarea) that can be used as weights for conservative regridding.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="CrocoDash.recipe.build_vgrid.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CrocoDash.recipe.build_vgrid</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="CrocoDash.topo.Topo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">CrocoDash.topo.Topo</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid"><code class="docutils literal notranslate"><span class="pre">Grid</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.kdtree"><code class="docutils literal notranslate"><span class="pre">Grid.kdtree</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.name"><code class="docutils literal notranslate"><span class="pre">Grid.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.check_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.check_supergrid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.is_cyclic_x"><code class="docutils literal notranslate"><span class="pre">Grid.is_cyclic_x()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.is_tripolar"><code class="docutils literal notranslate"><span class="pre">Grid.is_tripolar()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.is_rectangular"><code class="docutils literal notranslate"><span class="pre">Grid.is_rectangular()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.get_bounding_boxes"><code class="docutils literal notranslate"><span class="pre">Grid.get_bounding_boxes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_projection"><code class="docutils literal notranslate"><span class="pre">Grid.from_projection()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_center"><code class="docutils literal notranslate"><span class="pre">Grid.from_center()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.from_supergrid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_esmf_mesh"><code class="docutils literal notranslate"><span class="pre">Grid.from_esmf_mesh()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_supergrid_ds"><code class="docutils literal notranslate"><span class="pre">Grid.from_supergrid_ds()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.subgrid_from_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.subgrid_from_supergrid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.lenx"><code class="docutils literal notranslate"><span class="pre">Grid.lenx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.leny"><code class="docutils literal notranslate"><span class="pre">Grid.leny</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.supergrid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.nx"><code class="docutils literal notranslate"><span class="pre">Grid.nx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.ny"><code class="docutils literal notranslate"><span class="pre">Grid.ny</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.get_indices"><code class="docutils literal notranslate"><span class="pre">Grid.get_indices()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.plot"><code class="docutils literal notranslate"><span class="pre">Grid.plot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.plot_cross_section"><code class="docutils literal notranslate"><span class="pre">Grid.plot_cross_section()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.update_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.update_supergrid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.write_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.write_supergrid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.get_esmf_ready_tracer_ds"><code class="docutils literal notranslate"><span class="pre">Grid.get_esmf_ready_tracer_ds()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/reference/generated/CrocoDash.grid.Grid.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

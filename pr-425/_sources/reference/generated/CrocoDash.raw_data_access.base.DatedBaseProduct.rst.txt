@@ -1,0 +1,8 @@
+﻿CrocoDash.raw\_data\_access.base.DatedBaseProduct
+=================================================
+
+.. currentmodule:: CrocoDash.raw_data_access.base
+
+.. autoclass:: DatedBaseProduct
+   :show-inheritance:
+   :no-undoc-members:

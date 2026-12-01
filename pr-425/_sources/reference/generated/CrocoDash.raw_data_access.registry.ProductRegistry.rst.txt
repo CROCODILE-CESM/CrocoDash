@@ -1,0 +1,8 @@
+﻿CrocoDash.raw\_data\_access.registry.ProductRegistry
+====================================================
+
+.. currentmodule:: CrocoDash.raw_data_access.registry
+
+.. autoclass:: ProductRegistry
+   :show-inheritance:
+   :no-undoc-members:

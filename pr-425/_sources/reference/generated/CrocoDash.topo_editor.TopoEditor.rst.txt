@@ -1,0 +1,8 @@
+﻿CrocoDash.topo\_editor.TopoEditor
+=================================
+
+.. currentmodule:: CrocoDash.topo_editor
+
+.. autoclass:: TopoEditor
+   :show-inheritance:
+   :no-undoc-members:

@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.ww3.WW3Configurator
+=====================================
+
+.. currentmodule:: CrocoDash.forcing.ww3
+
+.. autoclass:: WW3Configurator
+   :show-inheritance:
+   :no-undoc-members:

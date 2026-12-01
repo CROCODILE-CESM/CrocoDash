@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CrocoDash.forcing.obc &#8212; CrocoDash</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/announcement.css?v=6bf2414c" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/generated/CrocoDash.forcing.obc';</script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../../_static/announcement.js?v=0d48301c"></script>
+    <link rel="icon" href="../../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="CrocoDash.forcing.utils" href="CrocoDash.forcing.utils.html" />
+    <link rel="prev" title="CrocoDash.forcing.ic" href="CrocoDash.forcing.ic.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../walkthrough/index.html">
+    Walkthrough
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explore/index.html">
+    Explore options
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_users/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Install
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../walkthrough/index.html">
+    Walkthrough
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explore/index.html">
+    Explore options
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_users/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.case.Case.html">CrocoDash.case.Case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.load_config.html">CrocoDash.recipe.load_config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.validate_config_structure.html">CrocoDash.recipe.validate_config_structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.create_case_from_yaml.html">CrocoDash.recipe.create_case_from_yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.case_to_yaml.html">CrocoDash.recipe.case_to_yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.generate_configure_forcing_args.html">CrocoDash.recipe.generate_configure_forcing_args</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.build_grid.html">CrocoDash.recipe.build_grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.build_topo.html">CrocoDash.recipe.build_topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.recipe.build_vgrid.html">CrocoDash.recipe.build_vgrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.grid.Grid.html">CrocoDash.grid.Grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.topo.Topo.html">CrocoDash.topo.Topo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.vgrid.VGrid.html">CrocoDash.vgrid.VGrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.grid_creator.GridCreator.html">CrocoDash.grid_creator.GridCreator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.topo_editor.TopoEditor.html">CrocoDash.topo_editor.TopoEditor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.vgrid_creator.VGridCreator.html">CrocoDash.vgrid_creator.VGridCreator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.base.ForcingConfigRegistry.html">CrocoDash.forcing.base.ForcingConfigRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.base.BaseConfigurator.html">CrocoDash.forcing.base.BaseConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.mom6.ConditionsConfigurator.html">CrocoDash.forcing.mom6.ConditionsConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.tides.TidesConfigurator.html">CrocoDash.forcing.tides.TidesConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.chl.ChlConfigurator.html">CrocoDash.forcing.chl.ChlConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.runoff.RunoffConfigurator.html">CrocoDash.forcing.runoff.RunoffConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCConfigurator.html">CrocoDash.forcing.bgc.BGCConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCICConfigurator.html">CrocoDash.forcing.bgc.BGCICConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCIronForcingConfigurator.html">CrocoDash.forcing.bgc.BGCIronForcingConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator.html">CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.cice.CICEConfigurator.html">CrocoDash.forcing.cice.CICEConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.ww3.WW3Configurator.html">CrocoDash.forcing.ww3.WW3Configurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.atm.StreamYearConfigurator.html">CrocoDash.forcing.atm.StreamYearConfigurator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.registry.ProductRegistry.html">CrocoDash.raw_data_access.registry.ProductRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.accessmethod.html">CrocoDash.raw_data_access.base.accessmethod</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.BaseProduct.html">CrocoDash.raw_data_access.base.BaseProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.DatedBaseProduct.html">CrocoDash.raw_data_access.base.DatedBaseProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.ForcingProduct.html">CrocoDash.raw_data_access.base.ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.VelocityTracerForcingProduct.html">CrocoDash.raw_data_access.base.VelocityTracerForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.MOM6ForcingProduct.html">CrocoDash.raw_data_access.base.MOM6ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.CICEForcingProduct.html">CrocoDash.raw_data_access.base.CICEForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.base.WW3ForcingProduct.html">CrocoDash.raw_data_access.base.WW3ForcingProduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.shareable.CaseBundle.html">CrocoDash.shareable.CaseBundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.shareable.ForkBundle.html">CrocoDash.shareable.ForkBundle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.shareable.duplicate_case.html">CrocoDash.shareable.duplicate_case</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.logging.setup_logger.html">CrocoDash.logging.setup_logger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.driver.html">CrocoDash.forcing.driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.ic.html">CrocoDash.forcing.ic</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">CrocoDash.forcing.obc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.utils.html">CrocoDash.forcing.utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.user_nl_blocks.html">CrocoDash.forcing.user_nl_blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.cdeps_streams.html">CrocoDash.forcing.cdeps_streams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.case_state.html">CrocoDash.case_state</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forcing_configurators.html">Forcing configurators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../for_users/datasets.html">Data products</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">CrocoDash.forcing.obc</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-CrocoDash.forcing.obc">
+<span id="crocodash-forcing-obc"></span><h1>CrocoDash.forcing.obc<a class="headerlink" href="#module-CrocoDash.forcing.obc" title="Link to this heading">#</a></h1>
+<p>OBC (Open Boundary Condition) forcing extraction engine for CrocoDash.</p>
+<p>Model-agnostic: this module gets raw data and chunks/merges it, but knows
+nothing about how to regrid it. Callers (<code class="docutils literal notranslate"><span class="pre">mom6.py</span></code>, <code class="docutils literal notranslate"><span class="pre">cice.py</span></code>, <code class="docutils literal notranslate"><span class="pre">ww3.py</span></code>)
+supply a <code class="docutils literal notranslate"><span class="pre">regrid_chunk_fn</span></code> that turns one raw chunk into that target's own
+per-segment output file -- everything else (GET, date-chunking, idempotency,
+MERGE) is shared.</p>
+<p>Three-phase pipeline per boundary:</p>
+<ol class="arabic simple">
+<li><dl class="simple">
+<dt>GET    — download raw data, chunked by <code class="docutils literal notranslate"><span class="pre">get_step</span></code> (default: full range in</dt><dd><p>one request). Chunk size is driven by data-provider constraints
+(API limits, download size). Each chunk is written as
+<code class="docutils literal notranslate"><span class="pre">{boundary}_unprocessed.{start}_{end}.nc</span></code>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>REGRID — validate raw coverage from filenames, then open all raw files</dt><dd><p>lazily and regrid (via the caller-supplied <code class="docutils literal notranslate"><span class="pre">regrid_chunk_fn</span></code>) in
+<code class="docutils literal notranslate"><span class="pre">regrid_step</span></code>-sized slices. Chunk size is driven by memory and
+xESMF performance. GET and REGRID chunks are fully independent.</p>
+</dd>
+</dl>
+</li>
+<li><p>MERGE  — concatenate regridded chunks into <code class="docutils literal notranslate"><span class="pre">forcing_obc_segment_NNN.nc</span></code>.</p></li>
+</ol>
+<p>GET and REGRID phase automatically switch to multiprocessing when chunking and
+multiple cpus are available.</p>
+<p>Each phase is idempotent: existing output files are detected and skipped,
+so a failed run can be safely re-started.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.obc.available_cpus">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.obc.</span></span><span class="sig-name descname"><span class="pre">available_cpus</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.obc.available_cpus" title="Link to this definition">#</a></dt>
+<dd><p>Get the number of worker processes to spawn.</p>
+<p>CROCODASH_MAX_WORKERS, if set, wins outright. Otherwise,
+sched_getaffinity(0) reports the whole node's core count -- correct
+inside a PBS batch job, since PBS cpusets bind it to the actual
+allocation, but badly wrong on a login node (e.g. 128 on Derecho, where
+a single user is really capped to a handful of cores and ~10GB). PBS_JOBID
+is only set inside a batch job, so it's used here to tell the two apart.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.obc.process_obc_conditions">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.obc.</span></span><span class="sig-name descname"><span class="pre">process_obc_conditions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_number_conversion</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_varnames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hgrid_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regridded_dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrid_chunk_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_step_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrid_step_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bathymetry_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preview</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.obc.process_obc_conditions" title="Link to this definition">#</a></dt>
+<dd><p>Process boundary conditions through the GET → REGRID → MERGE pipeline.</p>
+<p>Each phase is idempotent. Re-running after a partial failure resumes from
+the last completed file.</p>
+<p>GET and REGRID chunk sizes are independent. GET defaults to the full date
+range in one request; REGRID defaults to 30-day slices for memory
+efficiency.</p>
+<dl>
+<dt>Args:</dt><dd><p>start_date: Forcing start date (datetime or any pandas-parseable string).
+end_date: Forcing end date (datetime or any pandas-parseable string).
+boundary_number_conversion: Boundary name -&gt; target-model segment number.
+product_name: Forcing data product name.
+function_name: Download function name for the product.
+variables: Variable names to request from the download function</p>
+<blockquote>
+<div><p>(already resolved by the caller from its own product metadata).</p>
+</div></blockquote>
+<dl class="simple">
+<dt>extra_args: Extra kwargs for the download function (already resolved</dt><dd><p>by the caller).</p>
+</dd>
+<dt>dataset_varnames: Opaque metadata dict forwarded to <code class="docutils literal notranslate"><span class="pre">regrid_chunk_fn</span></code></dt><dd><p>-- this module never reads its keys itself.</p>
+</dd>
+</dl>
+<p>hgrid_path: Path to the hgrid supergrid file.
+raw_dataset_path: Directory for raw downloaded data.
+regridded_dataset_path: Directory for per-chunk regridded data.
+output_path: Directory for final, merged output files.
+regrid_chunk_fn: Target-specific regrid step -- see <code class="docutils literal notranslate"><span class="pre">_regrid_boundary</span></code>.
+get_step_days: GET chunk size in days; None = full range in one request.
+regrid_step_days: REGRID chunk size in days.
+bathymetry_path: Optional path to the case's bathymetry file. When</p>
+<blockquote>
+<div><p>given, download bounding boxes are computed from the bathymetry
+ocean tmask (tighter than the full supergrid edge extent). When
+omitted, falls back to the full supergrid bounding box per
+boundary.</p>
+</div></blockquote>
+<dl class="simple">
+<dt>preview: If True, return a dict of expected date pairs without</dt><dd><p>executing any downloads or regridding.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="CrocoDash.forcing.ic.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CrocoDash.forcing.ic</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="CrocoDash.forcing.utils.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">CrocoDash.forcing.utils</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.available_cpus"><code class="docutils literal notranslate"><span class="pre">available_cpus()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../../_sources/reference/generated/CrocoDash.forcing.obc.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

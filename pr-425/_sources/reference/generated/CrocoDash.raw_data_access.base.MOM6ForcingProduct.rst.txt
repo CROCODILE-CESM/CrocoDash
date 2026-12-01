@@ -1,0 +1,8 @@
+﻿CrocoDash.raw\_data\_access.base.MOM6ForcingProduct
+===================================================
+
+.. currentmodule:: CrocoDash.raw_data_access.base
+
+.. autoclass:: MOM6ForcingProduct
+   :show-inheritance:
+   :no-undoc-members:

@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.base.ForcingConfigRegistry
+============================================
+
+.. currentmodule:: CrocoDash.forcing.base
+
+.. autoclass:: ForcingConfigRegistry
+   :show-inheritance:
+   :no-undoc-members:

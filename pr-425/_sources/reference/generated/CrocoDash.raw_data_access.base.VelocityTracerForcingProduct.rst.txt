@@ -1,0 +1,8 @@
+﻿CrocoDash.raw\_data\_access.base.VelocityTracerForcingProduct
+=============================================================
+
+.. currentmodule:: CrocoDash.raw_data_access.base
+
+.. autoclass:: VelocityTracerForcingProduct
+   :show-inheritance:
+   :no-undoc-members:

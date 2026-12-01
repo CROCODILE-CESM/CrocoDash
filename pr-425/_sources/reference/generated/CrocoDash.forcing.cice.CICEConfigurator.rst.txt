@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.cice.CICEConfigurator
+=======================================
+
+.. currentmodule:: CrocoDash.forcing.cice
+
+.. autoclass:: CICEConfigurator
+   :show-inheritance:
+   :no-undoc-members:

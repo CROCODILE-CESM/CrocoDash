@@ -1,0 +1,6 @@
+﻿CrocoDash.logging.setup\_logger
+===============================
+
+.. currentmodule:: CrocoDash.logging
+
+.. autofunction:: setup_logger

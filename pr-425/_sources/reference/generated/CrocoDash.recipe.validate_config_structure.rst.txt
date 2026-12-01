@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.validate\_config\_structure
+============================================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: validate_config_structure

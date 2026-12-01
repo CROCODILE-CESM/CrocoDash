@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.build\_vgrid
+=============================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: build_vgrid

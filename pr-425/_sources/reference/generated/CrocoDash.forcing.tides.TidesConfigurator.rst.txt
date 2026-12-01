@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.tides.TidesConfigurator
+=========================================
+
+.. currentmodule:: CrocoDash.forcing.tides
+
+.. autoclass:: TidesConfigurator
+   :show-inheritance:
+   :no-undoc-members:

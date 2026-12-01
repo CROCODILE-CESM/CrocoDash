@@ -1,0 +1,8 @@
+﻿CrocoDash.raw\_data\_access.base.CICEForcingProduct
+===================================================
+
+.. currentmodule:: CrocoDash.raw_data_access.base
+
+.. autoclass:: CICEForcingProduct
+   :show-inheritance:
+   :no-undoc-members:

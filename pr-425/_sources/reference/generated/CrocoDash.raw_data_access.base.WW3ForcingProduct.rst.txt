@@ -1,0 +1,8 @@
+﻿CrocoDash.raw\_data\_access.base.WW3ForcingProduct
+==================================================
+
+.. currentmodule:: CrocoDash.raw_data_access.base
+
+.. autoclass:: WW3ForcingProduct
+   :show-inheritance:
+   :no-undoc-members:

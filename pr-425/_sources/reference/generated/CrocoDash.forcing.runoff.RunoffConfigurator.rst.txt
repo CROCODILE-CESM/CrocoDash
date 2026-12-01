@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.runoff.RunoffConfigurator
+===========================================
+
+.. currentmodule:: CrocoDash.forcing.runoff
+
+.. autoclass:: RunoffConfigurator
+   :show-inheritance:
+   :no-undoc-members:

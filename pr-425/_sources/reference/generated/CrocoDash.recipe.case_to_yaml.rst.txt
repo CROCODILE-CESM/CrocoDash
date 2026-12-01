@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.case\_to\_yaml
+===============================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: case_to_yaml

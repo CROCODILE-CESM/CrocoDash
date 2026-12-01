@@ -1,0 +1,6 @@
+﻿CrocoDash.recipe.load\_config
+=============================
+
+.. currentmodule:: CrocoDash.recipe
+
+.. autofunction:: load_config

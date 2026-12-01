@@ -1,0 +1,8 @@
+﻿CrocoDash.grid\_creator.GridCreator
+===================================
+
+.. currentmodule:: CrocoDash.grid_creator
+
+.. autoclass:: GridCreator
+   :show-inheritance:
+   :no-undoc-members:

@@ -1,0 +1,8 @@
+﻿CrocoDash.forcing.chl.ChlConfigurator
+=====================================
+
+.. currentmodule:: CrocoDash.forcing.chl
+
+.. autoclass:: ChlConfigurator
+   :show-inheritance:
+   :no-undoc-members:
