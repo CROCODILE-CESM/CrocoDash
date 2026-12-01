@@ -149,30 +149,12 @@ def resolve_time_sampling(
 
 
 def accessmethod(func=None, *, description=None, type=None, how_to_use=None):
-    """Mark a function on a product class as one of its access methods.
+    """Decorator that makes a product's function one of its access methods.
 
-    The function becomes a static method of the product, and
-    `ProductRegistry` lists it. Use it bare (``@accessmethod``) or with
-    keywords (``@accessmethod(description=..., type=...)``). The function must
-    take the product's ``required_args``.
-
-    Parameters
-    ----------
-    func : callable, optional
-        The function, when the decorator is used bare.
-    description : str, optional
-        One line on what the method does, shown in the dataset tables.
-    type : {"python", "script"}, optional
-        ``"python"`` if the method fetches the data itself, ``"script"`` if it
-        writes a script that the user runs to fetch it.
-    how_to_use : str, optional
-        What the user must do for the method to work, e.g. an account or a
-        login. Shown in the dataset tables and printed when the method runs.
-
-    Returns
-    -------
-    staticmethod or callable
-        The access method, or, with keywords only, a decorator that makes one.
+    Use it bare or with keywords: `description` (one line for the dataset
+    tables), `type` (``"python"`` fetches the data, ``"script"`` writes a
+    script the user runs) and `how_to_use` (setup the user needs, e.g. a
+    login). The function must take the product's ``required_args``.
     """
 
     def decorator(f):
@@ -194,21 +176,11 @@ def accessmethod(func=None, *, description=None, type=None, how_to_use=None):
 class BaseProduct:
     """Base class of every data product.
 
-    A product is a class that is never instantiated: class attributes hold its
-    metadata, and its access methods (marked with `accessmethod`) fetch its
-    data. Defining a subclass with a ``product_name`` registers it in
-    `ProductRegistry`, after checking that it sets every name in
-    ``required_metadata`` and that each access method takes every argument in
-    ``required_args``. Subclasses add to both lists.
-
-    Attributes
-    ----------
-    required_metadata : list of str
-        Class attributes a product must set. Here ``product_name``,
-        ``description`` and ``link``.
-    required_args : list of str
-        Arguments every access method must take. Here ``output_folder`` and
-        ``output_filename``.
+    Products are never instantiated: class attributes hold the metadata and
+    `accessmethod` functions fetch the data. Defining a subclass with a
+    ``product_name`` registers it, after checking that it sets every
+    ``required_metadata`` attribute and its access methods take
+    ``required_args``.
     """
 
     # Subclasses must define this
@@ -258,22 +230,7 @@ class BaseProduct:
 
     @classmethod
     def validate_call(cls, method_name, **kwargs):
-        """Check that a call to an access method has the required arguments.
-
-        Parameters
-        ----------
-        method_name : str
-            Access method name.
-        **kwargs
-            The arguments of the call.
-
-        Raises
-        ------
-        KeyError
-            If the product has no such access method.
-        ValueError
-            If one of ``required_args`` is missing.
-        """
+        """Check that a call to an access method has the product's ``required_args``."""
         if method_name not in cls._access_methods:
             raise KeyError(f"{method_name} not found for product {cls.product_name}")
 
@@ -284,29 +241,11 @@ class BaseProduct:
     # Default validation — can be overridden
     @classmethod
     def validate_method(cls, method_name, **kwargs):
-        """Check that an access method works by making a small test call.
+        """True if a small test call to an access method succeeds, False if it raises.
 
-        The call writes to a temporary directory, which is removed before this
-        returns. Subclasses add defaults for their own required arguments
-        (dates, a small lat/lon box).
-
-        Parameters
-        ----------
-        method_name : str
-            Access method name.
-        **kwargs
-            Arguments to pass, in place of the test defaults.
-
-        Returns
-        -------
-        bool
-            True if the call succeeded, False if it raised (the error is
-            logged).
-
-        Raises
-        ------
-        ValueError
-            If the product has no such access method.
+        The call writes to a temporary directory that is then removed.
+        Subclasses add test defaults for their required arguments; `kwargs`
+        replace them.
         """
         if method_name not in cls._access_methods:
             raise ValueError(f"{method_name} not in {cls.__name__}")
@@ -333,18 +272,7 @@ class BaseProduct:
 
     @classmethod
     def write_metadata(cls, file_path: str = None) -> dict:
-        """The product's metadata, optionally written to a JSON file.
-
-        Parameters
-        ----------
-        file_path : str, optional
-            If given, also write the metadata there as JSON.
-
-        Returns
-        -------
-        dict
-            Every public class attribute that can be stored as JSON.
-        """
+        """The product's metadata; also written to `file_path` as JSON if given."""
 
         unset = object()
 
@@ -402,20 +330,7 @@ class DatedBaseProduct(BaseProduct):
 
     @classmethod
     def validate_method(cls, method_name, **kwargs):
-        """`BaseProduct.validate_method`, with two test dates by default.
-
-        Parameters
-        ----------
-        method_name : str
-            Access method name.
-        **kwargs
-            Arguments to pass, in place of the test defaults.
-
-        Returns
-        -------
-        bool
-            True if the call succeeded, False if it raised.
-        """
+        """`BaseProduct.validate_method`, with two test dates by default."""
         # Add child-class defaults
         extra_defaults = {
             "dates": ["2000-01-01", "2000-01-02"],
@@ -476,20 +391,7 @@ class ForcingProduct(DatedBaseProduct):
 
     @classmethod
     def validate_method(cls, method_name, **kwargs):
-        """`DatedBaseProduct.validate_method`, with a small lat/lon box by default.
-
-        Parameters
-        ----------
-        method_name : str
-            Access method name.
-        **kwargs
-            Arguments to pass, in place of the test defaults.
-
-        Returns
-        -------
-        bool
-            True if the call succeeded, False if it raised.
-        """
+        """`DatedBaseProduct.validate_method`, with a small lat/lon box by default."""
         # Add child-class defaults
         extra_defaults = {
             "lat_min": 30,
@@ -551,26 +453,10 @@ class MOM6ForcingProduct(VelocityTracerForcingProduct):
     def write_metadata(
         cls, file_path: str | None = None, include_marbl_tracers=False
     ) -> dict:
-        """The product's metadata, optionally written to a JSON file.
+        """The product's metadata; also written to `file_path` as JSON if given.
 
-        Parameters
-        ----------
-        file_path : str, optional
-            If given, also write the metadata there as JSON.
-        include_marbl_tracers : bool, default False
-            If True, add the product's ``marbl_var_names`` to
-            ``tracer_var_names``, for a MARBL case.
-
-        Returns
-        -------
-        dict
-            Every public class attribute that can be stored as JSON.
-
-        Raises
-        ------
-        ValueError
-            If `include_marbl_tracers` is True and the product has no
-            ``marbl_var_names``.
+        `include_marbl_tracers` adds ``marbl_var_names`` to ``tracer_var_names``
+        (ValueError if the product has none).
         """
         # 1. Get base metadata
         base = super().write_metadata()

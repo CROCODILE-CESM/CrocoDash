@@ -1,10 +1,9 @@
 """Create a case from a YAML config, and write a config from an existing case.
 
 A config has five sections: ``grid``, ``topo`` and ``vgrid`` describe the
-domain, ``case`` holds `CrocoDash.case.Case` arguments and ``forcings`` holds
-`CrocoDash.case.Case.configure_forcings` arguments. The ``crocodash create``
-and ``crocodash dump`` commands are built on `create_case_from_yaml` and
-`case_to_yaml`.
+domain, ``case`` holds `CrocoDash.case.Case` arguments and ``forcings``
+`CrocoDash.case.Case.configure_forcings` arguments. ``crocodash create``
+and ``crocodash dump`` use this module.
 """
 
 from datetime import datetime
@@ -34,24 +33,7 @@ _VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
 
 
 def load_config(path):
-    """Read a YAML case config and check its structure.
-
-    Parameters
-    ----------
-    path : str or Path
-        The YAML file.
-
-    Returns
-    -------
-    dict
-        The config, ready for `create_case_from_yaml`.
-
-    Raises
-    ------
-    ValueError
-        If a required section or key is missing or invalid; see
-        `validate_config_structure`.
-    """
+    """Read a YAML case config and check it with `validate_config_structure`."""
     with open(path) as f:
         config = yaml.safe_load(f)
     validate_config_structure(config)
@@ -59,24 +41,10 @@ def load_config(path):
 
 
 def validate_config_structure(config):
-    """Check a config's structure before any expensive work.
+    """Check a config's sections and keys before any expensive work.
 
-    Checks that the ``grid``, ``topo``, ``vgrid``, ``case`` and ``forcings``
-    sections exist; ``case`` has ``cesmroot``, ``caseroot``, ``inputdir``,
-    ``compset`` and ``machine``; ``topo.source.type`` and ``vgrid.type`` are
-    known; ``forcings.date_range`` has two dates; ``forcings.boundaries`` are
-    compass directions; and tidal constituents come with both TPXO files. It
-    doesn't check the values themselves: `CrocoDash.case.Case` does that.
-
-    Parameters
-    ----------
-    config : dict
-        The config, as `load_config` or `case_to_yaml` returns it.
-
-    Raises
-    ------
-    ValueError
-        At the first check that fails, naming the missing or invalid key.
+    Raises ValueError at the first problem. Values are checked later, by
+    `CrocoDash.case.Case`.
     """
     required_top = {"grid", "topo", "vgrid", "case", "forcings"}
     missing = required_top - set(config.keys())
@@ -120,18 +88,8 @@ def validate_config_structure(config):
 def build_grid(grid_cfg):
     """Build the horizontal grid from a config's ``grid`` section.
 
-    Parameters
-    ----------
-    grid_cfg : dict
-        With ``supergrid_path``, the grid is read from that MOM6 supergrid
-        file, and an optional ``name`` replaces its name. Otherwise the keys
-        are passed to `CrocoDash.grid.Grid`, e.g. ``lenx``, ``leny``,
-        ``resolution``, ``xstart``, ``ystart`` and ``name``.
-
-    Returns
-    -------
-    Grid
-        The horizontal grid.
+    With ``supergrid_path`` it is read from that file (``name`` renames it);
+    otherwise the keys are `CrocoDash.grid.Grid` arguments.
     """
     if "supergrid_path" in grid_cfg:
         grid = Grid.from_supergrid(grid_cfg["supergrid_path"])
@@ -144,25 +102,9 @@ def build_grid(grid_cfg):
 def build_topo(topo_cfg, grid):
     """Build the topography from a config's ``topo`` section.
 
-    Parameters
-    ----------
-    topo_cfg : dict
-        ``min_depth`` and a ``source`` whose ``type`` is ``"flat"`` (the
-        default; takes ``depth``), ``"dataset"`` (the other keys go to
-        `CrocoDash.topo.Topo.set_from_dataset`) or ``"from_file"`` (takes
-        ``topo_file_path``).
-    grid : Grid
-        The horizontal grid, from `build_grid`.
-
-    Returns
-    -------
-    Topo
-        The topography.
-
-    Raises
-    ------
-    ValueError
-        If ``source.type`` is unknown.
+    ``source.type`` is ``"flat"`` (default; takes ``depth``), ``"dataset"``
+    (other keys go to `CrocoDash.topo.Topo.set_from_dataset`) or
+    ``"from_file"`` (takes ``topo_file_path``).
     """
     min_depth = topo_cfg["min_depth"]
     source = topo_cfg.get("source", {})
@@ -186,27 +128,10 @@ def build_topo(topo_cfg, grid):
 def build_vgrid(vgrid_cfg, topo):
     """Build the vertical grid from a config's ``vgrid`` section.
 
-    Parameters
-    ----------
-    vgrid_cfg : dict
-        ``type`` is ``"uniform"`` (the default) or ``"hyperbolic"``, with the
-        arguments of `CrocoDash.vgrid.VGrid.uniform` or
-        `CrocoDash.vgrid.VGrid.hyperbolic` (e.g. ``nk``, ``ratio``); a missing
-        ``depth`` defaults to the topography's maximum depth. ``"from_file"``
-        passes the other keys (e.g. ``filename``) to
-        `CrocoDash.vgrid.VGrid.from_file`.
-    topo : Topo
-        The topography, from `build_topo`.
-
-    Returns
-    -------
-    VGrid
-        The vertical grid.
-
-    Raises
-    ------
-    ValueError
-        If ``type`` is unknown.
+    ``type`` is ``"uniform"`` (default) or ``"hyperbolic"``, taking the
+    arguments of that `CrocoDash.vgrid.VGrid` method (``depth`` defaults to
+    the topography's maximum depth), or ``"from_file"``, taking those of
+    `CrocoDash.vgrid.VGrid.from_file`.
     """
     vgrid_type = vgrid_cfg.get("type", "uniform")
 
@@ -226,64 +151,25 @@ def build_vgrid(vgrid_cfg, topo):
 
 
 def create_case_from_yaml(config, override=False, configure_only=False):
-    """Create a case from a config: all three steps of `CrocoDash.case.Case`.
+    """Create a case, its grids and its forcing from a config dict.
 
-    Builds the grid, topography and vertical grid, creates the case, calls
-    ``configure_forcings`` with the ``forcings`` section and, unless
-    `configure_only`, ``process_forcings``.
+    Runs ``configure_forcings`` and, unless `configure_only`,
+    ``process_forcings``. The config format is in :ref:`cli-recipe`.
 
     Parameters
     ----------
     config : dict
-        The config, as `load_config` or `case_to_yaml` returns it (not a file
-        path). It needs a ``forcings`` section.
+        A config, e.g. from `load_config` (not a file path). Its
+        ``forcings`` section is required, but checked only after the case
+        is created.
     override : bool, default False
-        Passed to `CrocoDash.case.Case`: if True, delete an existing caseroot,
-        inputdir and run directory first, generated forcing included.
-    configure_only : bool, default False
-        If True, skip ``process_forcings``, e.g. to inspect or compare the
-        case's settings without fetching forcing data.
-
-    Returns
-    -------
-    CrocoDash.case.Case
-        The new case.
-
-    Raises
-    ------
-    ValueError
-        If the config has no ``forcings`` section (checked after the case is
-        created), or as `CrocoDash.case.Case` and its methods raise.
-
-    See Also
-    --------
-    load_config : Read the config from a YAML file.
-    case_to_yaml : Write the config of an existing case.
+        As for `CrocoDash.case.Case`: delete an existing caseroot, inputdir
+        and build/run directory first.
 
     Examples
     --------
-    >>> from CrocoDash.recipe import load_config, create_case_from_yaml
     >>> config = load_config("case.yaml")
     >>> case = create_case_from_yaml(config)
-
-    A minimal ``case.yaml``::
-
-        grid: {lenx: 10.0, leny: 10.0, resolution: 1.0,
-               xstart: -60.0, ystart: 30.0, name: demo}
-        topo: {min_depth: 10.0, source: {type: flat, depth: 1000.0}}
-        vgrid: {type: uniform, nk: 10}
-        case:
-          cesmroot: /path/to/cesm
-          caseroot: /path/to/cases/demo
-          inputdir: /path/to/inputs/demo
-          compset: 1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV
-          atm_grid_name: T62
-          machine: derecho
-          project: ABCD0001
-        forcings:
-          date_range: ["2020-01-01 00:00:00", "2020-01-09 00:00:00"]
-          product_name: reference_ocean
-          function_name: get_reference_ocean_data
     """
     grid = build_grid(config["grid"])
     topo = build_topo(config["topo"], grid)
@@ -312,28 +198,7 @@ def create_case_from_yaml(config, override=False, configure_only=False):
 def generate_configure_forcing_args(forcing_config, remove_configs=None):
     """Turn a case's ``config.json`` back into ``configure_forcings`` arguments.
 
-    Parameters
-    ----------
-    forcing_config : dict
-        The contents of ``inputdir/extract_forcings/config.json``.
-    remove_configs : list of str, optional
-        Forcing types (configurator names, e.g. ``"tides"``) to leave out.
-
-    Returns
-    -------
-    dict
-        Keyword arguments for `CrocoDash.case.Case.configure_forcings`:
-        ``date_range``, ``boundaries``, ``product_name``, ``function_name``,
-        ``function_overrides`` for arguments that differ from the access
-        method's defaults, and every argument each other forcing type stored
-        (except the ``case_*`` ones, which come from the new case).
-
-    Raises
-    ------
-    ValueError
-        If a forcing type's entry lacks a required argument.
-    CrocoDash.forcing.base.ReconfigureRequired
-        If ``config.json`` names a forcing type this CrocoDash doesn't know.
+    `remove_configs` names forcing types to leave out, e.g. ``["tides"]``.
     """
     if remove_configs is None:
         remove_configs = []
@@ -402,30 +267,10 @@ def generate_configure_forcing_args(forcing_config, remove_configs=None):
 
 
 def case_to_yaml(caseroot):
-    """Write the config of an existing case.
+    """Rebuild an existing case's config, for `create_case_from_yaml` or ``yaml.dump``.
 
-    Reads ``_crocodash_state.json`` (written by `CrocoDash.case.Case`) and,
-    if present, ``inputdir/extract_forcings/config.json`` (written by
-    ``configure_forcings``). The grid, topography and vertical grid point at
-    the case's own input files.
-
-    Parameters
-    ----------
-    caseroot : str or Path
-        The case directory.
-
-    Returns
-    -------
-    dict
-        A config for `create_case_from_yaml`, or for ``yaml.dump``. It has a
-        ``forcings`` section only if the case's forcings were configured.
-
-    Raises
-    ------
-    FileNotFoundError
-        If the caseroot has no ``_crocodash_state.json``.
-    ValueError
-        If that file is from an incompatible CrocoDash version.
+    Reads ``_crocodash_state.json`` and, if forcings were configured,
+    ``extract_forcings/config.json``; the grids point at the case's own files.
     """
     caseroot = Path(caseroot)
     state = case_state.read(caseroot)

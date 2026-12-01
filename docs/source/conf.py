@@ -71,9 +71,9 @@ autodoc_member_order = "bysource"
 autodoc_typehints = "none"
 numpydoc_show_class_members = False
 numpydoc_xref_param_type = False
-# Report public objects with no docstring, an undocumented parameter, or a
-# documented parameter that doesn't exist. Warnings for now; see edit_docs.md.
-numpydoc_validation_checks = {"GL08", "PR01", "PR02"}
+# Report public objects with no docstring, and documented parameters that don't
+# exist. Undocumented parameters are fine: docstrings stay short (edit_docs.md).
+numpydoc_validation_checks = {"GL08", "PR02"}
 # Classes re-exported from mom6_forge are documented there.
 numpydoc_validation_exclude = {
     r"^CrocoDash\.(grid|topo|vgrid|grid_creator|topo_editor|vgrid_creator)\.",

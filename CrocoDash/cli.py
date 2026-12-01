@@ -1,11 +1,7 @@
-"""The ``crocodash`` command line: create, process, inspect and share cases.
+"""The ``crocodash`` command line: create, process, dump and share cases.
 
-Each subcommand wraps one Python entry point: ``create`` runs
-:func:`CrocoDash.recipe.create_case_from_yaml` on a YAML recipe, ``process``
-runs the forcing workflow for an existing case, ``dump`` writes a case back out
-as a recipe, ``bundle``/``fork``/``duplicate`` use :mod:`CrocoDash.shareable`,
-and ``template`` writes starter files from the CrocoGallery.
-:func:`build_parser` defines the arguments and :func:`main` dispatches them.
+Each subcommand wraps a Python entry point, e.g. ``create`` runs
+:func:`CrocoDash.recipe.create_case_from_yaml` on a YAML config.
 """
 
 import argparse
@@ -201,14 +197,7 @@ def _fork(args):
 
 
 def build_parser():
-    """Build the ``crocodash`` argument parser.
-
-    Returns
-    -------
-    argparse.ArgumentParser
-        The parser, with one subparser per subcommand. Each subparser sets
-        ``func`` to the function that runs it.
-    """
+    """The ``crocodash`` parser; each subcommand sets ``func`` to its handler."""
     parser = argparse.ArgumentParser(
         prog="crocodash",
         description="Create, process, inspect and share CrocoDash cases.",
@@ -429,14 +418,7 @@ def build_parser():
 
 
 def main(argv=None):
-    """Run the ``crocodash`` command.
-
-    Parameters
-    ----------
-    argv : list of str, optional
-        Command-line arguments without the program name. Defaults to
-        ``sys.argv[1:]``.
-    """
+    """Run the ``crocodash`` command on `argv` (default ``sys.argv[1:]``)."""
     args = build_parser().parse_args(argv)
     try:
         args.func(args)

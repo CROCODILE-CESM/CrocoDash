@@ -1,9 +1,4 @@
-"""A regional MOM6 case inside CESM: the `Case` class.
-
-`Case` writes the grid, topography and vertical grid input files, creates the
-CESM case through visualCaseGen, and then configures and generates the forcing
-files the case needs.
-"""
+"""A regional MOM6 case inside CESM: the `Case` class."""
 
 from pathlib import Path
 import uuid
@@ -74,124 +69,55 @@ _NCPL_BASE_SECONDS = {
 class Case:
     """A regional MOM6 case inside CESM.
 
-    A usable case takes three steps:
-
-    1. ``Case(...)`` writes the grid, topography and vertical grid files to
-       `inputdir` and creates the CESM case in `caseroot`.
-    2. `configure_forcings` records the forcing: dates, open boundaries, data
-       product, and the arguments of each forcing type the compset activates.
-       It sets the run dates and writes the namelist and XML settings.
-    3. `process_forcings` fetches the data and writes the forcing files.
-
-    The case is then built and submitted with CESM's own ``./case.build`` and
-    ``./case.submit``.
+    Creating one writes the grid, topography and vertical grid to `inputdir`,
+    creates the CESM case in `caseroot` and prints the forcing arguments the
+    compset needs; if it fails, it removes what it made. Then call
+    `configure_forcings` and `process_forcings`, and CESM's ``./case.build``
+    and ``./case.submit``.
 
     Parameters
     ----------
     cesmroot : str or Path
-        Root of the CESM source tree to create the case from.
+        CESM source root.
     caseroot : str or Path
-        Directory to create the CESM case in. It must not exist, unless
-        `override` is True.
+        New CESM case directory.
     inputdir : str or Path
-        Directory for the case's input files: grids, topography and forcing.
-        It must not exist, unless `override` is True. It can't be the caseroot
-        or inside it, and the caseroot can't be inside the folders CrocoDash
-        makes in it (``ocn``, ``ice``, ``wav``, ``mapping``,
-        ``extract_forcings``).
+        New directory for input files; not the caseroot or inside it.
     compset : str
-        Compset alias or long name: a regional MOM6 compset with stub land
-        (SLND) and glacier (SGLC), and no data wave model (DWAV). For example
-        the alias ``"CR_JRA"`` or the long name
+        Regional compset alias or long name, e.g. ``"CR_JRA"`` or
         ``"1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"``.
     ocn_grid : Grid
-        Horizontal ocean grid. It must have a name, and that name must not be
-        in CESM's grid config already (left by an earlier case with this grid),
-        unless `override` is True.
+        Horizontal grid, with a name CESM doesn't know yet (unless `override`).
     ocn_topo : Topo
-        Ocean topography on `ocn_grid`.
+        Topography on `ocn_grid`.
     ocn_vgrid : VGrid
-        Ocean vertical grid.
+        Vertical grid.
     atm_grid_name : str, default "TL319"
-        Atmosphere grid, one of CESM's atmosphere domains, e.g. ``"TL319"``
-        for JRA or ``"T62"`` for NYF forcing. When the compset allows only one
-        atmosphere grid, it must be that one.
+        Atmosphere grid, e.g. ``"TL319"`` (JRA) or ``"T62"`` (NYF).
     rof_grid_name : str, optional
-        Runoff grid, only for a compset with a runoff model (not SROF). If
-        None, the one the compset implies; if it allows several, the error
-        lists them.
+        Runoff grid, for compsets with runoff; the compset's if None.
     ninst : int, default 1
         Number of model instances.
-    machine : str, optional
-        CESM machine name, e.g. ``"derecho"``. If None, the machine CIME
-        detects.
+    machine : str
+        CESM machine, e.g. ``"derecho"``. Required: None raises ValueError.
     project : str, optional
-        Project (account) code for the batch jobs. Required on machines that
-        need one.
+        Batch account code, on machines that need one.
     override : bool, default False
-        If True, first delete any existing caseroot, inputdir and the case's
-        build and run directory, forcing files included, and allow reusing the
-        grid name. Every `configure_forcings` call on such a case also deletes
-        ``inputdir/extract_forcings``.
+        Delete an existing caseroot, inputdir and build/run directory first, and
+        ``inputdir/extract_forcings`` on every `configure_forcings`.
     ntasks_ocn : int, optional
-        Number of MOM6 MPI tasks. If given, it sets ``NTASKS_OCN`` and reruns
-        ``case.setup --reset``; other components keep CIME's layout. If None,
-        CrocoDash picks CIME's ``S``, ``M`` or ``L`` PE layout from the number
-        of ocean points: at about 170 points per task (60 with MARBL) and the
-        machine's ``MAX_TASKS_PER_NODE``, one node gives ``S``, two or three
-        ``M``, more ``L``. If the machine's node size is unknown, CIME's
-        default layout is used.
+        MOM6 MPI tasks. If None, CIME's ``S``/``M``/``L`` PE layout is picked
+        from the ocean point count at ~170 points per task (60 with MARBL):
+        one node ``S``, two or three ``M``, more ``L``.
     job_queue : str, optional
-        Batch queue for the run and archive jobs, one of the machine's queues.
-        If None, CESM's default. Ignored, with a warning, on a machine with no
-        batch system (e.g. ``ubuntu-latest``).
+        Batch queue; CESM's default if None. Ignored without a batch system.
     job_wallclock_time : str, optional
-        Wall-clock limit for the jobs, as ``"hh:mm:ss"``. If None, CESM's
-        default.
-
-    Raises
-    ------
-    ValueError
-        If caseroot or inputdir exists without `override`, or they overlap as
-        described above; the atmosphere or runoff grid is unknown; the ocean
-        grid has no name or its name is already registered; the machine is
-        unknown or can't be detected; a required project is missing; or
-        `job_queue` isn't one of the machine's queues.
-    TypeError
-        If an argument has the wrong type.
-    AssertionError
-        If the compset isn't supported (see `compset`).
-    RuntimeError
-        If visualCaseGen can't configure the case from these arguments (e.g.
-        an atmosphere or runoff grid the compset doesn't allow), or
-        ``case.setup --reset`` fails after setting `ntasks_ocn`.
-
-    See Also
-    --------
-    configure_forcings : Step 2, record the forcing configuration.
-    process_forcings : Step 3, generate the forcing files.
-    CrocoDash.recipe.create_case_from_yaml : All three steps from a YAML config.
-
-    Notes
-    -----
-    If creating the case fails, the directories it made are removed, so the
-    same call can be retried. On success it prints the forcing types the
-    compset requires and the arguments each needs in `configure_forcings`.
+        Wall-clock limit as ``"hh:mm:ss"``; CESM's default if None.
 
     Examples
     --------
-    A 10° x 10° box at 1° resolution with flat 1000 m bathymetry, forced by
-    CrocoDash's synthetic reference data:
+    With ``grid``, ``topo`` and ``vgrid`` built as in :doc:`/walkthrough/first_case`:
 
-    >>> from CrocoDash.grid import Grid
-    >>> from CrocoDash.topo import Topo
-    >>> from CrocoDash.vgrid import VGrid
-    >>> from CrocoDash.case import Case
-    >>> grid = Grid(lenx=10.0, leny=10.0, resolution=1.0,
-    ...             xstart=-60.0, ystart=30.0, name="demo")
-    >>> topo = Topo(grid, min_depth=10.0)
-    >>> topo.set_flat(1000.0)
-    >>> vgrid = VGrid.uniform(nk=10, depth=1000.0)
     >>> case = Case(
     ...     cesmroot="/path/to/cesm",
     ...     caseroot="/path/to/cases/demo",
@@ -396,26 +322,7 @@ class Case:
         job_queue: str | None = None,
         job_wallclock_time: str | None = None,
     ):
-        """Check `Case` arguments before anything is written.
-
-        `Case` calls this first; it is public so the checks can be run on
-        their own.
-
-        Parameters
-        ----------
-        cime : visualCaseGen.cime_interface.CIME_interface
-            visualCaseGen's view of the CESM source tree, which lists the
-            grids and machines CESM knows.
-        compset_lname : str
-            Compset long name (an alias already expanded).
-        caseroot, inputdir, ocn_grid, ocn_topo, ocn_vgrid, atm_grid_name, rof_grid_name, ninst, machine, project, override, ntasks_ocn, job_queue, job_wallclock_time
-            As for `Case`.
-
-        Raises
-        ------
-        ValueError, TypeError, AssertionError
-            As listed for `Case`.
-        """
+        """Check `Case` arguments before anything is written."""
 
         # The grid files are written to inputdir before create_newcase runs, and
         # create_newcase refuses a caseroot that already exists. The same goes
@@ -634,81 +541,34 @@ class Case:
         function_overrides: dict = None,
         **kwargs,
     ):
-        """Record the forcing configuration for this case.
+        """Record the forcing configuration; `process_forcings` fetches the data.
 
-        Decides which forcing types the compset activates, checks their
-        arguments, writes their namelist (``user_nl_*``) and XML settings, and
-        saves everything ``process_forcings`` needs in
-        ``inputdir/extract_forcings/config.json``. No data is fetched yet.
-        It also sets the run dates: ``RUN_STARTDATE`` to the first date,
-        ``STOP_OPTION=ndays`` and ``STOP_N`` to the days between the two dates,
-        and ``CALENDAR`` to the product's calendar.
+        Writes the active forcing types' ``user_nl_*`` and XML settings, sets
+        ``RUN_STARTDATE``, ``STOP_N`` (days) and ``CALENDAR``, and saves
+        ``inputdir/extract_forcings/config.json``. Calling it again replaces the
+        configuration and removes forcing files made for the old one; ``user_nl``
+        values outside its ``! >>> CrocoDash configure_forcings`` blocks are kept.
+        With several cases in one session, call it right after creating each
+        case; on an older case it raises RuntimeError.
 
         Parameters
         ----------
         date_range : list of str
-            Start and end of the run, e.g.
-            ``["2020-01-01 00:00:00", "2020-02-01 00:00:00"]``. Any format
-            pandas parses.
+            Start and end, e.g. ``["2020-01-01 00:00:00", "2020-02-01 00:00:00"]``.
         boundaries : list of str, default ["south", "north", "west", "east"]
-            Open boundaries, any of ``"north"``, ``"south"``, ``"east"`` and
-            ``"west"``. Their order sets the MOM6 OBC segment numbers.
+            Open boundaries; their order sets the OBC segment numbers.
         product_name : str, default "GLORYS"
-            Data product for the initial and open boundary conditions, a
-            registered MOM6 forcing product (case-insensitive), such as
-            ``"GLORYS"`` or the synthetic ``"reference_ocean"``. See
+            Registered MOM6 forcing product, e.g. ``"reference_ocean"``; see
             :ref:`data-access`.
         function_name : str, default "get_glorys_data_script_for_cli"
-            The product's access method that fetches the data. The default
-            makes ``process_forcings`` write a download script, to run before
-            calling ``process_forcings`` again; ``"get_glorys_data_from_rda"``
-            reads NCAR's copy of GLORYS directly.
+            Access method. The default writes a download script to run before
+            `process_forcings`; ``"get_glorys_data_from_rda"`` reads NCAR's copy.
         function_overrides : dict, optional
-            Values for `function_name`'s optional arguments, e.g.
-            ``{"member": 3}`` for an ensemble member. Keys must be arguments of
-            that function that have defaults. If None, its defaults are used.
+            Values for `function_name`'s optional arguments, e.g. ``{"member": 3}``.
         **kwargs
-            Arguments for the forcing configurators your compset activates;
-            see :ref:`forcing-reference`. A configurator the compset requires
-            needs all its required arguments; an optional one (e.g. tides) is
-            turned on by giving all of its required arguments. Arguments no
-            active configurator takes are ignored.
-
-        Raises
-        ------
-        TypeError
-            If `date_range` or `boundaries` isn't a list of strings, or
-            `function_overrides` isn't a dict.
-        ValueError
-            If `date_range` doesn't have two dates; `product_name` isn't a
-            MOM6 forcing product; a `function_overrides` key isn't an optional
-            argument of `function_name`; a ``data_freq`` or ``freq`` override
-            doesn't suit the product; or a required configurator is missing
-            arguments.
-        NotImplementedError
-            If a ``freq`` override asks an access method that can't thin its
-            data to do so.
-        KeyError
-            If `function_name` isn't an access method of the product.
-        RuntimeError
-            If another case was created after this one in the same session
-            (see Notes).
-
-        See Also
-        --------
-        process_forcings : Fetch the data and write the forcing files.
-
-        Notes
-        -----
-        Calling it again replaces the previous configuration. Its ``user_nl``
-        entries sit in ``! >>> CrocoDash configure_forcings`` blocks, which
-        every call rewrites; values set outside those blocks are kept and take
-        precedence. Files ``process_forcings`` made for a different
-        configuration are removed, so that it regenerates them.
-
-        With several cases in one session, call it on each case right after
-        creating it: it writes through visualCaseGen's global state, which
-        belongs to the case created last.
+            Arguments of the forcing configurators the compset activates (see
+            :ref:`forcing-reference`); an optional one such as tides is on when
+            all its required arguments are given. Others are silently ignored.
         """
 
         # Set up Forcings Folder
@@ -876,40 +736,23 @@ class Case:
     def process_forcings(self, **kwargs):
         """Fetch the forcing data and write the forcing files.
 
-        Runs every forcing component recorded by `configure_forcings` (e.g.
-        initial conditions, open boundary conditions, tides), in dependency
-        order, through `CrocoDash.forcing.driver.run_workflow`. Files go to
-        ``inputdir/ocn`` (and ``ice``/``wav`` where those models are active);
-        raw and intermediate data go to ``inputdir/extract_forcings``. The
-        ``crocodash process`` command does the same from the shell.
+        Runs each component `configure_forcings` recorded, in dependency order,
+        writing to ``inputdir/ocn`` (and ``ice``/``wav``) with raw data in
+        ``inputdir/extract_forcings``. Same as ``crocodash process``.
 
         Parameters
         ----------
         **kwargs : bool
-            ``process_<name>=False`` skips a component, e.g.
-            ``process_ic=False`` or ``process_tides=False``. Every configured
-            component runs by default. Valid names are those the configured
-            forcing types declare: ``ic``, ``bc``, ``tides``, ``chl``,
-            ``runoff``, ``bgcic``, ``bgcironforcing``, ``bgcrivernutrients``,
-            ``cice``, ``ww3``. A component another one needs is run anyway.
+            ``process_<name>=False`` skips a component unless another needs it.
+            Names: ``ic``, ``bc``, ``tides``, ``chl``, ``runoff``, ``bgcic``,
+            ``bgcironforcing``, ``bgcrivernutrients``, ``cice``, ``ww3``.
 
         Raises
         ------
-        RuntimeError
-            If `configure_forcings` hasn't been called on this object.
-        TypeError
-            If a keyword isn't ``process_<name>`` for a configured component.
         CrocoDash.forcing.utils.DownloadScriptWritten
-            If the access method wrote a download script instead of fetching
-            (e.g. ``get_glorys_data_script_for_cli``). The other components
-            still run; run the script, then call this again.
+            A download script was written instead: run it, then call this again.
         CrocoDash.forcing.base.ReconfigureRequired
-            If ``config.json`` was written by an incompatible CrocoDash
-            version; call `configure_forcings` again.
-
-        See Also
-        --------
-        configure_forcings : Must be called first.
+            ``config.json`` is from an incompatible version: rerun `configure_forcings`.
         """
         if not self._configure_forcings_called:
             raise RuntimeError(
@@ -940,11 +783,7 @@ class Case:
 
     @property
     def expt(self) -> rmom6.experiment:
-        """A regional_mom6 ``experiment`` for this case's grids and directories.
-
-        Before `configure_forcings`, it uses placeholder dates (1850-1851),
-        all four boundaries and the M2 tide.
-        """
+        """This case as a regional_mom6 ``experiment``; dummy dates until configured."""
         if not hasattr(self, "date_range"):
             print("Date not found so using a dummy date of 1850-1851")
             date_range = ("1850-01-01 00:00:00", "1851-01-01 00:00:00")  # Dummy times
@@ -1325,10 +1164,7 @@ class Case:
             )
 
     def validate_case(self):
-        """Print each forcing type whose output files aren't in ``inputdir/ocn`` yet.
-
-        Call it after `configure_forcings`.
-        """
+        """Print each forcing type whose output files aren't in ``inputdir/ocn`` yet."""
         # Ensure configurations are done
         for name, configurator in self.fcr.active_configurators.items():
             if not configurator.validate_output_filepaths(self.inputdir / "ocn"):
