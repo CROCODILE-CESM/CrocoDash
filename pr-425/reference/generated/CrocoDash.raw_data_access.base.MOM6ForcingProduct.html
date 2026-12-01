@@ -504,31 +504,9 @@ extend this.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.base.MOM6ForcingProduct.write_metadata">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">write_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_marbl_tracers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.base.MOM6ForcingProduct.write_metadata" title="Link to this definition">#</a></dt>
-<dd><p>The product's metadata, optionally written to a JSON file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>file_path</strong><span class="classifier">str, optional</span></dt><dd><p>If given, also write the metadata there as JSON.</p>
-</dd>
-<dt><strong>include_marbl_tracers</strong><span class="classifier">bool, default False</span></dt><dd><p>If True, add the product's <code class="docutils literal notranslate"><span class="pre">marbl_var_names</span></code> to
-<code class="docutils literal notranslate"><span class="pre">tracer_var_names</span></code>, for a MARBL case.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>dict</dt><dd><p>Every public class attribute that can be stored as JSON.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If <cite>include_marbl_tracers</cite> is True and the product has no
-<code class="docutils literal notranslate"><span class="pre">marbl_var_names</span></code>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>The product's metadata; also written to <cite>file_path</cite> as JSON if given.</p>
+<p><cite>include_marbl_tracers</cite> adds <code class="docutils literal notranslate"><span class="pre">marbl_var_names</span></code> to <code class="docutils literal notranslate"><span class="pre">tracer_var_names</span></code>
+(ValueError if the product has none).</p>
 </dd></dl>
 
 </dd></dl>

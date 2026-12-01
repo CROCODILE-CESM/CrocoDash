@@ -93,11 +93,12 @@ and open an issue.
 
 ## Docstrings
 
-The API reference is built from docstrings with [numpydoc](https://numpydoc.readthedocs.io/), so
-docstrings use the numpy format (`Parameters`, `Returns`, `Raises`, `Examples`). To add an object to
-the reference, list it in `reference/api.md`. The build warns about listed objects with no
-docstring, an undocumented parameter, or a documented parameter that doesn't exist; fix those
-warnings for anything you add.
+The API reference is built from docstrings with [numpydoc](https://numpydoc.readthedocs.io/).
+Keep docstrings short: one line when the name and signature already say what it does (e.g.
+`ProductRegistry.list_products`). Add numpy sections (`Parameters`, `Returns`, `Raises`) only for
+what the signature doesn't show: units, allowed values, side effects, errors a caller should handle.
+To add an object to the reference, list it in `reference/api.md`. The build warns about listed
+objects with no docstring and about documented parameters that don't exist.
 
 Forcing configurators are described by their `input_params` comments, which the forcing reference
 and the compset pages show. Keep those comments precise.

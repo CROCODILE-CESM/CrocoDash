@@ -496,33 +496,10 @@
 <dt class="sig sig-object py" id="CrocoDash.recipe.build_vgrid">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">build_vgrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vgrid_cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topo</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.build_vgrid" title="Link to this definition">#</a></dt>
 <dd><p>Build the vertical grid from a config's <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> section.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>vgrid_cfg</strong><span class="classifier">dict</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> (the default) or <code class="docutils literal notranslate"><span class="pre">&quot;hyperbolic&quot;</span></code>, with the
-arguments of <cite>CrocoDash.vgrid.VGrid.uniform</cite> or
-<cite>CrocoDash.vgrid.VGrid.hyperbolic</cite> (e.g. <code class="docutils literal notranslate"><span class="pre">nk</span></code>, <code class="docutils literal notranslate"><span class="pre">ratio</span></code>); a missing
-<code class="docutils literal notranslate"><span class="pre">depth</span></code> defaults to the topography's maximum depth. <code class="docutils literal notranslate"><span class="pre">&quot;from_file&quot;</span></code>
-passes the other keys (e.g. <code class="docutils literal notranslate"><span class="pre">filename</span></code>) to
+<p><code class="docutils literal notranslate"><span class="pre">type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;uniform&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;hyperbolic&quot;</span></code>, taking the
+arguments of that <cite>CrocoDash.vgrid.VGrid</cite> method (<code class="docutils literal notranslate"><span class="pre">depth</span></code> defaults to
+the topography's maximum depth), or <code class="docutils literal notranslate"><span class="pre">&quot;from_file&quot;</span></code>, taking those of
 <cite>CrocoDash.vgrid.VGrid.from_file</cite>.</p>
-</dd>
-<dt><strong>topo</strong><span class="classifier">Topo</span></dt><dd><p>The topography, from <cite>build_topo</cite>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>VGrid</dt><dd><p>The vertical grid.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">type</span></code> is unknown.</p>
-</dd>
-</dl>
-</dd>
-</dl>
 </dd></dl>
 
 </section>

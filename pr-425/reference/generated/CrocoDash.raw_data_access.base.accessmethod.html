@@ -495,33 +495,11 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.base.accessmethod">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.raw_data_access.base.</span></span><span class="sig-name descname"><span class="pre">accessmethod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">how_to_use</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.base.accessmethod" title="Link to this definition">#</a></dt>
-<dd><p>Mark a function on a product class as one of its access methods.</p>
-<p>The function becomes a static method of the product, and
-<cite>ProductRegistry</cite> lists it. Use it bare (<code class="docutils literal notranslate"><span class="pre">&#64;accessmethod</span></code>) or with
-keywords (<code class="docutils literal notranslate"><span class="pre">&#64;accessmethod(description=...,</span> <span class="pre">type=...)</span></code>). The function must
-take the product's <code class="docutils literal notranslate"><span class="pre">required_args</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>func</strong><span class="classifier">callable, optional</span></dt><dd><p>The function, when the decorator is used bare.</p>
-</dd>
-<dt><strong>description</strong><span class="classifier">str, optional</span></dt><dd><p>One line on what the method does, shown in the dataset tables.</p>
-</dd>
-<dt><strong>type</strong><span class="classifier">{&quot;python&quot;, &quot;script&quot;}, optional</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;python&quot;</span></code> if the method fetches the data itself, <code class="docutils literal notranslate"><span class="pre">&quot;script&quot;</span></code> if it
-writes a script that the user runs to fetch it.</p>
-</dd>
-<dt><strong>how_to_use</strong><span class="classifier">str, optional</span></dt><dd><p>What the user must do for the method to work, e.g. an account or a
-login. Shown in the dataset tables and printed when the method runs.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>staticmethod or callable</dt><dd><p>The access method, or, with keywords only, a decorator that makes one.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Decorator that makes a product's function one of its access methods.</p>
+<p>Use it bare or with keywords: <cite>description</cite> (one line for the dataset
+tables), <cite>type</cite> (<code class="docutils literal notranslate"><span class="pre">&quot;python&quot;</span></code> fetches the data, <code class="docutils literal notranslate"><span class="pre">&quot;script&quot;</span></code> writes a
+script the user runs) and <cite>how_to_use</cite> (setup the user needs, e.g. a
+login). The function must take the product's <code class="docutils literal notranslate"><span class="pre">required_args</span></code>.</p>
 </dd></dl>
 
 </section>

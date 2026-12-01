@@ -495,70 +495,25 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.create_case_from_yaml">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">create_case_from_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">override</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configure_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.create_case_from_yaml" title="Link to this definition">#</a></dt>
-<dd><p>Create a case from a config: all three steps of <cite>CrocoDash.case.Case</cite>.</p>
-<p>Builds the grid, topography and vertical grid, creates the case, calls
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> with the <code class="docutils literal notranslate"><span class="pre">forcings</span></code> section and, unless
-<cite>configure_only</cite>, <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code>.</p>
+<dd><p>Create a case, its grids and its forcing from a config dict.</p>
+<p>Runs <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> and, unless <cite>configure_only</cite>,
+<code class="docutils literal notranslate"><span class="pre">process_forcings</span></code>. The config format is in <a class="reference internal" href="../../for_users/cli.html#cli-recipe"><span class="std std-ref">The YAML recipe</span></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>config</strong><span class="classifier">dict</span></dt><dd><p>The config, as <cite>load_config</cite> or <cite>case_to_yaml</cite> returns it (not a file
-path). It needs a <code class="docutils literal notranslate"><span class="pre">forcings</span></code> section.</p>
+<dt><strong>config</strong><span class="classifier">dict</span></dt><dd><p>A config, e.g. from <cite>load_config</cite> (not a file path). Its
+<code class="docutils literal notranslate"><span class="pre">forcings</span></code> section is required, but checked only after the case
+is created.</p>
 </dd>
-<dt><strong>override</strong><span class="classifier">bool, default False</span></dt><dd><p>Passed to <cite>CrocoDash.case.Case</cite>: if True, delete an existing caseroot,
-inputdir and run directory first, generated forcing included.</p>
-</dd>
-<dt><strong>configure_only</strong><span class="classifier">bool, default False</span></dt><dd><p>If True, skip <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code>, e.g. to inspect or compare the
-case's settings without fetching forcing data.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>CrocoDash.case.Case</dt><dd><p>The new case.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If the config has no <code class="docutils literal notranslate"><span class="pre">forcings</span></code> section (checked after the case is
-created), or as <cite>CrocoDash.case.Case</cite> and its methods raise.</p>
+<dt><strong>override</strong><span class="classifier">bool, default False</span></dt><dd><p>As for <cite>CrocoDash.case.Case</cite>: delete an existing caseroot, inputdir
+and build/run directory first.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="CrocoDash.recipe.load_config.html#CrocoDash.recipe.load_config" title="CrocoDash.recipe.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a></dt><dd><p>Read the config from a YAML file.</p>
-</dd>
-<dt><a class="reference internal" href="CrocoDash.recipe.case_to_yaml.html#CrocoDash.recipe.case_to_yaml" title="CrocoDash.recipe.case_to_yaml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">case_to_yaml</span></code></a></dt><dd><p>Write the config of an existing case.</p>
-</dd>
-</dl>
-</div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.recipe</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_config</span><span class="p">,</span> <span class="n">create_case_from_yaml</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">config</span> <span class="o">=</span> <span class="n">load_config</span><span class="p">(</span><span class="s2">"case.yaml"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">config</span> <span class="o">=</span> <span class="n">load_config</span><span class="p">(</span><span class="s2">"case.yaml"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">case</span> <span class="o">=</span> <span class="n">create_case_from_yaml</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>A minimal <code class="docutils literal notranslate"><span class="pre">case.yaml</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span><span class="p">:</span> <span class="p">{</span><span class="n">lenx</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">leny</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-       <span class="n">xstart</span><span class="p">:</span> <span class="o">-</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">ystart</span><span class="p">:</span> <span class="mf">30.0</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="n">demo</span><span class="p">}</span>
-<span class="n">topo</span><span class="p">:</span> <span class="p">{</span><span class="n">min_depth</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="p">{</span><span class="nb">type</span><span class="p">:</span> <span class="n">flat</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="mf">1000.0</span><span class="p">}}</span>
-<span class="n">vgrid</span><span class="p">:</span> <span class="p">{</span><span class="nb">type</span><span class="p">:</span> <span class="n">uniform</span><span class="p">,</span> <span class="n">nk</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
-<span class="n">case</span><span class="p">:</span>
-  <span class="n">cesmroot</span><span class="p">:</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">cesm</span>
-  <span class="n">caseroot</span><span class="p">:</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">cases</span><span class="o">/</span><span class="n">demo</span>
-  <span class="n">inputdir</span><span class="p">:</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">inputs</span><span class="o">/</span><span class="n">demo</span>
-  <span class="n">compset</span><span class="p">:</span> <span class="mi">1850</span><span class="n">_DATM</span><span class="o">%</span><span class="n">NYF_SLND_SICE_MOM6</span><span class="o">%</span><span class="n">REGIONAL_SROF_SGLC_SWAV</span>
-  <span class="n">atm_grid_name</span><span class="p">:</span> <span class="n">T62</span>
-  <span class="n">machine</span><span class="p">:</span> <span class="n">derecho</span>
-  <span class="n">project</span><span class="p">:</span> <span class="n">ABCD0001</span>
-<span class="n">forcings</span><span class="p">:</span>
-  <span class="n">date_range</span><span class="p">:</span> <span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">]</span>
-  <span class="n">product_name</span><span class="p">:</span> <span class="n">reference_ocean</span>
-  <span class="n">function_name</span><span class="p">:</span> <span class="n">get_reference_ocean_data</span>
 </pre></div>
 </div>
 </dd></dl>

@@ -496,34 +496,7 @@
 <dt class="sig sig-object py" id="CrocoDash.recipe.generate_configure_forcing_args">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">generate_configure_forcing_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">forcing_config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_configs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.generate_configure_forcing_args" title="Link to this definition">#</a></dt>
 <dd><p>Turn a case's <code class="docutils literal notranslate"><span class="pre">config.json</span></code> back into <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> arguments.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>forcing_config</strong><span class="classifier">dict</span></dt><dd><p>The contents of <code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings/config.json</span></code>.</p>
-</dd>
-<dt><strong>remove_configs</strong><span class="classifier">list of str, optional</span></dt><dd><p>Forcing types (configurator names, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;tides&quot;</span></code>) to leave out.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>dict</dt><dd><p>Keyword arguments for <cite>CrocoDash.case.Case.configure_forcings</cite>:
-<code class="docutils literal notranslate"><span class="pre">date_range</span></code>, <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>, <code class="docutils literal notranslate"><span class="pre">product_name</span></code>, <code class="docutils literal notranslate"><span class="pre">function_name</span></code>,
-<code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> for arguments that differ from the access
-method's defaults, and every argument each other forcing type stored
-(except the <code class="docutils literal notranslate"><span class="pre">case_*</span></code> ones, which come from the new case).</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If a forcing type's entry lacks a required argument.</p>
-</dd>
-<dt>CrocoDash.forcing.base.ReconfigureRequired</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">config.json</span></code> names a forcing type this CrocoDash doesn't know.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<p><cite>remove_configs</cite> names forcing types to leave out, e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;tides&quot;]</span></code>.</p>
 </dd></dl>
 
 </section>

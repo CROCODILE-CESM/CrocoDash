@@ -495,34 +495,9 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.case_to_yaml">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">case_to_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">caseroot</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.case_to_yaml" title="Link to this definition">#</a></dt>
-<dd><p>Write the config of an existing case.</p>
-<p>Reads <code class="docutils literal notranslate"><span class="pre">_crocodash_state.json</span></code> (written by <cite>CrocoDash.case.Case</cite>) and,
-if present, <code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings/config.json</span></code> (written by
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>). The grid, topography and vertical grid point at
-the case's own input files.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>caseroot</strong><span class="classifier">str or Path</span></dt><dd><p>The case directory.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>dict</dt><dd><p>A config for <cite>create_case_from_yaml</cite>, or for <code class="docutils literal notranslate"><span class="pre">yaml.dump</span></code>. It has a
-<code class="docutils literal notranslate"><span class="pre">forcings</span></code> section only if the case's forcings were configured.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>FileNotFoundError</dt><dd><p>If the caseroot has no <code class="docutils literal notranslate"><span class="pre">_crocodash_state.json</span></code>.</p>
-</dd>
-<dt>ValueError</dt><dd><p>If that file is from an incompatible CrocoDash version.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Rebuild an existing case's config, for <cite>create_case_from_yaml</cite> or <code class="docutils literal notranslate"><span class="pre">yaml.dump</span></code>.</p>
+<p>Reads <code class="docutils literal notranslate"><span class="pre">_crocodash_state.json</span></code> and, if forcings were configured,
+<code class="docutils literal notranslate"><span class="pre">extract_forcings/config.json</span></code>; the grids point at the case's own files.</p>
 </dd></dl>
 
 </section>

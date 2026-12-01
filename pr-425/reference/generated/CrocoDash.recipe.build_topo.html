@@ -496,31 +496,9 @@
 <dt class="sig sig-object py" id="CrocoDash.recipe.build_topo">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">build_topo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topo_cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.build_topo" title="Link to this definition">#</a></dt>
 <dd><p>Build the topography from a config's <code class="docutils literal notranslate"><span class="pre">topo</span></code> section.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>topo_cfg</strong><span class="classifier">dict</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">min_depth</span></code> and a <code class="docutils literal notranslate"><span class="pre">source</span></code> whose <code class="docutils literal notranslate"><span class="pre">type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;flat&quot;</span></code> (the
-default; takes <code class="docutils literal notranslate"><span class="pre">depth</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code> (the other keys go to
-<cite>CrocoDash.topo.Topo.set_from_dataset</cite>) or <code class="docutils literal notranslate"><span class="pre">&quot;from_file&quot;</span></code> (takes
-<code class="docutils literal notranslate"><span class="pre">topo_file_path</span></code>).</p>
-</dd>
-<dt><strong>grid</strong><span class="classifier">Grid</span></dt><dd><p>The horizontal grid, from <cite>build_grid</cite>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>Topo</dt><dd><p>The topography.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">source.type</span></code> is unknown.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<p><code class="docutils literal notranslate"><span class="pre">source.type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;flat&quot;</span></code> (default; takes <code class="docutils literal notranslate"><span class="pre">depth</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code>
+(other keys go to <cite>CrocoDash.topo.Topo.set_from_dataset</cite>) or
+<code class="docutils literal notranslate"><span class="pre">&quot;from_file&quot;</span></code> (takes <code class="docutils literal notranslate"><span class="pre">topo_file_path</span></code>).</p>
 </dd></dl>
 
 </section>

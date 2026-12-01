@@ -569,11 +569,12 @@ and open an issue.</p>
 </section>
 <section id="docstrings">
 <h2>Docstrings<a class="headerlink" href="#docstrings" title="Link to this heading">#</a></h2>
-<p>The API reference is built from docstrings with <a class="reference external" href="https://numpydoc.readthedocs.io/">numpydoc</a>, so
-docstrings use the numpy format (<code class="docutils literal notranslate"><span class="pre">Parameters</span></code>, <code class="docutils literal notranslate"><span class="pre">Returns</span></code>, <code class="docutils literal notranslate"><span class="pre">Raises</span></code>, <code class="docutils literal notranslate"><span class="pre">Examples</span></code>). To add an object to
-the reference, list it in <code class="docutils literal notranslate"><span class="pre">reference/api.md</span></code>. The build warns about listed objects with no
-docstring, an undocumented parameter, or a documented parameter that doesn't exist; fix those
-warnings for anything you add.</p>
+<p>The API reference is built from docstrings with <a class="reference external" href="https://numpydoc.readthedocs.io/">numpydoc</a>.
+Keep docstrings short: one line when the name and signature already say what it does (e.g.
+<code class="docutils literal notranslate"><span class="pre">ProductRegistry.list_products</span></code>). Add numpy sections (<code class="docutils literal notranslate"><span class="pre">Parameters</span></code>, <code class="docutils literal notranslate"><span class="pre">Returns</span></code>, <code class="docutils literal notranslate"><span class="pre">Raises</span></code>) only for
+what the signature doesn't show: units, allowed values, side effects, errors a caller should handle.
+To add an object to the reference, list it in <code class="docutils literal notranslate"><span class="pre">reference/api.md</span></code>. The build warns about listed
+objects with no docstring and about documented parameters that don't exist.</p>
 <p>Forcing configurators are described by their <code class="docutils literal notranslate"><span class="pre">input_params</span></code> comments, which the forcing reference
 and the compset pages show. Keep those comments precise.</p>
 </section>

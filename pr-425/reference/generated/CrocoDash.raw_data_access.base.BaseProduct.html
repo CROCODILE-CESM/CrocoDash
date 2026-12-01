@@ -497,98 +497,30 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">CrocoDash.raw_data_access.base.</span></span><span class="sig-name descname"><span class="pre">BaseProduct</span></span><a class="headerlink" href="#CrocoDash.raw_data_access.base.BaseProduct" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Base class of every data product.</p>
-<p>A product is a class that is never instantiated: class attributes hold its
-metadata, and its access methods (marked with <cite>accessmethod</cite>) fetch its
-data. Defining a subclass with a <code class="docutils literal notranslate"><span class="pre">product_name</span></code> registers it in
-<cite>ProductRegistry</cite>, after checking that it sets every name in
-<code class="docutils literal notranslate"><span class="pre">required_metadata</span></code> and that each access method takes every argument in
-<code class="docutils literal notranslate"><span class="pre">required_args</span></code>. Subclasses add to both lists.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Attributes<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>required_metadata</strong><span class="classifier">list of str</span></dt><dd><p>Class attributes a product must set. Here <code class="docutils literal notranslate"><span class="pre">product_name</span></code>,
-<code class="docutils literal notranslate"><span class="pre">description</span></code> and <code class="docutils literal notranslate"><span class="pre">link</span></code>.</p>
-</dd>
-<dt><strong>required_args</strong><span class="classifier">list of str</span></dt><dd><p>Arguments every access method must take. Here <code class="docutils literal notranslate"><span class="pre">output_folder</span></code> and
-<code class="docutils literal notranslate"><span class="pre">output_filename</span></code>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<p>Products are never instantiated: class attributes hold the metadata and
+<cite>accessmethod</cite> functions fetch the data. Defining a subclass with a
+<code class="docutils literal notranslate"><span class="pre">product_name</span></code> registers it, after checking that it sets every
+<code class="docutils literal notranslate"><span class="pre">required_metadata</span></code> attribute and its access methods take
+<code class="docutils literal notranslate"><span class="pre">required_args</span></code>.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.base.BaseProduct.validate_call">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.base.BaseProduct.validate_call" title="Link to this definition">#</a></dt>
-<dd><p>Check that a call to an access method has the required arguments.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>method_name</strong><span class="classifier">str</span></dt><dd><p>Access method name.</p>
-</dd>
-<dt><strong>**kwargs</strong></dt><dd><p>The arguments of the call.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>KeyError</dt><dd><p>If the product has no such access method.</p>
-</dd>
-<dt>ValueError</dt><dd><p>If one of <code class="docutils literal notranslate"><span class="pre">required_args</span></code> is missing.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Check that a call to an access method has the product's <code class="docutils literal notranslate"><span class="pre">required_args</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.base.BaseProduct.validate_method">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_method</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.base.BaseProduct.validate_method" title="Link to this definition">#</a></dt>
-<dd><p>Check that an access method works by making a small test call.</p>
-<p>The call writes to a temporary directory, which is removed before this
-returns. Subclasses add defaults for their own required arguments
-(dates, a small lat/lon box).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>method_name</strong><span class="classifier">str</span></dt><dd><p>Access method name.</p>
-</dd>
-<dt><strong>**kwargs</strong></dt><dd><p>Arguments to pass, in place of the test defaults.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>bool</dt><dd><p>True if the call succeeded, False if it raised (the error is
-logged).</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If the product has no such access method.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>True if a small test call to an access method succeeds, False if it raises.</p>
+<p>The call writes to a temporary directory that is then removed.
+Subclasses add test defaults for their required arguments; <cite>kwargs</cite>
+replace them.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.base.BaseProduct.write_metadata">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">write_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.base.BaseProduct.write_metadata" title="Link to this definition">#</a></dt>
-<dd><p>The product's metadata, optionally written to a JSON file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>file_path</strong><span class="classifier">str, optional</span></dt><dd><p>If given, also write the metadata there as JSON.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>dict</dt><dd><p>Every public class attribute that can be stored as JSON.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>The product's metadata; also written to <cite>file_path</cite> as JSON if given.</p>
 </dd></dl>
 
 </dd></dl>

@@ -495,27 +495,9 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.validate_config_structure">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">validate_config_structure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.validate_config_structure" title="Link to this definition">#</a></dt>
-<dd><p>Check a config's structure before any expensive work.</p>
-<p>Checks that the <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code>, <code class="docutils literal notranslate"><span class="pre">vgrid</span></code>, <code class="docutils literal notranslate"><span class="pre">case</span></code> and <code class="docutils literal notranslate"><span class="pre">forcings</span></code>
-sections exist; <code class="docutils literal notranslate"><span class="pre">case</span></code> has <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code>, <code class="docutils literal notranslate"><span class="pre">caseroot</span></code>, <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>,
-<code class="docutils literal notranslate"><span class="pre">compset</span></code> and <code class="docutils literal notranslate"><span class="pre">machine</span></code>; <code class="docutils literal notranslate"><span class="pre">topo.source.type</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid.type</span></code> are
-known; <code class="docutils literal notranslate"><span class="pre">forcings.date_range</span></code> has two dates; <code class="docutils literal notranslate"><span class="pre">forcings.boundaries</span></code> are
-compass directions; and tidal constituents come with both TPXO files. It
-doesn't check the values themselves: <cite>CrocoDash.case.Case</cite> does that.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>config</strong><span class="classifier">dict</span></dt><dd><p>The config, as <cite>load_config</cite> or <cite>case_to_yaml</cite> returns it.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>ValueError</dt><dd><p>At the first check that fails, naming the missing or invalid key.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Check a config's sections and keys before any expensive work.</p>
+<p>Raises ValueError at the first problem. Values are checked later, by
+<cite>CrocoDash.case.Case</cite>.</p>
 </dd></dl>
 
 </section>

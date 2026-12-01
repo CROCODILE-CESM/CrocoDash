@@ -496,23 +496,8 @@
 <dt class="sig sig-object py" id="CrocoDash.recipe.build_grid">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">build_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid_cfg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.build_grid" title="Link to this definition">#</a></dt>
 <dd><p>Build the horizontal grid from a config's <code class="docutils literal notranslate"><span class="pre">grid</span></code> section.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>grid_cfg</strong><span class="classifier">dict</span></dt><dd><p>With <code class="docutils literal notranslate"><span class="pre">supergrid_path</span></code>, the grid is read from that MOM6 supergrid
-file, and an optional <code class="docutils literal notranslate"><span class="pre">name</span></code> replaces its name. Otherwise the keys
-are passed to <cite>CrocoDash.grid.Grid</cite>, e.g. <code class="docutils literal notranslate"><span class="pre">lenx</span></code>, <code class="docutils literal notranslate"><span class="pre">leny</span></code>,
-<code class="docutils literal notranslate"><span class="pre">resolution</span></code>, <code class="docutils literal notranslate"><span class="pre">xstart</span></code>, <code class="docutils literal notranslate"><span class="pre">ystart</span></code> and <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>Grid</dt><dd><p>The horizontal grid.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<p>With <code class="docutils literal notranslate"><span class="pre">supergrid_path</span></code> it is read from that file (<code class="docutils literal notranslate"><span class="pre">name</span></code> renames it);
+otherwise the keys are <cite>CrocoDash.grid.Grid</cite> arguments.</p>
 </dd></dl>
 
 </section>

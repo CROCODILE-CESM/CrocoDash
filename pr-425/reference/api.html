@@ -511,16 +511,16 @@ file can drive the same steps (<a class="reference internal" href="#api-recipe">
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/CrocoDash.recipe.load_config.html#CrocoDash.recipe.load_config" title="CrocoDash.recipe.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.recipe.load_config</span></code></a></p></td>
-<td><p>Read a YAML case config and check its structure.</p></td>
+<td><p>Read a YAML case config and check it with <cite>validate_config_structure</cite>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/CrocoDash.recipe.validate_config_structure.html#CrocoDash.recipe.validate_config_structure" title="CrocoDash.recipe.validate_config_structure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.recipe.validate_config_structure</span></code></a></p></td>
-<td><p>Check a config's structure before any expensive work.</p></td>
+<td><p>Check a config's sections and keys before any expensive work.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/CrocoDash.recipe.create_case_from_yaml.html#CrocoDash.recipe.create_case_from_yaml" title="CrocoDash.recipe.create_case_from_yaml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.recipe.create_case_from_yaml</span></code></a></p></td>
-<td><p>Create a case from a config: all three steps of <cite>CrocoDash.case.Case</cite>.</p></td>
+<td><p>Create a case, its grids and its forcing from a config dict.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/CrocoDash.recipe.case_to_yaml.html#CrocoDash.recipe.case_to_yaml" title="CrocoDash.recipe.case_to_yaml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.recipe.case_to_yaml</span></code></a></p></td>
-<td><p>Write the config of an existing case.</p></td>
+<td><p>Rebuild an existing case's config, for <cite>create_case_from_yaml</cite> or <code class="docutils literal notranslate"><span class="pre">yaml.dump</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/CrocoDash.recipe.generate_configure_forcing_args.html#CrocoDash.recipe.generate_configure_forcing_args" title="CrocoDash.recipe.generate_configure_forcing_args"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.recipe.generate_configure_forcing_args</span></code></a></p></td>
 <td><p>Turn a case's <code class="docutils literal notranslate"><span class="pre">config.json</span></code> back into <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> arguments.</p></td>
@@ -635,7 +635,7 @@ products themselves are listed in <a class="reference internal" href="../for_use
 <td><p>Registry of the data products CrocoDash can read.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="generated/CrocoDash.raw_data_access.base.accessmethod.html#CrocoDash.raw_data_access.base.accessmethod" title="CrocoDash.raw_data_access.base.accessmethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.raw_data_access.base.accessmethod</span></code></a></p></td>
-<td><p>Mark a function on a product class as one of its access methods.</p></td>
+<td><p>Decorator that makes a product's function one of its access methods.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/CrocoDash.raw_data_access.base.BaseProduct.html#CrocoDash.raw_data_access.base.BaseProduct" title="CrocoDash.raw_data_access.base.BaseProduct"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.raw_data_access.base.BaseProduct</span></code></a></p></td>
 <td><p>Base class of every data product.</p></td>

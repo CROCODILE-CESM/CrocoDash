@@ -497,129 +497,56 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">CrocoDash.case.</span></span><span class="sig-name descname"><span class="pre">Case</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cesmroot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caseroot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputdir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ocn_grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ocn_topo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ocn_vgrid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atm_grid_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'TL319'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rof_grid_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ninst</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">machine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">override</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntasks_ocn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_wallclock_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.case.Case" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>A regional MOM6 case inside CESM.</p>
-<p>A usable case takes three steps:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes the grid, topography and vertical grid files to
-<cite>inputdir</cite> and creates the CESM case in <cite>caseroot</cite>.</p></li>
-<li><p><cite>configure_forcings</cite> records the forcing: dates, open boundaries, data
-product, and the arguments of each forcing type the compset activates.
-It sets the run dates and writes the namelist and XML settings.</p></li>
-<li><p><cite>process_forcings</cite> fetches the data and writes the forcing files.</p></li>
-</ol>
-<p>The case is then built and submitted with CESM's own <code class="docutils literal notranslate"><span class="pre">./case.build</span></code> and
-<code class="docutils literal notranslate"><span class="pre">./case.submit</span></code>.</p>
+<p>Creating one writes the grid, topography and vertical grid to <cite>inputdir</cite>,
+creates the CESM case in <cite>caseroot</cite> and prints the forcing arguments the
+compset needs; if it fails, it removes what it made. Then call
+<cite>configure_forcings</cite> and <cite>process_forcings</cite>, and CESM's <code class="docutils literal notranslate"><span class="pre">./case.build</span></code>
+and <code class="docutils literal notranslate"><span class="pre">./case.submit</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>cesmroot</strong><span class="classifier">str or Path</span></dt><dd><p>Root of the CESM source tree to create the case from.</p>
+<dt><strong>cesmroot</strong><span class="classifier">str or Path</span></dt><dd><p>CESM source root.</p>
 </dd>
-<dt><strong>caseroot</strong><span class="classifier">str or Path</span></dt><dd><p>Directory to create the CESM case in. It must not exist, unless
-<cite>override</cite> is True.</p>
+<dt><strong>caseroot</strong><span class="classifier">str or Path</span></dt><dd><p>New CESM case directory.</p>
 </dd>
-<dt><strong>inputdir</strong><span class="classifier">str or Path</span></dt><dd><p>Directory for the case's input files: grids, topography and forcing.
-It must not exist, unless <cite>override</cite> is True. It can't be the caseroot
-or inside it, and the caseroot can't be inside the folders CrocoDash
-makes in it (<code class="docutils literal notranslate"><span class="pre">ocn</span></code>, <code class="docutils literal notranslate"><span class="pre">ice</span></code>, <code class="docutils literal notranslate"><span class="pre">wav</span></code>, <code class="docutils literal notranslate"><span class="pre">mapping</span></code>,
-<code class="docutils literal notranslate"><span class="pre">extract_forcings</span></code>).</p>
+<dt><strong>inputdir</strong><span class="classifier">str or Path</span></dt><dd><p>New directory for input files; not the caseroot or inside it.</p>
 </dd>
-<dt><strong>compset</strong><span class="classifier">str</span></dt><dd><p>Compset alias or long name: a regional MOM6 compset with stub land
-(SLND) and glacier (SGLC), and no data wave model (DWAV). For example
-the alias <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code> or the long name
+<dt><strong>compset</strong><span class="classifier">str</span></dt><dd><p>Regional compset alias or long name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV&quot;</span></code>.</p>
 </dd>
-<dt><strong>ocn_grid</strong><span class="classifier">Grid</span></dt><dd><p>Horizontal ocean grid. It must have a name, and that name must not be
-in CESM's grid config already (left by an earlier case with this grid),
-unless <cite>override</cite> is True.</p>
+<dt><strong>ocn_grid</strong><span class="classifier">Grid</span></dt><dd><p>Horizontal grid, with a name CESM doesn't know yet (unless <cite>override</cite>).</p>
 </dd>
-<dt><strong>ocn_topo</strong><span class="classifier">Topo</span></dt><dd><p>Ocean topography on <cite>ocn_grid</cite>.</p>
+<dt><strong>ocn_topo</strong><span class="classifier">Topo</span></dt><dd><p>Topography on <cite>ocn_grid</cite>.</p>
 </dd>
-<dt><strong>ocn_vgrid</strong><span class="classifier">VGrid</span></dt><dd><p>Ocean vertical grid.</p>
+<dt><strong>ocn_vgrid</strong><span class="classifier">VGrid</span></dt><dd><p>Vertical grid.</p>
 </dd>
-<dt><strong>atm_grid_name</strong><span class="classifier">str, default &quot;TL319&quot;</span></dt><dd><p>Atmosphere grid, one of CESM's atmosphere domains, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;TL319&quot;</span></code>
-for JRA or <code class="docutils literal notranslate"><span class="pre">&quot;T62&quot;</span></code> for NYF forcing. When the compset allows only one
-atmosphere grid, it must be that one.</p>
+<dt><strong>atm_grid_name</strong><span class="classifier">str, default &quot;TL319&quot;</span></dt><dd><p>Atmosphere grid, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;TL319&quot;</span></code> (JRA) or <code class="docutils literal notranslate"><span class="pre">&quot;T62&quot;</span></code> (NYF).</p>
 </dd>
-<dt><strong>rof_grid_name</strong><span class="classifier">str, optional</span></dt><dd><p>Runoff grid, only for a compset with a runoff model (not SROF). If
-None, the one the compset implies; if it allows several, the error
-lists them.</p>
+<dt><strong>rof_grid_name</strong><span class="classifier">str, optional</span></dt><dd><p>Runoff grid, for compsets with runoff; the compset's if None.</p>
 </dd>
 <dt><strong>ninst</strong><span class="classifier">int, default 1</span></dt><dd><p>Number of model instances.</p>
 </dd>
-<dt><strong>machine</strong><span class="classifier">str, optional</span></dt><dd><p>CESM machine name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;derecho&quot;</span></code>. If None, the machine CIME
-detects.</p>
+<dt><strong>machine</strong><span class="classifier">str</span></dt><dd><p>CESM machine, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;derecho&quot;</span></code>. Required: None raises ValueError.</p>
 </dd>
-<dt><strong>project</strong><span class="classifier">str, optional</span></dt><dd><p>Project (account) code for the batch jobs. Required on machines that
-need one.</p>
+<dt><strong>project</strong><span class="classifier">str, optional</span></dt><dd><p>Batch account code, on machines that need one.</p>
 </dd>
-<dt><strong>override</strong><span class="classifier">bool, default False</span></dt><dd><p>If True, first delete any existing caseroot, inputdir and the case's
-build and run directory, forcing files included, and allow reusing the
-grid name. Every <cite>configure_forcings</cite> call on such a case also deletes
-<code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings</span></code>.</p>
+<dt><strong>override</strong><span class="classifier">bool, default False</span></dt><dd><p>Delete an existing caseroot, inputdir and build/run directory first, and
+<code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings</span></code> on every <cite>configure_forcings</cite>.</p>
 </dd>
-<dt><strong>ntasks_ocn</strong><span class="classifier">int, optional</span></dt><dd><p>Number of MOM6 MPI tasks. If given, it sets <code class="docutils literal notranslate"><span class="pre">NTASKS_OCN</span></code> and reruns
-<code class="docutils literal notranslate"><span class="pre">case.setup</span> <span class="pre">--reset</span></code>; other components keep CIME's layout. If None,
-CrocoDash picks CIME's <code class="docutils literal notranslate"><span class="pre">S</span></code>, <code class="docutils literal notranslate"><span class="pre">M</span></code> or <code class="docutils literal notranslate"><span class="pre">L</span></code> PE layout from the number
-of ocean points: at about 170 points per task (60 with MARBL) and the
-machine's <code class="docutils literal notranslate"><span class="pre">MAX_TASKS_PER_NODE</span></code>, one node gives <code class="docutils literal notranslate"><span class="pre">S</span></code>, two or three
-<code class="docutils literal notranslate"><span class="pre">M</span></code>, more <code class="docutils literal notranslate"><span class="pre">L</span></code>. If the machine's node size is unknown, CIME's
-default layout is used.</p>
+<dt><strong>ntasks_ocn</strong><span class="classifier">int, optional</span></dt><dd><p>MOM6 MPI tasks. If None, CIME's <code class="docutils literal notranslate"><span class="pre">S</span></code>/<code class="docutils literal notranslate"><span class="pre">M</span></code>/<code class="docutils literal notranslate"><span class="pre">L</span></code> PE layout is picked
+from the ocean point count at ~170 points per task (60 with MARBL):
+one node <code class="docutils literal notranslate"><span class="pre">S</span></code>, two or three <code class="docutils literal notranslate"><span class="pre">M</span></code>, more <code class="docutils literal notranslate"><span class="pre">L</span></code>.</p>
 </dd>
-<dt><strong>job_queue</strong><span class="classifier">str, optional</span></dt><dd><p>Batch queue for the run and archive jobs, one of the machine's queues.
-If None, CESM's default. Ignored, with a warning, on a machine with no
-batch system (e.g. <code class="docutils literal notranslate"><span class="pre">ubuntu-latest</span></code>).</p>
+<dt><strong>job_queue</strong><span class="classifier">str, optional</span></dt><dd><p>Batch queue; CESM's default if None. Ignored without a batch system.</p>
 </dd>
-<dt><strong>job_wallclock_time</strong><span class="classifier">str, optional</span></dt><dd><p>Wall-clock limit for the jobs, as <code class="docutils literal notranslate"><span class="pre">&quot;hh:mm:ss&quot;</span></code>. If None, CESM's
-default.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>ValueError</dt><dd><p>If caseroot or inputdir exists without <cite>override</cite>, or they overlap as
-described above; the atmosphere or runoff grid is unknown; the ocean
-grid has no name or its name is already registered; the machine is
-unknown or can't be detected; a required project is missing; or
-<cite>job_queue</cite> isn't one of the machine's queues.</p>
-</dd>
-<dt>TypeError</dt><dd><p>If an argument has the wrong type.</p>
-</dd>
-<dt>AssertionError</dt><dd><p>If the compset isn't supported (see <cite>compset</cite>).</p>
-</dd>
-<dt>RuntimeError</dt><dd><p>If visualCaseGen can't configure the case from these arguments (e.g.
-an atmosphere or runoff grid the compset doesn't allow), or
-<code class="docutils literal notranslate"><span class="pre">case.setup</span> <span class="pre">--reset</span></code> fails after setting <cite>ntasks_ocn</cite>.</p>
+<dt><strong>job_wallclock_time</strong><span class="classifier">str, optional</span></dt><dd><p>Wall-clock limit as <code class="docutils literal notranslate"><span class="pre">&quot;hh:mm:ss&quot;</span></code>; CESM's default if None.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#CrocoDash.case.Case.configure_forcings" title="CrocoDash.case.Case.configure_forcings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configure_forcings</span></code></a></dt><dd><p>Step 2, record the forcing configuration.</p>
-</dd>
-<dt><a class="reference internal" href="#CrocoDash.case.Case.process_forcings" title="CrocoDash.case.Case.process_forcings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process_forcings</span></code></a></dt><dd><p>Step 3, generate the forcing files.</p>
-</dd>
-<dt><a class="reference internal" href="CrocoDash.recipe.create_case_from_yaml.html#CrocoDash.recipe.create_case_from_yaml" title="CrocoDash.recipe.create_case_from_yaml"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CrocoDash.recipe.create_case_from_yaml</span></code></a></dt><dd><p>All three steps from a YAML config.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Notes</p>
-<p>If creating the case fails, the directories it made are removed, so the
-same call can be retried. On success it prints the forcing types the
-compset requires and the arguments each needs in <cite>configure_forcings</cite>.</p>
 <p class="rubric">Examples</p>
-<p>A 10° x 10° box at 1° resolution with flat 1000 m bathymetry, forced by
-CrocoDash's synthetic reference data:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">lenx</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">leny</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-<span class="gp">... </span>            <span class="n">xstart</span><span class="o">=-</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">ystart</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"demo"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">topo</span><span class="o">.</span><span class="n">set_flat</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">nk</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+<p>With <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> built as in <a class="reference internal" href="../../walkthrough/first_case.html"><span class="doc">Your first regional case</span></a>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">cesmroot</span><span class="o">=</span><span class="s2">"/path/to/cesm"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">caseroot</span><span class="o">=</span><span class="s2">"/path/to/cases/demo"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">inputdir</span><span class="o">=</span><span class="s2">"/path/to/inputs/demo"</span><span class="p">,</span>
@@ -663,157 +590,68 @@ CrocoDash's synthetic reference data:</p>
 <dt class="sig sig-object py" id="CrocoDash.case.Case.init_args_check">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">init_args_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caseroot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputdir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ocn_grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ocn_topo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ocn_vgrid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compset_lname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atm_grid_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rof_grid_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ninst</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">machine</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">override</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntasks_ocn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">job_wallclock_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.case.Case.init_args_check" title="Link to this definition">#</a></dt>
 <dd><p>Check <cite>Case</cite> arguments before anything is written.</p>
-<p><cite>Case</cite> calls this first; it is public so the checks can be run on
-their own.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>cime</strong><span class="classifier">visualCaseGen.cime_interface.CIME_interface</span></dt><dd><p>visualCaseGen's view of the CESM source tree, which lists the
-grids and machines CESM knows.</p>
-</dd>
-<dt><strong>compset_lname</strong><span class="classifier">str</span></dt><dd><p>Compset long name (an alias already expanded).</p>
-</dd>
-<dt><strong>caseroot, inputdir, ocn_grid, ocn_topo, ocn_vgrid, atm_grid_name, rof_grid_name, ninst, machine, project, override, ntasks_ocn, job_queue, job_wallclock_time</strong></dt><dd><p>As for <cite>Case</cite>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>ValueError, TypeError, AssertionError</dt><dd><p>As listed for <cite>Case</cite>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.case.Case.configure_forcings">
 <span class="sig-name descname"><span class="pre">configure_forcings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">date_range</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['south',</span> <span class="pre">'north',</span> <span class="pre">'west',</span> <span class="pre">'east']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'GLORYS'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'get_glorys_data_script_for_cli'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_overrides</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.case.Case.configure_forcings" title="Link to this definition">#</a></dt>
-<dd><p>Record the forcing configuration for this case.</p>
-<p>Decides which forcing types the compset activates, checks their
-arguments, writes their namelist (<code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code>) and XML settings, and
-saves everything <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> needs in
-<code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings/config.json</span></code>. No data is fetched yet.
-It also sets the run dates: <code class="docutils literal notranslate"><span class="pre">RUN_STARTDATE</span></code> to the first date,
-<code class="docutils literal notranslate"><span class="pre">STOP_OPTION=ndays</span></code> and <code class="docutils literal notranslate"><span class="pre">STOP_N</span></code> to the days between the two dates,
-and <code class="docutils literal notranslate"><span class="pre">CALENDAR</span></code> to the product's calendar.</p>
+<dd><p>Record the forcing configuration; <cite>process_forcings</cite> fetches the data.</p>
+<p>Writes the active forcing types' <code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code> and XML settings, sets
+<code class="docutils literal notranslate"><span class="pre">RUN_STARTDATE</span></code>, <code class="docutils literal notranslate"><span class="pre">STOP_N</span></code> (days) and <code class="docutils literal notranslate"><span class="pre">CALENDAR</span></code>, and saves
+<code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings/config.json</span></code>. Calling it again replaces the
+configuration and removes forcing files made for the old one; <code class="docutils literal notranslate"><span class="pre">user_nl</span></code>
+values outside its <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code> blocks are kept.
+With several cases in one session, call it right after creating each
+case; on an older case it raises RuntimeError.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>date_range</strong><span class="classifier">list of str</span></dt><dd><p>Start and end of the run, e.g.
-<code class="docutils literal notranslate"><span class="pre">[&quot;2020-01-01</span> <span class="pre">00:00:00&quot;,</span> <span class="pre">&quot;2020-02-01</span> <span class="pre">00:00:00&quot;]</span></code>. Any format
-pandas parses.</p>
+<dt><strong>date_range</strong><span class="classifier">list of str</span></dt><dd><p>Start and end, e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;2020-01-01</span> <span class="pre">00:00:00&quot;,</span> <span class="pre">&quot;2020-02-01</span> <span class="pre">00:00:00&quot;]</span></code>.</p>
 </dd>
-<dt><strong>boundaries</strong><span class="classifier">list of str, default [&quot;south&quot;, &quot;north&quot;, &quot;west&quot;, &quot;east&quot;]</span></dt><dd><p>Open boundaries, any of <code class="docutils literal notranslate"><span class="pre">&quot;north&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;south&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;east&quot;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">&quot;west&quot;</span></code>. Their order sets the MOM6 OBC segment numbers.</p>
+<dt><strong>boundaries</strong><span class="classifier">list of str, default [&quot;south&quot;, &quot;north&quot;, &quot;west&quot;, &quot;east&quot;]</span></dt><dd><p>Open boundaries; their order sets the OBC segment numbers.</p>
 </dd>
-<dt><strong>product_name</strong><span class="classifier">str, default &quot;GLORYS&quot;</span></dt><dd><p>Data product for the initial and open boundary conditions, a
-registered MOM6 forcing product (case-insensitive), such as
-<code class="docutils literal notranslate"><span class="pre">&quot;GLORYS&quot;</span></code> or the synthetic <code class="docutils literal notranslate"><span class="pre">&quot;reference_ocean&quot;</span></code>. See
+<dt><strong>product_name</strong><span class="classifier">str, default &quot;GLORYS&quot;</span></dt><dd><p>Registered MOM6 forcing product, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;reference_ocean&quot;</span></code>; see
 <a class="reference internal" href="../api.html#data-access"><span class="std std-ref">Data access</span></a>.</p>
 </dd>
-<dt><strong>function_name</strong><span class="classifier">str, default &quot;get_glorys_data_script_for_cli&quot;</span></dt><dd><p>The product's access method that fetches the data. The default
-makes <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> write a download script, to run before
-calling <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> again; <code class="docutils literal notranslate"><span class="pre">&quot;get_glorys_data_from_rda&quot;</span></code>
-reads NCAR's copy of GLORYS directly.</p>
+<dt><strong>function_name</strong><span class="classifier">str, default &quot;get_glorys_data_script_for_cli&quot;</span></dt><dd><p>Access method. The default writes a download script to run before
+<cite>process_forcings</cite>; <code class="docutils literal notranslate"><span class="pre">&quot;get_glorys_data_from_rda&quot;</span></code> reads NCAR's copy.</p>
 </dd>
-<dt><strong>function_overrides</strong><span class="classifier">dict, optional</span></dt><dd><p>Values for <cite>function_name</cite>'s optional arguments, e.g.
-<code class="docutils literal notranslate"><span class="pre">{&quot;member&quot;:</span> <span class="pre">3}</span></code> for an ensemble member. Keys must be arguments of
-that function that have defaults. If None, its defaults are used.</p>
+<dt><strong>function_overrides</strong><span class="classifier">dict, optional</span></dt><dd><p>Values for <cite>function_name</cite>'s optional arguments, e.g. <code class="docutils literal notranslate"><span class="pre">{&quot;member&quot;:</span> <span class="pre">3}</span></code>.</p>
 </dd>
-<dt><strong>**kwargs</strong></dt><dd><p>Arguments for the forcing configurators your compset activates;
-see <a class="reference internal" href="../forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a>. A configurator the compset requires
-needs all its required arguments; an optional one (e.g. tides) is
-turned on by giving all of its required arguments. Arguments no
-active configurator takes are ignored.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>TypeError</dt><dd><p>If <cite>date_range</cite> or <cite>boundaries</cite> isn't a list of strings, or
-<cite>function_overrides</cite> isn't a dict.</p>
-</dd>
-<dt>ValueError</dt><dd><p>If <cite>date_range</cite> doesn't have two dates; <cite>product_name</cite> isn't a
-MOM6 forcing product; a <cite>function_overrides</cite> key isn't an optional
-argument of <cite>function_name</cite>; a <code class="docutils literal notranslate"><span class="pre">data_freq</span></code> or <code class="docutils literal notranslate"><span class="pre">freq</span></code> override
-doesn't suit the product; or a required configurator is missing
-arguments.</p>
-</dd>
-<dt>NotImplementedError</dt><dd><p>If a <code class="docutils literal notranslate"><span class="pre">freq</span></code> override asks an access method that can't thin its
-data to do so.</p>
-</dd>
-<dt>KeyError</dt><dd><p>If <cite>function_name</cite> isn't an access method of the product.</p>
-</dd>
-<dt>RuntimeError</dt><dd><p>If another case was created after this one in the same session
-(see Notes).</p>
+<dt><strong>**kwargs</strong></dt><dd><p>Arguments of the forcing configurators the compset activates (see
+<a class="reference internal" href="../forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a>); an optional one such as tides is on when
+all its required arguments are given. Others are silently ignored.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#CrocoDash.case.Case.process_forcings" title="CrocoDash.case.Case.process_forcings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process_forcings</span></code></a></dt><dd><p>Fetch the data and write the forcing files.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Notes</p>
-<p>Calling it again replaces the previous configuration. Its <code class="docutils literal notranslate"><span class="pre">user_nl</span></code>
-entries sit in <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code> blocks, which
-every call rewrites; values set outside those blocks are kept and take
-precedence. Files <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> made for a different
-configuration are removed, so that it regenerates them.</p>
-<p>With several cases in one session, call it on each case right after
-creating it: it writes through visualCaseGen's global state, which
-belongs to the case created last.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.case.Case.process_forcings">
 <span class="sig-name descname"><span class="pre">process_forcings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.case.Case.process_forcings" title="Link to this definition">#</a></dt>
 <dd><p>Fetch the forcing data and write the forcing files.</p>
-<p>Runs every forcing component recorded by <cite>configure_forcings</cite> (e.g.
-initial conditions, open boundary conditions, tides), in dependency
-order, through <cite>CrocoDash.forcing.driver.run_workflow</cite>. Files go to
-<code class="docutils literal notranslate"><span class="pre">inputdir/ocn</span></code> (and <code class="docutils literal notranslate"><span class="pre">ice</span></code>/<code class="docutils literal notranslate"><span class="pre">wav</span></code> where those models are active);
-raw and intermediate data go to <code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings</span></code>. The
-<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> command does the same from the shell.</p>
+<p>Runs each component <cite>configure_forcings</cite> recorded, in dependency order,
+writing to <code class="docutils literal notranslate"><span class="pre">inputdir/ocn</span></code> (and <code class="docutils literal notranslate"><span class="pre">ice</span></code>/<code class="docutils literal notranslate"><span class="pre">wav</span></code>) with raw data in
+<code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings</span></code>. Same as <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>**kwargs</strong><span class="classifier">bool</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">process_&lt;name&gt;=False</span></code> skips a component, e.g.
-<code class="docutils literal notranslate"><span class="pre">process_ic=False</span></code> or <code class="docutils literal notranslate"><span class="pre">process_tides=False</span></code>. Every configured
-component runs by default. Valid names are those the configured
-forcing types declare: <code class="docutils literal notranslate"><span class="pre">ic</span></code>, <code class="docutils literal notranslate"><span class="pre">bc</span></code>, <code class="docutils literal notranslate"><span class="pre">tides</span></code>, <code class="docutils literal notranslate"><span class="pre">chl</span></code>,
-<code class="docutils literal notranslate"><span class="pre">runoff</span></code>, <code class="docutils literal notranslate"><span class="pre">bgcic</span></code>, <code class="docutils literal notranslate"><span class="pre">bgcironforcing</span></code>, <code class="docutils literal notranslate"><span class="pre">bgcrivernutrients</span></code>,
-<code class="docutils literal notranslate"><span class="pre">cice</span></code>, <code class="docutils literal notranslate"><span class="pre">ww3</span></code>. A component another one needs is run anyway.</p>
+<dt><strong>**kwargs</strong><span class="classifier">bool</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">process_&lt;name&gt;=False</span></code> skips a component unless another needs it.
+Names: <code class="docutils literal notranslate"><span class="pre">ic</span></code>, <code class="docutils literal notranslate"><span class="pre">bc</span></code>, <code class="docutils literal notranslate"><span class="pre">tides</span></code>, <code class="docutils literal notranslate"><span class="pre">chl</span></code>, <code class="docutils literal notranslate"><span class="pre">runoff</span></code>, <code class="docutils literal notranslate"><span class="pre">bgcic</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bgcironforcing</span></code>, <code class="docutils literal notranslate"><span class="pre">bgcrivernutrients</span></code>, <code class="docutils literal notranslate"><span class="pre">cice</span></code>, <code class="docutils literal notranslate"><span class="pre">ww3</span></code>.</p>
 </dd>
 </dl>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>RuntimeError</dt><dd><p>If <cite>configure_forcings</cite> hasn't been called on this object.</p>
+<dt>CrocoDash.forcing.utils.DownloadScriptWritten</dt><dd><p>A download script was written instead: run it, then call this again.</p>
 </dd>
-<dt>TypeError</dt><dd><p>If a keyword isn't <code class="docutils literal notranslate"><span class="pre">process_&lt;name&gt;</span></code> for a configured component.</p>
-</dd>
-<dt>CrocoDash.forcing.utils.DownloadScriptWritten</dt><dd><p>If the access method wrote a download script instead of fetching
-(e.g. <code class="docutils literal notranslate"><span class="pre">get_glorys_data_script_for_cli</span></code>). The other components
-still run; run the script, then call this again.</p>
-</dd>
-<dt>CrocoDash.forcing.base.ReconfigureRequired</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">config.json</span></code> was written by an incompatible CrocoDash
-version; call <cite>configure_forcings</cite> again.</p>
+<dt>CrocoDash.forcing.base.ReconfigureRequired</dt><dd><p><code class="docutils literal notranslate"><span class="pre">config.json</span></code> is from an incompatible version: rerun <cite>configure_forcings</cite>.</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#CrocoDash.case.Case.configure_forcings" title="CrocoDash.case.Case.configure_forcings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configure_forcings</span></code></a></dt><dd><p>Must be called first.</p>
-</dd>
-</dl>
-</div>
 </dd></dl>
 
 <dl class="py property">
@@ -825,16 +663,13 @@ version; call <cite>configure_forcings</cite> again.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="CrocoDash.case.Case.expt">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">expt</span></span><a class="headerlink" href="#CrocoDash.case.Case.expt" title="Link to this definition">#</a></dt>
-<dd><p>A regional_mom6 <code class="docutils literal notranslate"><span class="pre">experiment</span></code> for this case's grids and directories.</p>
-<p>Before <cite>configure_forcings</cite>, it uses placeholder dates (1850-1851),
-all four boundaries and the M2 tide.</p>
+<dd><p>This case as a regional_mom6 <code class="docutils literal notranslate"><span class="pre">experiment</span></code>; dummy dates until configured.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.case.Case.validate_case">
 <span class="sig-name descname"><span class="pre">validate_case</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.case.Case.validate_case" title="Link to this definition">#</a></dt>
 <dd><p>Print each forcing type whose output files aren't in <code class="docutils literal notranslate"><span class="pre">inputdir/ocn</span></code> yet.</p>
-<p>Call it after <cite>configure_forcings</cite>.</p>
 </dd></dl>
 
 </dd></dl>

@@ -497,243 +497,75 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">CrocoDash.raw_data_access.registry.</span></span><span class="sig-name descname"><span class="pre">ProductRegistry</span></span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>Registry of the data products CrocoDash can read.</p>
-<p>Each product class (a <cite>CrocoDash.raw_data_access.base.BaseProduct</cite>
-subclass with a <code class="docutils literal notranslate"><span class="pre">product_name</span></code>) registers itself when its module is
-imported; <cite>load</cite> imports them all. Product names are case-insensitive.
-The registry is never instantiated: every method is a class method.</p>
+<p>Products register themselves when their module is imported; <cite>load</cite>
+imports them all. Names are case-insensitive.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.register">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product_cls</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.register" title="Link to this definition">#</a></dt>
-<dd><p>Add a product class under its <code class="docutils literal notranslate"><span class="pre">product_name</span></code>.</p>
-<p><cite>BaseProduct</cite> subclasses call this themselves when they are defined.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>product_cls</strong><span class="classifier">type</span></dt><dd><p>The product class.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Add a product class under its lower-cased <code class="docutils literal notranslate"><span class="pre">product_name</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.list_products">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">list_products</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.list_products" title="Link to this definition">#</a></dt>
 <dd><p>Names of the registered products, in lower case.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>list of str</dt><dd><p>The product names.</p>
-</dd>
-</dl>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.product_exists">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">product_exists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.product_exists" title="Link to this definition">#</a></dt>
 <dd><p>Whether a product is registered.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>bool</dt><dd><p>True if it is registered.</p>
-</dd>
-</dl>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.product_is_of_type">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">product_is_of_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">the_class</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.product_is_of_type" title="Link to this definition">#</a></dt>
-<dd><p>Whether a product is a subclass of a product base class.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-<dt><strong>the_class</strong><span class="classifier">type</span></dt><dd><p>A product base class, e.g. <cite>ForcingProduct</cite>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>bool</dt><dd><p>True if the product's class is <cite>the_class</cite> or a subclass of it.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>KeyError</dt><dd><p>If the product isn't registered.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Whether a product's class is <cite>the_class</cite> or a subclass of it.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.get_product">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.get_product" title="Link to this definition">#</a></dt>
-<dd><p>The class of a product.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>type</dt><dd><p>The product class.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>KeyError</dt><dd><p>If the product isn't registered; the message lists the known ones.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>A product's class; raises KeyError, listing known products, if unknown.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.list_access_methods">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">list_access_methods</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.list_access_methods" title="Link to this definition">#</a></dt>
 <dd><p>Names of a product's access methods.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>list of str</dt><dd><p>The access method names.</p>
-</dd>
-</dl>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.get_access_function">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_access_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.get_access_function" title="Link to this definition">#</a></dt>
-<dd><p>An access method of a product, to call with keyword arguments.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>product_name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-<dt><strong>method_name</strong><span class="classifier">str</span></dt><dd><p>Access method name.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>callable</dt><dd><p>The access method.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>A product's access method, to call with keyword arguments.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.validate_function">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">validate_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.validate_function" title="Link to this definition">#</a></dt>
-<dd><p>Check that an access method works, with a small test request.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>product_name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-<dt><strong>method_name</strong><span class="classifier">str</span></dt><dd><p>Access method name.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>bool</dt><dd><p>True if the test call succeeded; see <cite>BaseProduct.validate_method</cite>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Test an access method with a small call (<cite>BaseProduct.validate_method</cite>).</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.call">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.call" title="Link to this definition">#</a></dt>
-<dd><p>Call an access method after checking its required arguments.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>product_name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-<dt><strong>method_name</strong><span class="classifier">str</span></dt><dd><p>Access method name.</p>
-</dd>
-<dt><strong>**kwargs</strong></dt><dd><p>The method's arguments; the product's <code class="docutils literal notranslate"><span class="pre">required_args</span></code> must be
-among them.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>object</dt><dd><p>Whatever the access method returns.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>KeyError</dt><dd><p>If the product or method doesn't exist.</p>
-</dd>
-<dt>ValueError</dt><dd><p>If a required argument is missing.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Call an access method, checking that it gets the <code class="docutils literal notranslate"><span class="pre">required_args</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.get_function_default_args">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_function_default_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">serializable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.get_function_default_args" title="Link to this definition">#</a></dt>
 <dd><p>The optional arguments of an access method and their defaults.</p>
-<p>These are the arguments <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> in
-<cite>CrocoDash.case.Case.configure_forcings</cite> may set.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>product_name</strong><span class="classifier">str</span></dt><dd><p>Product name.</p>
-</dd>
-<dt><strong>function_name</strong><span class="classifier">str</span></dt><dd><p>Access method name.</p>
-</dd>
-<dt><strong>serializable</strong><span class="classifier">bool, default False</span></dt><dd><p>If True, return the values as <code class="docutils literal notranslate"><span class="pre">config.json</span></code> stores them (paths
-as strings).</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>dict</dt><dd><p><code class="docutils literal notranslate"><span class="pre">{argument:</span> <span class="pre">default}</span></code> for every argument that has a default and
-isn't one of the product's <code class="docutils literal notranslate"><span class="pre">required_args</span></code>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<p>These are what <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> in
+<cite>CrocoDash.case.Case.configure_forcings</cite> can set. With <cite>serializable</cite>,
+values are as <code class="docutils literal notranslate"><span class="pre">config.json</span></code> stores them.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.raw_data_access.registry.ProductRegistry.load">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.raw_data_access.registry.ProductRegistry.load" title="Link to this definition">#</a></dt>
 <dd><p>Import every dataset module, so that all products are registered.</p>
-<p>Safe to call more than once.</p>
 </dd></dl>
 
 </dd></dl>

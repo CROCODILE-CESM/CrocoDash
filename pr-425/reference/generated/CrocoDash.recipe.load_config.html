@@ -495,28 +495,7 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.load_config">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">load_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.load_config" title="Link to this definition">#</a></dt>
-<dd><p>Read a YAML case config and check its structure.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt><strong>path</strong><span class="classifier">str or Path</span></dt><dd><p>The YAML file.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt>dict</dt><dd><p>The config, ready for <cite>create_case_from_yaml</cite>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If a required section or key is missing or invalid; see
-<cite>validate_config_structure</cite>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dd><p>Read a YAML case config and check it with <cite>validate_config_structure</cite>.</p>
 </dd></dl>
 
 </section>
