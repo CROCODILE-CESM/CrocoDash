@@ -1,32 +1,13 @@
-# 1. Grids
+# Domain: grid, bathymetry and vertical grid
 
-The first step of every CrocoDash workflow is the domain: a horizontal grid
-(`Grid`), a bathymetry (`Topo`) and a vertical grid (`VGrid`). This page covers
-the two grids. Bathymetry sits between them, because it needs the horizontal grid
-and its maximum depth sets the vertical grid; it has its own page,
-[Bathymetry](1b_bathymetry.md).
-
-```{mermaid}
-flowchart LR
-    HG["Horizontal grid<br/>(Grid)"] --> TP["Bathymetry<br/>(Topo)"] --> VG["Vertical grid<br/>(VGrid)"] --> C["Case(...)"]
-```
-
-Not sure which method you need? {ref}`explore-domain` walks through the choices.
-
-The grid classes come from [mom6_forge](https://ncar.github.io/mom6_forge/) unchanged.
-`CrocoDash.grid`, `CrocoDash.topo` and `CrocoDash.vgrid` re-export them, so
-`from CrocoDash.grid import Grid` and `from mom6_forge.grid import Grid` give the same
-class. Every parameter is listed in the {ref}`api-reference`.
-
-Examples have a Python tab and, where a `crocodash create` config file can express
-the same step, a YAML tab showing the matching section of the config (see the
-{ref}`cli-reference`). Examples without a YAML tab are Python only.
+Build the horizontal grid, then the bathymetry, then the vertical grid. YAML tabs show the
+matching {ref}`recipe <cli-recipe>` section; no YAML tab means Python only.
 
 (grids-horizontal)=
 ## Horizontal grid
 
-{py:class}`~CrocoDash.grid.Grid` builds a regular latitude-longitude grid from the
-domain's south-west corner, its extent and its resolution:
+{py:class}`~CrocoDash.grid.Grid` builds a regular latitude-longitude grid from its
+south-west corner, extent and resolution, all in degrees.
 
 ::::{tab-set}
 :sync-group: interface
@@ -61,27 +42,20 @@ grid:
 :::
 ::::
 
-- Give either `resolution` or both `nx` and `ny` (the number of cells in each
-  direction).
-- `name` is required by `Case`: it becomes the CESM ocean grid name, so pick one
-  that CESM doesn't already know.
-- `grid.plot("tlat")` or `grid.plot("tarea")` draws a grid field on a map, a
-  quick check that the domain is where you meant it.
-
-For more grid-building mechanics, see the mom6_forge notebooks `1_spherical_grid`
-and `2_equatorial_res` in the [mom6_forge docs](https://ncar.github.io/mom6_forge/).
+- Give `resolution`, or both `nx` and `ny`.
+- `name` is required: it becomes the CESM ocean grid name, so pick a new one.
+- `grid.plot("tlat")` checks the domain is where you meant it.
 
 (grids-pregenerated)=
-## Pre-generated grids
+### Pre-generated grids
 
-Instead of building a grid, you can start from an existing MOM6 supergrid file
-(`ocean_hgrid.nc`): either the whole file, or a regional piece of it.
+Start from an existing MOM6 supergrid file (`ocean_hgrid.nc`), whole or in part.
 
 (grids-load-files)=
-### Load a supergrid file
+#### Load a supergrid file
 
-Use {py:meth}`~CrocoDash.grid.Grid.from_supergrid` when you already have the
-supergrid for your domain, from a previous run or a shared community grid:
+{py:meth}`~CrocoDash.grid.Grid.from_supergrid` loads a rectilinear or curvilinear
+supergrid.
 
 ::::{tab-set}
 :sync-group: interface
@@ -89,8 +63,6 @@ supergrid for your domain, from a previous run or a shared community grid:
 :::{tab-item} Python
 :sync: python
 ```python
-from CrocoDash.grid import Grid
-
 grid = Grid.from_supergrid("/path/to/ocean_hgrid.nc", name="nwa12")
 ```
 :::
@@ -105,21 +77,19 @@ grid:
 :::
 ::::
 
-Without `name`, the grid takes the file name (here `ocean_hgrid`). The supergrid can
-be rectilinear or curvilinear. On NCAR's GLADE, the Northwest Atlantic (NWA12)
-supergrid is at
-`/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/nwa/ocean_hgrid.nc`.
+- Without `name`, the grid takes the file name (`ocean_hgrid`).
+- To use a Python-only grid (subset, projected, rotated) in YAML, save it with
+  `grid.write_supergrid("ocean_hgrid.nc")` and load it this way.
+- On GLADE, the Northwest Atlantic (NWA12) `ocean_hgrid.nc` and `ocean_topo.nc` are in
+  `/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/nwa/`.
 
 (grids-subset-supergrid)=
-### Subset a supergrid
+#### Subset a supergrid
 
-Use {py:meth}`~CrocoDash.grid.Grid.subgrid_from_supergrid` to cut a regional domain
-out of a global or basin-scale supergrid. Give the lower-left and upper-right
-corners as `(lat, lon)`:
+{py:meth}`~CrocoDash.grid.Grid.subgrid_from_supergrid` cuts a region out of a larger
+supergrid. Corners are `(lat, lon)` and snap to the parent's grid points.
 
 ```python
-from CrocoDash.grid import Grid
-
 grid = Grid.subgrid_from_supergrid(
     path="/path/to/global_ocean_hgrid.nc",
     llc=(16.0, 192.0),  # lower-left corner (lat, lon)
@@ -128,25 +98,17 @@ grid = Grid.subgrid_from_supergrid(
 )
 ```
 
-The corners snap to the nearest grid points, so the subgrid keeps the parent grid's
-cells exactly. On NCAR's GLADE, a global 1/12° tripolar supergrid is at
+On GLADE, a global 1/12° tripolar supergrid is
 `/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/ocean_hgrid_trimmed.nc`.
 
-The YAML recipe can't subset a grid: write the subgrid to a file with
-`grid.write_supergrid("ocean_hgrid_hawaii.nc")` and point `supergrid_path` at it.
-
 (grids-polar)=
-## Polar and projected grids
+### Polar and projected grids
 
-Latitude-longitude cells get long and thin at high latitudes, and the narrow cells
-force a short time step. For Arctic and Antarctic domains,
 {py:meth}`~CrocoDash.grid.Grid.from_projection` builds a uniform grid in a map
-projection (such as polar stereographic) and converts it to the geographic
-coordinates MOM6 needs. Extents and resolution are in meters in the projection:
+projection, avoiding the thin high-latitude cells that force a short time step. Extents
+and resolution are in meters.
 
 ```python
-from CrocoDash.grid import Grid
-
 arctic_grid = Grid.from_projection(
     crs="EPSG:3995",        # Arctic polar stereographic
     x_min=-1_000_000, x_max=1_000_000,  # meters from the pole
@@ -154,32 +116,13 @@ arctic_grid = Grid.from_projection(
     resolution_m=50_000,    # 50 km
     name="arctic_50km",
 )
-print(arctic_grid.nx, arctic_grid.ny)
 ```
 
-| CRS | Region |
-|---|---|
-| `"EPSG:3995"` | Arctic polar stereographic |
-| `"EPSG:3031"` | Antarctic polar stereographic |
+`crs` takes anything pyproj does: `"EPSG:3995"` (Arctic), `"EPSG:3031"` (Antarctic), an
+integer EPSG code or a `pyproj.CRS`.
 
-`crs` accepts anything pyproj understands: an EPSG string or integer, or a
-`pyproj.CRS`. For example, a 3000 km × 3000 km Antarctic domain at 25 km:
-
-```python
-antarctic_grid = Grid.from_projection(
-    crs="EPSG:3031",
-    x_min=-1_500_000, x_max=1_500_000,
-    y_min=-1_500_000, y_max=1_500_000,
-    resolution_m=25_000,
-    name="antarctic_25km",
-)
-```
-
-### A rotated grid around a point
-
-{py:meth}`~CrocoDash.grid.Grid.from_center` builds a rectangle of a given size
-around a centre point, rotated clockwise from north by `angle_deg`. Use it to line a
-boundary up with a coastline or an estuary mouth:
+{py:meth}`~CrocoDash.grid.Grid.from_center` builds a rectangle around a centre point,
+rotated clockwise from north by `angle_deg`, e.g. to line a boundary up with a coast.
 
 ```python
 grid = Grid.from_center(
@@ -191,21 +134,11 @@ grid = Grid.from_center(
 )
 ```
 
-Projected and rotated grids are Python only. To use one from a YAML config, write
-it with `grid.write_supergrid(...)` and load it with `supergrid_path`.
-
 (grids-creator)=
-## Draw a grid interactively (GridCreator)
+### Draw a grid interactively (GridCreator)
 
-{py:class}`~CrocoDash.grid_creator.GridCreator` is a Jupyter widget for drawing a
-grid on a map. Pick a method, press **Select Region**, then drag a rectangle or
-click a centre point:
-
-- **Lat/Lon Corners** builds a `Grid(...)` from the rectangle you drag.
-- **From Center** builds a rotated grid with `Grid.from_center(...)`.
-- **From Projection** switches the map to the chosen projection (for example
-  EPSG:3995 or EPSG:3031) and builds a `Grid.from_projection(...)` grid, the
-  interactive route to a polar grid.
+{py:class}`~CrocoDash.grid_creator.GridCreator` is a Jupyter widget for drawing a grid on
+a map.
 
 ```python
 %matplotlib ipympl
@@ -215,21 +148,194 @@ gc = GridCreator()
 gc
 ```
 
-The grid you draw is `gc.grid`. **Save Grid** writes it to `GridLibrary/grid_<name>.nc`
-in the working directory, which you can load later with `Grid.from_supergrid(...)`
-or `supergrid_path`. Passing a lat-lon grid, `GridCreator(grid=grid)`, opens it for
-editing with sliders. The mom6_forge notebook `6_demo_editors` walks through the
-widget.
+- Pick a method (**Lat/Lon Corners**, **From Center** or **From Projection**), press
+  **Select Region**, then draw.
+- The result is `gc.grid`. **Save Grid** writes `GridLibrary/grid_<name>.nc`.
+- `GridCreator(grid=grid)` opens a lat-lon grid for editing.
+
+## Bathymetry
+
+Every method fills a {py:class}`~CrocoDash.topo.Topo` made on the grid,
+`Topo(grid, min_depth=9.5)`.
+
+- `min_depth` is in meters. Shallower columns become land.
+- With a land mask (as {py:meth}`~CrocoDash.topo.Topo.set_from_dataset` makes), the mask
+  decides land instead, and shallower ocean cells are set 0.1 m deeper than `min_depth`.
+
+(topo-remap)=
+### From a bathymetry dataset
+
+{py:meth}`~CrocoDash.topo.Topo.set_from_dataset` maps a gridded dataset such as
+[GEBCO](https://www.gebco.net/) onto the grid.
+
+::::{tab-set}
+:sync-group: interface
+
+:::{tab-item} Python
+:sync: python
+```python
+from CrocoDash.topo import Topo
+
+topo = Topo(grid, min_depth=9.5)
+topo.set_from_dataset(
+    bathymetry_path="/path/to/gebco.nc",
+    longitude_coordinate_name="lon",
+    latitude_coordinate_name="lat",
+    vertical_coordinate_name="elevation",
+)
+topo.masked_depth.plot()
+```
+:::
+
+:::{tab-item} YAML
+:sync: yaml
+```yaml
+topo:
+  min_depth: 9.5
+  source:
+    type: dataset
+    bathymetry_path: /path/to/gebco.nc
+    longitude_coordinate_name: lon
+    latitude_coordinate_name: lat
+    vertical_coordinate_name: elevation
+```
+:::
+::::
+
+- On GLADE, GEBCO 2026 is
+  `/glade/campaign/cgd/oce/projects/CROCODILE/workshops/2026/CrocoDash/data/gebco_2026/GEBCO_2026.nc`.
+  `GEBCO_2026_coarse_x8.nc` in the same folder is 8× coarser, for quick tests.
+- By default it picks the mask and depth methods and prints why: an ocean-fraction mask
+  with Cressman averaging when grid cells are at least 12× the dataset spacing, otherwise
+  the Natural Earth coastline with xESMF.
+
+Options (in YAML, under `source`); the rest are in
+{py:meth}`~CrocoDash.topo.Topo.set_from_dataset`:
+
+| Option | Meaning |
+|---|---|
+| `is_input_positive_below_msl` | `True` if the dataset stores depth (positive down), not elevation like GEBCO. |
+| `fill_channels` | `True` fills one-cell channels and inland lakes. |
+| `mask_method` | `"naturalearth"`, `"ocean_frac"`, `"dataset"`, `"manual"` (set `topo.user_mask` first), or `None` (auto). |
+| `depth_method` | `"xesmf"`, `"cressman"`, `"stats"` (cell mean), or `None` (auto). |
+
+(topo-editor)=
+### Edit by hand (TopoEditor)
+
+{py:class}`~CrocoDash.topo_editor.TopoEditor` is a Jupyter widget for cell-by-cell fixes:
+open or block channels, remove isolated basins, smooth coastlines.
+
+```python
+%matplotlib ipympl
+from CrocoDash.topo import Topo
+from CrocoDash.topo_editor import TopoEditor
+
+topo = Topo(grid, min_depth=9.5, git=True)
+topo.set_from_dataset(...)  # or any other method on this page
+TopoEditor(topo)
+```
+
+- Double-click a cell or select a rectangle to set its depth, land or ocean.
+- Edits change `topo` in place: pass the same object to `Case`.
+- `git=True` records edits in `TopoLibrary/`, which enables **Undo**, **Redo**, snapshots,
+  branches and {py:meth}`~CrocoDash.topo.Topo.from_version_control`. The default
+  `git=False` keeps no history.
+- The same fixes in code: {py:meth}`~CrocoDash.topo.Topo.keep_largest_basin`,
+  {py:meth}`~CrocoDash.topo.Topo.erase_disconnected_basin`,
+  {py:meth}`~CrocoDash.topo.Topo.fill_inland_lakes_and_channels`,
+  {py:meth}`~CrocoDash.topo.Topo.edit_depth`.
+
+(topo-pregenerated)=
+### Pre-generated or synthetic bathymetry
+
+Skip the dataset: load a matching file, or use a flat or idealized bottom.
+
+(topo-load-file)=
+#### Load a topography file
+
+{py:meth}`~CrocoDash.topo.Topo.from_topo_file` loads an existing MOM6 topography file.
+
+::::{tab-set}
+:sync-group: interface
+
+:::{tab-item} Python
+:sync: python
+```python
+topo = Topo.from_topo_file(grid, "/path/to/ocean_topo.nc", min_depth=5.0)
+```
+:::
+
+:::{tab-item} YAML
+:sync: yaml
+```yaml
+topo:
+  min_depth: 5.0
+  source:
+    type: from_file
+    topo_file_path: /path/to/ocean_topo.nc
+```
+:::
+::::
+
+- The file needs a `depth` variable (positive down). In Python, `varname=` reads another.
+- A file for a larger grid with `geolat` and `geolon` is cut to your grid, so a
+  {ref}`subset grid <grids-subset-supergrid>` can reuse its parent's topography.
+
+(topo-flat)=
+#### Flat bottom
+
+{py:meth}`~CrocoDash.topo.Topo.set_flat` gives every cell one depth, for idealized and
+test cases.
+
+::::{tab-set}
+:sync-group: interface
+
+:::{tab-item} Python
+:sync: python
+```python
+topo = Topo(grid, min_depth=10.0)
+topo.set_flat(1000.0)
+```
+:::
+
+:::{tab-item} YAML
+:sync: yaml
+```yaml
+topo:
+  min_depth: 10.0
+  source:
+    type: flat
+    depth: 1000.0
+```
+:::
+::::
+
+(topo-synthetic)=
+#### Idealized shapes
+
+Basins like MOM6's `TOPO_CONFIG` options.
+
+```python
+topo = Topo(grid, min_depth=10.0)
+topo.set_bowl(max_depth=4000.0, dedge=500.0)
+```
+
+- {py:meth}`~CrocoDash.topo.Topo.set_bowl`: deepest in the middle, shoaling to `dedge` at
+  all four edges.
+- {py:meth}`~CrocoDash.topo.Topo.set_spoon`: like the bowl, but stays deep at the south
+  edge.
+- {py:meth}`~CrocoDash.topo.Topo.apply_ridge`: adds a north-south ridge, `height` m high
+  and `width` degrees wide, centred on `lon`, from row `ilat[0]` to `ilat[1]`.
+- `expdecay` (meters, default 400 km) sets how fast bowl and spoon slopes deepen away from
+  the edges.
 
 (grids-vertical)=
 ## Vertical grid
 
-{py:class}`~CrocoDash.vgrid.VGrid` sets the layer thicknesses. Its total depth
-normally comes from the bathymetry, `topo.max_depth` (see
-[Bathymetry](1b_bathymetry.md)), so build the `Topo` first. In YAML, leaving out
-`depth` uses the bathymetry's maximum depth.
+{py:class}`~CrocoDash.vgrid.VGrid` sets the layer thicknesses. Its depth is normally
+`topo.max_depth`, which YAML uses when `depth` is left out.
 
-**Uniform layers**, all the same thickness. Good for idealized and test cases:
+**Uniform**: equal layers, for idealized and test cases.
 
 ::::{tab-set}
 :sync-group: interface
@@ -250,13 +356,12 @@ vgrid:
   type: uniform
   nk: 10
   name: panama1
-  # depth: 1000.0   # optional; defaults to the bathymetry's maximum depth
 ```
 :::
 ::::
 
-**Hyperbolic layers**, thin near the surface and thicker at depth. `ratio` is the
-bottom layer's thickness divided by the top layer's:
+**Hyperbolic**: thin near the surface, thick at depth. `ratio` is bottom over top layer
+thickness.
 
 ::::{tab-set}
 :sync-group: interface
@@ -264,8 +369,6 @@ bottom layer's thickness divided by the top layer's:
 :::{tab-item} Python
 :sync: python
 ```python
-from CrocoDash.vgrid import VGrid
-
 vgrid = VGrid.hyperbolic(nk=75, depth=topo.max_depth, ratio=20.0)
 ```
 :::
@@ -281,8 +384,9 @@ vgrid:
 :::
 ::::
 
-**From a file**, such as the vertical grid of an existing run or one saved with
-`vgrid.write(...)`:
+**From a netCDF file**, e.g. an existing run's or one saved with `vgrid.write(...)`.
+`variable_type` is `"layer_thickness"` (default, `nk` values), `"cell_center"` (`nk`) or
+`"cell_interface"` (`nk + 1`).
 
 ::::{tab-set}
 :sync-group: interface
@@ -290,8 +394,6 @@ vgrid:
 :::{tab-item} Python
 :sync: python
 ```python
-from CrocoDash.vgrid import VGrid
-
 vgrid = VGrid.from_file("/path/to/vgrid.nc", variable_name="dz")
 ```
 :::
@@ -307,39 +409,19 @@ vgrid:
 :::
 ::::
 
-The file is netCDF. `variable_type` says what the variable holds:
-`"layer_thickness"` (the default, `nk` values), `"cell_center"` (layer-centre depths,
-`nk` values) or `"cell_interface"` (interface depths, `nk + 1` values).
-
-Check the result with `vgrid.dz` (thicknesses), `vgrid.zl` (layer-centre depths) and
-`vgrid.zi` (interface depths), for example:
-
-```python
-import matplotlib.pyplot as plt
-
-for z in vgrid.zi:
-    plt.axhline(z)
-plt.gca().invert_yaxis()
-plt.ylabel("Depth (m)")
-```
-
-To shape the vertical grid by eye, the
-{py:class}`~CrocoDash.vgrid_creator.VGridCreator` widget has sliders for the number
-of layers, depth and ratio: `VGridCreator(topo=topo)`. The grid you set is
-`.vgrid`, and **Save VGrid** writes it to `VGridLibrary/`.
+- Check the result with `vgrid.dz`, `vgrid.zl` and `vgrid.zi` (thicknesses, centre and
+  interface depths).
+- {py:class}`~CrocoDash.vgrid_creator.VGridCreator` (`VGridCreator(topo=topo)`) sets
+  layers, depth and ratio with sliders. The result is `.vgrid`; **Save VGrid** writes to
+  `VGridLibrary/`.
 
 ## Next step
 
-With a `Grid`, `Topo` and `VGrid`, create the case: [Case Setup](2_case_setup.md).
+Pass all three to `Case` ({doc}`2_case_setup`):
 
 ```python
 case = Case(ocn_grid=grid, ocn_topo=topo, ocn_vgrid=vgrid, ...)
 ```
 
-## See also
-
-- [Bathymetry](1b_bathymetry.md): the `Topo` between the two grids.
-- {ref}`explore-domain`: which method fits your domain.
-- {ref}`api-reference`: every parameter of `Grid`, `Topo` and `VGrid`.
-- [mom6_forge documentation](https://ncar.github.io/mom6_forge/): narrative notebooks
-  on grids, bathymetry and the editor widgets.
+The classes come from [mom6_forge](https://ncar.github.io/mom6_forge/), whose notebooks go
+deeper.
