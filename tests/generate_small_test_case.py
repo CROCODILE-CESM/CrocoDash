@@ -89,7 +89,7 @@ def parse_args() -> argparse.Namespace:
     case.add_argument(
         "--casename",
         type=str,
-        default="panama-crocontainer",
+        default="panama-crocodashcontainer",
         help="CESM experiment/case name",
     )
     case.add_argument(

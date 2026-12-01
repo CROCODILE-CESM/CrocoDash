@@ -46,7 +46,7 @@ def test_create_configure_only_flag(captured_create):
     """--configure-only stops after configure_forcings.
 
     Needed by callers that stage their own input data between configuring a
-    case and extracting its forcing -- crocontainer's regional test suite drives
+    case and extracting its forcing -- CrocoDashContainer's regional test suite drives
     exactly this split (`crocodash create --configure-only`, stage, then
     `crocodash process`).
     """

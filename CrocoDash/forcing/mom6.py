@@ -116,7 +116,7 @@ def _regrid_obc_chunk(
     tmp_file = outfolder / f"_tmp_{boundary}_segment_{seg_id:03d}.nc"
     # Serialised deliberately. This dataset is dask-backed, and writing it
     # through dask's threaded scheduler deadlocks intermittently inside
-    # HDF5: a CrocoDash domain sweep in crocontainer wedged here on 3 of 16
+    # HDF5: a CrocoDash domain sweep in CrocoDashContainer wedged here on 3 of 16
     # domains in one run and a disjoint 4 of 16 in the next, always with the
     # main thread parked in dask.local.queue_get waiting on a worker that
     # never returns. Which domain hits it is random -- the topology is not
