@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Add sea ice, waves and other forcings &#8212; CrocoDash</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/components';</script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
+    <link rel="icon" href="../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Build, run and share a case" href="run_and_share.html" />
+    <link rel="prev" title="Configure and process forcings" href="forcings.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="domain.html">Domain: grid, bathymetry and vertical grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="create_case.html">Create a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forcings.html">Configure and process forcings</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Add sea ice, waves and other forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="run_and_share.html">Build, run and share a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshoot.html">Troubleshoot</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-to guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Add sea ice, waves and other forcings</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="add-sea-ice-waves-and-other-forcings">
+<h1>Add sea ice, waves and other forcings<a class="headerlink" href="#add-sea-ice-waves-and-other-forcings" title="Link to this heading">#</a></h1>
+<p>Each section covers what the case needs and what to pass to <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>. The picker
+on <a class="reference internal" href="../get_started/own_domain.html#own-domain"><span class="std std-ref">Set up your own domain</span></a> shows which of these your compset needs.</p>
+<section id="tides">
+<span id="forcings-tides"></span><h2>Tides<a class="headerlink" href="#tides" title="Link to this heading">#</a></h2>
+<p>Any compset. Tides turn on when you pass all three arguments, on the same open <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>
+as the boundary conditions.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-0">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
+    <span class="n">tidal_constituents</span><span class="o">=</span><span class="p">[</span><span class="s2">"M2"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">,</span> <span class="s2">"K1"</span><span class="p">,</span> <span class="s2">"O1"</span><span class="p">],</span>
+    <span class="n">tpxo_elevation_filepath</span><span class="o">=</span><span class="s2">"/path/to/h_tpxo9.v1.nc"</span><span class="p">,</span>
+    <span class="n">tpxo_velocity_filepath</span><span class="o">=</span><span class="s2">"/path/to/u_tpxo9.v1.nc"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-1">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">tidal_constituents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">M2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">S2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">K1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">O1</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">tpxo_elevation_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/h_tpxo9.v1.nc</span>
+<span class="w">  </span><span class="nt">tpxo_velocity_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/u_tpxo9.v1.nc</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Constituents: <code class="docutils literal notranslate"><span class="pre">M2</span></code>, <code class="docutils literal notranslate"><span class="pre">S2</span></code>, <code class="docutils literal notranslate"><span class="pre">N2</span></code>, <code class="docutils literal notranslate"><span class="pre">K2</span></code>, <code class="docutils literal notranslate"><span class="pre">K1</span></code>, <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">P1</span></code>, <code class="docutils literal notranslate"><span class="pre">Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">MM</span></code>, <code class="docutils literal notranslate"><span class="pre">MF</span></code>.</p></li>
+<li><p>TPXO files: on request from <a class="reference external" href="https://www.tpxo.net/global">tpxo.net</a>; on GLADE, in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/tpxo/</span></code>.</p></li>
+</ul>
+<p>Arguments: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-tides"><span class="std std-ref">tides</span></a></p>
+</section>
+<section id="chlorophyll">
+<span id="forcings-chlorophyll"></span><h2>Chlorophyll<a class="headerlink" href="#chlorophyll" title="Link to this heading">#</a></h2>
+<p>Any compset except MARBL. A chlorophyll climatology sets how deep shortwave light
+penetrates; pass it as <code class="docutils literal notranslate"><span class="pre">chl_processed_filepath</span></code>.</p>
+<ul>
+<li><p>On GLADE, use <code class="docutils literal notranslate"><span class="pre">SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc</span></code> in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/chl/data/</span></code>.</p></li>
+<li><p>Elsewhere, write a download script (needs only <code class="docutils literal notranslate"><span class="pre">curl</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.raw_data_access.datasets.seawifs</span><span class="w"> </span><span class="kn">import</span> <span class="n">SeaWIFS</span>
+
+<span class="n">SeaWIFS</span><span class="o">.</span><span class="n">get_processed_global_seawifs_script_for_cli</span><span class="p">(</span>
+    <span class="n">output_folder</span><span class="o">=</span><span class="s2">"/path/to/data"</span><span class="p">,</span>
+    <span class="n">output_filename</span><span class="o">=</span><span class="s2">"SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc"</span><span class="p">,</span>
+<span class="p">)</span>  <span class="c1"># then run /path/to/data/get_processed_seawifs.sh</span>
+</pre></div>
+</div>
+</li>
+<li><p>The climatology resolves estuaries poorly; for a better product, replace the file
+<code class="docutils literal notranslate"><span class="pre">CHL_FILE</span></code> names.</p></li>
+</ul>
+<p>Arguments: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-chl"><span class="std std-ref">Chl</span></a></p>
+</section>
+<section id="runoff">
+<span id="forcings-runoff"></span><h2>Runoff<a class="headerlink" href="#runoff" title="Link to this heading">#</a></h2>
+<p>GLOFAS runoff comes with the compset; your own dataset takes more work.</p>
+<section id="glofas-runoff-through-the-compset">
+<span id="forcings-runoff-compset"></span><h3>GLOFAS runoff through the compset<a class="headerlink" href="#glofas-runoff-through-the-compset" title="Link to this heading">#</a></h3>
+<p>Pick a <code class="docutils literal notranslate"><span class="pre">*_GLOFAS</span></code> compset (such as <code class="docutils literal notranslate"><span class="pre">CR_JRA_GLOFAS</span></code>); <code class="docutils literal notranslate"><span class="pre">Runoff</span></code> is then required, with nothing
+you must pass. Optional <code class="docutils literal notranslate"><span class="pre">rmax</span></code> and <code class="docutils literal notranslate"><span class="pre">fold</span></code> (km, both or neither) smooth the runoff-to-ocean
+map; left out, they follow your grid's resolution. On a large or fine grid, a smaller <code class="docutils literal notranslate"><span class="pre">rmax</span></code>
+keeps the map small enough to build.</p>
+</section>
+<section id="custom-runoff-product-advanced">
+<span id="forcings-runoff-custom"></span><h3>Custom runoff product (advanced)<a class="headerlink" href="#custom-runoff-product-advanced" title="Link to this heading">#</a></h3>
+<p>Keep a <code class="docutils literal notranslate"><span class="pre">*_GLOFAS</span></code> compset and point its DROF stream at your files. CrocoDash doesn't check
+this, so expect to iterate.</p>
+<ol class="arabic">
+<li><p><strong>Make an ESMF mesh for your data's grid</strong>, here a regular lat-lon grid:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">lenx</span><span class="o">=</span><span class="mi">360</span><span class="p">,</span> <span class="n">leny</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">ystart</span><span class="o">=-</span><span class="mi">60</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">cyclic_x</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"myrunoff"</span><span class="p">)</span>
+<span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">set_flat</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>  <span class="c1"># every cell wet</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">write_esmf_mesh</span><span class="p">(</span><span class="s2">"/path/to/myrunoff_mesh.nc"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Point the stream at your data</strong> (liquid runoff, kg m-2 s-1) in the case's
+<code class="docutils literal notranslate"><span class="pre">user_nl_drof_streams</span></code>; these lines override CrocoDash's stream years:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rof.glofas:meshfile = /path/to/myrunoff_mesh.nc
+rof.glofas:datafiles = /path/to/myrunoff_2020.nc
+rof.glofas:datavars = my_runoff_var Forr_rofl
+rof.glofas:year_first = 2020
+rof.glofas:year_last = 2020
+rof.glofas:year_align = 2020
+</pre></div>
+</div>
+</li>
+<li><p><strong>Make your mesh the runoff grid</strong>, in the case directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./xmlchange<span class="w"> </span><span class="nv">ROF_DOMAIN_MESH</span><span class="o">=</span>/path/to/myrunoff_mesh.nc
+./xmlchange<span class="w"> </span><span class="nv">ROF_NX</span><span class="o">=</span><span class="m">3600</span>,ROF_NY<span class="o">=</span><span class="m">1500</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Build the runoff-to-ocean map from your mesh:</strong> pass
+<code class="docutils literal notranslate"><span class="pre">rof_esmf_mesh_filepath=&quot;/path/to/myrunoff_mesh.nc&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>.</p></li>
+</ol>
+<p>Arguments: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-runoff"><span class="std std-ref">Runoff</span></a></p>
+</section>
+</section>
+<section id="biogeochemistry-marbl">
+<span id="case-marbl"></span><span id="forcings-bgc"></span><h2>Biogeochemistry (MARBL)<a class="headerlink" href="#biogeochemistry-marbl" title="Link to this heading">#</a></h2>
+<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code>, such as <code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA</span></code>. MARBL lowers the
+ocean points per core when CrocoDash sizes the processor layout (<a class="reference internal" href="create_case.html#processor-layout"><span class="std std-ref">Processor layout</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">compset</span><span class="o">=</span><span class="s2">"CR1850MARBL_JRA"</span><span class="p">)</span>  <span class="c1"># other arguments as usual</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> then needs <code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code> and an ocean product with MARBL tracers:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-02-01 00:00:00"</span><span class="p">],</span>
+    <span class="n">product_name</span><span class="o">=</span><span class="s2">"cesm_pop_output"</span><span class="p">,</span>
+    <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_cesm_single_variable_data"</span><span class="p">,</span>
+    <span class="n">marbl_ic_filepath</span><span class="o">=</span><span class="s2">"/path/to/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc"</span><span class="p">,</span>
+    <span class="c1"># Optional, needs a *_GLOFAS compset:</span>
+    <span class="n">global_river_nutrients_filepath</span><span class="o">=</span><span class="s2">"/path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2000-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2000-02-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cesm_pop_output</span>
+<span class="w">  </span><span class="nt">function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cesm_single_variable_data</span>
+<span class="w">  </span><span class="nt">marbl_ic_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc</span>
+<span class="w">  </span><span class="nt">global_river_nutrients_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">product_name</span></code> must carry MARBL tracers (<code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code>, <code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code>); GLORYS is
+rejected. Off GLADE, give <code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code> your own <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> in <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code>: a global MARBL initial condition. On GLADE, in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/bgc/</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">global_river_nutrients_filepath</span></code> (optional): a file on the runoff grid. On GLADE, in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/rof/river_nutrients/</span></code>.</p></li>
+<li><p>Iron sources need nothing; CrocoDash writes them as zero.</p></li>
+</ul>
+<p>Arguments: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgc"><span class="std std-ref">BGC</span></a>, <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcic"><span class="std std-ref">BGCIC</span></a>,
+<a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcironforcing"><span class="std std-ref">BGCIronForcing</span></a>, <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-bgcrivernutrients"><span class="std std-ref">BGCRiverNutrients</span></a></p>
+</section>
+<section id="sea-ice-cice">
+<span id="case-cice"></span><span id="forcings-cice"></span><h2>Sea ice (CICE)<a class="headerlink" href="#sea-ice-cice" title="Link to this heading">#</a></h2>
+<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">CICE</span></code>, such as <code class="docutils literal notranslate"><span class="pre">GR_JRA</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">compset</span><span class="o">=</span><span class="s2">"GR_JRA"</span><span class="p">)</span>  <span class="c1"># other arguments as usual</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes a CICE grid to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ice/</span></code> and sets the substeps <code class="docutils literal notranslate"><span class="pre">ndtd</span></code> in
+<code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>. CICE starts from its default state, and its boundaries are always
+zero-gradient. Restoring the boundary toward a source is optional:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
+    <span class="n">restore_ice</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">cice_product_name</span><span class="o">=</span><span class="s2">"cice_restart"</span><span class="p">,</span>
+    <span class="n">cice_function_name</span><span class="o">=</span><span class="s2">"get_cice_restart_subset"</span><span class="p">,</span>
+    <span class="n">cice_function_args</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"restart_path"</span><span class="p">:</span> <span class="s2">"/path/to/global.cice.r.0201-01-01-00000.nc"</span><span class="p">,</span>
+        <span class="s2">"grid_path"</span><span class="p">:</span> <span class="s2">"/path/to/cice_grid.nc"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-5">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">restore_ice</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">cice_product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cice_restart</span>
+<span class="w">  </span><span class="nt">cice_function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cice_restart_subset</span>
+<span class="w">  </span><span class="nt">cice_function_args</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">restart_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/global.cice.r.0201-01-01-00000.nc</span>
+<span class="w">    </span><span class="nt">grid_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/cice_grid.nc</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Pass all of <code class="docutils literal notranslate"><span class="pre">restore_ice=True</span></code>, <code class="docutils literal notranslate"><span class="pre">cice_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">cice_function_name</span></code>, or none;
+some is an error.</p></li>
+<li><p>CrocoDash writes your domain plus a one-cell halo; CICE starts from it and restores the
+halo toward it.</p></li>
+<li><p>Products: <code class="docutils literal notranslate"><span class="pre">cice_restart</span></code> (a global restart and its grid file, as above) or
+<code class="docutils literal notranslate"><span class="pre">reference_ice</span></code> / <code class="docutils literal notranslate"><span class="pre">get_reference_ice_data</span></code> (synthetic; no <code class="docutils literal notranslate"><span class="pre">cice_function_args</span></code>).</p></li>
+</ul>
+<p>Arguments: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-cice"><span class="std std-ref">CICE</span></a></p>
+<section id="optional-warm-start-from-cice-restart-files">
+<h3>Optional: Warm start from CICE restart files<a class="headerlink" href="#optional-warm-start-from-cice-restart-files" title="Link to this heading">#</a></h3>
+<p>Start from an earlier run's CICE restart file (same grid) instead of the default state:</p>
+<ol class="arabic">
+<li><p>Find <code class="docutils literal notranslate"><span class="pre">&lt;case&gt;.cice.r.&lt;date&gt;.nc</span></code> under <code class="docutils literal notranslate"><span class="pre">rest/&lt;date&gt;/</span></code> in that case's archive
+(<code class="docutils literal notranslate"><span class="pre">./xmlquery</span> <span class="pre">DOUT_S_ROOT</span></code>).</p></li>
+<li><p>Add a line at the end of the new case's <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>, outside the
+<code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">&gt;&gt;&gt;</span> <span class="pre">CrocoDash</span> <span class="pre">configure_forcings</span></code> block:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ice_ic = '/path/to/archive/rest/0002-01-01-00000/mycase.cice.r.0002-01-01-00000.nc'
+</pre></div>
+</div>
+<p>CICE reads the last <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code>, and <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> keeps your line.</p>
+</li>
+</ol>
+<ul class="simple">
+<li><p>Only restart files (<code class="docutils literal notranslate"><span class="pre">.r.</span></code>) work, not history files (<code class="docutils literal notranslate"><span class="pre">.h.</span></code>).</p></li>
+<li><p>With boundary restoring on, <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> is also the restoring target; replacing it changes both.</p></li>
+</ul>
+</section>
+</section>
+<section id="waves-ww3">
+<span id="case-ww3"></span><span id="forcings-ww3"></span><h2>Waves (WW3)<a class="headerlink" href="#waves-ww3" title="Link to this heading">#</a></h2>
+<p>Use a compset with <code class="docutils literal notranslate"><span class="pre">WW3</span></code>, such as <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> or <code class="docutils literal notranslate"><span class="pre">GWR_JRA</span></code> (with CICE). <code class="docutils literal notranslate"><span class="pre">CW_JRA</span></code> and <code class="docutils literal notranslate"><span class="pre">GW_JRA</span></code>
+are global, not regional.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">compset</span><span class="o">=</span><span class="s2">"CWR_JRA"</span><span class="p">)</span>  <span class="c1"># other arguments as usual</span>
+</pre></div>
+</div>
+<p>WW3 runs on your ocean grid and land mask: <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes its grid inputs to
+<code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav/</span></code> and its time steps to <code class="docutils literal notranslate"><span class="pre">user_nl_ww3</span></code>. <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> then needs
+<code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code>: the source of the boundary wave spectra on the open <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> for calm boundaries.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-6">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
+    <span class="n">ww3_obc_product_name</span><span class="o">=</span><span class="s2">"CESM-WW3-JRA"</span><span class="p">,</span>
+    <span class="n">ww3_obc_function_name</span><span class="o">=</span><span class="s2">"get_cesm_ww3_jra_spectra"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-7">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">ww3_obc_product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CESM-WW3-JRA</span>
+<span class="w">  </span><span class="nt">ww3_obc_function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cesm_ww3_jra_spectra</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Wave products and what each needs: <a class="reference internal" href="../reference/datasets.html"><span class="doc">Data products</span></a>. For a quick test, use
+<code class="docutils literal notranslate"><span class="pre">reference_waves</span></code> / <code class="docutils literal notranslate"><span class="pre">get_reference_wave_spectra</span></code> (synthetic).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ww3_obc_function_overrides</span></code> works like <code class="docutils literal notranslate"><span class="pre">function_overrides</span></code>
+(<a class="reference internal" href="forcings.html#forcings-data-products"><span class="std std-ref">Choose a data product for initial and boundary conditions</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_step_days</span></code> and <code class="docutils literal notranslate"><span class="pre">regrid_step_days</span></code> split the work into chunks of days, which helps
+with rate-limited CDS; a rerun skips finished chunks.</p></li>
+</ul>
+<p>Arguments: <a class="reference internal" href="../reference/forcing_configurators.html#forcing-ref-ww3"><span class="std std-ref">WW3</span></a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="forcings.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Configure and process forcings</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="run_and_share.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Build, run and share a case</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tides">Tides</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chlorophyll">Chlorophyll</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#runoff">Runoff</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#glofas-runoff-through-the-compset">GLOFAS runoff through the compset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-runoff-product-advanced">Custom runoff product (advanced)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biogeochemistry-marbl">Biogeochemistry (MARBL)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sea-ice-cice">Sea ice (CICE)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-warm-start-from-cice-restart-files">Optional: Warm start from CICE restart files</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#waves-ww3">Waves (WW3)</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/CROCODILE-CESM/CrocoDash/edit/main/docs/source/how_to/components.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/how_to/components.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

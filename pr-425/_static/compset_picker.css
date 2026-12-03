@@ -1,4 +1,4 @@
-/* Compset picker on explore/index.html (see compset_picker.js). Theme colours only. */
+/* Compset picker on get_started/own_domain.html (see compset_picker.js). Theme colours only. */
 .cp-dim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.3rem 0; }
 .cp-dim-label { width: 9rem; font-weight: 600; }
 .cp-option, .cp-tab, .cp-copy {

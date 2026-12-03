@@ -2,9 +2,35 @@
 
 
 (forcing-reference)=
-# Forcing configurators
+# Compsets and forcing arguments
 
 Each forcing type is a configurator class. `configure_forcings` hands every keyword argument to whichever active configurators take it. These arguments are read from the code.
+
+(compset-reference)=
+## Regional compsets
+
+The compset aliases CESM defines for regional MOM6 cases. Any other combination of components can be written as a long name; see {ref}`own-domain`.
+
+| Compset | Long name | Required forcings | Optional forcings |
+|---|---|---|---|
+| `CR_JRA` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV` | conditions, StreamYears | Chl, tides |
+| `CWR_JRA` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3` | conditions, StreamYears, WW3 | Chl, tides |
+| `CR_JRA_RYF` | `2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV` | conditions, StreamYears | Chl, tides |
+| `CWR_JRA_RYF` | `2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_WW3` | conditions, StreamYears, WW3 | Chl, tides |
+| `CR1850MARBL_JRA` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV` | BGC, BGCIC, BGCIronForcing, conditions, StreamYears | tides |
+| `CR_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV` | conditions, Runoff, StreamYears | Chl, tides |
+| `CR1850MARBL_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV` | BGC, BGCIC, BGCIronForcing, conditions, Runoff, StreamYears | BGCRiverNutrients, tides |
+| `CWR1850MARBL_JRA` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3` | BGC, BGCIC, BGCIronForcing, conditions, StreamYears, WW3 | tides |
+| `CWR_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3` | conditions, Runoff, StreamYears, WW3 | Chl, tides |
+| `CWR1850MARBL_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3` | BGC, BGCIC, BGCIronForcing, conditions, Runoff, StreamYears, WW3 | BGCRiverNutrients, tides |
+| `GR_JRA` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_SWAV` | CICE, conditions, StreamYears | Chl, tides |
+| `GWR_JRA` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_WW3` | CICE, conditions, StreamYears, WW3 | Chl, tides |
+| `GR1850MARBL_JRA` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_SWAV` | BGC, BGCIC, BGCIronForcing, CICE, conditions, StreamYears | tides |
+| `GR_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV` | CICE, conditions, Runoff, StreamYears | Chl, tides |
+| `GR1850MARBL_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV` | BGC, BGCIC, BGCIronForcing, CICE, conditions, Runoff, StreamYears | BGCRiverNutrients, tides |
+| `GWR1850MARBL_JRA` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_SROF_SGLC_WW3` | BGC, BGCIC, BGCIronForcing, CICE, conditions, StreamYears, WW3 | tides |
+| `GWR_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3` | CICE, conditions, Runoff, StreamYears, WW3 | Chl, tides |
+| `GWR1850MARBL_JRA_GLOFAS` | `1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3` | BGC, BGCIC, BGCIronForcing, CICE, conditions, Runoff, StreamYears, WW3 | BGCRiverNutrients, tides |
 
 ## Arguments every case takes
 
@@ -125,10 +151,10 @@ Writes these `user_nl` parameters: `ice_ic`, `ns_boundary_type`, `ew_boundary_ty
 
 | Argument | Required | Default | Description |
 |---|---|---|---|
-| `boundaries` | yes |  | List of open boundaries to process (shared: a `configure_forcings` argument) |
-| `product_name` | yes |  | Forcing data product name (shared: a `configure_forcings` argument) |
-| `function_name` | yes |  | Download function name for the product (shared: a `configure_forcings` argument) |
-| `date_range` | no | `None` |  (shared: a `configure_forcings` argument) |
+| `boundaries` | no | `['south', 'north', 'west', 'east']` | List of open boundaries to process (shared: a `configure_forcings` argument) |
+| `product_name` | no | `'GLORYS'` | Forcing data product name (shared: a `configure_forcings` argument) |
+| `function_name` | no | `'get_glorys_data_script_for_cli'` | Download function name for the product (shared: a `configure_forcings` argument) |
+| `date_range` | yes |  |  (shared: a `configure_forcings` argument) |
 
 Writes these `user_nl` parameters: `INIT_LAYERS_FROM_Z_FILE`, `Z_INIT_ALE_REMAPPING`, `TEMP_SALT_INIT_VERTICAL_REMAP_ONLY`, `DEPRESS_INITIAL_SURFACE`, `VELOCITY_CONFIG`, `TEMP_SALT_Z_INIT_FILE`, `SURFACE_HEIGHT_IC_FILE`, `VELOCITY_FILE`, `Z_INIT_FILE_PTEMP_VAR`, `Z_INIT_FILE_SALT_VAR`, `SURFACE_HEIGHT_IC_VAR`, `U_IC_VAR`, `V_IC_VAR`, `OBC_NUMBER_OF_SEGMENTS`, `OBC_FREESLIP_VORTICITY`, `OBC_FREESLIP_STRAIN`, `OBC_COMPUTED_VORTICITY`, `OBC_COMPUTED_STRAIN`, `OBC_ZERO_BIHARMONIC`, `OBC_TRACER_RESERVOIR_LENGTH_SCALE_OUT`, `OBC_TRACER_RESERVOIR_LENGTH_SCALE_IN`, `BRUSHCUTTER_MODE`, `ENABLE_BUGS_BY_DEFAULT`.
 
@@ -144,7 +170,7 @@ Writes these `user_nl` parameters: `INIT_LAYERS_FROM_Z_FILE`, `Z_INIT_ALE_REMAPP
 
 | Argument | Required | Default | Description |
 |---|---|---|---|
-| `rmax` | no | `None` | Smoothing radius (in meters) for runoff mapping generation |
+| `rmax` | no | `None` | Smoothing radius (km) for runoff mapping generation |
 | `fold` | no | `None` | Smoothing fold parameter for runoff mapping generation |
 | `rof_grid_name` | no | `None` | Name of the runoff grid used in the case |
 | `rof_esmf_mesh_filepath` | no | `None` | Runoff ESMF Mesh File Path |
@@ -161,7 +187,7 @@ Writes these `user_nl` parameters: `INIT_LAYERS_FROM_Z_FILE`, `Z_INIT_ALE_REMAPP
 
 | Argument | Required | Default | Description |
 |---|---|---|---|
-| `date_range` | no | `None` |  (shared: a `configure_forcings` argument) |
+| `date_range` | yes |  |  (shared: a `configure_forcings` argument) |
 | `stream_year_padding` | no | `1` | Extra years of forcing kept either side of the run |
 | `narrow_stream_files` | no | `True` | Restrict each stream's file list to the years the run needs |
 
@@ -180,8 +206,8 @@ Writes these `user_nl` parameters: `INIT_LAYERS_FROM_Z_FILE`, `Z_INIT_ALE_REMAPP
 | `tpxo_elevation_filepath` | yes |  | NetCDF file containing tidal elevation data |
 | `tpxo_velocity_filepath` | yes |  | NetCDF file containing tidal velocity data |
 | `tidal_constituents` | yes |  | List of tidal constituents to include |
-| `boundaries` | yes |  | boundaries to apply tidal forcing (e.g., ['N', 'S', 'E', 'W']) (shared: a `configure_forcings` argument) |
-| `date_range` | no | `None` |  (shared: a `configure_forcings` argument) |
+| `boundaries` | no | `['south', 'north', 'west', 'east']` | boundaries to apply tidal forcing (e.g., ['N', 'S', 'E', 'W']) (shared: a `configure_forcings` argument) |
+| `date_range` | yes |  |  (shared: a `configure_forcings` argument) |
 
 Writes these `user_nl` parameters: `TIDES`, `TIDE_M2`, `CD_TIDES`, `TIDE_USE_EQ_PHASE`, `TIDE_REF_DATE`, `OBC_TIDE_ADD_EQ_PHASE`, `OBC_TIDE_N_CONSTITUENTS`, `OBC_TIDE_CONSTITUENTS`, `OBC_TIDE_REF_DATE`.
 
@@ -197,7 +223,7 @@ Writes these `user_nl` parameters: `TIDES`, `TIDE_M2`, `CD_TIDES`, `TIDE_USE_EQ_
 
 | Argument | Required | Default | Description |
 |---|---|---|---|
-| `boundaries` | yes |  | Open boundary sides to generate WW3 spectra for (e.g., ['N', 'S', 'E', 'W']) (shared: a `configure_forcings` argument) |
+| `boundaries` | no | `['south', 'north', 'west', 'east']` | Open boundary sides to generate WW3 spectra for (e.g., ['N', 'S', 'E', 'W']) (shared: a `configure_forcings` argument) |
 | `ww3_obc_product_name` | no | `None` | WW3 boundary-spectra product, together with ww3_obc_function_name. One of 'CESM-WW3-JRA' (a JRA-forced global WW3 run's spectra on GLADE -- no credentials, same winds as the case's own forcing), 'era5_wave_spectra' (needs a cds.climate.copernicus.eu API key) or 'reference_waves' (synthetic, for tests and demos). Required for a WW3 case; pass 'none' to run without boundary spectra, in which case the open boundary ring stays calm. |
 | `ww3_obc_function_name` | no | `None` | Name of the raw_data_access function to call for downloading the WW3 OBC data product. Must be given whenever ww3_obc_product_name is; there is no implicit default. See ww3_obc_product_name. |
 | `ww3_obc_function_overrides` | no | `None` | Overrides for ww3_obc_function_name's defaulted arguments, e.g. {'cdsapi_rc_path': '~/.cdsapirc_cds'}. Defaults (None) to the function's own defaults. |

@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/compset_picker.css?v=9d4ef8dd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +51,7 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/generated/CrocoDash.case.Case';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../../_static/compset_picker.js?v=9c2a5eba"></script>
+    <script defer="defer" src="../../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -147,29 +147,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Install
+  <a class="nav-link nav-internal" href="../../get_started/index.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../walkthrough.html">
-    Walkthrough
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../explore/index.html">
-    Explore
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../for_users/index.html">
-    Advanced
+  <a class="nav-link nav-internal" href="../../explanation/index.html">
+    Explanation
   </a>
 </li>
 
@@ -177,6 +170,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_developers/index.html">
+    Developers
   </a>
 </li>
 
@@ -277,29 +277,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../installation.html">
-    Install
+  <a class="nav-link nav-internal" href="../../get_started/index.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../walkthrough.html">
-    Walkthrough
+  <a class="nav-link nav-internal" href="../../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../explore/index.html">
-    Explore
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../for_users/index.html">
-    Advanced
+  <a class="nav-link nav-internal" href="../../explanation/index.html">
+    Explanation
   </a>
 </li>
 
@@ -307,6 +300,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../for_developers/index.html">
+    Developers
   </a>
 </li>
 
@@ -413,9 +413,9 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../forcing_configurators.html">Forcing configurators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../for_users/datasets.html">Data products</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../for_users/additional_resources.html">Talks and videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../forcing_configurators.html">Compsets and forcing arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets.html">Data products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../additional_resources.html">Talks and videos</a></li>
 </ul>
 </div>
 </nav></div>
@@ -534,7 +534,7 @@ one node <code class="docutils literal notranslate"><span class="pre">S</span></
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<p>With <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> built as in <a class="reference internal" href="../../walkthrough.html#walkthrough"><span class="std std-ref">Walkthrough: your first regional case</span></a>:</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> built as in <a class="reference internal" href="../../get_started/demo.html#walkthrough"><span class="std std-ref">Walkthrough: your first regional case</span></a>:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="n">cesmroot</span><span class="o">=</span><span class="s2">"/path/to/cesm"</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">caseroot</span><span class="o">=</span><span class="s2">"/path/to/cases/demo"</span><span class="p">,</span>
@@ -608,7 +608,7 @@ case; on an older case it raises RuntimeError.</p>
 <dt><strong>function_overrides</strong><span class="classifier">dict, optional</span></dt><dd><p>Values for <cite>function_name</cite>'s optional arguments, e.g. <code class="docutils literal notranslate"><span class="pre">{&quot;member&quot;:</span> <span class="pre">3}</span></code>.</p>
 </dd>
 <dt><strong>**kwargs</strong></dt><dd><p>Arguments of the forcing configurators the compset activates (see
-<a class="reference internal" href="../forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators</span></a>); an optional one such as tides is on when
+<a class="reference internal" href="../forcing_configurators.html#forcing-reference"><span class="std std-ref">Compsets and forcing arguments</span></a>); an optional one such as tides is on when
 all its required arguments are given. Others are silently ignored.</p>
 </dd>
 </dl>
@@ -727,6 +727,22 @@ Names: <code class="docutils literal notranslate"><span class="pre">ic</span></c
 </li>
 </ul>
   </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/CROCODILE-CESM/CrocoDash/edit/main/docs/source/reference/generated/CrocoDash.case.Case.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">

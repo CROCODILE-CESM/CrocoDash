@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Domain: grid, bathymetry and vertical grid &#8212; CrocoDash</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/domain';</script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
+    <link rel="icon" href="../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Create a case" href="create_case.html" />
+    <link rel="prev" title="How-to guides" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-to guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developers
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Domain: grid, bathymetry and vertical grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="create_case.html">Create a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forcings.html">Configure and process forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Add sea ice, waves and other forcings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="run_and_share.html">Build, run and share a case</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshoot.html">Troubleshoot</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-to guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Domain: grid, bathymetry and vertical grid</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="domain-grid-bathymetry-and-vertical-grid">
+<h1>Domain: grid, bathymetry and vertical grid<a class="headerlink" href="#domain-grid-bathymetry-and-vertical-grid" title="Link to this heading">#</a></h1>
+<p>Build the horizontal grid, then the bathymetry, then the vertical grid. YAML tabs show the
+matching <a class="reference internal" href="../get_started/own_domain.html#cli-recipe"><span class="std std-ref">recipe</span></a> section; no YAML tab means Python only.</p>
+<section id="horizontal-grid">
+<span id="grids-horizontal"></span><h2>Horizontal grid<a class="headerlink" href="#horizontal-grid" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid" title="CrocoDash.grid.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></a> builds a regular latitude-longitude grid from its
+south-west corner, extent and resolution, all in degrees.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-0">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>  <span class="c1"># degrees</span>
+    <span class="n">xstart</span><span class="o">=</span><span class="mf">278.0</span><span class="p">,</span>     <span class="c1"># western edge, degrees east</span>
+    <span class="n">lenx</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>         <span class="c1"># longitude extent, degrees</span>
+    <span class="n">ystart</span><span class="o">=</span><span class="mf">7.0</span><span class="p">,</span>       <span class="c1"># southern edge, degrees north</span>
+    <span class="n">leny</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>         <span class="c1"># latitude extent, degrees</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"panama1"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-1">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">grid</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<span class="w">  </span><span class="nt">xstart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">278.0</span>
+<span class="w">  </span><span class="nt">lenx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
+<span class="w">  </span><span class="nt">ystart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7.0</span>
+<span class="w">  </span><span class="nt">leny</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">panama1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Give <code class="docutils literal notranslate"><span class="pre">resolution</span></code>, or both <code class="docutils literal notranslate"><span class="pre">nx</span></code> and <code class="docutils literal notranslate"><span class="pre">ny</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is required: it becomes the CESM ocean grid name, so pick a new one.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">grid.plot(&quot;tlat&quot;)</span></code> checks the domain is where you meant it.</p></li>
+</ul>
+<section id="pre-generated-grids">
+<span id="grids-pregenerated"></span><h3>Pre-generated grids<a class="headerlink" href="#pre-generated-grids" title="Link to this heading">#</a></h3>
+<p>Start from an existing MOM6 supergrid file (<code class="docutils literal notranslate"><span class="pre">ocean_hgrid.nc</span></code>), whole or in part.</p>
+<section id="load-a-supergrid-file">
+<span id="grids-load-files"></span><h4>Load a supergrid file<a class="headerlink" href="#load-a-supergrid-file" title="Link to this heading">#</a></h4>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid.from_supergrid" title="CrocoDash.grid.Grid.from_supergrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_supergrid()</span></code></a> loads a rectilinear or curvilinear
+supergrid.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="o">.</span><span class="n">from_supergrid</span><span class="p">(</span><span class="s2">"/path/to/ocean_hgrid.nc"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"nwa12"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">grid</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">supergrid_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/ocean_hgrid.nc</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nwa12</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">name</span></code>, the grid takes the file name (<code class="docutils literal notranslate"><span class="pre">ocean_hgrid</span></code>).</p></li>
+<li><p>To use a Python-only grid (subset, projected, rotated) in YAML, save it with
+<code class="docutils literal notranslate"><span class="pre">grid.write_supergrid(&quot;ocean_hgrid.nc&quot;)</span></code> and load it this way.</p></li>
+<li><p>On GLADE, the Northwest Atlantic (NWA12) <code class="docutils literal notranslate"><span class="pre">ocean_hgrid.nc</span></code> and <code class="docutils literal notranslate"><span class="pre">ocean_topo.nc</span></code> are in
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/nwa/</span></code>.</p></li>
+</ul>
+</section>
+<section id="subset-a-supergrid">
+<span id="grids-subset-supergrid"></span><h4>Subset a supergrid<a class="headerlink" href="#subset-a-supergrid" title="Link to this heading">#</a></h4>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid.subgrid_from_supergrid" title="CrocoDash.grid.Grid.subgrid_from_supergrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">subgrid_from_supergrid()</span></code></a> cuts a region out of a larger
+supergrid. Corners are <code class="docutils literal notranslate"><span class="pre">(lat,</span> <span class="pre">lon)</span></code> and snap to the parent's grid points.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="o">.</span><span class="n">subgrid_from_supergrid</span><span class="p">(</span>
+    <span class="n">path</span><span class="o">=</span><span class="s2">"/path/to/global_ocean_hgrid.nc"</span><span class="p">,</span>
+    <span class="n">llc</span><span class="o">=</span><span class="p">(</span><span class="mf">16.0</span><span class="p">,</span> <span class="mf">192.0</span><span class="p">),</span>  <span class="c1"># lower-left corner (lat, lon)</span>
+    <span class="n">urc</span><span class="o">=</span><span class="p">(</span><span class="mf">27.0</span><span class="p">,</span> <span class="mf">209.0</span><span class="p">),</span>  <span class="c1"># upper-right corner (lat, lon)</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"hawaii_2"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>On GLADE, a global 1/12° tripolar supergrid is
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/ocean_hgrid_trimmed.nc</span></code>.</p>
+</section>
+</section>
+<section id="polar-and-projected-grids">
+<span id="grids-polar"></span><h3>Polar and projected grids<a class="headerlink" href="#polar-and-projected-grids" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid.from_projection" title="CrocoDash.grid.Grid.from_projection"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_projection()</span></code></a> builds a uniform grid in a map
+projection, avoiding the thin high-latitude cells that force a short time step. Extents
+and resolution are in meters.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">arctic_grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="o">.</span><span class="n">from_projection</span><span class="p">(</span>
+    <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:3995"</span><span class="p">,</span>        <span class="c1"># Arctic polar stereographic</span>
+    <span class="n">x_min</span><span class="o">=-</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="n">x_max</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span>  <span class="c1"># meters from the pole</span>
+    <span class="n">y_min</span><span class="o">=-</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="n">y_max</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span>
+    <span class="n">resolution_m</span><span class="o">=</span><span class="mi">50_000</span><span class="p">,</span>    <span class="c1"># 50 km</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"arctic_50km"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">crs</span></code> takes anything pyproj does: <code class="docutils literal notranslate"><span class="pre">&quot;EPSG:3995&quot;</span></code> (Arctic), <code class="docutils literal notranslate"><span class="pre">&quot;EPSG:3031&quot;</span></code> (Antarctic), an
+integer EPSG code or a <code class="docutils literal notranslate"><span class="pre">pyproj.CRS</span></code>.</p>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid.from_center" title="CrocoDash.grid.Grid.from_center"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_center()</span></code></a> builds a rectangle around a centre point,
+rotated clockwise from north by <code class="docutils literal notranslate"><span class="pre">angle_deg</span></code>, e.g. to line a boundary up with a coast.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="o">.</span><span class="n">from_center</span><span class="p">(</span>
+    <span class="n">center_lat</span><span class="o">=</span><span class="mf">29.0</span><span class="p">,</span> <span class="n">center_lon</span><span class="o">=-</span><span class="mf">89.5</span><span class="p">,</span>
+    <span class="n">width_m</span><span class="o">=</span><span class="mi">200_000</span><span class="p">,</span> <span class="n">height_m</span><span class="o">=</span><span class="mi">150_000</span><span class="p">,</span>
+    <span class="n">resolution_m</span><span class="o">=</span><span class="mi">2_000</span><span class="p">,</span>
+    <span class="n">angle_deg</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"delta_rotated"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="draw-a-grid-interactively-gridcreator">
+<span id="grids-creator"></span><h3>Draw a grid interactively (GridCreator)<a class="headerlink" href="#draw-a-grid-interactively-gridcreator" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.grid_creator.GridCreator.html#CrocoDash.grid_creator.GridCreator" title="CrocoDash.grid_creator.GridCreator"><code class="xref py py-class docutils literal notranslate"><span class="pre">GridCreator</span></code></a> is a Jupyter widget for drawing a grid on
+a map.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">ipympl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid_creator</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridCreator</span>
+
+<span class="n">gc</span> <span class="o">=</span> <span class="n">GridCreator</span><span class="p">()</span>
+<span class="n">gc</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Pick a method (<strong>Lat/Lon Corners</strong>, <strong>From Center</strong> or <strong>From Projection</strong>), press
+<strong>Select Region</strong>, then draw.</p></li>
+<li><p>The result is <code class="docutils literal notranslate"><span class="pre">gc.grid</span></code>. <strong>Save Grid</strong> writes <code class="docutils literal notranslate"><span class="pre">GridLibrary/grid_&lt;name&gt;.nc</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GridCreator(grid=grid)</span></code> opens a lat-lon grid for editing.</p></li>
+</ul>
+</section>
+</section>
+<section id="bathymetry">
+<h2>Bathymetry<a class="headerlink" href="#bathymetry" title="Link to this heading">#</a></h2>
+<p>Every method fills a <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo" title="CrocoDash.topo.Topo"><code class="xref py py-class docutils literal notranslate"><span class="pre">Topo</span></code></a> made on the grid,
+<code class="docutils literal notranslate"><span class="pre">Topo(grid,</span> <span class="pre">min_depth=9.5)</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">min_depth</span></code> is in meters. Shallower columns become land.</p></li>
+<li><p>With a land mask (as <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_from_dataset" title="CrocoDash.topo.Topo.set_from_dataset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_from_dataset()</span></code></a> makes), the mask
+decides land instead, and shallower ocean cells are set 0.1 m deeper than <code class="docutils literal notranslate"><span class="pre">min_depth</span></code>.</p></li>
+</ul>
+<section id="from-a-bathymetry-dataset">
+<span id="topo-remap"></span><h3>From a bathymetry dataset<a class="headerlink" href="#from-a-bathymetry-dataset" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_from_dataset" title="CrocoDash.topo.Topo.set_from_dataset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_from_dataset()</span></code></a> maps a gridded dataset such as
+<a class="reference external" href="https://www.gebco.net/">GEBCO</a> onto the grid.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
+
+<span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">9.5</span><span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">set_from_dataset</span><span class="p">(</span>
+    <span class="n">bathymetry_path</span><span class="o">=</span><span class="s2">"/path/to/gebco.nc"</span><span class="p">,</span>
+    <span class="n">longitude_coordinate_name</span><span class="o">=</span><span class="s2">"lon"</span><span class="p">,</span>
+    <span class="n">latitude_coordinate_name</span><span class="o">=</span><span class="s2">"lat"</span><span class="p">,</span>
+    <span class="n">vertical_coordinate_name</span><span class="o">=</span><span class="s2">"elevation"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">masked_depth</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-5">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">topo</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">min_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9.5</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dataset</span>
+<span class="w">    </span><span class="nt">bathymetry_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/gebco.nc</span>
+<span class="w">    </span><span class="nt">longitude_coordinate_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lon</span>
+<span class="w">    </span><span class="nt">latitude_coordinate_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lat</span>
+<span class="w">    </span><span class="nt">vertical_coordinate_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">elevation</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>On GLADE, GEBCO 2026 is
+<code class="docutils literal notranslate"><span class="pre">/glade/campaign/cgd/oce/projects/CROCODILE/workshops/2026/CrocoDash/data/gebco_2026/GEBCO_2026.nc</span></code>.
+<code class="docutils literal notranslate"><span class="pre">GEBCO_2026_coarse_x8.nc</span></code> in the same folder is 8× coarser, for quick tests.</p></li>
+<li><p>By default it picks the mask and depth methods and prints why: an ocean-fraction mask
+with Cressman averaging when grid cells are at least 12× the dataset spacing, otherwise
+the Natural Earth coastline with xESMF.</p></li>
+</ul>
+<p>Options (in YAML, under <code class="docutils literal notranslate"><span class="pre">source</span></code>); the rest are in
+<a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_from_dataset" title="CrocoDash.topo.Topo.set_from_dataset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_from_dataset()</span></code></a>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_input_positive_below_msl</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the dataset stores depth (positive down), not elevation like GEBCO.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fill_channels</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> fills one-cell channels and inland lakes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mask_method</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;naturalearth&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ocean_frac&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dataset&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;manual&quot;</span></code> (set <code class="docutils literal notranslate"><span class="pre">topo.user_mask</span></code> first), or <code class="docutils literal notranslate"><span class="pre">None</span></code> (auto).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_method</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;xesmf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cressman&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stats&quot;</span></code> (cell mean), or <code class="docutils literal notranslate"><span class="pre">None</span></code> (auto).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="edit-by-hand-topoeditor">
+<span id="topo-editor"></span><h3>Edit by hand (TopoEditor)<a class="headerlink" href="#edit-by-hand-topoeditor" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.topo_editor.TopoEditor.html#CrocoDash.topo_editor.TopoEditor" title="CrocoDash.topo_editor.TopoEditor"><code class="xref py py-class docutils literal notranslate"><span class="pre">TopoEditor</span></code></a> is a Jupyter widget for cell-by-cell fixes:
+open or block channels, remove isolated basins, smooth coastlines.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">ipympl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo_editor</span><span class="w"> </span><span class="kn">import</span> <span class="n">TopoEditor</span>
+
+<span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">git</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">set_from_dataset</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>  <span class="c1"># or any other method on this page</span>
+<span class="n">TopoEditor</span><span class="p">(</span><span class="n">topo</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Double-click a cell or select a rectangle to set its depth, land or ocean.</p></li>
+<li><p>Edits change <code class="docutils literal notranslate"><span class="pre">topo</span></code> in place: pass the same object to <code class="docutils literal notranslate"><span class="pre">Case</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git=True</span></code> records edits in <code class="docutils literal notranslate"><span class="pre">TopoLibrary/</span></code>, which enables <strong>Undo</strong>, <strong>Redo</strong>, snapshots,
+branches and <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.from_version_control" title="CrocoDash.topo.Topo.from_version_control"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_version_control()</span></code></a>. The default
+<code class="docutils literal notranslate"><span class="pre">git=False</span></code> keeps no history.</p></li>
+<li><p>The same fixes in code: <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.keep_largest_basin" title="CrocoDash.topo.Topo.keep_largest_basin"><code class="xref py py-meth docutils literal notranslate"><span class="pre">keep_largest_basin()</span></code></a>,
+<a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.erase_disconnected_basin" title="CrocoDash.topo.Topo.erase_disconnected_basin"><code class="xref py py-meth docutils literal notranslate"><span class="pre">erase_disconnected_basin()</span></code></a>,
+<a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.fill_inland_lakes_and_channels" title="CrocoDash.topo.Topo.fill_inland_lakes_and_channels"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fill_inland_lakes_and_channels()</span></code></a>,
+<a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.edit_depth" title="CrocoDash.topo.Topo.edit_depth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">edit_depth()</span></code></a>.</p></li>
+</ul>
+</section>
+<section id="pre-generated-or-synthetic-bathymetry">
+<span id="topo-pregenerated"></span><h3>Pre-generated or synthetic bathymetry<a class="headerlink" href="#pre-generated-or-synthetic-bathymetry" title="Link to this heading">#</a></h3>
+<p>Skip the dataset: load a matching file, or use a flat or idealized bottom.</p>
+<section id="load-a-topography-file">
+<span id="topo-load-file"></span><h4>Load a topography file<a class="headerlink" href="#load-a-topography-file" title="Link to this heading">#</a></h4>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.from_topo_file" title="CrocoDash.topo.Topo.from_topo_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_topo_file()</span></code></a> loads an existing MOM6 topography file.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-6">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="o">.</span><span class="n">from_topo_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"/path/to/ocean_topo.nc"</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-7">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">topo</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">min_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">from_file</span>
+<span class="w">    </span><span class="nt">topo_file_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/ocean_topo.nc</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>The file needs a <code class="docutils literal notranslate"><span class="pre">depth</span></code> variable (positive down). In Python, <code class="docutils literal notranslate"><span class="pre">varname=</span></code> reads another.</p></li>
+<li><p>A file for a larger grid with <code class="docutils literal notranslate"><span class="pre">geolat</span></code> and <code class="docutils literal notranslate"><span class="pre">geolon</span></code> is cut to your grid, so a
+<a class="reference internal" href="#grids-subset-supergrid"><span class="std std-ref">subset grid</span></a> can reuse its parent's topography.</p></li>
+</ul>
+</section>
+<section id="flat-bottom">
+<span id="topo-flat"></span><h4>Flat bottom<a class="headerlink" href="#flat-bottom" title="Link to this heading">#</a></h4>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_flat" title="CrocoDash.topo.Topo.set_flat"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_flat()</span></code></a> gives every cell one depth, for idealized and
+test cases.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-8">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">set_flat</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-9">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">topo</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">min_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flat</span>
+<span class="w">    </span><span class="nt">depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="topo-synthetic">
+<span id="idealized-shapes"></span><h4>Idealized shapes<a class="headerlink" href="#topo-synthetic" title="Link to this heading">#</a></h4>
+<p>Basins like MOM6's <code class="docutils literal notranslate"><span class="pre">TOPO_CONFIG</span></code> options.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">set_bowl</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mf">4000.0</span><span class="p">,</span> <span class="n">dedge</span><span class="o">=</span><span class="mf">500.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_bowl" title="CrocoDash.topo.Topo.set_bowl"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_bowl()</span></code></a>: deepest in the middle, shoaling to <code class="docutils literal notranslate"><span class="pre">dedge</span></code> at
+all four edges.</p></li>
+<li><p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_spoon" title="CrocoDash.topo.Topo.set_spoon"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_spoon()</span></code></a>: like the bowl, but stays deep at the south
+edge.</p></li>
+<li><p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.apply_ridge" title="CrocoDash.topo.Topo.apply_ridge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply_ridge()</span></code></a>: adds a north-south ridge, <code class="docutils literal notranslate"><span class="pre">height</span></code> m high
+and <code class="docutils literal notranslate"><span class="pre">width</span></code> degrees wide, centred on <code class="docutils literal notranslate"><span class="pre">lon</span></code>, from row <code class="docutils literal notranslate"><span class="pre">ilat[0]</span></code> to <code class="docutils literal notranslate"><span class="pre">ilat[1]</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expdecay</span></code> (meters, default 400 km) sets how fast bowl and spoon slopes deepen away from
+the edges.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="vertical-grid">
+<span id="grids-vertical"></span><h2>Vertical grid<a class="headerlink" href="#vertical-grid" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../reference/generated/CrocoDash.vgrid.VGrid.html#CrocoDash.vgrid.VGrid" title="CrocoDash.vgrid.VGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">VGrid</span></code></a> sets the layer thicknesses. Its depth is normally
+<code class="docutils literal notranslate"><span class="pre">topo.max_depth</span></code>, which YAML uses when <code class="docutils literal notranslate"><span class="pre">depth</span></code> is left out.</p>
+<p><strong>Uniform</strong>: equal layers, for idealized and test cases.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-10">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
+
+<span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">nk</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="n">topo</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"panama1"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-11">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">vgrid</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uniform</span>
+<span class="w">  </span><span class="nt">nk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">panama1</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Hyperbolic</strong>: thin near the surface, thick at depth. <code class="docutils literal notranslate"><span class="pre">ratio</span></code> is bottom over top layer
+thickness.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-12">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">hyperbolic</span><span class="p">(</span><span class="n">nk</span><span class="o">=</span><span class="mi">75</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="n">topo</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
+<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-13">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">vgrid</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hyperbolic</span>
+<span class="w">  </span><span class="nt">nk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">75</span>
+<span class="w">  </span><span class="nt">ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>From a netCDF file</strong>, e.g. an existing run's or one saved with <code class="docutils literal notranslate"><span class="pre">vgrid.write(...)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">variable_type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;layer_thickness&quot;</span></code> (default, <code class="docutils literal notranslate"><span class="pre">nk</span></code> values), <code class="docutils literal notranslate"><span class="pre">&quot;cell_center&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">nk</span></code>) or
+<code class="docutils literal notranslate"><span class="pre">&quot;cell_interface&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">nk</span> <span class="pre">+</span> <span class="pre">1</span></code>).</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-14">
+Python</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"/path/to/vgrid.nc"</span><span class="p">,</span> <span class="n">variable_name</span><span class="o">=</span><span class="s2">"dz"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
+<label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-15">
+YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">vgrid</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">from_file</span>
+<span class="w">  </span><span class="nt">filename</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/vgrid.nc</span>
+<span class="w">  </span><span class="nt">variable_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dz</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Check the result with <code class="docutils literal notranslate"><span class="pre">vgrid.dz</span></code>, <code class="docutils literal notranslate"><span class="pre">vgrid.zl</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid.zi</span></code> (thicknesses, centre and
+interface depths).</p></li>
+<li><p><a class="reference internal" href="../reference/generated/CrocoDash.vgrid_creator.VGridCreator.html#CrocoDash.vgrid_creator.VGridCreator" title="CrocoDash.vgrid_creator.VGridCreator"><code class="xref py py-class docutils literal notranslate"><span class="pre">VGridCreator</span></code></a> (<code class="docutils literal notranslate"><span class="pre">VGridCreator(topo=topo)</span></code>) sets
+layers, depth and ratio with sliders. The result is <code class="docutils literal notranslate"><span class="pre">.vgrid</span></code>; <strong>Save VGrid</strong> writes to
+<code class="docutils literal notranslate"><span class="pre">VGridLibrary/</span></code>.</p></li>
+</ul>
+</section>
+<section id="next-step">
+<h2>Next step<a class="headerlink" href="#next-step" title="Link to this heading">#</a></h2>
+<p>Pass all three to <code class="docutils literal notranslate"><span class="pre">Case</span></code> (<a class="reference internal" href="create_case.html"><span class="doc">Create a case</span></a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span><span class="n">ocn_grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">ocn_topo</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span> <span class="n">ocn_vgrid</span><span class="o">=</span><span class="n">vgrid</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The classes come from <a class="reference external" href="https://ncar.github.io/mom6_forge/">mom6_forge</a>, whose notebooks go
+deeper.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How-to guides</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="create_case.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Create a case</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#horizontal-grid">Horizontal grid</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-generated-grids">Pre-generated grids</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#load-a-supergrid-file">Load a supergrid file</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#subset-a-supergrid">Subset a supergrid</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-and-projected-grids">Polar and projected grids</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#draw-a-grid-interactively-gridcreator">Draw a grid interactively (GridCreator)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bathymetry">Bathymetry</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-bathymetry-dataset">From a bathymetry dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-by-hand-topoeditor">Edit by hand (TopoEditor)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-generated-or-synthetic-bathymetry">Pre-generated or synthetic bathymetry</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#load-a-topography-file">Load a topography file</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flat-bottom">Flat bottom</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#topo-synthetic">Idealized shapes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-grid">Vertical grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-step">Next step</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/CROCODILE-CESM/CrocoDash/edit/main/docs/source/how_to/domain.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/how_to/domain.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024-2026, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

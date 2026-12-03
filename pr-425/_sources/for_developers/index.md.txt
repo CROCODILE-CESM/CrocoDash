@@ -35,7 +35,6 @@ adding_forcing_configurations
 config_compatibility
 submodule_api_usage
 edit_docs
-Semi-Official ChangeLog <https://github.com/CROCODILE-CESM/CrocoDash/discussions/138>
 ```
 
 ## Project links

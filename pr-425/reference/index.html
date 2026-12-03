@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=9d4ef8dd" />
+    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,12 +51,12 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/index';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=9c2a5eba"></script>
+    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="API reference" href="api.html" />
-    <link rel="prev" title="Writing documentation" href="../for_developers/edit_docs.html" />
+    <link rel="prev" title="How CrocoDash works" href="../explanation/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -147,29 +147,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../installation.html">
-    Install
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough.html">
-    Walkthrough
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../explore/index.html">
-    Explore
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_users/index.html">
-    Advanced
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
   </a>
 </li>
 
@@ -177,6 +170,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developers
   </a>
 </li>
 
@@ -277,29 +277,22 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../installation.html">
-    Install
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get started
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../walkthrough.html">
-    Walkthrough
+  <a class="nav-link nav-internal" href="../how_to/index.html">
+    How-to guides
   </a>
 </li>
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../explore/index.html">
-    Explore
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../for_users/index.html">
-    Advanced
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
   </a>
 </li>
 
@@ -307,6 +300,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#">
     Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developers
   </a>
 </li>
 
@@ -413,9 +413,9 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="cli.html">Command-line reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="forcing_configurators.html">Forcing configurators</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../for_users/datasets.html">Data products</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../for_users/additional_resources.html">Talks and videos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="forcing_configurators.html">Compsets and forcing arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">Data products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional_resources.html">Talks and videos</a></li>
 </ul>
 </div>
 </nav></div>
@@ -475,16 +475,72 @@
                   
   <section id="reference">
 <span id="id1"></span><h1>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h1>
-<p>Generated from the code, so it matches this version of CrocoDash.</p>
+<p>Generated from the code, so it matches this version of CrocoDash. For how the pieces fit together,
+see <a class="reference internal" href="../explanation/index.html#explanation"><span class="std std-ref">How CrocoDash works</span></a>.</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="api.html#api-reference"><span class="std std-ref">Python API</span></a></p></li>
-<li><p><a class="reference internal" href="cli.html#cli-reference"><span class="std std-ref">The crocodash command</span></a></p></li>
-<li><p><a class="reference internal" href="forcing_configurators.html#forcing-reference"><span class="std std-ref">Forcing configurators and their arguments</span></a></p></li>
-<li><p><a class="reference internal" href="../for_users/datasets.html"><span class="doc">Data products</span></a></p></li>
-<li><p><a class="reference internal" href="../for_users/additional_resources.html"><span class="doc">Talks and videos</span></a></p></li>
+<li><p><a class="reference internal" href="api.html#api-reference"><span class="std std-ref">Python API</span></a>: every public class and function</p></li>
+<li><p><a class="reference internal" href="cli.html#cli-reference"><span class="std std-ref">The crocodash command</span></a>: every subcommand and option</p></li>
+<li><p><a class="reference internal" href="forcing_configurators.html#forcing-reference"><span class="std std-ref">Compsets and forcing arguments</span></a>: the regional compsets and what each
+forcing configurator takes</p></li>
+<li><p><a class="reference internal" href="datasets.html"><span class="doc">Data products</span></a>: the datasets CrocoDash reads and the functions that fetch them</p></li>
+<li><p><a class="reference internal" href="additional_resources.html"><span class="doc">Talks and videos</span></a></p></li>
+<li><p><a class="reference internal" href="#glossary"><span class="std std-ref">Glossary</span></a> and <a class="reference internal" href="#changelog"><span class="std std-ref">changelog</span></a>, below</p></li>
 </ul>
 <div class="toctree-wrapper compound">
 </div>
+<section id="glossary">
+<span id="id2"></span><h2>Glossary<a class="headerlink" href="#glossary" title="Link to this heading">#</a></h2>
+<dl class="simple glossary">
+<dt id="term-access-method">access method<a class="headerlink" href="#term-access-method" title="Link to this term">#</a></dt><dd><p>A function that fetches a <a class="reference internal" href="#term-data-product"><span class="xref std std-term">data product</span></a>, chosen with <code class="docutils literal notranslate"><span class="pre">function_name</span></code>, e.g.
+<code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_rda</span></code>.</p>
+</dd>
+<dt id="term-bathymetry">bathymetry<a class="headerlink" href="#term-bathymetry" title="Link to this term">#</a></dt><dt id="term-topography">topography<a class="headerlink" href="#term-topography" title="Link to this term">#</a></dt><dd><p>The ocean depth on the grid (<code class="docutils literal notranslate"><span class="pre">Topo</span></code>). Cells shallower than <code class="docutils literal notranslate"><span class="pre">min_depth</span></code> become land.</p>
+</dd>
+<dt id="term-caseroot">caseroot<a class="headerlink" href="#term-caseroot" title="Link to this term">#</a></dt><dd><p>The CESM case directory: XML settings, <code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code> files, build and submit scripts, and
+CrocoDash's <code class="docutils literal notranslate"><span class="pre">_crocodash_state.json</span></code>.</p>
+</dd>
+<dt id="term-compset">compset<a class="headerlink" href="#term-compset" title="Link to this term">#</a></dt><dd><p>The models a CESM case runs, one per component, plus a time period. Given as a <a class="reference internal" href="#term-long-name"><span class="xref std std-term">long name</span></a>
+or a <a class="reference internal" href="#term-compset-alias"><span class="xref std std-term">compset alias</span></a>.</p>
+</dd>
+<dt id="term-compset-alias">compset alias<a class="headerlink" href="#term-compset-alias" title="Link to this term">#</a></dt><dd><p>A short name CESM defines for a <a class="reference internal" href="#term-long-name"><span class="xref std std-term">long name</span></a>, e.g. <code class="docutils literal notranslate"><span class="pre">CR_JRA</span></code>. See <a class="reference internal" href="forcing_configurators.html#compset-reference"><span class="std std-ref">Regional compsets</span></a>.</p>
+</dd>
+<dt id="term-configurator">configurator<a class="headerlink" href="#term-configurator" title="Link to this term">#</a></dt><dd><p>The class behind one forcing type: which compsets need it and which <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>
+arguments it takes. See <a class="reference internal" href="forcing_configurators.html#forcing-reference"><span class="std std-ref">Compsets and forcing arguments</span></a>.</p>
+</dd>
+<dt id="term-data-product">data product<a class="headerlink" href="#term-data-product" title="Link to this term">#</a></dt><dd><p>A dataset CrocoDash can read, such as GLORYS or GEBCO, chosen with <code class="docutils literal notranslate"><span class="pre">product_name</span></code>. See
+<a class="reference internal" href="datasets.html"><span class="doc">Data products</span></a>.</p>
+</dd>
+<dt id="term-DATM">DATM<a class="headerlink" href="#term-DATM" title="Link to this term">#</a></dt><dd><p>CESM's data atmosphere: it reads atmospheric forcing, such as JRA, from files instead of running
+an atmosphere model.</p>
+</dd>
+<dt id="term-DROF">DROF<a class="headerlink" href="#term-DROF" title="Link to this term">#</a></dt><dd><p>CESM's data runoff: it reads river runoff, such as GLOFAS, from files and passes it to the ocean.</p>
+</dd>
+<dt id="term-IC">IC<a class="headerlink" href="#term-IC" title="Link to this term">#</a></dt><dt id="term-initial-conditions">initial conditions<a class="headerlink" href="#term-initial-conditions" title="Link to this term">#</a></dt><dd><p>The ocean state a run starts from (<code class="docutils literal notranslate"><span class="pre">ic</span></code> in <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code>).</p>
+</dd>
+<dt id="term-inputdir">inputdir<a class="headerlink" href="#term-inputdir" title="Link to this term">#</a></dt><dd><p>Where CrocoDash writes the model's input files: grids, bathymetry and forcing. It sits outside
+the <a class="reference internal" href="#term-caseroot"><span class="xref std std-term">caseroot</span></a>.</p>
+</dd>
+<dt id="term-long-name">long name<a class="headerlink" href="#term-long-name" title="Link to this term">#</a></dt><dd><p>A <a class="reference internal" href="#term-compset"><span class="xref std std-term">compset</span></a> written out in full, e.g.
+<code class="docutils literal notranslate"><span class="pre">1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_SROF_SGLC_SWAV</span></code>.</p>
+</dd>
+<dt id="term-OBC">OBC<a class="headerlink" href="#term-OBC" title="Link to this term">#</a></dt><dt id="term-open-boundary-conditions">open boundary conditions<a class="headerlink" href="#term-open-boundary-conditions" title="Link to this term">#</a></dt><dd><p>The ocean state imposed along the domain's open edges through the run (<code class="docutils literal notranslate"><span class="pre">bc</span></code> in
+<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code>).</p>
+</dd>
+<dt id="term-PE-layout">PE layout<a class="headerlink" href="#term-PE-layout" title="Link to this term">#</a></dt><dd><p>How CESM spreads its components over processors (MPI tasks); <code class="docutils literal notranslate"><span class="pre">./pelayout</span></code> in the caseroot shows
+it. CrocoDash picks one from the number of ocean points unless you pass <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>.</p>
+</dd>
+<dt id="term-supergrid">supergrid<a class="headerlink" href="#term-supergrid" title="Link to this term">#</a></dt><dd><p>MOM6's horizontal grid file, at twice the model's resolution so it holds cell centres, corners
+and edges.</p>
+</dd>
+<dt id="term-vertical-grid">vertical grid<a class="headerlink" href="#term-vertical-grid" title="Link to this term">#</a></dt><dd><p>The layer thicknesses from the surface to the bottom (<code class="docutils literal notranslate"><span class="pre">VGrid</span></code>).</p>
+</dd>
+</dl>
+</section>
+<section id="changelog">
+<span id="id3"></span><h2>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">semi-official changelog</a> is a
+GitHub discussion.</p>
+</section>
 </section>
 
 
@@ -498,12 +554,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../for_developers/edit_docs.html"
+       href="../explanation/index.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Writing documentation</p>
+        <p class="prev-next-title">How CrocoDash works</p>
       </div>
     </a>
     <a class="right-next"
@@ -525,6 +581,35 @@
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#glossary">Glossary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog">Changelog</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/CROCODILE-CESM/CrocoDash/edit/main/docs/source/reference/index.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
 
   <div class="sidebar-secondary-item">
   <div role="note" aria-label="source link">
