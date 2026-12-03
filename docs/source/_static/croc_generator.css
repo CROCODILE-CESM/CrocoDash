@@ -1,0 +1,56 @@
+/* CrocoDash YAML recipe builder */
+
+#croc-gen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  font-size: 0.9em;
+}
+
+#croc-gen fieldset {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.4em 0.9em 0.6em;
+  margin: 0 0 0.6em;
+}
+
+#croc-gen legend {
+  font-weight: bold;
+  padding: 0 0.4em;
+}
+
+.g-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25em 0.75em;
+  align-items: center;
+  margin: 0.2em 0;
+}
+
+#croc-gen label {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#croc-gen input,
+#croc-gen select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#croc-yaml {
+  font-family: monospace;
+  font-size: 0.85em;
+  white-space: pre;
+  background: var(--pst-color-background, #f8f8f8);
+  padding: 0.9em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow-x: auto;
+  min-height: 12em;
+  margin: 0.3em 0 0.5em;
+}
+
+#croc-copy {
+  font-size: 0.85em;
+}

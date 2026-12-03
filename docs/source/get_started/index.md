@@ -47,4 +47,5 @@ testing tool).
 
 Demo <demo>
 Set up your own domain <own_domain>
+YAML recipe builder <yaml_generator>
 ```

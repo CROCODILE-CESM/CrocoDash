@@ -196,6 +196,35 @@ def _fork(args):
     )
 
 
+def _explore(args):
+    try:
+        import threading
+        import time
+        import webbrowser
+
+        import uvicorn
+    except ImportError:
+        raise CrocoDashCliError(
+            "crocodash explore needs fastapi and uvicorn:\n"
+            "  pip install fastapi 'uvicorn[standard]'"
+        )
+
+    from CrocoDash.server import PORT, app
+
+    port = args.port or PORT
+    url = f"http://localhost:{port}/api/health"
+
+    if not args.no_browser:
+
+        def _open():
+            time.sleep(1.5)
+            webbrowser.open(url.replace("/api/health", ""))
+
+        threading.Thread(target=_open, daemon=True).start()
+
+    uvicorn.run(app, host="localhost", port=port, log_level="warning")
+
+
 def build_parser():
     """The ``crocodash`` parser; each subcommand sets ``func`` to its handler."""
     parser = argparse.ArgumentParser(
@@ -413,6 +442,26 @@ def build_parser():
         help="Print all available gallery notebook IDs and exit.",
     )
     template_parser.set_defaults(func=_template, subparser=template_parser)
+
+    # --- explore ---
+    explore_parser = subparsers.add_parser(
+        "explore",
+        help="Start the YAML recipe builder server and open it in the browser.",
+    )
+    explore_parser.add_argument(
+        "--port",
+        type=int,
+        default=8766,
+        help="Port for the local server (default: 8766).",
+    )
+    explore_parser.add_argument(
+        "--no-browser",
+        action="store_true",
+        default=False,
+        dest="no_browser",
+        help="Start the server without opening the browser.",
+    )
+    explore_parser.set_defaults(func=_explore, subparser=explore_parser)
 
     return parser
 

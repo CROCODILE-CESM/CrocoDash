@@ -148,10 +148,11 @@ html_context = {
     "github_version": "main",
     "doc_path": "docs/source",
 }
-html_css_files = ["announcement.css", "compset_picker.css"]
+html_css_files = ["announcement.css", "compset_picker.css", "croc_generator.css"]
 html_js_files = [
     ("announcement.js", {"data-key": ANNOUNCEMENT}),
     ("compset_picker.js", {"defer": "defer"}),
+    ("croc_generator.js", {"defer": "defer"}),
 ]
 
 
