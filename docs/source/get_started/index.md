@@ -1,10 +1,16 @@
+(get-started)=
 (installation)=
+# Get started
 
-# Installation
+1. Install CESM and CrocoDash (below).
+2. Run the {ref}`demo <walkthrough>`: a small synthetic case, start to finish, in a few minutes.
+3. Set up {ref}`your own domain <own-domain>`.
+
+## Install
 
 CrocoDash needs CESM and its own conda environment. It runs on Linux and Mac.
 
-## CESM
+### CESM
 
 Clone the `crocodash` branch of CROCODILE's [CESM fork](https://github.com/CROCODILE-CESM/CESM),
 the branch CrocoDash is built and tested against, and check out its components (this takes a
@@ -18,7 +24,7 @@ cd CROCESM
 
 This path is the `cesmroot` you give CrocoDash.
 
-## CrocoDash
+### CrocoDash
 
 ```bash
 git clone --recurse-submodules https://github.com/CROCODILE-CESM/CrocoDash.git
@@ -31,9 +37,14 @@ pytest tests/test_installation.py     # optional: check the install
 Without `--recurse-submodules` the environment fails to build; fix a plain clone with
 `git submodule update --init --recursive`. On NCAR machines, `module load conda` first.
 
-Next: the {ref}`walkthrough <walkthrough>`.
-
 (install-container)=
 To build and run cases without a CESM port or a batch queue, there is also a container,
 [CrocoDashContainer](https://github.com/CROCODILE-CESM/CrocoDashContainer) (a development and
 testing tool).
+
+```{toctree}
+:hidden:
+
+Demo <demo>
+Set up your own domain <own_domain>
+```

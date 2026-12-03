@@ -47,8 +47,7 @@ exclude_patterns = [
     "**.ipynb_checkpoints",
     "_generate",
     "raw_data_access",
-    "for_users/_datasets_tables.md",  # included by datasets.md
-    "explore/_compset_picker.md",  # included by explore/index.md
+    "**/_*.md",  # generated pieces, included by the page next to them
 ]
 
 # -- Notebooks (myst-nb) -----------------------------------------------------
@@ -89,12 +88,25 @@ intersphinx_mapping = {
 # -- Pages that moved --------------------------------------------------------
 
 redirects = {
-    "for_users/container": "../installation.html#install-container",
-    "for_users/1b_bathymetry": "1_grids.html#topo-remap",
-    "for_users/compsets_and_inputs": "2_case_setup.html#case-mom6-parameters",
-    "for_users/3b_process_forcings": "3a_configure_forcings.html#processing",
-    "for_users/template": "cli.html#cli-templates",
-    "for_users/shareable": "cli.html#cli-sharing",
+    # Diátaxis restructure. Whole pages move without a #fragment: the redirect keeps the
+    # reader's own #label, and every old label still exists on the new page.
+    "installation": "get_started/index.html",
+    "walkthrough": "get_started/demo.html",
+    "explore/index": "../get_started/own_domain.html",
+    "for_users/index": "../how_to/index.html",
+    "for_users/1_grids": "../how_to/domain.html",
+    "for_users/2_case_setup": "../how_to/create_case.html",
+    "for_users/3a_configure_forcings": "../how_to/forcings.html",
+    "for_users/cli": "../get_started/own_domain.html",
+    "for_users/datasets": "../reference/datasets.html",
+    "for_users/additional_resources": "../reference/additional_resources.html",
+    # Pages merged away earlier
+    "for_users/container": "../get_started/index.html#install-container",
+    "for_users/1b_bathymetry": "../how_to/domain.html#topo-remap",
+    "for_users/compsets_and_inputs": "../how_to/create_case.html#case-mom6-parameters",
+    "for_users/3b_process_forcings": "../how_to/forcings.html#processing",
+    "for_users/template": "../get_started/own_domain.html#cli-templates",
+    "for_users/shareable": "../how_to/run_and_share.html#cli-sharing",
     "api-docs/modules": "../reference/api.html",
     "api-docs/CrocoDash": "../reference/api.html",
     "api-docs/CrocoDash.forcing": "../reference/api.html#forcing",
@@ -127,6 +139,14 @@ html_theme_options = {
     "header_links_before_dropdown": 7,
     "navbar_align": "left",
     "show_toc_level": 2,
+    "use_edit_page_button": True,
+}
+# "Edit this page" links to the source file on GitHub.
+html_context = {
+    "github_user": "CROCODILE-CESM",
+    "github_repo": "CrocoDash",
+    "github_version": "main",
+    "doc_path": "docs/source",
 }
 html_css_files = ["announcement.css", "compset_picker.css"]
 html_js_files = [

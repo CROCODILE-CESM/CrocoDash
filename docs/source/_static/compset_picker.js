@@ -1,4 +1,4 @@
-// Compset picker on explore/index.html.
+// Compset picker on get_started/own_domain.html.
 //
 // All data and code text are written by docs/source/_generate/explorer.py into the page's
 // #compset-picker-data JSON: every combination of components it offers, with the long name,

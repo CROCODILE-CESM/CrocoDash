@@ -417,7 +417,7 @@ vgrid:
 
 ## Next step
 
-Pass all three to `Case` ({doc}`2_case_setup`):
+Pass all three to `Case` ({doc}`create_case`):
 
 ```python
 case = Case(ocn_grid=grid, ocn_topo=topo, ocn_vgrid=vgrid, ...)

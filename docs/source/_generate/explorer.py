@@ -3,10 +3,11 @@
 conf.py runs ``write_all`` before every build. Everything here is read from the code, so a new
 compset, forcing type, argument or data product shows up in the docs without editing a page:
 
-- ``explore/_compset_picker.md``: the compset picker data on ``explore/index.md`` (shown by
-  ``_static/compset_picker.js``) and a table of the named regional compsets.
-- ``reference/forcing_configurators.md``: every forcing configurator and its arguments.
-- ``for_users/_datasets_tables.md``: data products and their access methods.
+- ``get_started/_compset_picker.md``: the compset picker data on ``get_started/own_domain.md``
+  (shown by ``_static/compset_picker.js``).
+- ``reference/forcing_configurators.md``: the named regional compsets, and every forcing
+  configurator and its arguments.
+- ``reference/_datasets_tables.md``: data products and their access methods.
 
 Compsets come from CESM (``$CESMROOT/components/mom/cime_config/config_compsets.xml``).
 All generated files are gitignored. When ``ForcingConfigRegistry.param_specs`` lands, the argument
@@ -81,8 +82,10 @@ def arguments(cfg):
             continue
         if p.name.startswith("case_") or p.name in FILLED_BY_CASE:
             continue
-        required = p.default is p.empty
-        default = None if required else p.default
+        # A shared argument's default is configure_forcings', not the configurator's.
+        default = COMMON.get(p.name, p.default)
+        required = default is p.empty
+        default = None if required else default
         out.append((p.name, required, default, comments.get(p.name, "")))
     return out
 
@@ -169,13 +172,39 @@ def yaml_value(name, default, required):
     return json.dumps(default, default=str)
 
 
+def compset_table():
+    """The named regional compsets CESM defines, with their forcings."""
+    compsets = regional_compsets()
+    if not compsets:
+        return ["No CESM checkout in this build, so no compsets are listed.\n"]
+    lines = [
+        "| Compset | Long name | Required forcings | Optional forcings |",
+        "|---|---|---|---|",
+    ]
+    for alias, lname in compsets:
+        req = ", ".join(
+            c.name for c in configurators() if status(c, lname) == "required"
+        )
+        opt = ", ".join(
+            c.name for c in configurators() if status(c, lname) == "optional"
+        )
+        lines.append(f"| `{alias}` | `{lname}` | {req} | {opt} |")
+    return lines + [""]
+
+
 def forcing_reference():
-    lines = [GENERATED_NOTE, "(forcing-reference)=\n# Forcing configurators\n"]
+    lines = [GENERATED_NOTE, "(forcing-reference)=\n# Compsets and forcing arguments\n"]
     lines.append(
         "Each forcing type is a configurator class. `configure_forcings` hands every "
         "keyword argument to whichever active configurators take it. These arguments are "
         "read from the code.\n"
     )
+    lines.append("(compset-reference)=\n## Regional compsets\n")
+    lines.append(
+        "The compset aliases CESM defines for regional MOM6 cases. Any other combination of "
+        "components can be written as a long name; see {ref}`own-domain`.\n"
+    )
+    lines += compset_table()
     lines.append("## Arguments every case takes\n")
     lines.append("| Argument | Default |\n|---|---|")
     for name, default in COMMON.items():
@@ -445,27 +474,15 @@ def picker_page():
     lines.append(
         "```{raw} html\n"
         '<div id="compset-picker"><noscript>The picker needs JavaScript; the named compsets '
-        "are listed below.</noscript></div>\n"
+        "are listed in the reference.</noscript></div>\n"
         f'<script type="application/json" id="compset-picker-data">{data}</script>\n'
         "```\n"
     )
-    lines.append(":::{dropdown} Named regional compsets\n")
-    lines.append("| Compset | Long name | Required forcings | Optional forcings |")
-    lines.append("|---|---|---|---|")
-    for alias, lname in compsets:
-        req = ", ".join(
-            c.name for c in configurators() if status(c, lname) == "required"
-        )
-        opt = ", ".join(
-            c.name for c in configurators() if status(c, lname) == "optional"
-        )
-        lines.append(f"| `{alias}` | `{lname}` | {req} | {opt} |")
-    lines.append(":::")
     return "\n".join(lines) + "\n"
 
 
 def write_all(source_dir):
     source_dir = Path(source_dir)
-    _write(source_dir / "explore" / "_compset_picker.md", picker_page())
+    _write(source_dir / "get_started" / "_compset_picker.md", picker_page())
     _write(source_dir / "reference" / "forcing_configurators.md", forcing_reference())
-    _write(source_dir / "for_users" / "_datasets_tables.md", datasets_tables())
+    _write(source_dir / "reference" / "_datasets_tables.md", datasets_tables())

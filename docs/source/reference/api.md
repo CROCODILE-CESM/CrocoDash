@@ -100,7 +100,7 @@ forcing files. {ref}`forcing-reference` lists every configurator's arguments.
 
 Each dataset is a product class with access methods that fetch its data. The
 classes below are the registry and the base classes products extend; the
-products themselves are listed in [Datasets](../for_users/datasets.md).
+products themselves are listed in [Datasets](datasets.md).
 
 ```{eval-rst}
 .. autosummary::

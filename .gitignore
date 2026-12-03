@@ -170,6 +170,6 @@ cython_debug/
 #.idea/
 
 # Written by docs/source/_generate/explorer.py at build time
-docs/source/explore/_compset_picker.md
+docs/source/get_started/_compset_picker.md
 docs/source/reference/forcing_configurators.md
-docs/source/for_users/_datasets_tables.md
+docs/source/reference/_datasets_tables.md

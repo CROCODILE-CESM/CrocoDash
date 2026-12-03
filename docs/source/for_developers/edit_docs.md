@@ -8,57 +8,77 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 
 ## What goes where
 
-| Folder | What it holds | Written by |
+| Path | What it holds | Written by |
 |---|---|---|
 | `index.md` | Landing page and the top navigation bar (its toctree) | hand |
-| `explore/index.md` | The compset picker: its data is **generated**, `_static/compset_picker.js` shows it | hand page + generated data |
-| `walkthrough.ipynb` | The walkthrough, run on every build | hand (notebook without outputs) |
-| `for_users/` | Advanced: one page per step (domain, case, forcings, command line), plus the reference tables | hand |
-| `reference/api.md` | The curated list of public objects | hand; pages under `reference/generated/` are **generated** |
-| `reference/cli.md` | The `crocodash` command | **generated** from `cli.build_parser()` |
-| `reference/forcing_configurators.md` | Every configurator's arguments | **generated** |
-| `for_users/datasets.md` | Data products and access methods | hand intro + **generated** tables |
+| `get_started/` | Tutorials: install (`index.md`), the demo (`demo.ipynb`, run on every build) and `own_domain.md` | hand; `own_domain.md` includes the compset picker, `_compset_picker.md`, which is **generated** |
+| `how_to/` | How-to guides, one task per page | hand |
+| `explanation/` | How CrocoDash works, and why | hand |
+| `reference/api.md` | The curated list of public objects | hand; pages under `reference/generated/` are **generated** by autosummary |
+| `reference/cli.md` | The `crocodash` command | **generated** from `cli.build_parser()` by sphinx-argparse |
+| `reference/forcing_configurators.md` | The regional compsets and every configurator's arguments | **generated** |
+| `reference/datasets.md` | Data products and access methods | hand intro + **generated** tables (`_datasets_tables.md`) |
+| `reference/index.md` | Reference overview, glossary and changelog link | hand |
 | `for_developers/` | Architecture and extension guides | hand |
-| `_generate/explorer.py` | Writes the generated pages above from the forcing and product registries | hand |
+| `_generate/explorer.py` | Writes the generated files from the forcing and product registries and CESM's XML | hand |
 
-Generated files are gitignored and rewritten before each build, so a new configurator, argument,
-data product, access method or compset appears in the docs without editing a page.
+`explorer.py` writes `get_started/_compset_picker.md`, `reference/forcing_configurators.md` and
+`reference/_datasets_tables.md` before each build. They are gitignored, so a new configurator,
+argument, data product, access method or compset appears in the docs without editing a page.
+`conf.py` excludes `**/_*.md`: a file whose name starts with `_` is a piece that the page next to
+it includes, not a page of its own.
 
-The compset picker is the only JavaScript on the site, about 170 lines that only display the data
-`explorer.py` writes; all logic stays in Python. CI checks it with
-`docs/check_compset_picker.py`, which clicks through every compset and optional forcing in a
-headless browser and fails on any JavaScript error. Run it locally with
-`python docs/check_compset_picker.py _build` (needs playwright). To change what
-they say, change the code: a configurator's `input_params` comments, an `@accessmethod`'s
-`description` and `how_to_use`, a product's `description`. Compsets come from CESM's MOM_interface
-(`$CESMROOT/components/mom/cime_config/config_compsets.xml`).
+To change what the generated pages say, change the code: a configurator's `input_params`
+comments, an `@accessmethod`'s `description` and `how_to_use`, a product's `description`. Compsets
+come from CESM's MOM_interface (`$CESMROOT/components/mom/cime_config/config_compsets.xml`).
+
+Apart from a small banner script (`_static/announcement.js`), the compset picker is the only
+JavaScript on the site: `_static/compset_picker.js`, about 170 lines that only display the data
+`explorer.py` writes; all logic stays in Python. CI checks it with `docs/check_compset_picker.py`,
+which clicks through every compset and optional forcing in a headless browser and fails on any
+JavaScript error. Run it locally with `python docs/check_compset_picker.py _build` (needs
+playwright).
+
+## Which section does my page go in?
+
+The sections follow [Diátaxis](https://diataxis.fr/): each page serves one kind of need.
+
+| The reader is… | Section |
+|---|---|
+| learning by doing, start to finish | `get_started/` (tutorial) |
+| doing a task they already have in mind | `how_to/` (one task per page) |
+| trying to understand how or why | `explanation/` |
+| looking something up | `reference/` (generate it from the code where you can) |
+
+Pages about CrocoDash's code, for contributors, go in `for_developers/`.
 
 ## Building the docs
 
 Use the CrocoDash conda environment, from the repository root.
 
-Quick build, without running the walkthrough:
+Quick build, without running the demo:
 
 ```bash
 sphinx-build -D nb_execution_mode=off docs/source _build
 ```
 
-Full build, as CI does it. The walkthrough creates a real case, so it needs a CESM checkout and
-your machine name (and a project code on NCAR machines):
+Full build, as CI does it. The demo (`get_started/demo.ipynb`) creates a real case, so it needs a
+CESM checkout and your machine name (and a project code on NCAR machines):
 
 ```bash
 export CESMROOT=/path/to/CESM CIME_MACHINE=derecho PROJECT=<project code>
 sphinx-build docs/source _build
 ```
 
-Without `CESMROOT`, the compset pages are replaced by a note. Open `_build/index.html` to look at
-the result.
+Without `CESMROOT`, the compset picker and the compset table show a note instead. Open
+`_build/index.html` to look at the result.
 
 ## Writing pages
 
 - Use MyST: `{ref}` for labels, `{doc}` for pages, `{py:class}`, `{py:meth}` and `{py:func}` for
   the API. Give sections that other pages or sites link to an explicit label, e.g.
-  `(forcings-tides)=` above the heading, and never rename one (CrocoGallery links to them).
+  `(forcings-tides)=` above the heading, and never rename one (CrocoGallery links to them). When a
+  page moves, keep its labels and add the old path to `redirects` in `conf.py`.
 - Show both interfaces with synced tabs so a reader picks Python or YAML once per page:
 
   ````md
@@ -88,7 +108,7 @@ the result.
 ## Notebooks
 
 Notebooks are committed **without outputs** and run by [myst-nb](https://myst-nb.readthedocs.io/)
-on every build. A failing cell fails the build, which is the point: the walkthrough on the site is
+on every build. A failing cell fails the build, which is the point: the demo on the site is
 always one that ran. Cell tags control what readers see: `hide-input` (plots), `hide-output` (long
 logs), `remove-cell`. Clear outputs before committing (`jupyter nbconvert --clear-output --inplace`).
 
@@ -106,11 +126,12 @@ To add an object to the reference, list it in `reference/api.md`. The build warn
 objects with no docstring and about documented parameters that don't exist.
 
 Forcing configurators are described by their `input_params` comments, which the forcing reference
-and the compset pages show. Keep those comments precise.
+shows. Keep those comments precise.
 
 ## Diagrams
 
-Diagrams are inline ```` ```{mermaid} ```` blocks, rendered by `sphinxcontrib.mermaid`.
+`sphinxcontrib.mermaid` renders inline ```` ```{mermaid} ```` blocks, but no page uses one: a table
+or a list is usually clearer.
 
 ## Raw data checks
 

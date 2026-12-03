@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      # The walkthrough notebook creates a real case, so the docs build needs a
+      # The demo notebook creates a real case, so the docs build needs a
       # CESM checkout. Same layout and cache as testing.yml (see the comments
       # there for why CESMROOT is a sibling of the checkout).
       CESMROOT: ${{ github.workspace }}_CESM
@@ -75,7 +75,7 @@ jobs:
           cache-environment-key: environment-nompi-${{ hashFiles('environment.yml', 'CrocoDash/rm6/pyproject.toml', 'CrocoDash/rm6/environment-ci.yml', 'CrocoDash/visualCaseGen/pyproject.toml', 'CrocoDash/visualCaseGen/environment.yml', 'CrocoDash/visualCaseGen/external/mom6_forge/pyproject.toml', 'CrocoDash/visualCaseGen/external/mom6_forge/environment.yml', 'CrocoDash/visualCaseGen/external/mom6_forge/setup.py', 'CrocoDash/visualCaseGen/external/ipyfilechooser/setup.py') }}
 
       - name: Sphinx build
-        # Runs the walkthrough notebook; a failing cell fails the build. If the
+        # Runs the demo notebook; a failing cell fails the build. If the
         # notebook can't run for a reason outside CrocoDash (e.g. a CESM outage),
         # set the repository variable DOCS_NB_EXECUTION=off and file an issue.
         run: |
@@ -86,7 +86,7 @@ jobs:
           sphinx-build -D nb_execution_mode=${{ vars.DOCS_NB_EXECUTION || 'force' }} docs/source "$OUT"
         shell: bash -el {0}
       - name: Check the compset picker in a headless browser
-        # Clicks through every compset and optional forcing on explore/index.html;
+        # Clicks through every compset and optional forcing on get_started/own_domain.html;
         # fails on any JavaScript error or code that doesn't parse.
         run: |
           OUT=_build
