@@ -118,3 +118,11 @@ def test_builder_recipe_builds_domain():
     assert (grid.nx, grid.ny) == (4, 3)
     assert float(topo.depth.max()) == pytest.approx(1000.0)
     assert vgrid.nk == 10 and vgrid.depth == pytest.approx(1000.0)
+
+
+def test_generator_html_uses_shared_static_and_port():
+    from CrocoDash.generator import generator_html
+
+    page = generator_html(port=8799)
+    assert 'data-server="http://localhost:8799"' in page
+    assert "gen.dataset.server" in page  # the shared croc_generator.js
