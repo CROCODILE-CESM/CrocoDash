@@ -55,8 +55,8 @@
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Adding Data to the Data Access Module" href="adding_data_access.html" />
-    <link rel="prev" title="Developer Guide" href="index.html" />
+    <link rel="next" title="Adding Forcing Configurations" href="adding_forcing_configurations.html" />
+    <link rel="prev" title="Developer guide" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -362,10 +362,9 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
 <li class="toctree-l1"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="edit_docs.html">Writing documentation</a></li>
 </ul>
 </div>
@@ -408,7 +407,7 @@
       </a>
     </li>
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Developer Guide</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Developer guide</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Architecture</span></li>
   </ul>
@@ -483,26 +482,12 @@ configurators are required, valid, or forbidden for a given compset.</p></li>
 <code class="docutils literal notranslate"><span class="pre">ForcingProduct</span></code> subclass whose <code class="docutils literal notranslate"><span class="pre">&#64;accessmethod</span></code> functions are discovered and
 validated at import time.</p></li>
 </ul>
-<p>See the &quot;Add a new …&quot; guides for the mechanics:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="adding_forcing_configurations.html"><span class="std std-doc">Adding a forcing configuration</span></a></p></li>
-<li><p><a class="reference internal" href="adding_data_access.html"><span class="std std-doc">Adding a data source</span></a></p></li>
-</ul>
+<p>The mechanics: <a class="reference internal" href="adding_forcing_configurations.html"><span class="doc">Adding Forcing Configurations</span></a>, <a class="reference internal" href="adding_data_access.html"><span class="doc">Adding Data to the Data Access Module</span></a>.</p>
 </section>
-<section id="configure-vs-process-why-they-re-separate">
-<h3>Configure vs. process: why they're separate<a class="headerlink" href="#configure-vs-process-why-they-re-separate" title="Link to this heading">#</a></h3>
-<p>Step 3a (<code class="docutils literal notranslate"><span class="pre">case.configure_forcings</span></code>) and 3b (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>) are
-decoupled on purpose. Configuration is lightweight — it validates arguments,
-applies <code class="docutils literal notranslate"><span class="pre">xmlchange</span></code>/<code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code> edits, and writes a JSON manifest. Processing
-downloads large datasets, regrids, and writes netCDF. In practice these happen
-on different machines (or at least different wall-clock budgets).</p>
-<p>The extraction step is also <strong>runnable without Python</strong>: after
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>, the case's <code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings/</span></code> holds
-<code class="docutils literal notranslate"><span class="pre">config.json</span></code> (plus the <code class="docutils literal notranslate"><span class="pre">raw_data/</span></code> and <code class="docutils literal notranslate"><span class="pre">regridded_data/</span></code> caches once you've run
-once). The processing <em>code</em> stays in the installed CrocoDash package — nothing
-is copied per-case — and you drive it with the <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> CLI entry
-point, from a batch script or any shell. This makes HPC submission
-straightforward.</p>
+<section id="configure-vs-process">
+<h3>Configure vs. process<a class="headerlink" href="#configure-vs-process" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> is quick and writes a plan, <code class="docutils literal notranslate"><span class="pre">config.json</span></code>; <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> and
+<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> run that plan later, from any process. Why: <a class="reference internal" href="../explanation/index.html#explanation-configure-process"><span class="std std-ref">Configure, then process</span></a>.</p>
 </section>
 <section id="re-exports-from-mom6-forge">
 <h3>Re-exports from mom6_forge<a class="headerlink" href="#re-exports-from-mom6-forge" title="Link to this heading">#</a></h3>
@@ -595,70 +580,8 @@ flags; a cycle raises <code class="docutils literal notranslate"><span class="pr
 component is collected and the others still run, so a single script fetches everything;
 the driver raises it at the end. It also prints the time each component took.</p></li>
 </ol>
-<p>The flags come from the configurators, so there is no hand-kept list:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Flag</p></th>
-<th class="head"><p>Configurator</p></th>
-<th class="head"><p>Method</p></th>
-<th class="head"><p>Module</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ic</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ConditionsConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process_ic</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/mom6.py</span></code> (engine in <code class="docutils literal notranslate"><span class="pre">forcing/ic.py</span></code>)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bc</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ConditionsConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process_bc</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/mom6.py</span></code> (engine in <code class="docutils literal notranslate"><span class="pre">forcing/obc.py</span></code>)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tides</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">TidesConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/tides.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chl</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ChlConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/chl.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">runoff</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RunoffConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/runoff.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bgcic</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">BGCICConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/bgc.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bgcironforcing</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">BGCIronForcingConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/bgc.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bgcrivernutrients</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">BGCRiverNutrientsConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/bgc.py</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cice</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CICEConfigurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/cice.py</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ww3</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">WW3Configurator</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">process</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">forcing/ww3.py</span></code> (engine in <code class="docutils literal notranslate"><span class="pre">forcing/obc.py</span></code>)</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">cli.py</span></code> adds one <code class="docutils literal notranslate"><span class="pre">--&lt;flag&gt;</span></code> per entry of <code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.all_process_flags()</span></code>, and
+<p>Each configurator's flags are in its <code class="docutils literal notranslate"><span class="pre">process_components</span></code> (listed in <a class="reference internal" href="../reference/forcing_configurators.html#forcing-reference"><span class="std std-ref">Compsets and forcing arguments</span></a>).
+<code class="docutils literal notranslate"><span class="pre">cli.py</span></code> adds one <code class="docutils literal notranslate"><span class="pre">--&lt;flag&gt;</span></code> per entry of <code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.all_process_flags()</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">driver.py::resolve_components</span></code> combines <code class="docutils literal notranslate"><span class="pre">--all</span></code>, the flags and <code class="docutils literal notranslate"><span class="pre">--skip</span></code> with
 <code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.available_process_flags(config)</span></code>. <code class="docutils literal notranslate"><span class="pre">Case.process_forcings(**kwargs)</span></code>
 turns <code class="docutils literal notranslate"><span class="pre">process_&lt;flag&gt;=False</span></code> into the same flags and rejects names the case's
@@ -866,35 +789,9 @@ without breaking existing <code class="docutils literal notranslate"><span class
 </table>
 </div>
 </section>
-<section id="what-crocodash-does-not-do-itself">
-<h2>What CrocoDash does NOT do itself<a class="headerlink" href="#what-crocodash-does-not-do-itself" title="Link to this heading">#</a></h2>
-<p>CrocoDash is an <strong>orchestrator</strong>, not a reimplementation. The heavy lifting
-lives in three submodules:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Task</p></th>
-<th class="head"><p>Tool</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Regridding + OBC extraction</p></td>
-<td><p><a class="reference external" href="https://github.com/CROCODILE-CESM/regional-mom6">regional-mom6</a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Grid / bathymetry / vgrid generation, <code class="docutils literal notranslate"><span class="pre">TopoEditor</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/NCAR/mom6_forge">mom6_forge</a></p></td>
-</tr>
-<tr class="row-even"><td><p>CESM case creation + GUI</p></td>
-<td><p><a class="reference external" href="https://github.com/ESMCI/VisualCaseGen">VisualCaseGen</a></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>For the exact function-by-function call list, see
-<a class="reference internal" href="submodule_api_usage.html"><span class="std std-doc">Submodule API Usage</span></a>.</p>
-</section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">#</a></h2>
-<p>CrocoDash uses <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. Run from the repo root:</p>
+<p><code class="docutils literal notranslate"><span class="pre">pytest</span></code>, from the repo root:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Full suite (mocked / fast)</span>
 pytest<span class="w"> </span>--ignore<span class="o">=</span>CrocoDash/visualCaseGen<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not workflow"</span>
 
@@ -905,29 +802,6 @@ pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"workfl
 pytest<span class="w"> </span>--ignore<span class="o">=</span>CrocoDash/visualCaseGen<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not workflow"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--cov<span class="o">=</span>CrocoDash<span class="w"> </span>--cov-report<span class="o">=</span>xml<span class="w"> </span>--cov-branch
 </pre></div>
-</div>
-<p>Other useful flags:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Flag</p></th>
-<th class="head"><p>Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span></code></p></td>
-<td><p>verbose per-test names</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-x</span></code></p></td>
-<td><p>stop on first failure</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span></code></p></td>
-<td><p>don't swallow <code class="docutils literal notranslate"><span class="pre">print()</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-k</span> <span class="pre">EXPR</span></code></p></td>
-<td><p>only run tests whose name matches <code class="docutils literal notranslate"><span class="pre">EXPR</span></code></p></td>
-</tr>
-</tbody>
-</table>
 </div>
 <p>When developing the <code class="docutils literal notranslate"><span class="pre">forcing</span></code> package:</p>
 <ul class="simple">
@@ -942,39 +816,6 @@ for OBC/IC products, <code class="docutils literal notranslate"><span class="pre
 declare all <code class="docutils literal notranslate"><span class="pre">required_metadata</span></code> / <code class="docutils literal notranslate"><span class="pre">required_args</span></code>, including a <code class="docutils literal notranslate"><span class="pre">Calendar</span></code>.</p></li>
 <li><p>Validation runs at import time — if metadata is missing, your tests will
 fail on import, which is the intended behaviour.</p></li>
-</ul>
-</section>
-<section id="common-workflows">
-<h2>Common workflows<a class="headerlink" href="#common-workflows" title="Link to this heading">#</a></h2>
-<section id="adding-a-new-feature">
-<h3>Adding a new feature<a class="headerlink" href="#adding-a-new-feature" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">feature/my-feature</span></code></p></li>
-<li><p>Make your code changes with proper docstrings and type hints</p></li>
-<li><p>Add tests</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">pytest</span></code> locally</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">docs</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">html</span></code> to confirm docs build</p></li>
-<li><p>Open a PR</p></li>
-</ol>
-</section>
-<section id="fixing-a-bug">
-<h3>Fixing a bug<a class="headerlink" href="#fixing-a-bug" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p>Find or file the issue</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">fix/issue-description</span></code></p></li>
-<li><p>Write a test that reproduces the bug</p></li>
-<li><p>Fix until the test passes</p></li>
-<li><p>Open a PR referencing the issue</p></li>
-</ol>
-</section>
-</section>
-<section id="see-also">
-<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="adding_forcing_configurations.html"><span class="std std-doc">Adding a forcing configuration</span></a></p></li>
-<li><p><a class="reference internal" href="adding_data_access.html"><span class="std std-doc">Adding a data source</span></a></p></li>
-<li><p><a class="reference internal" href="submodule_api_usage.html"><span class="std std-doc">Submodule API usage</span></a> — one-stop reference for every
-upstream function CrocoDash calls.</p></li>
 </ul>
 </section>
 </section>
@@ -995,15 +836,15 @@ upstream function CrocoDash calls.</p></li>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Developer Guide</p>
+        <p class="prev-next-title">Developer guide</p>
       </div>
     </a>
     <a class="right-next"
-       href="adding_data_access.html"
+       href="adding_forcing_configurations.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Adding Data to the Data Access Module</p>
+        <p class="prev-next-title">Adding Forcing Configurations</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1029,7 +870,7 @@ upstream function CrocoDash calls.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-step-workflow-maps-onto-four-modules">The four-step workflow maps onto four modules</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-design-patterns">Key design patterns</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-registries">Two registries</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-vs-process-why-they-re-separate">Configure vs. process: why they're separate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configure-vs-process">Configure vs. process</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#re-exports-from-mom6-forge">Re-exports from mom6_forge</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-lives-in-configure-forcings">Validation lives in <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code></a></li>
 </ul>
@@ -1043,14 +884,7 @@ upstream function CrocoDash calls.</p></li>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-state-and-config-files">Case state and config files</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-add-what">Where to add what</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-crocodash-does-not-do-itself">What CrocoDash does NOT do itself</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">Testing</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-workflows">Common workflows</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-new-feature">Adding a new feature</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixing-a-bug">Fixing a bug</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>
 

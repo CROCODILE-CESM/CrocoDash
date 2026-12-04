@@ -498,93 +498,32 @@ recreated if they already exist.</p>
 <h3>Package a case for someone else<a class="headerlink" href="#package-a-case-for-someone-else" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">bundle</span></code> writes <code class="docutils literal notranslate"><span class="pre">&lt;output_dir&gt;/&lt;case</span> <span class="pre">name&gt;_case_bundle</span></code> with the recipe, ocean input files and
 your CESM changes, found by diffing against a temporary reference case.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-0">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.shareable</span><span class="w"> </span><span class="kn">import</span> <span class="n">CaseBundle</span>
-
-<span class="n">bundle_path</span> <span class="o">=</span> <span class="n">CaseBundle</span><span class="p">(</span><span class="s2">"/path/to/caseroot"</span><span class="p">)</span><span class="o">.</span><span class="n">bundle</span><span class="p">(</span><span class="s2">"/path/to/output_dir"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-1">
-Command line</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>bundle<span class="w"> </span>--caseroot<span class="w"> </span>/path/to/case<span class="w"> </span>--output-dir<span class="w"> </span>/path/to/bundle_dir<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--cesmroot<span class="w"> </span>/path/to/cesm<span class="w"> </span>--machine<span class="w"> </span>derecho<span class="w"> </span>--project<span class="w"> </span>PROJ123
 </pre></div>
 </div>
-</div>
-</div>
-<p>In Python the reference case uses your case's own CESM root, machine and project;
-<code class="docutils literal notranslate"><span class="pre">identify_non_standard_case_info(cesmroot,</span> <span class="pre">machine,</span> <span class="pre">project_number)</span></code> shows the diff first.</p>
 </section>
 <section id="create-a-case-from-a-bundle">
 <h3>Create a case from a bundle<a class="headerlink" href="#create-a-case-from-a-bundle" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">fork</span></code> recreates the case on the recipient's machine. Grid, bathymetry, forcing files and
 CESM changes come from the bundle.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.shareable</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForkBundle</span>
-
-<span class="n">case</span> <span class="o">=</span> <span class="n">ForkBundle</span><span class="p">(</span><span class="s2">"/path/to/bundle"</span><span class="p">)</span><span class="o">.</span><span class="n">fork</span><span class="p">(</span>
-    <span class="n">cesmroot</span><span class="o">=</span><span class="s2">"/path/to/cesm"</span><span class="p">,</span>
-    <span class="n">machine</span><span class="o">=</span><span class="s2">"derecho"</span><span class="p">,</span>
-    <span class="n">project_number</span><span class="o">=</span><span class="s2">"PROJ123"</span><span class="p">,</span>
-    <span class="n">new_caseroot</span><span class="o">=</span><span class="s2">"/path/to/new_case"</span><span class="p">,</span>
-    <span class="n">new_inputdir</span><span class="o">=</span><span class="s2">"/path/to/new_inputdir"</span><span class="p">,</span>
-    <span class="n">plan</span><span class="o">=</span><span class="p">{</span><span class="s2">"xml_files"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"user_nl"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"source_mods"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"xmlchanges"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-3">
-Command line</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>fork<span class="w"> </span>--bundle<span class="w"> </span>/path/to/bundle<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--caseroot<span class="w"> </span>/path/to/new_case<span class="w"> </span>--inputdir<span class="w"> </span>/path/to/new_inputdir<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--cesmroot<span class="w"> </span>/path/to/cesm<span class="w"> </span>--machine<span class="w"> </span>derecho<span class="w"> </span>--project<span class="w"> </span>PROJ123<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--plan<span class="w"> </span><span class="s1">'{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'</span>
 </pre></div>
 </div>
-</div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">fork</span></code> is interactive: it asks for paths, machine, compset and forcing dates (Enter keeps
-the bundle's value), offers the YAML in <code class="docutils literal notranslate"><span class="pre">$EDITOR</span></code>, asks you to confirm, then asks which CESM
-changes to copy. The optional plan answers only that last question. Each copy step is also a
-function in <code class="docutils literal notranslate"><span class="pre">CrocoDash.shareable</span></code>: <code class="docutils literal notranslate"><span class="pre">copy_xml_files_from_case</span></code>,
-<code class="docutils literal notranslate"><span class="pre">copy_user_nl_params_from_case</span></code>, <code class="docutils literal notranslate"><span class="pre">copy_source_mods_from_case</span></code>, <code class="docutils literal notranslate"><span class="pre">apply_xmlchanges_to_case</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fork</span></code> asks for anything you didn't pass (Enter keeps the bundle's value), offers the recipe in
+<code class="docutils literal notranslate"><span class="pre">$EDITOR</span></code>, then asks which CESM changes to copy; <code class="docutils literal notranslate"><span class="pre">--plan</span></code> answers that last question.</p>
 </section>
 <section id="copy-a-case-on-the-same-machine">
 <h3>Copy a case on the same machine<a class="headerlink" href="#copy-a-case-on-the-same-machine" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">duplicate</span></code> copies a case to new paths, with its CESM root, machine and project.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.shareable</span><span class="w"> </span><span class="kn">import</span> <span class="n">duplicate_case</span>
-
-<span class="n">new_case</span> <span class="o">=</span> <span class="n">duplicate_case</span><span class="p">(</span>
-    <span class="n">caseroot</span><span class="o">=</span><span class="s2">"/path/to/existing_case"</span><span class="p">,</span>
-    <span class="n">new_caseroot</span><span class="o">=</span><span class="s2">"/path/to/new_case"</span><span class="p">,</span>
-    <span class="n">new_inputdir</span><span class="o">=</span><span class="s2">"/path/to/new_inputdir"</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-5">
-Command line</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>duplicate<span class="w"> </span>--source<span class="w"> </span>/path/to/existing_case<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--case<span class="w"> </span>/path/to/new_case<span class="w"> </span>--inputdir<span class="w"> </span>/path/to/new_inputdir
 </pre></div>
 </div>
-</div>
-</div>
-<p>Add <code class="docutils literal notranslate"><span class="pre">bundle_dir=</span></code> (<code class="docutils literal notranslate"><span class="pre">--bundle-dir</span></code>) to also keep a bundle.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--bundle-dir</span></code> also keeps a bundle.</p>
 <p>Reference: <a class="reference internal" href="../reference/api.html#api-reference"><span class="std std-ref">Python API</span></a> · <a class="reference internal" href="../reference/cli.html#cli-reference"><span class="std std-ref">crocodash command</span></a> · Background: <a class="reference internal" href="../explanation/index.html#explanation"><span class="std std-ref">how CrocoDash works</span></a></p>
 </section>
 </section>
