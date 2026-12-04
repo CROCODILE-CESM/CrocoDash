@@ -1,7 +1,7 @@
 # Domain: grid, bathymetry and vertical grid
 
-Build the horizontal grid, then the bathymetry, then the vertical grid. YAML tabs show the
-matching {ref}`recipe <cli-recipe>` section; no YAML tab means Python only.
+Build the horizontal grid, then the bathymetry, then the vertical grid, in Python. The
+{ref}`recipe builder <recipe-builder>` covers the common choices in YAML.
 
 (grids-horizontal)=
 ## Horizontal grid
@@ -9,11 +9,6 @@ matching {ref}`recipe <cli-recipe>` section; no YAML tab means Python only.
 {py:class}`~CrocoDash.grid.Grid` builds a regular latitude-longitude grid from its
 south-west corner, extent and resolution, all in degrees.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 from CrocoDash.grid import Grid
 
@@ -26,21 +21,6 @@ grid = Grid(
     name="panama1",
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-grid:
-  resolution: 0.05
-  xstart: 278.0
-  lenx: 3.0
-  ystart: 7.0
-  leny: 3.0
-  name: panama1
-```
-:::
-::::
 
 - Give `resolution`, or both `nx` and `ny`.
 - `name` is required: it becomes the CESM ocean grid name, so pick a new one.
@@ -54,32 +34,16 @@ Start from an existing MOM6 supergrid file (`ocean_hgrid.nc`), whole or in part.
 (grids-load-files)=
 #### Load a supergrid file
 
-{py:meth}`~CrocoDash.grid.Grid.from_supergrid` loads a rectilinear or curvilinear
+{py:meth}`~CrocoDash.grid.Grid.from_supergrid_file` loads a rectilinear or curvilinear
 supergrid.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
-grid = Grid.from_supergrid("/path/to/ocean_hgrid.nc", name="nwa12")
+grid = Grid.from_supergrid_file("/path/to/ocean_hgrid.nc", name="nwa12")
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-grid:
-  supergrid_path: /path/to/ocean_hgrid.nc
-  name: nwa12
-```
-:::
-::::
 
 - Without `name`, the grid takes the file name (`ocean_hgrid`).
-- To use a Python-only grid (subset, projected, rotated) in YAML, save it with
-  `grid.write_supergrid("ocean_hgrid.nc")` and load it this way.
+- To use any grid below in a recipe, save it with `grid.write_supergrid_file("ocean_hgrid.nc")` and
+  give the recipe its path.
 - On GLADE, the Northwest Atlantic (NWA12) `ocean_hgrid.nc` and `ocean_topo.nc` are in
   `/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/nwa/`.
 
@@ -168,11 +132,6 @@ Every method fills a {py:class}`~CrocoDash.topo.Topo` made on the grid,
 {py:meth}`~CrocoDash.topo.Topo.set_from_dataset` maps a gridded dataset such as
 [GEBCO](https://www.gebco.net/) onto the grid.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 from CrocoDash.topo import Topo
 
@@ -185,21 +144,6 @@ topo.set_from_dataset(
 )
 topo.masked_depth.plot()
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-topo:
-  min_depth: 9.5
-  source: from_dataset
-  bathymetry_path: /path/to/gebco.nc
-  longitude_coordinate_name: lon
-  latitude_coordinate_name: lat
-  vertical_coordinate_name: elevation
-```
-:::
-::::
 
 - On GLADE, GEBCO 2026 is
   `/glade/campaign/cgd/oce/projects/CROCODILE/workshops/2026/CrocoDash/data/gebco_2026/GEBCO_2026.nc`.
@@ -208,8 +152,7 @@ topo:
   with Cressman averaging when grid cells are at least 12× the dataset spacing, otherwise
   the Natural Earth coastline with xESMF.
 
-Options (in YAML, under `source`); the rest are in
-{py:meth}`~CrocoDash.topo.Topo.set_from_dataset`:
+Options; the rest are in {py:meth}`~CrocoDash.topo.Topo.set_from_dataset`:
 
 | Option | Meaning |
 |---|---|
@@ -254,26 +197,9 @@ Skip the dataset: load a matching file, or use a flat or idealized bottom.
 
 {py:meth}`~CrocoDash.topo.Topo.from_topo_file` loads an existing MOM6 topography file.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 topo = Topo.from_topo_file(grid, "/path/to/ocean_topo.nc", min_depth=5.0)
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-topo:
-  min_depth: 5.0
-  source: depth_via_topog_file
-  file_path: /path/to/ocean_topo.nc
-```
-:::
-::::
 
 - The file needs a `depth` variable (positive down). In Python, `varname=` reads another.
 - A file for a larger grid with `geolat` and `geolon` is cut to your grid, so a
@@ -285,55 +211,20 @@ topo:
 {py:meth}`~CrocoDash.topo.Topo.set_flat` gives every cell one depth, for idealized and
 test cases.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 topo = Topo(grid, min_depth=10.0)
 topo.set_flat(1000.0)
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-topo:
-  min_depth: 10.0
-  source: flat
-  D: 1000.0
-```
-:::
-::::
 
 (topo-synthetic)=
 #### Idealized shapes
 
 Basins like MOM6's `TOPO_CONFIG` options.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 topo = Topo(grid, min_depth=10.0)
 topo.set_bowl(max_depth=4000.0, dedge=500.0)
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-topo:
-  min_depth: 10.0
-  source: bowl          # or spoon
-  max_depth: 4000.0
-  dedge: 500.0
-```
-:::
-::::
 
 - {py:meth}`~CrocoDash.topo.Topo.set_bowl`: deepest in the middle, shoaling to `dedge` at
   all four edges.
@@ -348,81 +239,30 @@ topo:
 ## Vertical grid
 
 {py:class}`~CrocoDash.vgrid.VGrid` sets the layer thicknesses. Its depth is normally
-`topo.max_depth`, which YAML uses when `depth` is left out.
+`topo.max_depth`.
 
 **Uniform**: equal layers, for idealized and test cases.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 from CrocoDash.vgrid import VGrid
 
 vgrid = VGrid.uniform(nk=10, depth=topo.max_depth, name="panama1")
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-vgrid:
-  type: uniform
-  nk: 10
-  name: panama1
-```
-:::
-::::
 
 **Hyperbolic**: thin near the surface, thick at depth. `ratio` is bottom over top layer
 thickness.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 vgrid = VGrid.hyperbolic(nk=75, depth=topo.max_depth, ratio=20.0)
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-vgrid:
-  type: hyperbolic
-  nk: 75
-  ratio: 20.0
-```
-:::
-::::
 
 **From a netCDF file**, e.g. an existing run's or one saved with `vgrid.write(...)`.
 `variable_type` is `"layer_thickness"` (default, `nk` values), `"cell_center"` (`nk`) or
 `"cell_interface"` (`nk + 1`).
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
-vgrid = VGrid.from_file("/path/to/vgrid.nc", variable_name="dz")
+vgrid = VGrid.from_vgrid_file("/path/to/vgrid.nc", variable_name="dz")
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-vgrid:
-  type: from_vgrid_file
-  file_path: /path/to/vgrid.nc
-  variable_name: dz
-```
-:::
-::::
 
 - Check the result with `vgrid.dz`, `vgrid.zl` and `vgrid.zi` (thicknesses, centre and
   interface depths).

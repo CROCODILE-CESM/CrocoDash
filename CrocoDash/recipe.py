@@ -36,11 +36,6 @@ from CrocoDash.logging import setup_logger
 
 logger = setup_logger(__name__)
 
-# Legacy nested ``topo.source: {type: ...}`` form, translated to the
-# mom6_forge schema (``topo.source: <name>`` plus that method's arguments).
-_LEGACY_TOPO_TYPES = {"flat", "dataset", "from_file"}
-_VGRID_TYPES = set(VGRID_YAML_TYPES) | {"from_file"}  # from_file: deprecated alias
-
 _CASE_PATH_KEYS = ("cesmroot", "caseroot", "inputdir")
 
 
@@ -74,19 +69,12 @@ def validate_config_structure(config):
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
 
-    topo_cfg = config.get("topo") or {}
-    source = topo_cfg.get("source")
-    if isinstance(source, dict):
-        if source.get("type") not in _LEGACY_TOPO_TYPES:
-            raise ValueError(
-                f"topo.source.type must be one of {sorted(_LEGACY_TOPO_TYPES)}"
-            )
-    elif source is not None and source not in TOPO_YAML_SOURCES:
+    source = (config.get("topo") or {}).get("source")
+    if source is not None and source not in TOPO_YAML_SOURCES:
         raise ValueError(f"topo.source must be one of {list(TOPO_YAML_SOURCES)}")
 
-    vgrid_cfg = config.get("vgrid") or {}
-    vgrid_type = vgrid_cfg.get("type")
-    if vgrid_type is not None and vgrid_type not in _VGRID_TYPES:
+    vgrid_type = (config.get("vgrid") or {}).get("type")
+    if vgrid_type is not None and vgrid_type not in VGRID_YAML_TYPES:
         raise ValueError(f"vgrid.type must be one of {list(VGRID_YAML_TYPES)}")
 
     forcings_cfg = config["forcings"]
@@ -115,27 +103,11 @@ def build_grid(grid_cfg):
     otherwise the keys are `CrocoDash.grid.Grid` arguments.
     """
     if "supergrid_path" in grid_cfg:
-        grid = Grid.from_supergrid(grid_cfg["supergrid_path"])
+        grid = Grid.from_supergrid_file(grid_cfg["supergrid_path"])
         if grid_cfg.get("name"):
             grid.name = grid_cfg["name"]
         return grid
     return grid_from_yaml(grid_cfg)
-
-
-def _translate_legacy_topo(topo_cfg):
-    """``source: {type: flat|dataset|from_file, ...}`` -> the mom6_forge form."""
-    source = dict(topo_cfg["source"])
-    source_type = source.pop("type", "flat")
-    cfg = {k: v for k, v in topo_cfg.items() if k != "source"}
-    if source_type == "flat":
-        cfg.update(source="flat", D=source["depth"])
-    elif source_type == "dataset":
-        cfg.update(source="from_dataset", **source)
-    elif source_type == "from_file":
-        cfg.update(source="depth_via_topog_file", file_path=source["topo_file_path"])
-    else:
-        raise ValueError(f"Unknown topo.source.type: '{source_type}'")
-    return cfg
 
 
 def build_topo(topo_cfg, grid):
@@ -144,12 +116,9 @@ def build_topo(topo_cfg, grid):
     ``source`` names a `mom6_forge.yaml_schema.TOPO_YAML_SOURCES` entry
     (``flat``, ``from_dataset``, ``depth_via_topog_file``, ``spoon``,
     ``bowl``); the other keys besides ``min_depth`` are that ``Topo.set_*``
-    method's arguments. It defaults to ``flat``. The older nested form,
-    ``source: {type: flat|dataset|from_file, ...}``, is still read.
+    method's arguments. It defaults to ``flat``.
     """
     cfg = dict(topo_cfg)
-    if isinstance(cfg.get("source"), dict):
-        cfg = _translate_legacy_topo(cfg)
     cfg.setdefault("source", "flat")
     return topo_from_yaml(cfg, grid)
 

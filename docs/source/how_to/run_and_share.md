@@ -60,59 +60,15 @@ recreated if they already exist.
 `bundle` writes `<output_dir>/<case name>_case_bundle` with the recipe, ocean input files and
 your CESM changes, found by diffing against a temporary reference case.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
-
-```python
-from CrocoDash.shareable import CaseBundle
-
-bundle_path = CaseBundle("/path/to/caseroot").bundle("/path/to/output_dir")
-```
-:::
-
-:::{tab-item} Command line
-:sync: cli
-
 ```bash
 crocodash bundle --caseroot /path/to/case --output-dir /path/to/bundle_dir \
     --cesmroot /path/to/cesm --machine derecho --project PROJ123
 ```
-:::
-::::
-
-In Python the reference case uses your case's own CESM root, machine and project;
-`identify_non_standard_case_info(cesmroot, machine, project_number)` shows the diff first.
 
 ### Create a case from a bundle
 
 `fork` recreates the case on the recipient's machine. Grid, bathymetry, forcing files and
 CESM changes come from the bundle.
-
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
-
-```python
-from CrocoDash.shareable import ForkBundle
-
-case = ForkBundle("/path/to/bundle").fork(
-    cesmroot="/path/to/cesm",
-    machine="derecho",
-    project_number="PROJ123",
-    new_caseroot="/path/to/new_case",
-    new_inputdir="/path/to/new_inputdir",
-    plan={"xml_files": True, "user_nl": True, "source_mods": False, "xmlchanges": True},
-)
-```
-:::
-
-:::{tab-item} Command line
-:sync: cli
 
 ```bash
 crocodash fork --bundle /path/to/bundle \
@@ -120,46 +76,19 @@ crocodash fork --bundle /path/to/bundle \
     --cesmroot /path/to/cesm --machine derecho --project PROJ123 \
     --plan '{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'
 ```
-:::
-::::
 
-`fork` is interactive: it asks for paths, machine, compset and forcing dates (Enter keeps
-the bundle's value), offers the YAML in `$EDITOR`, asks you to confirm, then asks which CESM
-changes to copy. The optional plan answers only that last question. Each copy step is also a
-function in `CrocoDash.shareable`: `copy_xml_files_from_case`,
-`copy_user_nl_params_from_case`, `copy_source_mods_from_case`, `apply_xmlchanges_to_case`.
+`fork` asks for anything you didn't pass (Enter keeps the bundle's value), offers the recipe in
+`$EDITOR`, then asks which CESM changes to copy; `--plan` answers that last question.
 
 ### Copy a case on the same machine
 
 `duplicate` copies a case to new paths, with its CESM root, machine and project.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
-
-```python
-from CrocoDash.shareable import duplicate_case
-
-new_case = duplicate_case(
-    caseroot="/path/to/existing_case",
-    new_caseroot="/path/to/new_case",
-    new_inputdir="/path/to/new_inputdir",
-)
-```
-:::
-
-:::{tab-item} Command line
-:sync: cli
-
 ```bash
 crocodash duplicate --source /path/to/existing_case \
     --case /path/to/new_case --inputdir /path/to/new_inputdir
 ```
-:::
-::::
 
-Add `bundle_dir=` (`--bundle-dir`) to also keep a bundle.
+`--bundle-dir` also keeps a bundle.
 
 Reference: {ref}`Python API <api-reference>` · {ref}`crocodash command <cli-reference>` · Background: {ref}`how CrocoDash works <explanation>`

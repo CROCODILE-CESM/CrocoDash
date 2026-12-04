@@ -85,9 +85,9 @@ jobs:
           fi
           sphinx-build -D nb_execution_mode=${{ vars.DOCS_NB_EXECUTION || 'force' }} docs/source "$OUT"
         shell: bash -el {0}
-      - name: Check the compset picker in a headless browser
-        # Clicks through every compset and optional forcing on get_started/own_domain.html;
-        # fails on any JavaScript error or code that doesn't parse.
+      - name: Check the recipe builder in a headless browser
+        # Clicks through every compset and optional forcing on how_to/recipe.html;
+        # fails on any JavaScript error or a recipe that doesn't validate.
         run: |
           OUT=_build
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
@@ -95,7 +95,7 @@ jobs:
           fi
           pip install --quiet playwright
           python -m playwright install --with-deps chromium
-          python docs/check_compset_picker.py "$OUT"
+          python docs/check_recipe_builder.py "$OUT"
         shell: bash -el {0}
       - name: Deploy PR preview to GitHub Pages
         if: github.event_name == 'pull_request'

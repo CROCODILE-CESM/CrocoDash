@@ -1,0 +1,132 @@
+"""The recipe builder's data (CrocoDash.builder) and its server (crocodash explore)."""
+
+import json
+
+import pytest
+import yaml
+from mom6_forge.yaml_schema import topo_sources, vgrid_types
+
+from CrocoDash.builder import builder_data, configurators
+from CrocoDash.recipe import (
+    build_grid,
+    build_topo,
+    build_vgrid,
+    validate_config_structure,
+)
+
+
+@pytest.fixture(scope="module")
+def data():
+    return builder_data()
+
+
+def test_steps_follow_the_recipe_sections(data):
+    assert [s["key"] for s in data["steps"]] == [
+        "grid",
+        "topo",
+        "vgrid",
+        "case",
+        "forcings",
+    ]
+    json.dumps(data)  # the docs write it as JSON
+
+
+def test_topo_and_vgrid_come_from_mom6_forge(data):
+    steps = {s["key"]: s for s in data["steps"]}
+    assert [o["value"] for o in steps["topo"]["variant"]["options"]] == list(
+        topo_sources()
+    )
+    assert [o["value"] for o in steps["vgrid"]["variant"]["options"]] == list(
+        vgrid_types()
+    )
+    flat = steps["topo"]["variant"]["options"][0]
+    assert flat["fields"][0]["name"] == "D" and flat["fields"][0]["required"]
+    uniform = steps["vgrid"]["variant"]["options"][0]
+    depth = next(f for f in uniform["fields"] if f["name"] == "depth")
+    assert depth["required"] is False  # blank means the topography's max depth
+
+
+def test_every_configurator_and_its_required_args(data):
+    assert set(data["configurators"]) == {c.name for c in configurators()}
+    tides = {f["name"]: f for f in data["configurators"]["tides"]["fields"]}
+    assert tides["tpxo_elevation_filepath"]["required"]
+
+
+def test_case_fields_cover_case_arguments(data):
+    case = next(s for s in data["steps"] if s["key"] == "case")
+    names = {f["name"] for f in case["fields"]}
+    assert {"cesmroot", "caseroot", "inputdir", "machine", "ntasks_ocn"} <= names
+    assert "ocn_grid" not in names and "compset" not in names
+
+
+def test_compsets_without_cesm(data, monkeypatch):
+    monkeypatch.delenv("CESMROOT", raising=False)
+    assert builder_data()["compsets"]["combos"] == []
+
+
+# What the builder writes for its defaults, with a CESM path filled in.
+BUILDER_RECIPE = """
+grid:
+  name: my_case
+  lenx: 4.0
+  leny: 3.0
+  resolution: 1.0
+  xstart: -60.0
+  ystart: 30.0
+
+topo:
+  min_depth: 10.0
+  source: flat
+  D: 1000.0
+
+vgrid:
+  type: uniform
+  nk: 30
+
+case:
+  compset: 2000_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV
+  atm_grid_name: TL319
+  cesmroot: /path/to/cesm
+  caseroot: ~/croc_cases/my_case
+  inputdir: ~/croc_input/my_case
+  machine: derecho
+
+forcings:
+  date_range: ["2020-01-01 00:00:00", "2020-01-31 00:00:00"]
+  boundaries: ["south", "north", "west", "east"]
+  product_name: glorys
+  function_name: get_glorys_data_from_rda
+"""
+
+
+def test_builder_recipe_builds_domain():
+    config = yaml.safe_load(BUILDER_RECIPE)
+    validate_config_structure(config)
+    grid = build_grid(config["grid"])
+    topo = build_topo(config["topo"], grid)
+    vgrid = build_vgrid(config["vgrid"], topo)
+    assert (grid.nx, grid.ny) == (4, 3)
+    assert float(topo.depth.max()) == pytest.approx(1000.0)
+    assert vgrid.nk == 30 and vgrid.depth == pytest.approx(1000.0)
+
+
+def test_server_routes():
+    pytest.importorskip("fastapi")
+    pytest.importorskip("httpx")
+    from fastapi.testclient import TestClient
+
+    from CrocoDash.server import app
+
+    with TestClient(app) as client:
+        assert client.get("/api/health").json() == {"status": "ok"}
+        assert 'data-src="/api/data"' in client.get("/").text
+        assert client.get("/api/data").json()["steps"][0]["key"] == "grid"
+        assert client.get("/static/croc_generator.js").status_code == 200
+
+
+def test_show_embeds_server_page():
+    pytest.importorskip("fastapi")
+    pytest.importorskip("IPython")
+    from CrocoDash.server import show
+
+    assert show(port=8799).src == "http://localhost:8799/"

@@ -1,7 +1,7 @@
 # Add sea ice, waves and other forcings
 
-Each section covers what the case needs and what to pass to `configure_forcings`. The picker
-on {ref}`Set up your own domain <own-domain>` shows which of these your compset needs.
+Each section covers what the case needs and what to pass to `configure_forcings`. The
+{ref}`recipe builder <recipe-builder>` shows which of these your compset needs.
 
 (forcings-tides)=
 ## Tides
@@ -9,11 +9,6 @@ on {ref}`Set up your own domain <own-domain>` shows which of these your compset 
 Any compset. Tides turn on when you pass all three arguments, on the same open `boundaries`
 as the boundary conditions.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 case.configure_forcings(
     date_range=["2020-01-01 00:00:00", "2020-01-09 00:00:00"],
@@ -22,19 +17,6 @@ case.configure_forcings(
     tpxo_velocity_filepath="/path/to/u_tpxo9.v1.nc",
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-forcings:
-  date_range: ["2020-01-01 00:00:00", "2020-01-09 00:00:00"]
-  tidal_constituents: [M2, S2, K1, O1]
-  tpxo_elevation_filepath: /path/to/h_tpxo9.v1.nc
-  tpxo_velocity_filepath: /path/to/u_tpxo9.v1.nc
-```
-:::
-::::
 
 - Constituents: `M2`, `S2`, `N2`, `K2`, `K1`, `O1`, `P1`, `Q1`, `MM`, `MF`.
 - TPXO files: on request from [tpxo.net](https://www.tpxo.net/global); on GLADE, in
@@ -134,11 +116,6 @@ case = Case(..., compset="CR1850MARBL_JRA")  # other arguments as usual
 
 `configure_forcings` then needs `marbl_ic_filepath` and an ocean product with MARBL tracers:
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 case.configure_forcings(
     date_range=["2000-01-01 00:00:00", "2000-02-01 00:00:00"],
@@ -149,20 +126,6 @@ case.configure_forcings(
     global_river_nutrients_filepath="/path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc",
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-forcings:
-  date_range: ["2000-01-01 00:00:00", "2000-02-01 00:00:00"]
-  product_name: cesm_pop_output
-  function_name: get_cesm_single_variable_data
-  marbl_ic_filepath: /path/to/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc
-  global_river_nutrients_filepath: /path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc
-```
-:::
-::::
 
 - `product_name` must carry MARBL tracers (`cesm_pop_output`, `reference_ocean`); GLORYS is
   rejected. Off GLADE, give `cesm_pop_output` your own `dataset_path` in `function_overrides`.
@@ -189,11 +152,6 @@ case = Case(..., compset="GR_JRA")  # other arguments as usual
 `user_nl_cice`. CICE starts from its default state, and its boundaries are always
 zero-gradient. Restoring the boundary toward a source is optional:
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 case.configure_forcings(
     date_range=["2020-01-01 00:00:00", "2020-01-09 00:00:00"],
@@ -206,22 +164,6 @@ case.configure_forcings(
     },
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-forcings:
-  date_range: ["2020-01-01 00:00:00", "2020-01-09 00:00:00"]
-  restore_ice: true
-  cice_product_name: cice_restart
-  cice_function_name: get_cice_restart_subset
-  cice_function_args:
-    restart_path: /path/to/global.cice.r.0201-01-01-00000.nc
-    grid_path: /path/to/cice_grid.nc
-```
-:::
-::::
 
 - Pass all of `restore_ice=True`, `cice_product_name` and `cice_function_name`, or none;
   some is an error.
@@ -266,11 +208,6 @@ WW3 runs on your ocean grid and land mask: `Case(...)` writes its grid inputs to
 `ww3_obc_product_name`: the source of the boundary wave spectra on the open `boundaries`, or
 `"none"` for calm boundaries.
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 case.configure_forcings(
     date_range=["2020-01-01 00:00:00", "2020-01-09 00:00:00"],
@@ -278,18 +215,6 @@ case.configure_forcings(
     ww3_obc_function_name="get_cesm_ww3_jra_spectra",
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-forcings:
-  date_range: ["2020-01-01 00:00:00", "2020-01-09 00:00:00"]
-  ww3_obc_product_name: CESM-WW3-JRA
-  ww3_obc_function_name: get_cesm_ww3_jra_spectra
-```
-:::
-::::
 
 - Wave products and what each needs: {doc}`/reference/datasets`. For a quick test, use
   `reference_waves` / `get_reference_wave_spectra` (synthetic).

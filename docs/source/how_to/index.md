@@ -10,7 +10,7 @@ the basics and go straight to the options.
 
 **Case**
 - {doc}`create_case`: the `Case`, processor layout and MOM6 parameters
-- Pick a compset with the picker on {ref}`Set up your own domain <own-domain>`
+- {doc}`recipe`: build a recipe step by step, compset included, and create the case from it
 
 **Forcings**
 - {doc}`forcings`: initial and boundary conditions, then processing them
@@ -24,6 +24,7 @@ the basics and go straight to the options.
 :hidden:
 :maxdepth: 1
 
+recipe
 domain
 create_case
 forcings

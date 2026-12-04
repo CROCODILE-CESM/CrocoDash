@@ -138,12 +138,6 @@ def test_validate_missing_case_key(missing_key):
         validate_config_structure(config)
 
 
-def test_validate_invalid_topo_type():
-    config = {**MINIMAL_VALID_CONFIG, "topo": {"source": {"type": "bogus"}}}
-    with pytest.raises(ValueError, match="topo\\.source\\.type"):
-        validate_config_structure(config)
-
-
 def test_validate_invalid_vgrid_type():
     config = {**MINIMAL_VALID_CONFIG, "vgrid": {"type": "bogus"}}
     with pytest.raises(ValueError, match="vgrid\\.type"):
@@ -274,14 +268,6 @@ def test_build_grid_from_supergrid_preserves_shape(gen_grid_topo_vgrid, tmp_path
 
 
 def test_build_topo_flat(get_rect_grid):
-    cfg = {"min_depth": 9.5, "source": {"type": "flat", "depth": 500.0}}
-    topo = build_topo(cfg, get_rect_grid)
-    assert isinstance(topo, Topo)
-    assert topo.max_depth == pytest.approx(500.0, rel=0.01)
-    assert topo.min_depth == pytest.approx(9.5, rel=0.01)
-
-
-def test_build_topo_flat_mom6_forge_form(get_rect_grid):
     cfg = {"min_depth": 9.5, "source": "flat", "D": 500.0}
     topo = build_topo(cfg, get_rect_grid)
     assert float(topo.depth.max()) == pytest.approx(500.0)
@@ -323,23 +309,9 @@ def test_load_config_expands_user(tmp_path):
     assert loaded["case"]["caseroot"] == str(Path("~/croc_cases/x").expanduser())
 
 
-def test_build_topo_from_file(gen_grid_topo_vgrid, tmp_path):
-    grid, orig_topo, _ = gen_grid_topo_vgrid
-    topo_path = tmp_path / "ocean_topog.nc"
-    orig_topo.write_topo(topo_path)
-
-    cfg = {
-        "min_depth": orig_topo.min_depth,
-        "source": {"type": "from_file", "topo_file_path": str(topo_path)},
-    }
-    topo = build_topo(cfg, grid)
-    assert isinstance(topo, Topo)
-    assert topo.max_depth == pytest.approx(orig_topo.max_depth, rel=0.01)
-
-
 def test_build_topo_unknown_type_raises(get_rect_grid):
-    cfg = {"min_depth": 9.5, "source": {"type": "unknown"}}
-    with pytest.raises(ValueError, match="Unknown topo\\.source\\.type"):
+    cfg = {"min_depth": 9.5, "source": "unknown"}
+    with pytest.raises(ValueError, match="topo\\.source must be one of"):
         build_topo(cfg, get_rect_grid)
 
 
@@ -370,17 +342,6 @@ def test_build_vgrid_depth_defaults_to_topo_max_depth(get_rect_grid_and_topo):
     cfg = {"type": "uniform", "nk": 5}  # no depth key
     vgrid = build_vgrid(cfg, topo)
     assert vgrid.depth == pytest.approx(topo.max_depth, rel=0.01)
-
-
-def test_build_vgrid_from_file(get_vgrid, tmp_path):
-    vgrid_path = tmp_path / "vgrid.nc"
-    get_vgrid.write(vgrid_path)
-
-    cfg = {"type": "from_file", "filename": str(vgrid_path)}
-    vgrid = build_vgrid(cfg, topo=None)
-    assert isinstance(vgrid, VGrid)
-    assert vgrid.nk == get_vgrid.nk
-    assert vgrid.depth == pytest.approx(get_vgrid.depth, rel=0.01)
 
 
 def test_build_vgrid_from_vgrid_file(get_vgrid, tmp_path):

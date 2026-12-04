@@ -11,18 +11,18 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 | Path | What it holds | Written by |
 |---|---|---|
 | `index.md` | Landing page and the top navigation bar (its toctree) | hand |
-| `get_started/` | Tutorials: install (`index.md`), the demo (`demo.ipynb`, run on every build) and `own_domain.md` | hand; `own_domain.md` includes the compset picker, `_compset_picker.md`, which is **generated** |
-| `how_to/` | How-to guides, one task per page | hand |
+| `get_started/` | Tutorials: install (`index.md`) and the demo (`demo.ipynb`, run on every build) | hand |
+| `how_to/` | How-to guides, one task per page; `recipe.md` holds the recipe builder | hand; the builder's data, `_static/croc_builder_data.json`, is **generated** |
 | `explanation/` | How CrocoDash works, and why | hand |
 | `reference/api.md` | The curated list of public objects | hand; pages under `reference/generated/` are **generated** by autosummary |
-| `reference/cli.md` | The `crocodash` command | **generated** from `cli.build_parser()` by sphinx-argparse |
+| `reference/cli.md` | The recipe format and the `crocodash` command | hand recipe table + **generated** from `cli.build_parser()` by sphinx-argparse |
 | `reference/forcing_configurators.md` | The regional compsets and every configurator's arguments | **generated** |
 | `reference/datasets.md` | Data products and access methods | hand intro + **generated** tables (`_datasets_tables.md`) |
 | `reference/index.md` | Reference overview, glossary and changelog link | hand |
 | `for_developers/` | Architecture and extension guides | hand |
 | `_generate/explorer.py` | Writes the generated files from the forcing and product registries and CESM's XML | hand |
 
-`explorer.py` writes `get_started/_compset_picker.md`, `reference/forcing_configurators.md` and
+`explorer.py` writes `_static/croc_builder_data.json`, `reference/forcing_configurators.md` and
 `reference/_datasets_tables.md` before each build. They are gitignored, so a new configurator,
 argument, data product, access method or compset appears in the docs without editing a page.
 `conf.py` excludes `**/_*.md`: a file whose name starts with `_` is a piece that the page next to
@@ -32,12 +32,13 @@ To change what the generated pages say, change the code: a configurator's `input
 comments, an `@accessmethod`'s `description` and `how_to_use`, a product's `description`. Compsets
 come from CESM's MOM_interface (`$CESMROOT/components/mom/cime_config/config_compsets.xml`).
 
-Apart from a small banner script (`_static/announcement.js`), the compset picker is the only
-JavaScript on the site: `_static/compset_picker.js`, about 170 lines that only display the data
-`explorer.py` writes; all logic stays in Python. CI checks it with `docs/check_compset_picker.py`,
-which clicks through every compset and optional forcing in a headless browser and fails on any
-JavaScript error. Run it locally with `python docs/check_compset_picker.py _build` (needs
-playwright).
+Apart from a small banner script (`_static/announcement.js`), the recipe builder is the only
+JavaScript on the site: `CrocoDash/static/croc_generator.js`, shared with `crocodash explore`. It
+only renders the data `CrocoDash.builder.builder_data()` returns; fields, options and hints are
+added there, in Python. CI checks it with `docs/check_recipe_builder.py`, which clicks through
+every compset and optional forcing in a headless browser and fails on any JavaScript error or a
+recipe that doesn't validate. Run it locally with `python docs/check_recipe_builder.py _build`
+(needs playwright).
 
 ## Which section does my page go in?
 
@@ -70,7 +71,7 @@ export CESMROOT=/path/to/CESM CIME_MACHINE=derecho PROJECT=<project code>
 sphinx-build docs/source _build
 ```
 
-Without `CESMROOT`, the compset picker and the compset table show a note instead. Open
+Without `CESMROOT`, the recipe builder has no compsets and the compset table shows a note. Open
 `_build/index.html` to look at the result.
 
 ## Writing pages
@@ -79,29 +80,8 @@ Without `CESMROOT`, the compset picker and the compset table show a note instead
   the API. Give sections that other pages or sites link to an explicit label, e.g.
   `(forcings-tides)=` above the heading, and never rename one (CrocoGallery links to them). When a
   page moves, keep its labels and add the old path to `redirects` in `conf.py`.
-- Show both interfaces with synced tabs so a reader picks Python or YAML once per page:
-
-  ````md
-  ::::{tab-set}
-  :sync-group: interface
-
-  :::{tab-item} Python
-  :sync: python
-  ```python
-  case.configure_forcings(date_range=[...])
-  ```
-  :::
-
-  :::{tab-item} YAML
-  :sync: yaml
-  ```yaml
-  forcings:
-    date_range: [...]
-  ```
-  :::
-  ::::
-  ````
-
+- How-to pages show Python. YAML users have the recipe builder and the recipe table in
+  `reference/cli.md`; don't repeat each example in YAML.
 - Cards, grids and dropdowns come from [sphinx-design](https://sphinx-design.readthedocs.io/).
 - Code in `.md` pages is not run. Check it against the code when you change an API.
 
@@ -127,11 +107,6 @@ objects with no docstring and about documented parameters that don't exist.
 
 Forcing configurators are described by their `input_params` comments, which the forcing reference
 shows. Keep those comments precise.
-
-## Diagrams
-
-`sphinxcontrib.mermaid` renders inline ```` ```{mermaid} ```` blocks, but no page uses one: a table
-or a list is usually clearer.
 
 ## Raw data checks
 
