@@ -1,0 +1,163 @@
+/* CrocoDash recipe builder (croc_generator.js). Theme colours where the docs set them. */
+
+#croc-gen {
+  font-size: 0.9em;
+  --croc-border: var(--pst-color-border, #ccc);
+  --croc-muted: var(--pst-color-text-muted, #666);
+  --croc-accent: var(--pst-color-primary, #2a6db0);
+}
+
+.croc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-bottom: 0.8em;
+}
+
+.croc-nav button {
+  border: 1px solid var(--croc-border);
+  border-radius: 1em;
+  background: none;
+  color: inherit;
+  padding: 0.15em 0.8em;
+  cursor: pointer;
+}
+
+.croc-nav button.croc-on {
+  border-color: var(--croc-accent);
+  background: var(--croc-accent);
+  color: #fff;
+}
+
+.croc-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.croc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.2em;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .croc-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.croc-step {
+  border: 1px solid var(--croc-border);
+  border-radius: 4px;
+  padding: 0.4em 0.9em 0.8em;
+  margin: 0;
+}
+
+.croc-step legend {
+  font-weight: bold;
+  padding: 0 0.4em;
+}
+
+.croc-rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3em 0.75em;
+  align-items: center;
+  margin: 0.3em 0;
+}
+
+.croc-rows label {
+  text-align: right;
+}
+
+.croc-rows input:not([type="checkbox"]),
+.croc-rows select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.croc-hint {
+  grid-column: 2;
+  color: var(--croc-muted);
+  margin-top: -0.2em;
+}
+
+.croc-how {
+  grid-column: 2;
+  border-left: 3px solid var(--croc-accent);
+  padding: 0.1em 0 0.1em 0.7em;
+  color: var(--croc-muted);
+}
+
+.croc-how p {
+  margin: 0.2em 0;
+}
+
+.croc-checks label {
+  margin-right: 0.8em;
+}
+
+#croc-gen details {
+  margin: 0.3em 0;
+}
+
+#croc-gen summary {
+  cursor: pointer;
+  color: var(--croc-muted);
+}
+
+.croc-result code {
+  word-break: break-all;
+}
+
+.croc-cfg {
+  border-left: 3px solid var(--croc-border);
+  padding-left: 0.7em;
+  margin: 0.6em 0;
+}
+
+.croc-cfg-head em,
+.croc-off {
+  color: var(--croc-muted);
+}
+
+ul.croc-warn {
+  color: #b35c00;
+  margin: 0.6em 0 0;
+}
+
+ul.croc-tips {
+  margin: 0.8em 0 0;
+  padding: 0.5em 0.5em 0.5em 1.6em;
+  background: var(--pst-color-surface, #f6f8fa);
+  border-radius: 4px;
+}
+
+.croc-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6em;
+}
+
+.croc-out {
+  position: sticky;
+  top: 4.5em;
+}
+
+#croc-yaml {
+  font-family: monospace;
+  font-size: 0.85em;
+  white-space: pre;
+  background: var(--pst-color-surface, #f8f8f8);
+  padding: 0.9em;
+  border: 1px solid var(--croc-border);
+  border-radius: 4px;
+  overflow: auto;
+  max-height: 75vh;
+  margin: 0.3em 0 0.5em;
+}
+
+#croc-gen input:invalid {
+  border-color: #c33;
+}

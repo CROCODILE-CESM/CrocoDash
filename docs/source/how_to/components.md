@@ -1,7 +1,7 @@
 # Add sea ice, waves and other forcings
 
-Each section covers what the case needs and what to pass to `configure_forcings`.
-{ref}`compset-reference` lists which of these each regional compset needs.
+Each section covers what the case needs and what to pass to `configure_forcings`. The
+{ref}`recipe builder <recipe-builder>` shows which of these your compset needs.
 
 (forcings-tides)=
 ## Tides

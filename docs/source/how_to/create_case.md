@@ -1,7 +1,8 @@
 # Create a case
 
 A {py:class}`CrocoDash.case.Case` turns your domain ({doc}`domain`) into a CESM regional
-MOM6 case. Its forcings come next, in {doc}`forcings`.
+MOM6 case. Its forcings come next, in {doc}`forcings`. To pick a compset, use the
+{ref}`recipe builder <recipe-builder>`; how compsets work is in {ref}`explanation-compsets`.
 
 (case-standalone)=
 ## Create a case
@@ -26,7 +27,7 @@ case = Case(
 ```
 
 - Every argument is described on {py:class}`CrocoDash.case.Case`.
-- Write absolute paths: CrocoDash doesn't expand `~`.
+- Write absolute paths: `Case` doesn't expand `~` (a recipe does).
 - On GLADE, keep cases under `/glade/u/home/$USER` or `/glade/work/$USER`, and input
   directories under `/glade/work/$USER` or scratch (purged when unused).
 
@@ -55,12 +56,6 @@ core (60 with MARBL), rounded up to whole nodes, then CESM's `S` (1 node), `M` (
 - Change it before the first build (after, it forces a full rebuild):
   `./xmlchange NTASKS_OCN=256 && ./case.setup --reset`.
 - Small test domain: `./xmlchange NTASKS=1,ROOTPE=0 && ./case.setup --reset`.
-
-## Pick a compset
-
-How compset
-names work is in {ref}`explanation-compsets`; CESM's named regional compsets are in
-{ref}`compset-reference`. Sea ice, waves and biogeochemistry: {doc}`components`.
 
 (case-mom6-parameters)=
 ## MOM6 parameters

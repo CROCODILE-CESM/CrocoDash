@@ -1,6 +1,7 @@
 # Domain: grid, bathymetry and vertical grid
 
-Build the horizontal grid, then the bathymetry, then the vertical grid.
+Build the horizontal grid, then the bathymetry, then the vertical grid, in Python. The
+{ref}`recipe builder <recipe-builder>` covers the common choices in YAML.
 
 (grids-horizontal)=
 ## Horizontal grid
@@ -33,14 +34,16 @@ Start from an existing MOM6 supergrid file (`ocean_hgrid.nc`), whole or in part.
 (grids-load-files)=
 #### Load a supergrid file
 
-{py:meth}`~CrocoDash.grid.Grid.from_supergrid` loads a rectilinear or curvilinear
+{py:meth}`~CrocoDash.grid.Grid.from_supergrid_file` loads a rectilinear or curvilinear
 supergrid.
 
 ```python
-grid = Grid.from_supergrid("/path/to/ocean_hgrid.nc", name="nwa12")
+grid = Grid.from_supergrid_file("/path/to/ocean_hgrid.nc", name="nwa12")
 ```
 
 - Without `name`, the grid takes the file name (`ocean_hgrid`).
+- To use any grid below in a recipe, save it with `grid.write_supergrid_file("ocean_hgrid.nc")` and
+  give the recipe its path.
 - On GLADE, the Northwest Atlantic (NWA12) `ocean_hgrid.nc` and `ocean_topo.nc` are in
   `/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/nwa/`.
 
@@ -149,8 +152,7 @@ topo.masked_depth.plot()
   with Cressman averaging when grid cells are at least 12× the dataset spacing, otherwise
   the Natural Earth coastline with xESMF.
 
-Options; the rest are in
-{py:meth}`~CrocoDash.topo.Topo.set_from_dataset`:
+Options; the rest are in {py:meth}`~CrocoDash.topo.Topo.set_from_dataset`:
 
 | Option | Meaning |
 |---|---|
@@ -259,7 +261,7 @@ vgrid = VGrid.hyperbolic(nk=75, depth=topo.max_depth, ratio=20.0)
 `"cell_interface"` (`nk + 1`).
 
 ```python
-vgrid = VGrid.from_file("/path/to/vgrid.nc", variable_name="dz")
+vgrid = VGrid.from_vgrid_file("/path/to/vgrid.nc", variable_name="dz")
 ```
 
 - Check the result with `vgrid.dz`, `vgrid.zl` and `vgrid.zi` (thicknesses, centre and

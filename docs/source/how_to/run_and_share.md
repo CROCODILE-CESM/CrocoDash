@@ -1,7 +1,7 @@
 # Build, run and share a case
 
-Once {doc}`forcings` are processed, the case is ready to build and run. You can also copy it
-to new paths or to someone else.
+Once {doc}`forcings` are processed, the case is ready to build and run. You can also save it
+as a YAML recipe, or copy it to new paths or to someone else.
 
 (build-and-run)=
 ## Build and run
@@ -24,11 +24,23 @@ cd /path/to/croc_cases/panama
   `CONTINUE_RUN=TRUE` on each resubmission, so each job starts from the last restart. Keep
   `STOP_N` × (`RESUBMIT` + 1) within the range. To continue by hand,
   `./xmlchange CONTINUE_RUN=TRUE` and `./case.submit` again.
-- To run past the range, the case needs forcing for a longer `date_range`: create a new case
-  with a later end date.
+- To run past the range, the case needs forcing for a longer `date_range`: save it as YAML
+  ({ref}`case-dump`), set a later end date and new paths, and create a new case from it.
 
 Everything else about building and running is in the
 [CESM documentation](https://escomp.github.io/CESM/).
+
+(case-dump)=
+## Save a case as YAML
+
+`crocodash dump` prints a case as a recipe ({ref}`cli-recipe`). Its `grid`, `topo` and
+`vgrid` point at the case's own files, so the domain stays the same. Use it to make a variant:
+
+```bash
+crocodash dump --caseroot /path/to/cases/panama > panama2.yaml
+# set new caseroot and inputdir paths, change what you need
+crocodash create --config panama2.yaml
+```
 
 (cli-sharing)=
 ## Share and copy cases
@@ -45,7 +57,7 @@ recreated if they already exist.
 
 ### Package a case for someone else
 
-`bundle` writes `<output_dir>/<case name>_case_bundle` with the case settings, ocean input files and
+`bundle` writes `<output_dir>/<case name>_case_bundle` with the recipe, ocean input files and
 your CESM changes, found by diffing against a temporary reference case.
 
 ```bash
@@ -65,7 +77,7 @@ crocodash fork --bundle /path/to/bundle \
     --plan '{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'
 ```
 
-`fork` asks for anything you didn't pass (Enter keeps the bundle's value), offers the case settings in
+`fork` asks for anything you didn't pass (Enter keeps the bundle's value), offers the recipe in
 `$EDITOR`, then asks which CESM changes to copy; `--plan` answers that last question.
 
 ### Copy a case on the same machine

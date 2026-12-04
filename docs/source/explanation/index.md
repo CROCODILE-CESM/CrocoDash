@@ -11,6 +11,7 @@ case that says which models run, and forcing: the ocean state at the start and a
 edges, plus what the other components read. CrocoDash makes them in that order. `Grid`, `Topo`
 and `VGrid` describe the domain; `Case` writes its files and creates the CESM case;
 `configure_forcings` and `process_forcings` make the forcing. Then CESM builds and runs the model.
+The YAML recipe and the `crocodash` command run the same steps, one YAML section per call.
 
 (explanation-configure-process)=
 ## Configure, then process
@@ -35,8 +36,8 @@ arguments. An argument nothing takes is ignored, so a typo quietly leaves a forc
 shows `[REQUIRED] Activating …`, `[OPTIONAL] Activating …` or `[SKIP] …` for each.
 
 Calling `configure_forcings` again replaces the plan. It rewrites only its own
-`! >>> CrocoDash configure_forcings` blocks in `user_nl_*`; a value you set outside them takes
-precedence. Forcing files made for the old plan are removed.
+`! >>> CrocoDash configure_forcings` blocks in `user_nl_*`, so a value you set outside them
+wins, and it removes forcing files made for the old plan.
 
 (explanation-files)=
 ## What CrocoDash writes
@@ -60,9 +61,8 @@ wherever your machine puts them.
     └── cice/, ww3/       CICE and WW3 working files
 ```
 
-The inputdir is the expensive half: its downloads can take hours to remake, and recreating a case
-with `override` deletes all of it. Copying the old `extract_forcings/raw_data/` into a new case
-before processing (same dates) skips the downloads.
+The inputdir is the expensive half: its downloads can take hours to remake (see the `override`
+warning in {ref}`case-standalone`).
 
 (explanation-compsets)=
 (choose-a-compset)=
@@ -92,27 +92,18 @@ parts:
 | `_GLOFAS` | GLOFAS data runoff (plain `_JRA` has none) |
 | `_RYF` | repeat-year (1990–91) JRA |
 
-Any other combination works as a long name. Your CESM's aliases are listed in
-{ref}`compset-reference`.
+Any other combination works as a long name; the {ref}`recipe builder <recipe-builder>` composes one. Your
+CESM's aliases are listed in {ref}`compset-reference`.
 
 The data atmosphere's forcing comes on its own grid, `atm_grid_name`, and only matching pairs are
 allowed: JRA forcing (any `DATM%JRA…`) needs `TL319`, the default; the CORE2 forcings `NYF` and
 `IAF` need `T62`.
 
-The compset also decides which forcing CrocoDash must make, by checking the long name:
-
-| Long name contains | CrocoDash must make |
-|---|---|
-| `MOM6` (every case) | Initial and boundary conditions |
-| `DATM%JRA` | Stream years matched to your dates (below) |
-| `DROF` | A runoff-to-ocean map |
-| `MARBL` | MARBL initial conditions and iron forcing |
-| `CICE` | CICE settings, and a restoring file if you ask for one |
-| `WW3` | Wave spectra at the open boundaries |
-
-`Case(...)` prints this list for your compset, with the arguments each needs. Optional forcings
-are never listed and turn on when you pass their arguments: tides, chlorophyll (not with MARBL,
-which computes its own) and, with MARBL and runoff, river nutrients.
+The compset also decides which forcings CrocoDash must make: initial and boundary conditions
+always, plus one for each component that needs input (data runoff, MARBL, CICE, WW3, and stream
+years with a JRA atmosphere). Optional forcings, such as tides and chlorophyll, turn on when you
+pass their arguments. `Case(...)` prints the list for your compset, and the
+{ref}`recipe builder <recipe-builder>` and {ref}`forcing-reference` show it for any compset.
 
 (forcings-stream-years)=
 ## Atmosphere and runoff stream years

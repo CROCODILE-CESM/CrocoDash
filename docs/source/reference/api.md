@@ -3,7 +3,8 @@
 
 Every public class and function a CrocoDash script or notebook uses, one page each.
 A case is built in three steps: make the grids ({ref}`api-grids`), create the
-{ref}`api-case`, then call `configure_forcings` and `process_forcings` on it.
+{ref}`api-case`, then call `configure_forcings` and `process_forcings` on it. A YAML
+file can drive the same steps ({ref}`api-recipe`).
 
 (api-case)=
 ## Case

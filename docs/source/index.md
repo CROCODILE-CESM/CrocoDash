@@ -5,7 +5,7 @@ case → forcings → build and run.
 
 How these docs are organized:
 
-- {ref}`Get started <get-started>`: install, then run the {ref}`demo <walkthrough>`.
+- {ref}`Get started <get-started>`: install, then run the {ref}`Demo Walkthrough <walkthrough>` and {ref}`Create your own <recipe-builder>`.
 - {ref}`How-to guides <how-to>`: one task per page, for when you know what you want to do.
 - {ref}`Explanation <explanation>`: how CrocoDash works, and why.
 - {ref}`Reference <reference>`: the Python API, the `crocodash` command, forcing arguments,
