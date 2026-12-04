@@ -401,15 +401,10 @@
   const finish = {
     build() {
       this.pre = el("pre");
-      const dl = el("button", { type: "button", textContent: "Download recipe.yaml" });
-      dl.addEventListener("click", () => {
-        const blob = new Blob([yamlEl.textContent], { type: "text/yaml" });
-        el("a", { download: "recipe.yaml", href: URL.createObjectURL(blob) }).click();
-      });
       this.el = el("fieldset", { className: "croc-step" },
         el("legend", { textContent: "Create and run" }),
         this.todo = el("ul", { className: "croc-warn" }),
-        el("p", { textContent: "Save the recipe, then on a machine with CESM:" }), this.pre, dl,
+        el("p", { textContent: "Save the recipe, then on a machine with CESM:" }), this.pre,
         hints("create"));
       return this.el;
     },
@@ -484,6 +479,12 @@
       setTimeout(() => (copy.textContent = "Copy"), 1500);
     });
 
+    const dl = el("button", { type: "button", textContent: "Download" });
+    dl.addEventListener("click", () => {
+      const blob = new Blob([yamlEl.textContent], { type: "text/yaml" });
+      el("a", { download: "recipe.yaml", href: URL.createObjectURL(blob) }).click();
+    });
+
     const reset = el("button", { type: "button", textContent: "Start over" });
     reset.addEventListener("click", () => { sessionStorage.removeItem(STORE); location.reload(); });
 
@@ -491,7 +492,7 @@
       el("div", { className: "croc-buttons" }, back, next));
     form.addEventListener("submit", (e) => e.preventDefault());
     root.replaceChildren(paths, nav, el("div", { className: "croc-body" }, form,
-      el("div", { className: "croc-out" }, el("strong", { textContent: "recipe.yaml" }), yamlEl, copy, " ", reset)));
+      el("div", { className: "croc-out" }, el("strong", { textContent: "recipe.yaml" }), yamlEl, copy, " ", dl, " ", reset)));
     root.addEventListener("input", update);
     root.addEventListener("change", update);
     reached = Math.min(saved.reached || 0, steps.length);

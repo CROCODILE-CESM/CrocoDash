@@ -109,6 +109,11 @@ with sync_playwright() as p:
     assert page.locator(".croc-overrides input").first.input_value() == "2.5"
     assert "croc-on" in nav.nth(forcing_step).get_attribute("class")
 
+    # Download saves the recipe shown.
+    with page.expect_download() as dl:
+        page.click('.croc-out button:text-is("Download")')
+    assert Path(dl.value.path()).read_text() == page.text_content("#croc-yaml")
+
     browser.close()
 server.shutdown()
 
