@@ -1,12 +1,14 @@
 """The recipe builder's data (CrocoDash.builder) and its server (crocodash explore)."""
 
 import json
+from types import SimpleNamespace
 
 import pytest
 import yaml
 from mom6_forge.yaml_schema import topo_sources, vgrid_types
 
-from CrocoDash.builder import builder_data, configurators
+from CrocoDash import builder
+from CrocoDash.builder import builder_data, compset_data, configurators
 from CrocoDash.recipe import (
     build_grid,
     build_topo,
@@ -83,6 +85,35 @@ def test_access_function_defaults(data):
 def test_compsets_without_cesm(data, monkeypatch):
     monkeypatch.delenv("CESMROOT", raising=False)
     assert builder_data()["compsets"]["combos"] == []
+
+
+def test_compsets_with_unreadable_cesm(tmp_path):
+    with pytest.warns(UserWarning, match="No compsets"):
+        assert compset_data(tmp_path)["combos"] == []
+
+
+def test_compsets_from_visualcasegen(monkeypatch):
+    """Combos come from visualCaseGen's DATM options and compsets, minus land forcing."""
+    lname = "1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"
+    fake = SimpleNamespace(
+        comp_options={"DATM": ["NYF", "JRA", "GSWP3v1"]},
+        comp_options_desc={"DATM": ["Normal year", "JRA55  forcing", "Land only"]},
+        compsets={"CR_NYF": SimpleNamespace(lname=lname)},
+    )
+    monkeypatch.setattr(builder, "cime", lambda cesmroot=None: fake)
+    cs = compset_data()
+    atm = cs["dimensions"][0]["options"]
+    assert atm == [
+        {"value": "NYF", "label": "NYF: Normal year"},
+        {"value": "JRA", "label": "JRA: JRA55 forcing"},
+    ]
+    combos = {c["lname"]: c for c in cs["combos"]}
+    assert len(combos) == 2 * 2 * 3 * 2 * 2
+    nyf = combos[lname]
+    assert nyf["alias"] == "CR_NYF" and nyf["atm_grid_name"] == "T62"
+    assert "conditions" in nyf["required"]
+    # JRA has no ocean compset to copy a time prefix from.
+    assert "2000_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV" in combos
 
 
 # What the builder writes for its defaults, with a CESM path filled in.

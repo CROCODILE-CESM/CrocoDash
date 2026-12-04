@@ -19,20 +19,16 @@ from pathlib import Path
 
 from CrocoDash.builder import (
     COMMON,
+    PRODUCT_ARGS,
     access_methods,
     arguments,
     configurators,
+    forcings_for,
     regional_compsets,
-    status,
     switch,
     write_json,
 )
 from CrocoDash.forcing.base import UserNLConfigParam
-from CrocoDash.raw_data_access.base import (
-    CICEForcingProduct,
-    MOM6ForcingProduct,
-    WW3ForcingProduct,
-)
 from CrocoDash.raw_data_access.registry import ProductRegistry
 
 GENERATED_NOTE = (
@@ -74,13 +70,9 @@ def compset_table():
         "|---|---|---|---|",
     ]
     for alias, lname in compsets:
-        req = ", ".join(
-            c.name for c in configurators() if status(c, lname) == "required"
-        )
-        opt = ", ".join(
-            c.name for c in configurators() if status(c, lname) == "optional"
-        )
-        lines.append(f"| `{alias}` | `{lname}` | {req} | {opt} |")
+        req, auto, opt = forcings_for(lname)
+        opt = sorted(auto + opt, key=str.lower)
+        lines.append(f"| `{alias}` | `{lname}` | {', '.join(req)} | {', '.join(opt)} |")
     return lines + [""]
 
 
@@ -145,11 +137,12 @@ def forcing_reference():
 
 def datasets_tables():
     ProductRegistry.load()
-    kinds = (
-        (MOM6ForcingProduct, "Ocean initial and boundary conditions (`product_name`)"),
-        (CICEForcingProduct, "Sea-ice initial conditions (`cice_product_name`)"),
-        (WW3ForcingProduct, "Wave boundary spectra (`ww3_obc_product_name`)"),
-    )
+    uses = {
+        "product_name": "Ocean initial and boundary conditions",
+        "cice_product_name": "Sea-ice initial conditions",
+        "ww3_obc_product_name": "Wave boundary spectra",
+    }
+    kinds = [(PRODUCT_ARGS[a], f"{u} (`{a}`)") for a, u in uses.items()]
     lines = [GENERATED_NOTE, "| Product | Used for | Description |\n|---|---|---|"]
     for name, cls in sorted(ProductRegistry.products.items()):
         use = next((u for k, u in kinds if issubclass(cls, k)), "Other inputs")

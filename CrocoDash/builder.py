@@ -5,15 +5,17 @@ file and ``crocodash explore`` serves it at ``/api/data``; ``static/croc_generat
 renders it as a stepped form and writes the recipe ``CrocoDash.recipe`` reads.
 
 Everything is read from the code (signatures, the forcing and product registries,
-mom6_forge's YAML schema) or from CESM's XML, so a new option shows up without
-editing the page. Fields are labelled with their argument names. The hand-written
+mom6_forge's YAML schema) or from CESM through visualCaseGen, so a new option
+shows up without editing the page. Fields are labelled with their argument names. The hand-written
 parts are a few example values and the hints, which link to the how-to guides.
 """
 
 import inspect
 import json
 import os
-import xml.etree.ElementTree as ET
+import warnings
+from functools import cache
+from itertools import product
 from pathlib import Path
 
 from mom6_forge.yaml_schema import REQUIRED, grid_sources, topo_sources, vgrid_types
@@ -62,6 +64,16 @@ def configurators():
     return sorted(ForcingConfigRegistry.registered_types, key=lambda c: c.name.lower())
 
 
+def needed(cfg):
+    """The arguments a user must pass to turn *cfg* on."""
+    args, _ = ForcingConfigRegistry.get_ctor_signature(cfg)
+    return [
+        a
+        for a in ForcingConfigRegistry.get_user_args(cfg)
+        if a not in COMMON and a not in FILLED_BY_CASE
+    ] + sorted(REQUIRED_IN_PRACTICE & set(args))
+
+
 def arguments(cfg):
     """The arguments a user passes for this configurator: (name, required, default, comment)."""
     comments = {
@@ -87,34 +99,26 @@ def own_arguments(cfg):
     return [a for a in arguments(cfg) if a[0] not in COMMON]
 
 
-def required_args(cfg):
-    return [a for a in own_arguments(cfg) if a[1] or a[0] in REQUIRED_IN_PRACTICE]
-
-
-def status(cfg, lname):
-    """``"required"``, ``"optional"`` or None (not available) for this compset."""
-    if cfg.is_required(lname):
-        return "required"
-    if cfg.validate_compset_compatibility(lname):
-        return "optional"
-    return None
-
-
 def switch(cfg):
     """What turns an optional configurator on."""
-    needed = [a[0] for a in own_arguments(cfg) if a[1]]
-    if not needed:
-        return "on automatically"
-    return "pass " + ", ".join(f"`{n}`" for n in needed)
+    names = needed(cfg)
+    return "pass " + ", ".join(f"`{n}`" for n in names) if names else "on automatically"
 
 
-def products_of(kind):
-    ProductRegistry.load()
-    return [
-        (name, cls)
-        for name, cls in sorted(ProductRegistry.products.items())
-        if issubclass(cls, kind)
+def forcings_for(lname):
+    """Names of the configurators *lname* requires, turns on by itself, and offers."""
+    required = ForcingConfigRegistry.find_required_configurators(lname)
+    optional = [
+        c
+        for c in ForcingConfigRegistry.find_valid_configurators(lname)
+        if c not in required
     ]
+    names = lambda cs: sorted((c.name for c in cs), key=str.lower)
+    return (
+        names(required),
+        names(c for c in optional if not needed(c)),
+        names(c for c in optional if needed(c)),
+    )
 
 
 def access_methods(cls):
@@ -123,8 +127,9 @@ def access_methods(cls):
 
 
 # -- CESM compsets -------------------------------------------------------------
-# The builder composes a long name from component choices, like visualCaseGen does.
-# Every choice is read from CESM except these short lists of regional components.
+# The builder composes a long name from component choices, like visualCaseGen does,
+# from the DATM options and compsets visualCaseGen reads out of CESM. The regional
+# ocean, ice, wave and runoff choices are CrocoDash's own short lists.
 
 OCEAN = {"MOM6%REGIONAL": "MOM6", "MOM6%REGIONAL%MARBL-BIO": "MOM6 + MARBL"}
 SEA_ICE = {"SICE": "None", "DICE%SSMI": "Data ice", "CICE": "CICE"}
@@ -145,55 +150,63 @@ LAND_FORCING = {
 }
 
 
-def cesm_xml(path, cesmroot=None):
-    root = cesmroot or os.environ.get("CESMROOT")
-    xml = Path(root) / path if root else None
-    return ET.parse(xml).getroot() if xml and xml.exists() else None
+def cime(cesmroot=None):
+    """visualCaseGen's reading of the CESM checkout, or None without a usable one."""
+    return _cime(str(cesmroot or os.environ.get("CESMROOT") or ""))
 
 
-def datm_options(cesmroot=None):
-    """CDEPS's DATM compset options and their descriptions, minus land-only forcing."""
-    root = cesm_xml("components/cdeps/datm/cime_config/config_component.xml", cesmroot)
-    if root is None:
-        return {}
+@cache
+def _cime(root):
+    if not root:
+        return None
+    try:
+        from visualCaseGen.cime_interface import CIME_interface
+
+        return CIME_interface(root)
+    except Exception as e:  # a missing checkout, or a CIME visualCaseGen can't read
+        warnings.warn(f"No compsets from CESM at {root}: {e}")
+        return None
+
+
+def datm_options(c):
+    """DATM options and their descriptions, minus land-only forcing."""
     return {
-        d.get("option"): " ".join((d.text or "").split())
-        for d in root.find("description").iter("desc")
-        if d.get("option") and d.get("option") not in LAND_FORCING
+        o: " ".join(d.split())
+        for o, d in zip(c.comp_options["DATM"], c.comp_options_desc["DATM"])
+        if o not in LAND_FORCING
     }
 
 
-def time_prefixes(cesmroot=None):
+def time_prefixes(c):
     """The time-period prefix CESM's ocean compsets use with each DATM option."""
     regional, other = {}, {}
-    root = cesmroot or os.environ.get("CESMROOT")
-    for xml in (
-        Path(root).glob("components/*/cime_config/config_compsets.xml") if root else []
-    ):
-        for node in ET.parse(xml).getroot().iter("compset"):
-            lname = (node.findtext("lname") or "").strip()
-            parts = lname.split("_")
-            datm = next((p[5:] for p in parts if p.startswith("DATM%")), None)
-            if datm and any(p.startswith(("MOM6", "POP2", "BLOM")) for p in parts):
-                (regional if "REGIONAL" in lname else other).setdefault(datm, parts[0])
+    for cs in c.compsets.values():
+        parts = cs.lname.split("_")
+        datm = next((p[5:] for p in parts if p.startswith("DATM%")), None)
+        if datm and any(p.startswith(("MOM6", "POP2", "BLOM")) for p in parts):
+            (regional if "REGIONAL" in cs.lname else other).setdefault(datm, parts[0])
     return other | regional
 
 
 def regional_compsets(cesmroot=None):
     """(alias, long name) for every regional MOM6 compset CESM defines, or None."""
-    root = cesm_xml("components/mom/cime_config/config_compsets.xml", cesmroot)
-    if root is None:
+    c = cime(cesmroot)
+    if c is None:
         return None
-    out = []
-    for node in root.iter("compset"):
-        alias, lname = node.findtext("alias"), node.findtext("lname")
-        if alias and lname and "MOM6%" in lname and "REGIONAL" in lname:
-            out.append((alias.strip(), lname.strip()))
-    return out
+    return [
+        (alias, cs.lname)
+        for alias, cs in c.compsets.items()
+        if "MOM6%" in cs.lname and "REGIONAL" in cs.lname
+    ]
 
 
 def atm_grid(datm):
-    """visualCaseGen's rule (specs/relational_constraints.py): JRA needs TL319, CORE2 T62."""
+    """The atm grid a DATM option needs: JRA TL319, CORE2 T62.
+
+    A copy of visualCaseGen's rule (specs/relational_constraints.py). Asking its
+    solver instead means resetting its global state, which would break a Case
+    built in the same process.
+    """
     if "JRA" in datm:
         return "TL319"
     return "T62" if datm in ("NYF", "IAF") else None
@@ -206,8 +219,9 @@ def lname_of(choice, prefix):
 
 def compset_data(cesmroot=None):
     """Every component combination, its long name and which forcings it takes."""
-    datms = datm_options(cesmroot)
-    prefixes = time_prefixes(cesmroot)
+    c = cime(cesmroot)
+    datms = datm_options(c) if c else {}
+    prefixes = time_prefixes(c) if c else {}
     aliases = {lname: alias for alias, lname in regional_compsets(cesmroot) or []}
     dims = [
         ("atm", "Atmosphere", {k: f"{k}: {v}" for k, v in datms.items()}),
@@ -217,38 +231,27 @@ def compset_data(cesmroot=None):
         ("rof", "Runoff", RUNOFF),
     ]
     combos = []
-    for atm in datms:
-        for ocn in OCEAN:
-            for ice in SEA_ICE:
-                for wav in WAVES:
-                    for rof in RUNOFF:
-                        choice = dict(atm=atm, ocn=ocn, ice=ice, wav=wav, rof=rof)
-                        lname = lname_of(choice, prefixes.get(atm, "2000"))
-                        req = [
-                            c for c in configurators() if status(c, lname) == "required"
-                        ]
-                        opt = [
-                            c for c in configurators() if status(c, lname) == "optional"
-                        ]
-                        auto = [c for c in opt if not required_args(c)]
-                        combos.append(
-                            {
-                                "lname": lname,
-                                "alias": aliases.get(lname),
-                                "atm_grid_name": atm_grid(atm),
-                                "choice": choice,
-                                "required": [c.name for c in req],
-                                "auto": [c.name for c in auto],
-                                "optional": [c.name for c in opt if c not in auto],
-                                "note": (
-                                    "MARBL needs BGC tracers from product_name: use "
-                                    "cesm_pop_output (or reference_ocean to test); "
-                                    "GLORYS fails."
-                                    if "MARBL" in lname
-                                    else None
-                                ),
-                            }
-                        )
+    for atm, ocn, ice, wav, rof in product(datms, OCEAN, SEA_ICE, WAVES, RUNOFF):
+        choice = dict(atm=atm, ocn=ocn, ice=ice, wav=wav, rof=rof)
+        lname = lname_of(choice, prefixes.get(atm, "2000"))
+        required, auto, optional = forcings_for(lname)
+        combos.append(
+            {
+                "lname": lname,
+                "alias": aliases.get(lname),
+                "atm_grid_name": atm_grid(atm),
+                "choice": choice,
+                "required": required,
+                "auto": auto,
+                "optional": optional,
+                "note": (
+                    "MARBL needs BGC tracers from product_name: use "
+                    "cesm_pop_output (or reference_ocean to test); GLORYS fails."
+                    if "MARBL" in lname
+                    else None
+                ),
+            }
+        )
     return {
         "dimensions": [
             {
@@ -328,10 +331,8 @@ EXAMPLES = {
     "vertical_coordinate_name": "elevation",
     "tidal_constituents": ["M2", "S2", "K1", "O1"],
 }
-NUMERIC = {"D", "max_depth", "dedge", "nk", "depth", "ratio", "lenx", "leny"}
-NUMERIC |= {"resolution", "xstart", "ystart", "nx", "ny", "angle_deg"}
-NUMERIC |= {"center_lat", "center_lon", "width_m", "height_m", "resolution_m"}
-NUMERIC |= {"x_min", "x_max", "y_min", "y_max"}
+# Numbers whose schema default (None) doesn't say so.
+NUMERIC = {"nx", "ny"}
 
 
 def schema_fields(params, optional=(), ask=()):
@@ -373,8 +374,9 @@ def overrides_field(name, hint=""):
     return field(name, kind="overrides", function_field=OVERRIDE_ARGS[name], hint=hint)
 
 
-def product_field(name, kind, required, hint=""):
+def product_field(name, kind, required, hint="", default=None):
     """A product select, with each product's access methods for its function field."""
+    ProductRegistry.load()
     products = [
         {
             "value": pname,
@@ -391,12 +393,13 @@ def product_field(name, kind, required, hint=""):
                 for m, d, _, how in access_methods(cls)
             ],
         }
-        for pname, cls in products_of(kind)
+        for pname, cls in sorted(ProductRegistry.products.items())
+        if issubclass(cls, kind)
     ]
     return field(
         name,
         kind="select",
-        default=products[0]["value"] if products else None,
+        default=default or (products[0]["value"] if products else None),
         required=required,
         options=products,
         functions_field=name.replace("product_name", "function_name"),
@@ -558,13 +561,10 @@ def builder_data(cesmroot=None):
             True,
             options=[{"value": b, "label": b} for b in COMMON["boundaries"]],
         ),
-        product_field("product_name", MOM6ForcingProduct, True),
+        product_field("product_name", MOM6ForcingProduct, True, default="glorys"),
         field("function_name", None, "function", None, True),
         overrides_field("function_overrides"),
     ]
-    for opt in forcing_fields[3]["options"]:
-        if opt["value"] == "glorys":
-            forcing_fields[3]["default"] = "glorys"
 
     return {
         "steps": [
