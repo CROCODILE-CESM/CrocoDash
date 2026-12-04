@@ -51,6 +51,7 @@ def sample_forcing_config():
 
 
 from CrocoDash.recipe import (
+    FILL_IN,
     build_grid,
     build_topo,
     build_vgrid,
@@ -138,6 +139,12 @@ def test_validate_missing_case_key(missing_key):
         validate_config_structure(config)
 
 
+def test_validate_invalid_grid_source():
+    config = {**MINIMAL_VALID_CONFIG, "grid": {"source": "bogus"}}
+    with pytest.raises(ValueError, match="grid\\.source"):
+        validate_config_structure(config)
+
+
 def test_validate_invalid_vgrid_type():
     config = {**MINIMAL_VALID_CONFIG, "vgrid": {"type": "bogus"}}
     with pytest.raises(ValueError, match="vgrid\\.type"):
@@ -210,6 +217,17 @@ def test_load_config_valid_file(tmp_path):
     assert loaded["case"]["machine"] == "derecho"
 
 
+def test_load_config_unfilled_paths(tmp_path):
+    config = {
+        **MINIMAL_VALID_CONFIG,
+        "case": {**MINIMAL_VALID_CONFIG["case"], "cesmroot": FILL_IN},
+    }
+    config_file = tmp_path / "case.yaml"
+    config_file.write_text(yaml.dump(config))
+    with pytest.raises(ValueError, match="case.cesmroot"):
+        load_config(config_file)
+
+
 def test_load_config_invalid_file_raises(tmp_path):
     bad = {"grid": {}, "topo": {}}
     config_file = tmp_path / "bad.yaml"
@@ -244,7 +262,11 @@ def test_build_grid_from_supergrid_file(gen_grid_topo_vgrid, tmp_path):
     supergrid_path = tmp_path / "ocean_hgrid.nc"
     orig_grid.write_supergrid(supergrid_path)
 
-    cfg = {"supergrid_path": str(supergrid_path), "name": "reloaded"}
+    cfg = {
+        "source": "from_supergrid_file",
+        "file_path": str(supergrid_path),
+        "name": "reloaded",
+    }
     grid = build_grid(cfg)
     assert isinstance(grid, Grid)
     assert grid.name == "reloaded"
@@ -257,7 +279,9 @@ def test_build_grid_from_supergrid_preserves_shape(gen_grid_topo_vgrid, tmp_path
     supergrid_path = tmp_path / "ocean_hgrid.nc"
     orig_grid.write_supergrid(supergrid_path)
 
-    grid = build_grid({"supergrid_path": str(supergrid_path)})
+    grid = build_grid(
+        {"source": "from_supergrid_file", "file_path": str(supergrid_path)}
+    )
     assert grid.nx == orig_grid.nx
     assert grid.ny == orig_grid.ny
 
@@ -408,7 +432,7 @@ def test_case_to_yaml_structure(get_CrocoDash_case):
     config = case_to_yaml(case.caseroot)
 
     assert set(config.keys()) >= {"grid", "topo", "vgrid", "case"}
-    assert "supergrid_path" in config["grid"]
+    assert config["grid"]["source"] == "from_supergrid_file"
     assert "min_depth" in config["topo"]
     assert config["topo"]["source"] == "depth_via_topog_file"
     assert config["vgrid"]["type"] == "from_vgrid_file"
@@ -427,7 +451,7 @@ def test_case_to_yaml_values_match_case(get_CrocoDash_case):
     assert config["case"]["machine"] == case.machine
     assert config["case"]["caseroot"] == str(case.caseroot)
     assert config["case"]["inputdir"] == str(case.inputdir)
-    assert config["grid"]["supergrid_path"] == case.supergrid_path
+    assert config["grid"]["file_path"] == case.supergrid_path
 
 
 def test_case_to_yaml_with_forcings(get_case_with_cf):

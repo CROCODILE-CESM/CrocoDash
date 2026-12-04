@@ -3,8 +3,10 @@
 # Get started
 
 1. Install CESM and CrocoDash (below).
-2. Run the {ref}`demo <walkthrough>`: a small synthetic case, start to finish, in a few minutes.
-3. Build your own case with the {ref}`recipe builder <recipe-builder>`.
+2. Run the {ref}`Demo Walkthrough <walkthrough>`: a small synthetic case, start to finish, in a few
+   minutes.
+3. {ref}`Create your own <recipe-builder>`: build a YAML recipe step by step and create the case
+   from it.
 
 ## Install
 
@@ -45,5 +47,6 @@ testing tool).
 ```{toctree}
 :hidden:
 
-Demo <demo>
+Demo Walkthrough <demo>
+Create your own <create_your_own>
 ```

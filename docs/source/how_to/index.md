@@ -2,7 +2,7 @@
 (user-guide)=
 # How-to guides
 
-Each page does one task. They assume you've run the {ref}`demo <walkthrough>`, so they skip
+Each page does one task. They assume you've run the {ref}`Demo Walkthrough <walkthrough>`, so they skip
 the basics and go straight to the options.
 
 **Domain**
@@ -10,7 +10,8 @@ the basics and go straight to the options.
 
 **Case**
 - {doc}`create_case`: the `Case`, processor layout and MOM6 parameters
-- {doc}`recipe`: build a recipe step by step, compset included, and create the case from it
+- {ref}`Create your own <recipe-builder>`: build a recipe step by step, compset included, and
+  create the case from it
 
 **Forcings**
 - {doc}`forcings`: initial and boundary conditions, then processing them
@@ -24,7 +25,6 @@ the basics and go straight to the options.
 :hidden:
 :maxdepth: 1
 
-recipe
 domain
 create_case
 forcings

@@ -32,7 +32,7 @@ site = Path(sys.argv[1])
 handler = functools.partial(QuietHandler, directory=site)
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{server.server_port}/how_to/recipe.html"
+url = f"http://127.0.0.1:{server.server_port}/get_started/create_your_own.html"
 data = json.loads((site / "_static" / "croc_builder_data.json").read_text())
 
 errors = []
@@ -55,6 +55,18 @@ with sync_playwright() as p:
     for i in range(nav.count()):  # reach every step once, so all are unlocked
         nav.nth(i).click()
 
+    # Every grid source writes a recipe that passes the checks; file paths
+    # are left for the user, and the last step lists them.
+    nav.first.click()
+    for option in data["steps"][0]["variant"]["options"]:
+        page.select_option(".croc-step:not([hidden]) select", option["value"])
+        recipe = yaml.safe_load(page.text_content("#croc-yaml"))
+        validate_config_structure(recipe)
+        assert recipe["grid"]["source"] == option["value"], option["value"]
+    nav.last.click()
+    todo = page.text_content(".croc-step:not([hidden]) .croc-warn")
+    assert "grid.file_path" in todo and "case.cesmroot" in todo, todo
+
     case_step = [s["key"] for s in data["steps"]].index("case")
     forcing_step = [s["key"] for s in data["steps"]].index("forcings")
     for combo in data["compsets"]["combos"]:
@@ -74,6 +86,28 @@ with sync_playwright() as p:
             for f in data["configurators"][name]["fields"]:
                 if f["required"]:
                     assert f["name"] in recipe["forcings"], (combo["lname"], f["name"])
+
+    # An access function's defaults can be overridden; the change is written
+    # as function_overrides.
+    nav.nth(forcing_step).click()
+    product = page.locator(".croc-step:not([hidden]) select").first
+    product.select_option("glorys")
+    page.locator(".croc-step:not([hidden]) select").nth(1).select_option(
+        "get_glorys_data_from_rda"
+    )
+    page.locator(".croc-step:not([hidden]) details").first.evaluate(
+        "d => d.open = true"
+    )
+    buf = page.locator(".croc-overrides input").first
+    buf.fill("2.5")
+    recipe = yaml.safe_load(page.text_content("#croc-yaml"))
+    assert recipe["forcings"]["function_overrides"] == {"buf": 2.5}, recipe["forcings"]
+
+    # A reload keeps the step and what was typed.
+    page.reload()
+    nav.first.wait_for()
+    assert page.locator(".croc-overrides input").first.input_value() == "2.5"
+    assert "croc-on" in nav.nth(forcing_step).get_attribute("class")
 
     browser.close()
 server.shutdown()

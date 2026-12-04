@@ -59,6 +59,27 @@ def test_case_fields_cover_case_arguments(data):
     assert "ocn_grid" not in names and "compset" not in names
 
 
+def test_grid_sources_and_fill_in(data):
+    grid, case = data["steps"][0], data["steps"][3]
+    sources = {o["value"]: o["fields"] for o in grid["variant"]["options"]}
+    assert {"box", "from_supergrid_file", "subgrid_from_supergrid"} <= set(sources)
+    file_path = sources["from_supergrid_file"][0]
+    assert file_path["default"] == data["fill_in"]
+    cesmroot = next(f for f in case["fields"] if f["name"] == "cesmroot")
+    assert cesmroot["default"] == data["fill_in"]
+
+
+def test_access_function_defaults(data):
+    forcings = data["steps"][4]
+    product = next(f for f in forcings["fields"] if f["name"] == "product_name")
+    glorys = next(o for o in product["options"] if o["value"] == "glorys")
+    rda = next(
+        m for m in glorys["functions"] if m["value"] == "get_glorys_data_from_rda"
+    )
+    assert "buf" in {d["name"] for d in rda["defaults"]}
+    assert any(f["kind"] == "overrides" for f in forcings["fields"])
+
+
 def test_compsets_without_cesm(data, monkeypatch):
     monkeypatch.delenv("CESMROOT", raising=False)
     assert builder_data()["compsets"]["combos"] == []
@@ -68,6 +89,7 @@ def test_compsets_without_cesm(data, monkeypatch):
 BUILDER_RECIPE = """
 grid:
   name: my_case
+  source: box
   lenx: 4.0
   leny: 3.0
   resolution: 1.0

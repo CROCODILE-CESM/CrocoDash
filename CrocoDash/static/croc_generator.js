@@ -18,6 +18,14 @@
   let D, combo, yamlEl, nav, back, next;
   let current = 0, reached = 0;
 
+  // The form survives a reload (the docs preview reloads on every rebuild):
+  // every field's raw value by key, the step, the compset and the switches.
+  const STORE = "croc-gen:" + (root.dataset.src || "");
+  const saved = (() => {
+    try { return JSON.parse(sessionStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
+  })();
+  saved.values = saved.values || {};
+
   /* ── Helpers ─────────────────────────────────────────────────────────── */
 
   function el(tag, attrs = {}, ...kids) {
@@ -34,18 +42,23 @@
   // A YAML scalar: numbers, bools and lists bare, other text quoted when needed.
   function scalar(v) {
     if (v === "") return '""';
-    if (/^(-?\d+(\.\d+)?|true|false)$/.test(v) || /^\[.*\]$/.test(v)) return v;
+    if (/^(-?\d+(\.\d+)?|true|false)$/.test(v) || /^(\[.*\]|\{.*\})$/.test(v)) return v;
     if (/^[\w\/.~][\w\-\/.~%:]*$/.test(v) && !/^(yes|no|on|off|null)$/i.test(v)) return v;
     return JSON.stringify(v);
   }
 
   const stepOf = (key) => steps.find((s) => s.key === key);
-  const get = (step, n) => step.fields.find((i) => i.f.name === n);
-  const caseName = () => get(steps[0], "name").el.value.trim() || "my_case";
+  // The step's fields, with those of its chosen source/type.
+  const items = (step) => step.fields.concat(
+    step.variant ? step.variant.groups[step.variant.el.value].items : []);
+  const get = (step, n) => items(step).find((i) => i.f.name === n);
+  // Until the case has a name, paths built from it keep the {name} slot.
+  const caseName = () => get(steps[0], "name").el.value.trim() || "{name}";
 
   /* ── Fields ──────────────────────────────────────────────────────────── */
 
-  function input(f) {
+  // A field's input. key (prefix + name) is what the saved form knows it by.
+  function input(f, prefix = "") {
     let e;
     if (f.kind === "bool") {
       e = el("input", { type: "checkbox", checked: !!f.default });
@@ -53,6 +66,8 @@
       e = el("select");
       (f.options || []).forEach((o) => e.add(new Option(o.label, o.value)));
       if (f.default) e.value = f.default;
+    } else if (f.kind === "overrides") {
+      e = el("div", { className: "croc-overrides" });
     } else if (f.kind === "checks") {
       e = el("span", { className: "croc-checks" });
       f.options.forEach((o) =>
@@ -68,8 +83,29 @@
         placeholder: f.required ? "required" : "optional",
       });
       if (f.kind === "text") e.setAttribute("list", "croc-paths");
+      // A path to fill in later: one click selects the marker to type over it.
+      e.addEventListener("focus", () => { if (e.value.startsWith(D.fill_in)) e.select(); });
     }
-    return { f, el: e };
+    const item = { f, el: e, key: prefix + f.name };
+    if (item.key in saved.values) setRaw(item, saved.values[item.key]);
+    return item;
+  }
+
+  // The field's value as typed, for saving; setRaw puts it back.
+  function raw(item) {
+    const { f, el: e } = item;
+    if (f.kind === "bool") return e.checked;
+    if (f.kind === "checks") return [...e.querySelectorAll("input:checked")].map((c) => c.value);
+    if (f.kind === "overrides") return undefined; // its own fields are saved
+    return e.value;
+  }
+
+  function setRaw(item, v) {
+    const { f, el: e } = item;
+    if (f.kind === "bool") e.checked = v;
+    else if (f.kind === "checks") e.querySelectorAll("input").forEach((c) => (c.checked = v.includes(c.value)));
+    else if (e.tagName === "SELECT") { if ([...e.options].some((o) => o.value === v)) e.value = v; }
+    else if (f.kind !== "overrides") e.value = v;
   }
 
   // A field's default as the form shows it.
@@ -78,17 +114,32 @@
     return f.kind === "json" || f.kind === "checks" ? JSON.stringify(f.default) : String(f.default);
   }
 
-  // An access-method select follows the product select it belongs to.
+  // An access-method select follows the product select it belongs to, and the
+  // overrides field follows the access method: its defaults, to change.
   function linkFunctions(items) {
     items.filter((i) => i.f.kind === "function").forEach((fn) => {
       const prod = items.find((i) => i.f.name === fn.f.name.replace("function_name", "product_name"));
+      const ov = items.find((i) => i.f.kind === "overrides" && i.f.function_field === fn.f.name);
       if (!prod) return;
+      const fillOverrides = () => {
+        if (!ov) return;
+        const m = fn.product && fn.product.functions.find((x) => x.value === fn.el.value);
+        ov.items = m ? m.defaults.map((d) => input(d, `${ov.key}.${m.value}.`)) : [];
+        const box = el("div", { className: "croc-rows" });
+        ov.items.forEach((i) => box.append(el("label", { textContent: i.f.name }), i.el));
+        ov.el.replaceChildren(el("small", { className: "croc-hint", textContent: ov.items.length
+          ? `${fn.el.value}'s defaults: change one to override it.`
+          : `${fn.el.value} has no optional arguments.` }), box);
+      };
       const fill = () => {
         fn.product = prod.f.options.find((o) => o.value === prod.el.value);
         fn.el.replaceChildren(...(fn.product ? fn.product.functions : [])
           .map((m) => new Option(m.label, m.value)));
+        if (fn.key in saved.values) setRaw(fn, saved.values[fn.key]);
+        fillOverrides();
       };
       prod.el.addEventListener("change", fill);
+      fn.el.addEventListener("change", fillOverrides);
       fill();
     });
   }
@@ -99,6 +150,11 @@
     if (f.kind === "bool") return String(e.checked);
     if (f.kind === "checks") {
       return JSON.stringify([...e.querySelectorAll("input:checked")].map((c) => c.value));
+    }
+    if (f.kind === "overrides") {
+      const changed = (item.items || []).filter((i) => value(i) !== "" && value(i) !== shown(i.f));
+      return changed.length
+        ? "{" + changed.map((i) => `${i.f.name}: ${scalar(value(i))}`).join(", ") + "}" : "";
     }
     return String(e.value).trim().replaceAll("{name}", caseName());
   }
@@ -139,7 +195,7 @@
 
   function buildStep(s) {
     const box = el("fieldset", { className: "croc-step" }, el("legend", { textContent: s.title }));
-    const step = { key: s.key, el: box, fields: s.fields.map(input) };
+    const step = { key: s.key, el: box, fields: s.fields.map((f) => input(f, s.key + ".")) };
     if (s.key === "case") buildCompset(box);
     rows(box, step.fields);
     linkFunctions(step.fields);
@@ -149,10 +205,11 @@
       s.variant.options.forEach((o) => sel.add(new Option(o.label, o.value)));
       box.append(el("div", { className: "croc-rows" },
         el("label", { textContent: s.variant.name + " *" }), sel));
-      step.variant = { name: s.variant.name, el: sel, groups: {} };
-      s.variant.options.forEach((o, n) => {
-        const items = o.fields.map(input);
-        const g = el("div", { hidden: n > 0 });
+      step.variant = { name: s.variant.name, el: sel, groups: {}, key: `${s.key}.#${s.variant.name}` };
+      if (saved.values[step.variant.key]) sel.value = saved.values[step.variant.key];
+      s.variant.options.forEach((o) => {
+        const items = o.fields.map((f) => input(f, `${s.key}.${o.value}.`));
+        const g = el("div", { hidden: o.value !== sel.value });
         rows(g, items);
         box.append(g);
         step.variant.groups[o.value] = { el: g, items };
@@ -201,7 +258,8 @@
     }
     pick.addEventListener("change", (e) => show(closest(e.target.dataset.dim)));
     buildCompset.start = () =>
-      show(C.combos.find((c) => c.alias === "CR_JRA") || C.combos[0]);
+      show(C.combos.find((c) => c.lname === saved.combo) ||
+        C.combos.find((c) => c.alias === "CR_JRA") || C.combos[0]);
   }
 
   // The forcings the chosen compset needs or allows, with their arguments.
@@ -224,8 +282,13 @@
       head.append(" ", el("em", { textContent: how }), " ",
         el("a", { href: DOCS + c.ref, target: "_blank", textContent: "arguments" }));
       const sec = el("div", { className: "croc-cfg" }, head);
+      if (on && !c.fields.some((f) => f.required)) {
+        sec.append(el("p", { className: "croc-off", textContent: c.fields.length
+          ? "Nothing to provide: every argument has a default. Change them under More options only to override."
+          : "Nothing to provide." }));
+      }
       if (on && c.fields.length) {
-        const items = c.fields.map(input);
+        const items = c.fields.map((f) => input(f, `cfg.${name}.`));
         rows(sec, items);
         linkFunctions(items);
         step.cfg.push(...items);
@@ -267,12 +330,10 @@
   // What the user may have missed, per step.
   function warnings(step) {
     const w = [];
-    let items = [...step.fields, ...(step.cfg || [])];
-    if (step.variant) items = items.concat(step.variant.groups[step.variant.el.value].items);
-    items.filter((i) => i.f.required && value(i) === "")
+    items(step).concat(step.cfg || []).filter((i) => i.f.required && value(i) === "")
       .forEach((i) => w.push(`${i.f.label} is required.`));
     const num = (n) => Number(value(get(step, n)));
-    if (step.key === "grid") {
+    if (step.key === "grid" && step.variant.el.value === "box") {
       const nx = num("lenx") / num("resolution"), ny = num("leny") / num("resolution");
       if (nx && ny) {
         w.push(`${Math.round(nx)} × ${Math.round(ny)} grid: ` +
@@ -299,11 +360,31 @@
     return w;
   }
 
+  // Every field built so far, with the overrides' own fields.
+  function allItems() {
+    const out = [];
+    const add = (i) => { out.push(i); (i.items || []).forEach(add); };
+    steps.forEach((s) => {
+      s.fields.forEach(add);
+      if (s.variant) Object.values(s.variant.groups).forEach((g) => g.items.forEach(add));
+      (s.cfg || []).forEach(add);
+    });
+    return out;
+  }
+
+  function save() {
+    allItems().forEach((i) => { const v = raw(i); if (v !== undefined) saved.values[i.key] = v; });
+    steps.filter((s) => s.variant).forEach((s) => (saved.values[s.variant.key] = s.variant.el.value));
+    Object.assign(saved, { current, reached, chosen, combo: combo && combo.lname });
+    try { sessionStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) { /* private mode */ }
+  }
+
   function update() {
     const shownSteps = steps.slice(0, Math.min(reached, steps.length - 1) + 1);
     yamlEl.textContent = shownSteps.map((s) => section(s).join("\n")).join("\n\n") + "\n";
     steps.forEach((s) => s.warnEl.replaceChildren(...warnings(s).map((t) => el("li", { textContent: t }))));
     finish.update();
+    save();
   }
 
   /* ── Last step: what to run ──────────────────────────────────────────── */
@@ -318,11 +399,21 @@
       });
       this.el = el("fieldset", { className: "croc-step" },
         el("legend", { textContent: "Create and run" }),
+        this.todo = el("ul", { className: "croc-warn" }),
         el("p", { textContent: "Save the recipe, then on a machine with CESM:" }), this.pre, dl,
         hints("create"));
       return this.el;
     },
     update() {
+      // Paths left as the fill-in marker, as section.key.
+      let sec = "";
+      const todo = yamlEl.textContent.split("\n").flatMap((l) => {
+        if (/^\w/.test(l)) sec = l.replace(":", "");
+        return l.includes(D.fill_in) ? [`${sec}.${l.trim().split(":")[0]}`] : [];
+      });
+      this.todo.replaceChildren(...(todo.length
+        ? [el("li", { textContent: "Fill in before running: " + todo.join(", ") +
+            ". crocodash create stops until you do." })] : []));
       const caseroot = value(get(stepOf("case"), "caseroot"));
       this.pre.textContent = [
         "# make the grids, the case and its forcing, then process the forcing",
@@ -357,6 +448,7 @@
   }
 
   function build() {
+    Object.assign(chosen, saved.chosen || {});
     D.steps.forEach((s) => steps.push(buildStep(s)));
     if (buildCompset.start) buildCompset.start();
 
@@ -383,14 +475,18 @@
       setTimeout(() => (copy.textContent = "Copy"), 1500);
     });
 
+    const reset = el("button", { type: "button", textContent: "Start over" });
+    reset.addEventListener("click", () => { sessionStorage.removeItem(STORE); location.reload(); });
+
     const form = el("form", { className: "croc-form" }, ...steps.map((s) => s.el), finish.build(),
       el("div", { className: "croc-buttons" }, back, next));
     form.addEventListener("submit", (e) => e.preventDefault());
     root.replaceChildren(paths, nav, el("div", { className: "croc-body" }, form,
-      el("div", { className: "croc-out" }, el("strong", { textContent: "recipe.yaml" }), yamlEl, copy)));
+      el("div", { className: "croc-out" }, el("strong", { textContent: "recipe.yaml" }), yamlEl, copy, " ", reset)));
     root.addEventListener("input", update);
     root.addEventListener("change", update);
-    go(0);
+    reached = Math.min(saved.reached || 0, steps.length);
+    go(Math.min(saved.current || 0, steps.length));
   }
 
   fetch(root.dataset.src || "/api/data")

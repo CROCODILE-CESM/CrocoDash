@@ -6,8 +6,8 @@ renders it as a stepped form and writes the recipe ``CrocoDash.recipe`` reads.
 
 Everything is read from the code (signatures, the forcing and product registries,
 mom6_forge's YAML schema) or from CESM's XML, so a new option shows up without
-editing the page. The hand-written parts are labels, a few example values and the
-hints, which link to the how-to guides.
+editing the page. Fields are labelled with their argument names. The hand-written
+parts are a few example values and the hints, which link to the how-to guides.
 """
 
 import inspect
@@ -16,10 +16,11 @@ import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from mom6_forge.yaml_schema import REQUIRED, topo_sources, vgrid_types
+from mom6_forge.yaml_schema import REQUIRED, grid_sources, topo_sources, vgrid_types
 
 import CrocoDash.forcing  # noqa: F401  (registers every configurator)
 from CrocoDash.case import Case
+from CrocoDash.recipe import FILL_IN
 from CrocoDash.forcing.base import ForcingConfigRegistry, InputParam
 from CrocoDash.raw_data_access.base import (
     CICEForcingProduct,
@@ -48,6 +49,12 @@ PRODUCT_ARGS = {
     "product_name": MOM6ForcingProduct,
     "cice_product_name": CICEForcingProduct,
     "ww3_obc_product_name": WW3ForcingProduct,
+}
+# The dict of access-function arguments that goes with each function_name.
+OVERRIDE_ARGS = {
+    "function_overrides": "function_name",
+    "cice_function_args": "cice_function_name",
+    "ww3_obc_function_overrides": "ww3_obc_function_name",
 }
 
 
@@ -257,11 +264,19 @@ def compset_data(cesmroot=None):
 
 # -- Fields --------------------------------------------------------------------
 # A field is {name, label, kind, default, required, hint}. kind is text, number,
-# bool, date, json (lists and dicts, written as-is), select (with options) or
-# checks (a list picked from options).
+# bool, date, json (lists and dicts, written as-is), select (with options),
+# checks (a list picked from options), function (an access method of the
+# product picked in its product select) or overrides (that method's defaults).
+
+
+def is_path(name):
+    return name == "cesmroot" or name.endswith(("path", "_file"))
 
 
 def field(name, label=None, kind=None, default=None, required=False, hint="", **extra):
+    # A required path the user may not have yet: a marker to replace later.
+    if required and default in (None, "") and is_path(name):
+        default = FILL_IN
     if kind is None:
         kind = (
             "bool"
@@ -283,22 +298,26 @@ def field(name, label=None, kind=None, default=None, required=False, hint="", **
     )
 
 
-# Labels and example values for parameters read from signatures. Anything
-# missing falls back to the raw name and no default.
-LABELS = {
-    "D": "Depth (m)",
-    "max_depth": "Max depth (m)",
-    "dedge": "Edge depth (m)",
-    "bathymetry_path": "Dataset path",
-    "longitude_coordinate_name": "Longitude variable",
-    "latitude_coordinate_name": "Latitude variable",
-    "vertical_coordinate_name": "Depth/elevation variable",
-    "file_path": "File path",
-    "nk": "Number of layers",
-    "depth": "Total depth (m)",
-    "ratio": "Bottom/top thickness ratio",
-}
+# Example values for required parameters read from signatures. Fields are
+# labelled with the argument name: the key they get in the YAML.
 EXAMPLES = {
+    "lenx": 10.0,
+    "leny": 10.0,
+    "resolution": 0.25,
+    "xstart": -60.0,
+    "ystart": 30.0,
+    "center_lat": 40.0,
+    "center_lon": -60.0,
+    "width_m": 500e3,
+    "height_m": 500e3,
+    "resolution_m": 10e3,
+    "crs": "EPSG:3995",
+    "x_min": -500e3,
+    "x_max": 500e3,
+    "y_min": -500e3,
+    "y_max": 500e3,
+    "llc": [30.0, -60.0],
+    "urc": [40.0, -50.0],
     "D": 1000.0,
     "max_depth": 1000.0,
     "dedge": 10.0,
@@ -309,29 +328,49 @@ EXAMPLES = {
     "vertical_coordinate_name": "elevation",
     "tidal_constituents": ["M2", "S2", "K1", "O1"],
 }
-NUMERIC = {"D", "max_depth", "dedge", "nk", "depth", "ratio"}
+NUMERIC = {"D", "max_depth", "dedge", "nk", "depth", "ratio", "lenx", "leny"}
+NUMERIC |= {"resolution", "xstart", "ystart", "nx", "ny", "angle_deg"}
+NUMERIC |= {"center_lat", "center_lon", "width_m", "height_m", "resolution_m"}
+NUMERIC |= {"x_min", "x_max", "y_min", "y_max"}
 
 
-def schema_fields(params, optional=()):
+def schema_fields(params, optional=(), ask=()):
     """Fields from a mom6_forge schema entry ({param: default_or_REQUIRED}).
 
-    Names in *optional* are left blank and optional even if the schema requires them.
+    Names in *optional* are left blank and optional even if the schema requires
+    them; names in *ask* are required even if the schema has a default.
     """
     out = []
     for name, default in params.items():
         if name in optional:
-            out.append(field(name, LABELS.get(name), "number", None, False))
+            out.append(field(name, None, "number", None, False))
             continue
-        required = default == REQUIRED
+        required = default == REQUIRED or name in ask
         f = field(
             name,
-            LABELS.get(name),
+            None,
             "number" if name in NUMERIC else None,
             EXAMPLES.get(name) if required else default,
             required,
         )
         out.append(f)
     return out
+
+
+def function_defaults(product, method):
+    """An access method's optional arguments, as fields to override them with."""
+    try:
+        defaults = ProductRegistry.get_function_default_args(
+            product, method, serializable=True
+        )
+    except Exception:
+        return []
+    return [field(k, default=v) for k, v in defaults.items()]
+
+
+def overrides_field(name, hint=""):
+    """A dict of access-function arguments, edited as the chosen function's defaults."""
+    return field(name, kind="overrides", function_field=OVERRIDE_ARGS[name], hint=hint)
 
 
 def product_field(name, kind, required, hint=""):
@@ -342,7 +381,13 @@ def product_field(name, kind, required, hint=""):
             "label": cls.product_name,
             "description": getattr(cls, "description", "") or "",
             "functions": [
-                {"value": m, "label": m, "description": d, "how": how or ""}
+                {
+                    "value": m,
+                    "label": m,
+                    "description": d,
+                    "how": how or "",
+                    "defaults": function_defaults(pname, m),
+                }
                 for m, d, _, how in access_methods(cls)
             ],
         }
@@ -365,6 +410,8 @@ def configurator_fields(cfg):
         required = required or name in REQUIRED_IN_PRACTICE
         if name in PRODUCT_ARGS:
             out.append(product_field(name, PRODUCT_ARGS[name], required, comment))
+        elif name in OVERRIDE_ARGS:
+            out.append(overrides_field(name, comment))
         elif name.replace("function_name", "product_name") in PRODUCT_ARGS:
             # Options come from the matching product field.
             out.append(field(name, kind="function", required=required, hint=comment))
@@ -393,11 +440,11 @@ CASE_SKIP = {
 
 def case_fields():
     out = [
-        field("cesmroot", "CESM root", "text", "", True, "Your CESM checkout."),
-        field("caseroot", "Case directory", "text", "~/croc_cases/{name}", True),
-        field("inputdir", "Input directory", "text", "~/croc_input/{name}", True),
-        field("machine", "Machine", "text", "derecho", True),
-        field("project", "Project code", "text", "", False, "Required on Derecho."),
+        field("cesmroot", None, "text", None, True, "Your CESM checkout."),
+        field("caseroot", None, "text", "~/croc_cases/{name}", True),
+        field("inputdir", None, "text", "~/croc_input/{name}", True),
+        field("machine", None, "text", "derecho", True),
+        field("project", None, "text", "", False, "Required on Derecho."),
     ]
     named = {f["name"] for f in out}
     # Every other Case argument, as an optional field.
@@ -415,8 +462,9 @@ def case_fields():
 HINTS = {
     "grid": [
         (
-            "Need a subset of a bigger grid, a polar grid or a hand-made one? Make it in "
-            "Python, save it, and give its path instead.",
+            "subgrid_from_supergrid cuts your domain out of a bigger grid file; "
+            "from_projection makes polar grids; from_center a rotated box. For a "
+            "hand-made grid, save it in Python and use from_supergrid_file.",
             "how_to/domain.html#grids-subset-supergrid",
         ),
         (
@@ -504,14 +552,15 @@ def builder_data(cesmroot=None):
         field("end", "End date", "date", "2020-01-31", True),
         field(
             "boundaries",
-            "Open boundaries",
+            None,
             "checks",
             list(COMMON["boundaries"]),
             True,
             options=[{"value": b, "label": b} for b in COMMON["boundaries"]],
         ),
         product_field("product_name", MOM6ForcingProduct, True),
-        field("function_name", "Access method", "function", None, True),
+        field("function_name", None, "function", None, True),
+        overrides_field("function_overrides"),
     ]
     for opt in forcing_fields[3]["options"]:
         if opt["value"] == "glorys":
@@ -522,20 +571,26 @@ def builder_data(cesmroot=None):
             {
                 "key": "grid",
                 "title": "Horizontal grid",
-                "fields": [
-                    field("name", "Name", "text", "my_case", True),
-                    field("lenx", "East-west extent (°)", "number", 10.0, True),
-                    field("leny", "North-south extent (°)", "number", 10.0, True),
-                    field("resolution", "Resolution (°)", "number", 0.25, True),
-                    field("xstart", "West edge longitude (°)", "number", -60.0, True),
-                    field("ystart", "South edge latitude (°)", "number", 30.0, True),
-                    field("cyclic_x", "Periodic east-west", "bool", False),
-                ],
+                "fields": [field("name", None, "text", None, True)],
+                "variant": {
+                    "name": "source",
+                    "options": [
+                        {
+                            "value": k,
+                            "label": k,
+                            # The box needs a resolution (or nx and ny) and a corner.
+                            "fields": schema_fields(
+                                v, ask=("resolution", "xstart", "ystart")
+                            ),
+                        }
+                        for k, v in grid_sources().items()
+                    ],
+                },
             },
             {
                 "key": "topo",
                 "title": "Bathymetry",
-                "fields": [field("min_depth", "Min depth (m)", "number", 10.0, True)],
+                "fields": [field("min_depth", None, "number", 10.0, True)],
                 "variant": {
                     "name": "source",
                     "options": [
@@ -574,6 +629,7 @@ def builder_data(cesmroot=None):
             for step, hints in HINTS.items()
         },
         "known_paths": known_paths(),
+        "fill_in": FILL_IN,
     }
 
 

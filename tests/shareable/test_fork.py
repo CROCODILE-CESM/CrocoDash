@@ -66,14 +66,16 @@ def test_configure_yaml_for_forked_case_args(fake_fcb_empty_case, tmp_path):
             "inputdir": "/old/inputdir",
             "compset": "1850_DATM%JRA_SLND_SICE_MOM6_SROF_SGLC_SWAV",
         },
-        "grid": {"supergrid_path": "/old/ocn/ocean_hgrid.nc"},
-        "topo": {
-            "source": {
-                "type": "from_file",
-                "topo_file_path": "/old/ocn/ocean_topog.nc",
-            }
+        "grid": {
+            "source": "from_supergrid_file",
+            "file_path": "/old/ocn/ocean_hgrid.nc",
         },
-        "vgrid": {"type": "from_file", "filename": "/old/ocn/ocean_vgrid.nc"},
+        "topo": {
+            "min_depth": 10.0,
+            "source": "depth_via_topog_file",
+            "file_path": "/old/ocn/ocean_topog.nc",
+        },
+        "vgrid": {"type": "from_vgrid_file", "file_path": "/old/ocn/ocean_vgrid.nc"},
     }
     fcb.bundle_yaml = bundle_yaml
 
@@ -93,9 +95,13 @@ def test_configure_yaml_for_forked_case_args(fake_fcb_empty_case, tmp_path):
     # Original must be unchanged
     assert bundle_yaml["case"]["cesmroot"] == "/old/cesm"
     # Grid/topo/vgrid paths are redirected to bundle ocn
-    assert "ocean_hgrid.nc" in config["grid"]["supergrid_path"]
-    assert "ocean_topog.nc" in config["topo"]["source"]["topo_file_path"]
-    assert "ocean_vgrid.nc" in config["vgrid"]["filename"]
+    for section, name in (
+        ("grid", "ocean_hgrid.nc"),
+        ("topo", "ocean_topog.nc"),
+        ("vgrid", "ocean_vgrid.nc"),
+    ):
+        assert config[section]["file_path"].endswith(f"ocn/{name}")
+        assert not config[section]["file_path"].startswith("/old")
 
 
 def test_ask_input_response():

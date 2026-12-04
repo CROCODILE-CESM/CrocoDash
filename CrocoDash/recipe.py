@@ -13,6 +13,7 @@ from pathlib import Path
 import xarray as xr
 import yaml
 from mom6_forge.yaml_schema import (
+    GRID_YAML_SOURCES,
     TOPO_YAML_SOURCES,
     VGRID_YAML_TYPES,
     grid_from_yaml,
@@ -38,6 +39,20 @@ logger = setup_logger(__name__)
 
 _CASE_PATH_KEYS = ("cesmroot", "caseroot", "inputdir")
 
+# The recipe builder writes this in place of paths the user hasn't got yet.
+FILL_IN = "FILL IN WHEN READY"
+
+
+def unfilled(config, prefix=""):
+    """Keys (``case.cesmroot``, ...) whose value still starts with `FILL_IN`."""
+    if isinstance(config, dict):
+        items = config.items()
+    elif isinstance(config, list):
+        items = enumerate(config)
+    else:
+        return [prefix] if str(config).startswith(FILL_IN) else []
+    return [k for key, v in items for k in unfilled(v, f"{prefix}.{key}".lstrip("."))]
+
 
 def load_config(path):
     """Read a YAML case config and check it with `validate_config_structure`.
@@ -47,6 +62,9 @@ def load_config(path):
     """
     with open(path) as f:
         config = yaml.safe_load(f)
+    todo = unfilled(config)
+    if todo:
+        raise ValueError(f"Fill in {', '.join(todo)} in {path} first.")
     validate_config_structure(config)
     for key in _CASE_PATH_KEYS:
         config["case"][key] = os.path.expanduser(str(config["case"][key]))
@@ -68,6 +86,10 @@ def validate_config_structure(config):
     for key in ("cesmroot", "caseroot", "inputdir", "compset", "machine"):
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
+
+    source = (config.get("grid") or {}).get("source")
+    if source is not None and source not in GRID_YAML_SOURCES:
+        raise ValueError(f"grid.source must be one of {list(GRID_YAML_SOURCES)}")
 
     source = (config.get("topo") or {}).get("source")
     if source is not None and source not in TOPO_YAML_SOURCES:
@@ -99,15 +121,14 @@ def validate_config_structure(config):
 def build_grid(grid_cfg):
     """Build the horizontal grid from a config's ``grid`` section.
 
-    With ``supergrid_path`` it is read from that file (``name`` renames it);
-    otherwise the keys are `CrocoDash.grid.Grid` arguments.
+    ``source`` names a `mom6_forge.yaml_schema.GRID_YAML_SOURCES` entry:
+    ``box`` (the default) takes `CrocoDash.grid.Grid` arguments, the others
+    (``from_center``, ``from_supergrid_file``, ...) that ``Grid`` class
+    method's arguments.
     """
-    if "supergrid_path" in grid_cfg:
-        grid = Grid.from_supergrid_file(grid_cfg["supergrid_path"])
-        if grid_cfg.get("name"):
-            grid.name = grid_cfg["name"]
-        return grid
-    return grid_from_yaml(grid_cfg)
+    cfg = dict(grid_cfg)
+    cfg.setdefault("source", "box")
+    return grid_from_yaml(cfg)
 
 
 def build_topo(topo_cfg, grid):
@@ -270,8 +291,9 @@ def case_to_yaml(caseroot):
 
     config = {
         "grid": {
-            "supergrid_path": state["supergrid_path"],
             "name": state["grid_name"],
+            "source": "from_supergrid_file",
+            "file_path": state["supergrid_path"],
         },
         "topo": {
             "min_depth": min_depth,

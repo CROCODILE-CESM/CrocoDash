@@ -581,22 +581,13 @@ class ForkBundle:
         config["case"]["project"] = project_number
         config["case"]["caseroot"] = str(new_caseroot)
         config["case"]["inputdir"] = str(new_inputdir)
-        if "supergrid_path" in config.get("grid", {}):
-            config["grid"]["supergrid_path"] = str(
-                self.bundle_location
-                / "ocn"
-                / Path(config["grid"]["supergrid_path"]).name
-            )
-        if config.get("topo", {}).get("source", {}).get("type") == "from_file":
-            config["topo"]["source"]["topo_file_path"] = str(
-                self.bundle_location
-                / "ocn"
-                / Path(config["topo"]["source"]["topo_file_path"]).name
-            )
-        if config.get("vgrid", {}).get("type") == "from_file":
-            config["vgrid"]["filename"] = str(
-                self.bundle_location / "ocn" / Path(config["vgrid"]["filename"]).name
-            )
+        # The grids are read from the case's own files, which the bundle carries.
+        for section in ("grid", "topo", "vgrid"):
+            sec = config.get(section, {})
+            if "file_path" in sec:
+                sec["file_path"] = str(
+                    self.bundle_location / "ocn" / Path(sec["file_path"]).name
+                )
         return config
 
     def _guide_yaml_review(self, config):

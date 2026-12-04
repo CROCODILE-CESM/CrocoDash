@@ -3,7 +3,7 @@ html_theme.sidebar_secondary.remove: true
 ---
 
 (recipe-builder)=
-# Create a case from a recipe
+# Create your own
 
 A recipe is one YAML file for the whole case: grid, bathymetry, vertical grid, the CESM case and
 its forcing. `crocodash create` turns it into a case, with no Python.
@@ -11,7 +11,9 @@ its forcing. `crocodash create` turns it into a case, with no Python.
 ## Build the recipe
 
 Go through the steps. The recipe on the right grows as you go, and each step lists what is easy to
-miss, with links to the details. Copy or download it at the end.
+miss, with links to the details. Copy or download it at the end. Paths you don't have yet (your
+CESM checkout, a bathymetry dataset) start as `FILL IN WHEN READY`: replace them in the file before
+you run it; `crocodash create` stops and lists any left.
 
 ```{raw} html
 <div id="croc-gen" data-src="../_static/croc_builder_data.json" data-docs="../">
@@ -40,14 +42,15 @@ crocodash create --config recipe.yaml
 
 Then {ref}`build and run <build-and-run>` the case.
 
-## Use a domain the builder can't make
+## Use grids you made in Python
 
-Subset and polar grids and hand-edited bathymetry are made in Python ({doc}`domain`). Save them and
+A hand-edited grid, bathymetry or vertical grid is made in Python ({doc}`../how_to/domain`). Save them and
 point the recipe at the files:
 
 ```yaml
 grid:
-  supergrid_path: /path/to/ocean_hgrid.nc
+  source: from_supergrid_file
+  file_path: /path/to/ocean_hgrid.nc
 topo:
   min_depth: 10.0
   source: depth_via_topog_file

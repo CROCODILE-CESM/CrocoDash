@@ -34,8 +34,8 @@ CrocoDash also needs a CESM install. See the [Get started](https://crocodile-ces
 
 ## Get started
 
-1. Run the [demo](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/demo.html): a small case built from start to finish.
-2. [Create a case from a recipe](https://crocodile-cesm.github.io/CrocoDash/latest/how_to/recipe.html): build a YAML recipe step by step (grid, bathymetry, vertical grid, compset, forcings) and create the case from it.
+1. Run the [Demo Walkthrough](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/demo.html): a small case built from start to finish.
+2. [Create your own](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/create_your_own.html): build a YAML recipe step by step (grid, bathymetry, vertical grid, compset, forcings) and create the case from it.
 3. The [how-to guides](https://crocodile-cesm.github.io/CrocoDash/latest/how_to/index.html) cover each step in depth.
 4. Browse the [Gallery](https://crocodile-cesm.github.io/CrocoGallery/latest/) for real cases on Derecho and science use cases.
 
