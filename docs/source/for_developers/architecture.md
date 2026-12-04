@@ -34,26 +34,12 @@ extend them without touching core code:
   `ForcingProduct` subclass whose `@accessmethod` functions are discovered and
   validated at import time.
 
-See the "Add a new …" guides for the mechanics:
+The mechanics: {doc}`adding_forcing_configurations`, {doc}`adding_data_access`.
 
-- [Adding a forcing configuration](adding_forcing_configurations.md)
-- [Adding a data source](adding_data_access.md)
+### Configure vs. process
 
-### Configure vs. process: why they're separate
-
-Step 3a (`case.configure_forcings`) and 3b (`case.process_forcings`) are
-decoupled on purpose. Configuration is lightweight — it validates arguments,
-applies `xmlchange`/`user_nl_*` edits, and writes a JSON manifest. Processing
-downloads large datasets, regrids, and writes netCDF. In practice these happen
-on different machines (or at least different wall-clock budgets).
-
-The extraction step is also **runnable without Python**: after
-`configure_forcings`, the case's `inputdir/extract_forcings/` holds
-`config.json` (plus the `raw_data/` and `regridded_data/` caches once you've run
-once). The processing *code* stays in the installed CrocoDash package — nothing
-is copied per-case — and you drive it with the `crocodash process` CLI entry
-point, from a batch script or any shell. This makes HPC submission
-straightforward.
+`configure_forcings` is quick and writes a plan, `config.json`; `process_forcings` and
+`crocodash process` run that plan later, from any process. Why: {ref}`explanation-configure-process`.
 
 ### Re-exports from mom6_forge
 
@@ -149,21 +135,7 @@ The processing half is described in {ref}`architecture-process-pipeline` below.
    component is collected and the others still run, so a single script fetches everything;
    the driver raises it at the end. It also prints the time each component took.
 
-The flags come from the configurators, so there is no hand-kept list:
-
-| Flag | Configurator | Method | Module |
-|---|---|---|---|
-| `ic` | `ConditionsConfigurator` | `process_ic` | `forcing/mom6.py` (engine in `forcing/ic.py`) |
-| `bc` | `ConditionsConfigurator` | `process_bc` | `forcing/mom6.py` (engine in `forcing/obc.py`) |
-| `tides` | `TidesConfigurator` | `process` | `forcing/tides.py` |
-| `chl` | `ChlConfigurator` | `process` | `forcing/chl.py` |
-| `runoff` | `RunoffConfigurator` | `process` | `forcing/runoff.py` |
-| `bgcic` | `BGCICConfigurator` | `process` | `forcing/bgc.py` |
-| `bgcironforcing` | `BGCIronForcingConfigurator` | `process` | `forcing/bgc.py` |
-| `bgcrivernutrients` | `BGCRiverNutrientsConfigurator` | `process` | `forcing/bgc.py` |
-| `cice` | `CICEConfigurator` | `process` | `forcing/cice.py` |
-| `ww3` | `WW3Configurator` | `process` | `forcing/ww3.py` (engine in `forcing/obc.py`) |
-
+Each configurator's flags are in its `process_components` (listed in {ref}`forcing-reference`).
 `cli.py` adds one `--<flag>` per entry of `ForcingConfigRegistry.all_process_flags()`, and
 `driver.py::resolve_components` combines `--all`, the flags and `--skip` with
 `ForcingConfigRegistry.available_process_flags(config)`. `Case.process_forcings(**kwargs)`
@@ -305,23 +277,9 @@ without breaking existing `config.json` files.
 | Give a new configurator a `crocodash process` flag | its `process_components = {"<flag>": "<method>"}` — `cli.py` builds the flag list from `ForcingConfigRegistry.all_process_flags()` |
 | Change how `--all`/`--skip` resolve | `forcing/driver.py::resolve_components` |
 
-## What CrocoDash does NOT do itself
-
-CrocoDash is an **orchestrator**, not a reimplementation. The heavy lifting
-lives in three submodules:
-
-| Task | Tool |
-|---|---|
-| Regridding + OBC extraction | [regional-mom6](https://github.com/CROCODILE-CESM/regional-mom6) |
-| Grid / bathymetry / vgrid generation, `TopoEditor` | [mom6_forge](https://github.com/NCAR/mom6_forge) |
-| CESM case creation + GUI | [VisualCaseGen](https://github.com/ESMCI/VisualCaseGen) |
-
-For the exact function-by-function call list, see
-[Submodule API Usage](submodule_api_usage.md).
-
 ## Testing
 
-CrocoDash uses `pytest`. Run from the repo root:
+`pytest`, from the repo root:
 
 ```bash
 # Full suite (mocked / fast)
@@ -334,15 +292,6 @@ pytest -m "workflow"
 pytest --ignore=CrocoDash/visualCaseGen -m "not workflow" \
   --cov=CrocoDash --cov-report=xml --cov-branch
 ```
-
-Other useful flags:
-
-| Flag | Purpose |
-|---|---|
-| `-v` | verbose per-test names |
-| `-x` | stop on first failure |
-| `-s` | don't swallow `print()` |
-| `-k EXPR` | only run tests whose name matches `EXPR` |
 
 When developing the `forcing` package:
 
@@ -357,29 +306,3 @@ When developing `raw_data_access`:
   declare all `required_metadata` / `required_args`, including a `Calendar`.
 - Validation runs at import time — if metadata is missing, your tests will
   fail on import, which is the intended behaviour.
-
-## Common workflows
-
-### Adding a new feature
-
-1. `git checkout -b feature/my-feature`
-2. Make your code changes with proper docstrings and type hints
-3. Add tests
-4. Run `pytest` locally
-5. `cd docs && make html` to confirm docs build
-6. Open a PR
-
-### Fixing a bug
-
-1. Find or file the issue
-2. `git checkout -b fix/issue-description`
-3. Write a test that reproduces the bug
-4. Fix until the test passes
-5. Open a PR referencing the issue
-
-## See also
-
-- [Adding a forcing configuration](adding_forcing_configurations.md)
-- [Adding a data source](adding_data_access.md)
-- [Submodule API usage](submodule_api_usage.md) — one-stop reference for every
-  upstream function CrocoDash calls.

@@ -454,5 +454,4 @@ Most basic testing is taken care of, and the registry will run available configu
 ## See Also
 
 - [Architecture](architecture.md) — how `CrocoDash.forcing` fits into the rest of CrocoDash
-- [Submodule API Usage](submodule_api_usage.md) — external entry points used by configurators
 - Example implementations in `CrocoDash/forcing/` (`tides.py`, `chl.py`, `runoff.py`, `bgc.py`, `mom6.py`)
