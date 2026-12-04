@@ -12,6 +12,13 @@ crocodash explore        # starts the server and opens the builder at localhost:
 ```
 
 If you already have the server running, just refresh this page.
+
+In Jupyter, start the server with `crocodash explore --no-browser`, then:
+
+```python
+from CrocoDash.server import show
+show()
+```
 :::
 
 ```{raw} html

@@ -120,9 +120,8 @@ def test_builder_recipe_builds_domain():
     assert vgrid.nk == 10 and vgrid.depth == pytest.approx(1000.0)
 
 
-def test_generator_html_uses_shared_static_and_port():
-    from CrocoDash.generator import generator_html
+def test_show_embeds_server_page():
+    pytest.importorskip("IPython")
+    from CrocoDash.server import show
 
-    page = generator_html(port=8799)
-    assert 'data-server="http://localhost:8799"' in page
-    assert "gen.dataset.server" in page  # the shared croc_generator.js
+    assert show(port=8799).src == "http://localhost:8799/"

@@ -4,7 +4,8 @@
 to build its form, and ``/static`` the page's JS and CSS (the same files the
 docs page loads). All state lives in the browser; the server is stateless.
 
-Run with ``crocodash explore``.  Requires fastapi and uvicorn:
+Run with ``crocodash explore``; in Jupyter, ``show()`` embeds the page.
+Requires fastapi and uvicorn:
   pip install fastapi "uvicorn[standard]"
 """
 
@@ -271,3 +272,19 @@ def health():
 @app.get("/api/data")
 def data():
     return _cache["data"]
+
+
+def show(port: int = PORT, height: int = 900):
+    """Embed the recipe builder in a Jupyter cell.
+
+    The server must be running (``crocodash explore --no-browser``) and
+    reachable from the browser at ``localhost:<port>``.
+
+    Examples
+    --------
+    >>> from CrocoDash.server import show
+    >>> show()
+    """
+    from IPython.display import IFrame
+
+    return IFrame(f"http://localhost:{port}/", width="100%", height=height)
