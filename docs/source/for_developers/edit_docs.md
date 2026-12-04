@@ -20,9 +20,9 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 | `reference/datasets.md` | Data products and access methods | hand intro + **generated** tables (`_datasets_tables.md`) |
 | `reference/index.md` | Reference overview, glossary and changelog link | hand |
 | `for_developers/` | Architecture and extension guides | hand |
-| `_generate/explorer.py` | Writes the generated files from the forcing and product registries and CESM's XML | hand |
+| `_generate/reference.py` | Writes the generated files from the forcing and product registries and CESM's XML | hand |
 
-`explorer.py` writes `_static/croc_builder_data.json`, `reference/forcing_configurators.md` and
+`reference.py` writes `_static/croc_builder_data.json`, `reference/forcing_configurators.md` and
 `reference/_datasets_tables.md` before each build. They are gitignored, so a new configurator,
 argument, data product, access method or compset appears in the docs without editing a page.
 `conf.py` excludes `**/_*.md`: a file whose name starts with `_` is a piece that the page next to

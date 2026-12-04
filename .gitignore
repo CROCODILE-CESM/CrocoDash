@@ -169,7 +169,7 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# Written by docs/source/_generate/explorer.py at build time
+# Written by docs/source/_generate/reference.py at build time
 docs/source/_static/croc_builder_data.json
 docs/source/reference/forcing_configurators.md
 docs/source/reference/_datasets_tables.md

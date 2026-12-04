@@ -158,13 +158,13 @@ html_js_files = [
 
 # -- Generated pages ---------------------------------------------------------
 # The recipe builder's data and the forcing reference are written from the forcing
-# and product registries before every build (see _generate/explorer.py).
+# and product registries before every build (see _generate/reference.py).
 
 
 def _generate_pages(app):
-    import explorer
+    import reference
 
-    explorer.write_all(HERE)
+    reference.write_all(HERE)
 
 
 def setup(app):
