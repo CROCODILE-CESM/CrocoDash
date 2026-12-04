@@ -192,12 +192,11 @@ topo.masked_depth.plot()
 ```yaml
 topo:
   min_depth: 9.5
-  source:
-    type: dataset
-    bathymetry_path: /path/to/gebco.nc
-    longitude_coordinate_name: lon
-    latitude_coordinate_name: lat
-    vertical_coordinate_name: elevation
+  source: from_dataset
+  bathymetry_path: /path/to/gebco.nc
+  longitude_coordinate_name: lon
+  latitude_coordinate_name: lat
+  vertical_coordinate_name: elevation
 ```
 :::
 ::::
@@ -270,9 +269,8 @@ topo = Topo.from_topo_file(grid, "/path/to/ocean_topo.nc", min_depth=5.0)
 ```yaml
 topo:
   min_depth: 5.0
-  source:
-    type: from_file
-    topo_file_path: /path/to/ocean_topo.nc
+  source: depth_via_topog_file
+  file_path: /path/to/ocean_topo.nc
 ```
 :::
 ::::
@@ -303,9 +301,8 @@ topo.set_flat(1000.0)
 ```yaml
 topo:
   min_depth: 10.0
-  source:
-    type: flat
-    depth: 1000.0
+  source: flat
+  D: 1000.0
 ```
 :::
 ::::
@@ -315,10 +312,28 @@ topo:
 
 Basins like MOM6's `TOPO_CONFIG` options.
 
+::::{tab-set}
+:sync-group: interface
+
+:::{tab-item} Python
+:sync: python
 ```python
 topo = Topo(grid, min_depth=10.0)
 topo.set_bowl(max_depth=4000.0, dedge=500.0)
 ```
+:::
+
+:::{tab-item} YAML
+:sync: yaml
+```yaml
+topo:
+  min_depth: 10.0
+  source: bowl          # or spoon
+  max_depth: 4000.0
+  dedge: 500.0
+```
+:::
+::::
 
 - {py:meth}`~CrocoDash.topo.Topo.set_bowl`: deepest in the middle, shoaling to `dedge` at
   all four edges.
@@ -402,8 +417,8 @@ vgrid = VGrid.from_file("/path/to/vgrid.nc", variable_name="dz")
 :sync: yaml
 ```yaml
 vgrid:
-  type: from_file
-  filename: /path/to/vgrid.nc
+  type: from_vgrid_file
+  file_path: /path/to/vgrid.nc
   variable_name: dz
 ```
 :::

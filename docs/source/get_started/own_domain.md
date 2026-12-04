@@ -49,20 +49,23 @@ crocodash template --output case.yaml --machine glade
 `grid`, `topo` and `vgrid` make the domain; `case` holds the `Case` arguments and `forcings` the
 `configure_forcings` arguments. The comments explain each key.
 
-- Fill in `<CESM>`, `<casedir>` and `<inputdir>` as absolute paths (`~` isn't expanded), `project`
-  and the case name.
+- Fill in `<CESM>`, `<casedir>` and `<inputdir>` (`~` is expanded), `project` and the case
+  name.
 - Set `compset` and `atm_grid_name` from step 1, replace `forcings` with the picker's section and
   fill in its `<...>` values.
 - `function_name: get_glorys_data_from_rda` reads GLORYS on GLADE; elsewhere,
   `get_glorys_data_script_for_cli` writes a download script.
+
+The older `topo.source: {type: flat|dataset|from_file, ...}` form is still read.
+The {ref}`recipe builder <yaml-generator>` writes this format for you.
 
 For a domain YAML can't build, make that piece in Python, save it, and point the YAML at the file:
 
 | Section | YAML builds | Anything else |
 |---|---|---|
 | `grid` | A box from extent and resolution, or a file (`supergrid_path`) | {ref}`Subsets <grids-subset-supergrid>`, {ref}`polar grids <grids-polar>`; save with `grid.write_supergrid(path)` |
-| `topo` | `flat`, `dataset` (e.g. GEBCO) or `from_file` | {ref}`Hand edits <topo-editor>`, {ref}`idealized shapes <topo-synthetic>`; save with `topo.write_topo(path)` |
-| `vgrid` | `uniform`, `hyperbolic` or `from_file` | {ref}`Other vertical grids <grids-vertical>`; save with `vgrid.write(path)` |
+| `topo` | `source:` any `Topo.set_<source>` mom6_forge lists: `flat`, `from_dataset` (e.g. GEBCO), `depth_via_topog_file`, `spoon`, `bowl`; the other keys are that method's arguments | {ref}`Hand edits <topo-editor>`, {ref}`idealized shapes <topo-synthetic>`; save with `topo.write_topo(path)` |
+| `vgrid` | `type:` `uniform`, `hyperbolic` or `from_vgrid_file`; the other keys are that `VGrid` method's arguments | {ref}`Other vertical grids <grids-vertical>`; save with `vgrid.write(path)` |
 
 ## 4. Create it
 

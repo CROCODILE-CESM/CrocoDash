@@ -54,3 +54,17 @@
 #croc-copy {
   font-size: 0.85em;
 }
+
+#croc-gen details {
+  margin: 0.2em 0 0.4em;
+}
+
+#croc-gen summary {
+  cursor: pointer;
+  font-size: 0.9em;
+  color: var(--pst-color-text-muted, #666);
+}
+
+#croc-gen input:invalid {
+  border-color: #c33;
+}

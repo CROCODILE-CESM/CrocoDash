@@ -197,28 +197,29 @@ def _fork(args):
 
 
 def _explore(args):
-    try:
-        import threading
-        import time
-        import webbrowser
+    import threading
+    import time
+    import webbrowser
 
+    try:
         import uvicorn
+
+        from CrocoDash.server import PORT, app
     except ImportError:
         raise CrocoDashCliError(
             "crocodash explore needs fastapi and uvicorn:\n"
             "  pip install fastapi 'uvicorn[standard]'"
         )
 
-    from CrocoDash.server import PORT, app
-
     port = args.port or PORT
-    url = f"http://localhost:{port}/api/health"
+    url = f"http://localhost:{port}/"
+    print(f"CrocoDash recipe builder: {url}  (Ctrl-C to stop)")
 
     if not args.no_browser:
 
         def _open():
             time.sleep(1.5)
-            webbrowser.open(url.replace("/api/health", ""))
+            webbrowser.open(url)
 
         threading.Thread(target=_open, daemon=True).start()
 

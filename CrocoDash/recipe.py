@@ -6,11 +6,19 @@ domain, ``case`` holds `CrocoDash.case.Case` arguments and ``forcings``
 and ``crocodash dump`` use this module.
 """
 
+import os
 from datetime import datetime
 from pathlib import Path
 
 import xarray as xr
 import yaml
+from mom6_forge.yaml_schema import (
+    TOPO_YAML_SOURCES,
+    VGRID_YAML_TYPES,
+    grid_from_yaml,
+    topo_from_yaml,
+    vgrid_from_yaml,
+)
 
 from CrocoDash.case import Case
 from CrocoDash import case_state
@@ -28,15 +36,25 @@ from CrocoDash.logging import setup_logger
 
 logger = setup_logger(__name__)
 
-_TOPO_SOURCE_TYPES = {"flat", "dataset", "from_file"}
-_VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
+# Legacy nested ``topo.source: {type: ...}`` form, translated to the
+# mom6_forge schema (``topo.source: <name>`` plus that method's arguments).
+_LEGACY_TOPO_TYPES = {"flat", "dataset", "from_file"}
+_VGRID_TYPES = set(VGRID_YAML_TYPES) | {"from_file"}  # from_file: deprecated alias
+
+_CASE_PATH_KEYS = ("cesmroot", "caseroot", "inputdir")
 
 
 def load_config(path):
-    """Read a YAML case config and check it with `validate_config_structure`."""
+    """Read a YAML case config and check it with `validate_config_structure`.
+
+    ``~`` in ``case.cesmroot``, ``case.caseroot`` and ``case.inputdir`` is
+    expanded.
+    """
     with open(path) as f:
         config = yaml.safe_load(f)
     validate_config_structure(config)
+    for key in _CASE_PATH_KEYS:
+        config["case"][key] = os.path.expanduser(str(config["case"][key]))
     return config
 
 
@@ -56,15 +74,20 @@ def validate_config_structure(config):
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
 
-    topo_cfg = config.get("topo", {})
-    source_cfg = topo_cfg.get("source", {})
-    if "source" in topo_cfg and source_cfg.get("type") not in _TOPO_SOURCE_TYPES:
-        raise ValueError(f"topo.source.type must be one of {_TOPO_SOURCE_TYPES}")
+    topo_cfg = config.get("topo") or {}
+    source = topo_cfg.get("source")
+    if isinstance(source, dict):
+        if source.get("type") not in _LEGACY_TOPO_TYPES:
+            raise ValueError(
+                f"topo.source.type must be one of {sorted(_LEGACY_TOPO_TYPES)}"
+            )
+    elif source is not None and source not in TOPO_YAML_SOURCES:
+        raise ValueError(f"topo.source must be one of {list(TOPO_YAML_SOURCES)}")
 
-    vgrid_cfg = config.get("vgrid", {})
+    vgrid_cfg = config.get("vgrid") or {}
     vgrid_type = vgrid_cfg.get("type")
     if vgrid_type is not None and vgrid_type not in _VGRID_TYPES:
-        raise ValueError(f"vgrid.type must be one of {_VGRID_TYPES}")
+        raise ValueError(f"vgrid.type must be one of {list(VGRID_YAML_TYPES)}")
 
     forcings_cfg = config["forcings"]
     if "date_range" not in forcings_cfg:
@@ -96,58 +119,55 @@ def build_grid(grid_cfg):
         if grid_cfg.get("name"):
             grid.name = grid_cfg["name"]
         return grid
-    return Grid(**grid_cfg)
+    return grid_from_yaml(grid_cfg)
+
+
+def _translate_legacy_topo(topo_cfg):
+    """``source: {type: flat|dataset|from_file, ...}`` -> the mom6_forge form."""
+    source = dict(topo_cfg["source"])
+    source_type = source.pop("type", "flat")
+    cfg = {k: v for k, v in topo_cfg.items() if k != "source"}
+    if source_type == "flat":
+        cfg.update(source="flat", D=source["depth"])
+    elif source_type == "dataset":
+        cfg.update(source="from_dataset", **source)
+    elif source_type == "from_file":
+        cfg.update(source="depth_via_topog_file", file_path=source["topo_file_path"])
+    else:
+        raise ValueError(f"Unknown topo.source.type: '{source_type}'")
+    return cfg
 
 
 def build_topo(topo_cfg, grid):
     """Build the topography from a config's ``topo`` section.
 
-    ``source.type`` is ``"flat"`` (default; takes ``depth``), ``"dataset"``
-    (other keys go to `CrocoDash.topo.Topo.set_from_dataset`) or
-    ``"from_file"`` (takes ``topo_file_path``).
+    ``source`` names a `mom6_forge.yaml_schema.TOPO_YAML_SOURCES` entry
+    (``flat``, ``from_dataset``, ``depth_via_topog_file``, ``spoon``,
+    ``bowl``); the other keys besides ``min_depth`` are that ``Topo.set_*``
+    method's arguments. It defaults to ``flat``. The older nested form,
+    ``source: {type: flat|dataset|from_file, ...}``, is still read.
     """
-    min_depth = topo_cfg["min_depth"]
-    source = topo_cfg.get("source", {})
-    source_type = source.get("type", "flat")
-
-    if source_type == "from_file":
-        return Topo.from_topo_file(grid, source["topo_file_path"], min_depth=min_depth)
-
-    topo = Topo(grid, min_depth)
-
-    if source_type == "flat":
-        topo.set_flat(source["depth"])
-    elif source_type == "dataset":
-        topo.set_from_dataset(**{k: v for k, v in source.items() if k != "type"})
-    else:
-        raise ValueError(f"Unknown topo.source.type: '{source_type}'")
-
-    return topo
+    cfg = dict(topo_cfg)
+    if isinstance(cfg.get("source"), dict):
+        cfg = _translate_legacy_topo(cfg)
+    cfg.setdefault("source", "flat")
+    return topo_from_yaml(cfg, grid)
 
 
 def build_vgrid(vgrid_cfg, topo):
     """Build the vertical grid from a config's ``vgrid`` section.
 
-    ``type`` is ``"uniform"`` (default) or ``"hyperbolic"``, taking the
-    arguments of that `CrocoDash.vgrid.VGrid` method (``depth`` defaults to
-    the topography's maximum depth), or ``"from_file"``, taking those of
-    `CrocoDash.vgrid.VGrid.from_file`.
+    ``type`` names a `mom6_forge.yaml_schema.VGRID_YAML_TYPES` entry
+    (``uniform``, the default, ``hyperbolic`` or ``from_vgrid_file``); the
+    other keys are that `CrocoDash.vgrid.VGrid` method's arguments. For
+    ``uniform`` and ``hyperbolic``, ``depth`` defaults to the topography's
+    maximum depth.
     """
-    vgrid_type = vgrid_cfg.get("type", "uniform")
-
-    if vgrid_type == "from_file":
-        return VGrid.from_file(**{k: v for k, v in vgrid_cfg.items() if k != "type"})
-
-    depth = vgrid_cfg.get("depth") or topo.max_depth
-    kwargs = {k: v for k, v in vgrid_cfg.items() if k not in ("type", "depth")}
-    kwargs["depth"] = depth
-
-    if vgrid_type == "uniform":
-        return VGrid.uniform(**kwargs)
-    elif vgrid_type == "hyperbolic":
-        return VGrid.hyperbolic(**kwargs)
-    else:
-        raise ValueError(f"Unknown vgrid.type: '{vgrid_type}'")
+    cfg = dict(vgrid_cfg)
+    cfg.setdefault("type", "uniform")
+    if cfg["type"] in ("uniform", "hyperbolic") and not cfg.get("depth"):
+        cfg["depth"] = topo.max_depth
+    return vgrid_from_yaml(cfg)
 
 
 def create_case_from_yaml(config, override=False, configure_only=False):
@@ -286,14 +306,12 @@ def case_to_yaml(caseroot):
         },
         "topo": {
             "min_depth": min_depth,
-            "source": {
-                "type": "from_file",
-                "topo_file_path": state["topo_path"],
-            },
+            "source": "depth_via_topog_file",
+            "file_path": state["topo_path"],
         },
         "vgrid": {
-            "type": "from_file",
-            "filename": state["vgrid_path"],
+            "type": "from_vgrid_file",
+            "file_path": state["vgrid_path"],
         },
         "case": {
             # Derived/resolved fields — require explicit mapping from state keys

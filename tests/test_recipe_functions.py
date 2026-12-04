@@ -10,6 +10,7 @@ Covers:
 """
 
 import copy
+from pathlib import Path
 
 import pytest
 import yaml
@@ -78,7 +79,8 @@ MINIMAL_VALID_CONFIG = {
     },
     "topo": {
         "min_depth": 9.5,
-        "source": {"type": "flat", "depth": 100.0},
+        "source": "flat",
+        "D": 100.0,
     },
     "vgrid": {"type": "uniform", "nk": 10, "depth": 100.0},
     "case": {
@@ -279,6 +281,48 @@ def test_build_topo_flat(get_rect_grid):
     assert topo.min_depth == pytest.approx(9.5, rel=0.01)
 
 
+def test_build_topo_flat_mom6_forge_form(get_rect_grid):
+    cfg = {"min_depth": 9.5, "source": "flat", "D": 500.0}
+    topo = build_topo(cfg, get_rect_grid)
+    assert float(topo.depth.max()) == pytest.approx(500.0)
+
+
+@pytest.mark.parametrize("source", ["spoon", "bowl"])
+def test_build_topo_synthetic(get_rect_grid, source):
+    cfg = {"min_depth": 9.5, "source": source, "max_depth": 1000.0, "dedge": 10.0}
+    topo = build_topo(cfg, get_rect_grid)
+    assert float(topo.depth.max()) > 0
+
+
+def test_build_topo_depth_via_topog_file(gen_grid_topo_vgrid, tmp_path):
+    grid, topo, _ = gen_grid_topo_vgrid
+    topo_path = tmp_path / "topo.nc"
+    topo.write_topo(topo_path)
+    cfg = {
+        "min_depth": topo.min_depth,
+        "source": "depth_via_topog_file",
+        "file_path": str(topo_path),
+    }
+    assert build_topo(cfg, grid).depth.shape == topo.depth.shape
+
+
+def test_validate_invalid_topo_source_string():
+    config = {**MINIMAL_VALID_CONFIG, "topo": {"min_depth": 1.0, "source": "bogus"}}
+    with pytest.raises(ValueError, match="topo\\.source must be one of"):
+        validate_config_structure(config)
+
+
+def test_load_config_expands_user(tmp_path):
+    config = {
+        **MINIMAL_VALID_CONFIG,
+        "case": {**MINIMAL_VALID_CONFIG["case"], "caseroot": "~/croc_cases/x"},
+    }
+    path = tmp_path / "recipe.yaml"
+    path.write_text(yaml.dump(config))
+    loaded = load_config(path)
+    assert loaded["case"]["caseroot"] == str(Path("~/croc_cases/x").expanduser())
+
+
 def test_build_topo_from_file(gen_grid_topo_vgrid, tmp_path):
     grid, orig_topo, _ = gen_grid_topo_vgrid
     topo_path = tmp_path / "ocean_topog.nc"
@@ -339,9 +383,16 @@ def test_build_vgrid_from_file(get_vgrid, tmp_path):
     assert vgrid.depth == pytest.approx(get_vgrid.depth, rel=0.01)
 
 
+def test_build_vgrid_from_vgrid_file(get_vgrid, tmp_path):
+    vgrid_path = tmp_path / "vgrid.nc"
+    get_vgrid.write(vgrid_path)
+    cfg = {"type": "from_vgrid_file", "file_path": str(vgrid_path)}
+    assert build_vgrid(cfg, topo=None).nk == get_vgrid.nk
+
+
 def test_build_vgrid_unknown_type_raises(get_rect_grid_and_topo):
     _, topo = get_rect_grid_and_topo
-    with pytest.raises(ValueError, match="Unknown vgrid\\.type"):
+    with pytest.raises(ValueError, match="vgrid\\.type must be one of"):
         build_vgrid({"type": "bogus", "nk": 5}, topo)
 
 
@@ -398,8 +449,8 @@ def test_case_to_yaml_structure(get_CrocoDash_case):
     assert set(config.keys()) >= {"grid", "topo", "vgrid", "case"}
     assert "supergrid_path" in config["grid"]
     assert "min_depth" in config["topo"]
-    assert config["topo"]["source"]["type"] == "from_file"
-    assert config["vgrid"]["type"] == "from_file"
+    assert config["topo"]["source"] == "depth_via_topog_file"
+    assert config["vgrid"]["type"] == "from_vgrid_file"
     assert "cesmroot" in config["case"]
     assert "caseroot" in config["case"]
     assert "inputdir" in config["case"]
@@ -455,11 +506,8 @@ def test_case_to_yaml_round_trip(get_case_with_cf, tmp_path):
     assert reloaded["case"]["compset"] == config["case"]["compset"]
     assert reloaded["case"]["machine"] == config["case"]["machine"]
     assert reloaded["grid"]["supergrid_path"] == config["grid"]["supergrid_path"]
-    assert (
-        reloaded["topo"]["source"]["topo_file_path"]
-        == config["topo"]["source"]["topo_file_path"]
-    )
-    assert reloaded["vgrid"]["filename"] == config["vgrid"]["filename"]
+    assert reloaded["topo"]["file_path"] == config["topo"]["file_path"]
+    assert reloaded["vgrid"]["file_path"] == config["vgrid"]["file_path"]
     assert reloaded["forcings"]["date_range"] == config["forcings"]["date_range"]
     assert reloaded["forcings"]["boundaries"] == config["forcings"]["boundaries"]
     assert reloaded["forcings"]["product_name"] == config["forcings"]["product_name"]

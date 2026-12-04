@@ -117,7 +117,8 @@ redirects = {
 # -- HTML output -------------------------------------------------------------
 
 html_theme = "pydata_sphinx_theme"
-html_static_path = ["_static"]
+# ../../CrocoDash/static: the recipe builder JS/CSS, shared with `crocodash explore`.
+html_static_path = ["_static", "../../CrocoDash/static"]
 html_logo = "_static/crocodile.png"
 html_favicon = "_static/crocodile.png"
 html_title = "CrocoDash"
