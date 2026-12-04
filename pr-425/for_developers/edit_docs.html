@@ -480,14 +480,14 @@ answers &quot;how do I use CrocoDash, or a part of it?&quot; belongs here instea
 <td><p>Architecture and extension guides</p></td>
 <td><p>hand</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_generate/explorer.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_generate/reference.py</span></code></p></td>
 <td><p>Writes the generated files from the forcing and product registries and CESM's XML</p></td>
 <td><p>hand</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> writes <code class="docutils literal notranslate"><span class="pre">reference/forcing_configurators.md</span></code> and
+<p><code class="docutils literal notranslate"><span class="pre">reference.py</span></code> writes <code class="docutils literal notranslate"><span class="pre">reference/forcing_configurators.md</span></code> and
 <code class="docutils literal notranslate"><span class="pre">reference/_datasets_tables.md</span></code> before each build. They are gitignored, so a new configurator,
 argument, data product, access method or compset appears in the docs without editing a page.
 <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> excludes <code class="docutils literal notranslate"><span class="pre">**/_*.md</span></code>: a file whose name starts with <code class="docutils literal notranslate"><span class="pre">_</span></code> is a piece that the page next to
