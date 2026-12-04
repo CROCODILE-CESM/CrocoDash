@@ -1,191 +1,119 @@
-# Write Documentation
+# Writing documentation
 
-## Overview
+The CrocoDash docs are built with [Sphinx](https://www.sphinx-doc.org/) and written in
+[MyST Markdown](https://myst-parser.readthedocs.io/) (Markdown with Sphinx directives). Full
+examples and science use cases live in a separate site,
+[CrocoGallery](https://crocodile-cesm.github.io/CrocoGallery/) (a Jupyter Book); anything that
+answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 
-CrocoDash documentation is built using [Sphinx](https://www.sphinx-doc.org/) and written in [MyST (Markedly Structured Text)](https://myst-parser.readthedocs.io/) Markdown format. The documentation lives in two places: 
+## What goes where
 
-1. in the `docs/source` folder and is hosted on GitHub Pages.
-2. In a submodule and github repo called CrocoGallery, which hosts tutorials and a gallery for CrocoDash. This is also hosted on github pages, and is officially a Jupyter Book, which also runs in MyST. This is built and published similar to CrocoDash, but the frameowrk jupyter book is a bit different.
+| Path | What it holds | Written by |
+|---|---|---|
+| `index.md` | Landing page and the top navigation bar (its toctree) | hand |
+| `get_started/` | Tutorials: install (`index.md`) and the demo (`demo.ipynb`, run on every build) | hand |
+| `how_to/` | How-to guides, one task per page | hand |
+| `explanation/` | How CrocoDash works, and why | hand |
+| `reference/api.md` | The curated list of public objects | hand; pages under `reference/generated/` are **generated** by autosummary |
+| `reference/cli.md` | The `crocodash` command | **generated** from `cli.build_parser()` by sphinx-argparse |
+| `reference/forcing_configurators.md` | The regional compsets and every configurator's arguments | **generated** |
+| `reference/datasets.md` | Data products and access methods | hand intro + **generated** tables (`_datasets_tables.md`) |
+| `reference/index.md` | Reference overview, glossary and changelog link | hand |
+| `for_developers/` | Architecture and extension guides | hand |
+| `_generate/reference.py` | Writes the generated files from the forcing and product registries and CESM's XML | hand |
 
-## Building Documentation
+`reference.py` writes `reference/forcing_configurators.md` and
+`reference/_datasets_tables.md` before each build. They are gitignored, so a new configurator,
+argument, data product, access method or compset appears in the docs without editing a page.
+`conf.py` excludes `**/_*.md`: a file whose name starts with `_` is a piece that the page next to
+it includes, not a page of its own.
 
-### Basic Build
+To change what the generated pages say, change the code: a configurator's `input_params`
+comments, an `@accessmethod`'s `description` and `how_to_use`, a product's `description`. Compsets
+come from CESM's MOM_interface (`$CESMROOT/components/mom/cime_config/config_compsets.xml`).
 
-1. Activate the conda environment:
-   ```bash
-   mamba activate CrocoDash
-   ```
+## Which section does my page go in?
 
-2. Navigate to the docs folder:
-   ```bash
-   cd docs
-   ```
+The sections follow [Diátaxis](https://diataxis.fr/): each page serves one kind of need.
 
-3. Build HTML documentation:
-   ```bash
-   make html
-   ```
+| The reader is… | Section |
+|---|---|
+| learning by doing, start to finish | `get_started/` (tutorial) |
+| doing a task they already have in mind | `how_to/` (one task per page) |
+| trying to understand how or why | `explanation/` |
+| looking something up | `reference/` (generate it from the code where you can) |
 
-   This generates HTML files in `docs/build/html/`. Open `index.html` in your browser to view the built documentation. Pushing to a PR or main will build the docs online.
+Pages about CrocoDash's code, for contributors, go in `for_developers/`.
 
-### Clean Build
+## Building the docs
 
-If documentation seems stale or you encounter build errors, perform a clean build:
+Use the CrocoDash conda environment, from the repository root.
 
-```bash
-cd docs
-make clean
-make html
-```
-
-This removes cached build files and rebuilds from scratch.
-
-## Regenerating API Documentation
-
-When you add new modules or submodules to CrocoDash, you need to regenerate the
-auto-documentation from docstrings. Use **exactly** this command — it matches
-what CI runs, so its output is what will be compared against your commit:
-
-```bash
-cd docs
-rm -rf source/api-docs
-sphinx-apidoc \
-  -o source/api-docs \
-  -H "CrocoDash API Docs" \
-  --force \
-  ../CrocoDash \
-  ../CrocoDash/rm6 \
-  ../CrocoDash/visualCaseGen
-make html
-```
-
-**Why these flags:**
-
-- `-H "CrocoDash API Docs"` — sets the top-level heading (otherwise each regen
-  overwrites any hand-edited title).
-- `../CrocoDash/rm6` and `../CrocoDash/visualCaseGen` — exclude vendored
-  submodules that ship their own documentation.
-- `rm -rf source/api-docs` first — `sphinx-apidoc` only writes the files it
-  generates, so an `.rst` left over from a module that has since been renamed or
-  removed survives a regeneration untouched. Wiping the directory is what makes
-  those orphans show up (as deletions) in the CI diff.
-
-**Why this is needed:** The API docs are auto-generated from your Python
-docstrings. When you add new modules, Sphinx needs to scan them and create
-`.rst` files documenting the public API.
-
-**When to do this:**
-- You create a new module or submodule under `CrocoDash/`
-- You add new public classes or functions to existing modules
-- You significantly restructure the package
-
-**CI enforcement:** The `Deploy Sphinx Documentation` workflow re-runs the same
-`sphinx-apidoc` invocation on every push and PR and fails if the committed
-`source/api-docs/` differs from the generated output. If you see that failure,
-run the command above locally and commit the result.
-
-## Local Server Preview
-
-If you're on a supercomputer or want to preview documentation in a browser:
+Quick build, without running the demo:
 
 ```bash
-cd docs
-make serve
+sphinx-build -D nb_execution_mode=off docs/source _build
 ```
 
-This starts a local web server. The command will print a URL (typically `http://127.0.0.1:8080`) that you can access. Locally, just open the index.html file instead, don't start a server.
+Full build, as CI does it. The demo (`get_started/demo.ipynb`) creates a real case, so it needs a
+CESM checkout and your machine name (and a project code on NCAR machines):
 
-## MyST Markdown Format
-
-CrocoDash documentation uses MyST, which extends standard Markdown with Sphinx capabilities. It's powerful and modern! Take full advantage, we don't use RST for a reason.
-
-## Documentation Structure
-
-The documentation is organized as follows:
-
-```
-docs/source/
-├── index.md                 # Main landing page
-├── installation.md          # Installation instructions
-├── for_users/               # User-focused documentation
-│   └── index.md
-├── for_developers/          # Developer documentation
-│   ├── index.md
-│   ├── edit_docs.md         # This file
-│   └── ...
-├── api-docs/                # Auto-generated API documentation
-│   ├── modules.rst
-│   └── ...
-├── raw_data_access/         # See more about this below
-└── _static/                 # Static files (CSS, images, etc.)
+```bash
+export CESMROOT=/path/to/CESM CIME_MACHINE=derecho PROJECT=<project code>
+sphinx-build docs/source _build
 ```
 
-## Sphinx Configuration
+Without `CESMROOT`, the compset table shows a note instead. Open
+`_build/index.html` to look at the result.
 
-Sphinx configuration is in `docs/source/conf.py`. Key settings:
+## Writing pages
 
-- `extensions` - Sphinx extensions loaded (MyST, theme, etc.)
-- `html_theme` - The theme used
-- `myst_enable_extensions` - MyST-specific extensions enabled
+- Use MyST: `{ref}` for labels, `{doc}` for pages, `{py:class}`, `{py:meth}` and `{py:func}` for
+  the API. Give sections that other pages or sites link to an explicit label, e.g.
+  `(forcings-tides)=` above the heading, and never rename one (CrocoGallery links to them). When a
+  page moves, keep its labels and add the old path to `redirects` in `conf.py`.
+- How-to pages show Python.
+- Cards, grids and dropdowns come from [sphinx-design](https://sphinx-design.readthedocs.io/).
+- Code in `.md` pages is not run. Check it against the code when you change an API.
 
-Usually you don't need to modify this, but consult it if you're using advanced Sphinx features.
+## Notebooks
 
-## Raw Data Access
-Every night, there is a CI action (in raw_data_access_testing.yml) to check if the datasets are accessible. Those are then updated on a page in the documentation, https://crocodile-cesm.github.io/CrocoDash/reports/raw_data_status.html. The code to check the raw_data_access is in the raw_data_access subfolder of docs/source, called check_raw_data.py. There is also a script called generate_info.py in the same folder that generates `products.csv` and `functions.csv`, which list the products and functions available and are pulled into [Datasets](../for_users/datasets.md). This is **not** run automatically at build time (the call in `conf.py` is commented out) — if you add or change a data product, run `python raw_data_access/generate_info.py` from `docs/source/` and commit the regenerated CSVs.
+Notebooks are committed **without outputs** and run by [myst-nb](https://myst-nb.readthedocs.io/)
+on every build. A failing cell fails the build, which is the point: the demo on the site is
+always one that ran. Cell tags control what readers see: `hide-input` (plots), `hide-output` (long
+logs), `remove-cell`. Clear outputs before committing (`jupyter nbconvert --clear-output --inplace`).
+
+If a notebook can't run in CI for a reason outside CrocoDash (a CESM or network outage), set the
+repository variable `DOCS_NB_EXECUTION` to `off`, which builds the docs without running notebooks,
+and open an issue.
+
+## Docstrings
+
+The API reference is built from docstrings with [numpydoc](https://numpydoc.readthedocs.io/).
+Keep docstrings short: one line when the name and signature already say what it does (e.g.
+`ProductRegistry.list_products`). Add numpy sections (`Parameters`, `Returns`, `Raises`) only for
+what the signature doesn't show: units, allowed values, side effects, errors a caller should handle.
+To add an object to the reference, list it in `reference/api.md`. The build warns about listed
+objects with no docstring and about documented parameters that don't exist.
+
+Forcing configurators are described by their `input_params` comments, which the forcing reference
+shows. Keep those comments precise.
 
 ## Diagrams
-Most diagrams in these docs are inline ```{mermaid}``` blocks rendered directly by Sphinx via `sphinxcontrib.mermaid` — no generation step needed, just edit the block in place.
 
-## Common Errors
+`sphinxcontrib.mermaid` renders inline ```` ```{mermaid} ```` blocks, but no page uses one: a table
+or a list is usually clearer.
 
-The Common Errors link on the docs is just a Github Dicussion on CrocoDash! Feel free to add anything to that.
+## Raw data checks
 
-## Publishing Documentation (This is important! Read This!)
+A nightly workflow (`raw_data_access_testing.yml`) checks that every data source is reachable and
+publishes https://crocodile-cesm.github.io/CrocoDash/reports/raw_data_status.html. Its code is
+`docs/source/raw_data_access/check_raw_data.py` (with `generate_info.py`); that folder isn't part of
+the docs build.
 
-CrocoDash documentation is automatically published to GitHub Pages when you push to the main branch (via GitHub Actions or similar CI/CD). No manual steps are required, but ensure:
+## Publishing
 
-1. Your documentation builds locally without errors
-2. All cross-references are valid
-3. You've committed and pushed changes to GitHub
-
-How it is built is with a github action called deploy_sphinx_docs.yml. What it does is build the docs, and based on if its a PR or a push to main, pushes the files to a folder in the gh-pages branch in the repo. Github Settings Pages is setup to deploy everytime there is a push to gh_pages. This deploys **everything** in gh-pages. This means a subfolder called workshop, will show up under the link crocodile-cesm.github.io/CrocoDash/workshop, and one called "pr-28" will show up under the sublink /pr-28/. This is useful because of how we setup the docs. 
-
-Old versions of the docs may be set under links workshop (which I've set up manually), the latest push to main is under the subfolder /latest/. Prs are in /pr-xx/. The main index page just reroutes to /latest/
-
-## Troubleshooting
-
-### API docs not appearing
-
-Check that:
-1. You ran `sphinx-apidoc -o source/api-docs ../CrocoDash`
-2. The generated files exist in `source/api-docs/`
-3. The `api-docs/modules` is referenced in `index.md` toctree
-
-### Documentation not updating after changes
-
-Try a clean build:
-```bash
-make clean
-make html
-```
-
-The HTML files are cached; cleaning removes stale caches.
-
-### Broken cross-references
-
-Ensure that:
-1. The file path is correct (relative to the docs source)
-2. You use the correct Sphinx role syntax: `{py:class}`, `{py:func}`, etc.
-3. The Python object actually exists and is properly imported
-
-
-## Best Practices
-
-1. **Use Clear Headings** - Organize content with proper heading hierarchy (# for main, ## for sections, etc.)
-2. **Write Docstrings** - Add docstrings to all public functions, classes, and modules; API docs pull from these
-3. **Link to Code** - Use cross-references to link documentation to actual code
-4. **Test Links** - After building, check that internal and external links work
-5. **Keep It Updated** - Update documentation when you change the API or add features
-6. **Use Admonitions** - Highlight warnings, notes, and important information
-7. **Provide Examples** - Include code examples where helpful
-8. **Review Locally** - Always build and review documentation locally before pushing
+`.github/workflows/deploy_sphinx_docs.yml` builds the docs on every pull request and push to main,
+and pushes the HTML to a folder on the `gh-pages` branch: `/latest/` for main, `/pr-<number>/` for
+a pull request (linked in a comment on the PR). GitHub Pages serves everything on `gh-pages`, so a
+hand-made folder such as `/workshop/` is served too. The site root redirects to `/latest/`.

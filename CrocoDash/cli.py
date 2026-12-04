@@ -1,3 +1,9 @@
+"""The ``crocodash`` command line: create, process, dump and share cases.
+
+Each subcommand wraps a Python entry point, e.g. ``create`` runs
+:func:`CrocoDash.recipe.create_case_from_yaml` on a YAML config.
+"""
+
 import argparse
 import json
 import shlex
@@ -190,8 +196,12 @@ def _fork(args):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser(prog="crocodash")
+def build_parser():
+    """The ``crocodash`` parser; each subcommand sets ``func`` to its handler."""
+    parser = argparse.ArgumentParser(
+        prog="crocodash",
+        description="Create, process, inspect and share CrocoDash cases.",
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # --- create ---
@@ -206,7 +216,8 @@ def main():
         "--override",
         action="store_true",
         default=False,
-        help="Overwrite existing caseroot and inputdir if they exist.",
+        help="Delete any existing caseroot, inputdir and CESM build/run directory "
+        "of the same name first, processed forcing files included.",
     )
     create_parser.add_argument(
         "--configure-only",
@@ -236,16 +247,24 @@ def main():
     ef_parser.add_argument(
         "--config",
         default=None,
-        help="Direct path to config.json. Takes precedence over --caseroot.",
+        help="Path to the case's forcing config "
+        "(<inputdir>/extract_forcings/config.json). Takes precedence over --caseroot.",
     )
     ef_parser.add_argument(
         "--caseroot",
         default=None,
-        help="Path to the CESM caseroot.",
+        help="Path to the CESM caseroot. With neither --config nor --caseroot, "
+        "config.json in the current directory is used.",
     )
     ef_top = ef_parser.add_argument_group("Top-level actions")
-    ef_top.add_argument("--all", action="store_true", help="Run all components")
-    ef_components = ef_parser.add_argument_group("Forcing components")
+    ef_top.add_argument(
+        "--all", action="store_true", help="Run every component the case configured."
+    )
+    ef_components = ef_parser.add_argument_group(
+        "Forcing components",
+        "One flag per forcing component. A requested component the case did not "
+        "configure is skipped with a message.",
+    )
     # One flag per process-component any registered forcing type declares --
     # adding a new forcing type's process_components entry surfaces its flag
     # here automatically, no hand-added add_argument() call needed.
@@ -278,13 +297,20 @@ def main():
         help="Directory to write the bundle into.",
     )
     bundle_parser.add_argument(
-        "--cesmroot", required=True, help="Path to the CESM source root."
+        "--cesmroot",
+        required=True,
+        help="CESM source root used to build a temporary reference case; the "
+        "bundle records how your case differs from it.",
     )
     bundle_parser.add_argument(
-        "--machine", required=True, help="Machine name (e.g. derecho)."
+        "--machine",
+        required=True,
+        help="Machine name for the reference case (e.g. derecho).",
     )
     bundle_parser.add_argument(
-        "--project", required=True, help="Project/account number."
+        "--project",
+        required=True,
+        help="Project/account number for the reference case.",
     )
     bundle_parser.set_defaults(func=_bundle)
 
@@ -388,9 +414,18 @@ def main():
     )
     template_parser.set_defaults(func=_template, subparser=template_parser)
 
-    args = parser.parse_args()
+    return parser
+
+
+def main(argv=None):
+    """Run the ``crocodash`` command on `argv` (default ``sys.argv[1:]``)."""
+    args = build_parser().parse_args(argv)
     try:
         args.func(args)
     except CrocoDashCliError as e:
         print(str(e), file=sys.stderr)
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

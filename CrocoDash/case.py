@@ -1,3 +1,5 @@
+"""A regional MOM6 case inside CESM: the `Case` class."""
+
 from pathlib import Path
 import uuid
 import shutil
@@ -65,8 +67,71 @@ _NCPL_BASE_SECONDS = {
 
 
 class Case:
-    """This class represents a regional MOM6 case within the CESM framework. It is similar to the
-    Experiment class in the regional_mom6 package, but with modifications to work within the CESM framework.
+    """A regional MOM6 case inside CESM.
+
+    Creating one writes the grid, topography and vertical grid to `inputdir`,
+    creates the CESM case in `caseroot` and prints the forcing arguments the
+    compset needs; if it fails, it removes what it made. Then call
+    `configure_forcings` and `process_forcings`, and CESM's ``./case.build``
+    and ``./case.submit``.
+
+    Parameters
+    ----------
+    cesmroot : str or Path
+        CESM source root.
+    caseroot : str or Path
+        New CESM case directory.
+    inputdir : str or Path
+        New directory for input files; not the caseroot or inside it.
+    compset : str
+        Regional compset alias or long name, e.g. ``"CR_JRA"`` or
+        ``"1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"``.
+    ocn_grid : Grid
+        Horizontal grid, with a name CESM doesn't know yet (unless `override`).
+    ocn_topo : Topo
+        Topography on `ocn_grid`.
+    ocn_vgrid : VGrid
+        Vertical grid.
+    atm_grid_name : str, default "TL319"
+        Atmosphere grid, e.g. ``"TL319"`` (JRA) or ``"T62"`` (NYF).
+    rof_grid_name : str, optional
+        Runoff grid, for compsets with runoff; the compset's if None.
+    ninst : int, default 1
+        Number of model instances.
+    machine : str
+        CESM machine, e.g. ``"derecho"``. Required: None raises ValueError.
+    project : str, optional
+        Batch account code, on machines that need one.
+    override : bool, default False
+        Delete an existing caseroot, inputdir and build/run directory first, and
+        ``inputdir/extract_forcings`` on every `configure_forcings`.
+    ntasks_ocn : int, optional
+        MOM6 MPI tasks. If None, CIME's ``S``/``M``/``L`` PE layout is picked
+        from the ocean point count at ~170 points per task (60 with MARBL):
+        one node ``S``, two or three ``M``, more ``L``.
+    job_queue : str, optional
+        Batch queue; CESM's default if None. Ignored without a batch system.
+    job_wallclock_time : str, optional
+        Wall-clock limit as ``"hh:mm:ss"``; CESM's default if None.
+
+    Examples
+    --------
+    With ``grid``, ``topo`` and ``vgrid`` built as in :ref:`walkthrough`:
+
+    >>> case = Case(
+    ...     cesmroot="/path/to/cesm",
+    ...     caseroot="/path/to/cases/demo",
+    ...     inputdir="/path/to/inputs/demo",
+    ...     compset="1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV",
+    ...     ocn_grid=grid, ocn_topo=topo, ocn_vgrid=vgrid,
+    ...     atm_grid_name="T62", machine="derecho", project="ABCD0001",
+    ... )
+    >>> case.configure_forcings(
+    ...     date_range=["2020-01-01 00:00:00", "2020-01-09 00:00:00"],
+    ...     product_name="reference_ocean",
+    ...     function_name="get_reference_ocean_data",
+    ... )
+    >>> case.process_forcings()
     """
 
     def __init__(
@@ -89,52 +154,7 @@ class Case:
         job_queue: str | None = None,
         job_wallclock_time: str | None = None,
     ):
-        """
-        Initialize a new regional MOM6 case within the CESM framework.
-
-        Parameters
-        ----------
-        cesmroot : str | Path
-            Path to the existing CESM root directory.
-        caseroot : str | Path
-            Path to the case root directory to be created.
-        inputdir : str | Path
-            Path to the input directory to be created. It can't be the caseroot
-            or inside it, and the caseroot can't be inside the folders CrocoDash
-            makes in it (ocn, ice, wav, mapping, extract_forcings).
-        compset : str
-            The component set alias (e.g. "G_JRA") or long name
-            (e.g. "1850_DATM%JRA_SLND_SICE_MOM6_SROF_SGLC_SWAV_SESP") for the case.
-        ocn_grid : Grid
-            The ocean grid object to be used in the case.
-        ocn_topo : Topo
-            The ocean topography object to be used in the case.
-        ocn_vgrid : VGrid
-            The ocean vertical grid object to be used in the case.
-        atm_grid_name : str, optional
-            The atmosphere grid name of the case. Default is "TL319".
-        rof_grid_name : str | None, optional
-            The runoff grid name of the case. Default is None.
-            If None, it will be set according to the compset. If multiple
-            options are available, the user will be prompted to select one.
-        ninst : int, optional
-            The number of model instances. Default is 1.
-        machine : str, optional
-            The machine name to be used in the case. Default is None.
-        project : str, optional
-            The project name to be used in the case. Default is None.
-            If the machine requires a project, this argument must be provided.
-        override : bool, optional
-            Whether to override existing caseroot and inputdir directories. Default is False.
-        ntasks_ocn : int, optional
-            Number of tasks for the ocean model. If None, defaults to VisualCaseGen Grid Calculation.
-        job_queue: str, optional
-            The queue to submit the CESM case to. If None, defaults to the CESM defaults (usually main).
-            Must be one of the machine's queues. Ignored, with a warning, on a machine with no
-            batch system (e.g. ubuntu-latest).
-        job_wallclock_time: str, optional
-            Must be in the form hh:mm:ss. If None, defaults to the CESM defaults
-        """
+        # Parameters are documented in the class docstring (numpydoc style).
 
         # Capture scalar init args for state serialization before any local vars are added.
         _locals = locals()
@@ -263,22 +283,22 @@ class Case:
 
     @property
     def cice_in_compset(self):
-        """Check if CICE is included in the compset."""
+        """True if the compset includes the CICE sea ice model."""
         return "CICE" in self.compset_lname
 
     @property
     def ww3_in_compset(self):
-        """Check if WW3 is included in the compset."""
+        """True if the compset includes the WW3 wave model."""
         return "WW3" in self.compset_lname
 
     @property
     def runoff_in_compset(self):
-        """Check if runoff is included in the compset."""
+        """True if the compset includes a runoff model (not SROF)."""
         return "SROF" not in self.compset_lname
 
     @property
     def bgc_in_compset(self):
-        """Check if BGC is included in the compset."""
+        """True if the compset includes MARBL biogeochemistry."""
         return "%MARBL" in self.compset_lname
 
     @classmethod
@@ -302,7 +322,7 @@ class Case:
         job_queue: str | None = None,
         job_wallclock_time: str | None = None,
     ):
-        """Perform sanity checks on the input arguments to ensure they are valid and consistent."""
+        """Check `Case` arguments before anything is written."""
 
         # The grid files are written to inputdir before create_newcase runs, and
         # create_newcase refuses a caseroot that already exists. The same goes
@@ -521,65 +541,34 @@ class Case:
         function_overrides: dict = None,
         **kwargs,
     ):
-        """
-        Configure the boundary conditions and tides for the MOM6 case.
+        """Record the forcing configuration; `process_forcings` fetches the data.
 
-        Sets up initial and boundary condition forcing data for MOM6 using a specified product
-        and download function. Optionally configures tidal constituents if specified. Supports
-        a large data workflow mode that defers data download and processing to an external script.
+        Writes the active forcing types' ``user_nl_*`` and XML settings, sets
+        ``RUN_STARTDATE``, ``STOP_N`` (days) and ``CALENDAR``, and saves
+        ``inputdir/extract_forcings/config.json``. Calling it again replaces the
+        configuration and removes forcing files made for the old one; ``user_nl``
+        values outside its ``! >>> CrocoDash configure_forcings`` blocks are kept.
+        With several cases in one session, call it right after creating each
+        case; on an older case it raises RuntimeError.
 
         Parameters
         ----------
         date_range : list of str
-            Start and end dates for the forcing data, formatted as strings.
-            Must contain exactly two elements.
-        boundaries : list of str, optional
-            List of open boundaries to process (e.g., ["south", "north"]).
-            Default is ["south", "north", "west", "east"].
-        product_name : str, optional
-            Name of the forcing data product to use. Default is "GLORYS".
-        function_name : str, optional
-            Name of the function to call for downloading the forcing data.
-            Default is "get_glorys_data_script_for_cli".
+            Start and end, e.g. ``["2020-01-01 00:00:00", "2020-02-01 00:00:00"]``.
+        boundaries : list of str, default ["south", "north", "west", "east"]
+            Open boundaries; their order sets the OBC segment numbers.
+        product_name : str, default "GLORYS"
+            Registered MOM6 forcing product, e.g. ``"reference_ocean"``; see
+            :ref:`data-access`.
+        function_name : str, default "get_glorys_data_script_for_cli"
+            Access method. The default writes a download script to run before
+            `process_forcings`; ``"get_glorys_data_from_rda"`` reads NCAR's copy.
         function_overrides : dict, optional
-            Overrides for `function_name`'s non-required arguments (e.g. `{"member": 3}`
-            to select a specific ensemble member for a CESM2-LENS2-style product). Keys
-            must match one of the function's non-required, defaulted parameters; any other
-            key raises a ValueError. Without this, the function's own defaults are used,
-            which previously could only be changed by hand-editing `config.json` between
-            `configure_forcings()` and `process_forcings()`.
-        kwargs :
-            These are the configuration options (please see accepted arguments in the configuration classes)
-        Raises
-        ------
-        TypeError
-            If inputs such as `date_range`, `boundaries`, or `tidal_constituents` are not lists of strings.
-        ValueError
-            If `date_range` does not have exactly two elements, or if tidal arguments are inconsistently specified.
-            Also raised if an invalid product or function is provided, or if `function_overrides`
-            contains a key that is not a valid overridable argument of `function_name`.
-        AssertionError
-            If the selected data product is not categorized as a forcing product.
-        RuntimeError
-            If another case was created after this one in the same session (see Notes).
-
-        Notes
-        -----
-        - Downloads forcing data (or creates a script) for each boundary and the initial condition unless the large data workflow is used.
-        - In large data workflow mode, creates a folder structure and `config.json` file for later manual processing.
-        - This method must be called before `process_forcings()`.
-        - Calling it again replaces the previous forcing configuration. Its user_nl
-          entries sit in `! >>> CrocoDash configure_forcings` blocks, which every call
-          rewrites; values set outside those blocks are kept and take precedence.
-          Files `process_forcings()` made for a different configuration are removed,
-          so that it regenerates them.
-        - With several cases in one session, call it on each case right after
-          creating it: it writes through visualCaseGen's global state, which belongs
-          to the case created last, and raises a RuntimeError on any other case.
-
-        See Also
-        --------
-        process_forcings : Executes the actual boundary, initial condition, and tide setup based on the configuration.
+            Values for `function_name`'s optional arguments, e.g. ``{"member": 3}``.
+        **kwargs
+            Arguments of the forcing configurators the compset activates (see
+            :ref:`forcing-reference`); an optional one such as tides is on when
+            all its required arguments are given. Others are silently ignored.
         """
 
         # Set up Forcings Folder
@@ -745,42 +734,25 @@ class Case:
         self._configure_forcings_called = True
 
     def process_forcings(self, **kwargs):
-        """
-        Process boundary conditions, initial conditions, and other forcings for a MOM6 case. It's a wrapper around forcing/driver.py
+        """Fetch the forcing data and write the forcing files.
 
-        This method configures a regional MOM6 case's ocean state boundaries and initial conditions
-        using previously downloaded data setup in configure_forcings. The method expects `configure_forcings()` to be
-        called beforehand.
+        Runs each component `configure_forcings` recorded, in dependency order,
+        writing to ``inputdir/ocn`` (and ``ice``/``wav``) with raw data in
+        ``inputdir/extract_forcings``. Same as ``crocodash process``.
 
         Parameters
         ----------
-        kwargs : bool, optional
-            Whether to run each process component, of the form
-            `process_{flag_name}=False` (e.g. `process_ic=False`,
-            `process_bgcic=False`). Defaults to True for every component
-            that's actually active for this case's compset -- components
-            that aren't active are silently skipped regardless. Valid
-            `{flag_name}`s come from every active configurator's
-            `process_components` (see `CrocoDash.forcing.base`).
+        **kwargs : bool
+            ``process_<name>=False`` skips a component unless another needs it.
+            Names: ``ic``, ``bc``, ``tides``, ``chl``, ``runoff``, ``bgcic``,
+            ``bgcironforcing``, ``bgcrivernutrients``, ``cice``, ``ww3``.
 
         Raises
         ------
-        RuntimeError
-            If `configure_forcings()` was not called before this method.
-        TypeError
-            If a `process_*` kwarg is passed that doesn't match any active
-            configurator's `process_components` flag name.
-        FileNotFoundError
-            If required unprocessed files are missing in the expected directories.
-
-        Notes
-        -----
-        - This method uses variable name mappings specified in the forcing product configuration.
-        - Applies forcing-related namelist and XML updates at the end of the method.
-
-        See Also
-        --------
-        configure_forcings : Must be called before this method to set up the environment.
+        CrocoDash.forcing.utils.DownloadScriptWritten
+            A download script was written instead: run it, then call this again.
+        CrocoDash.forcing.base.ReconfigureRequired
+            ``config.json`` is from an incompatible version: rerun `configure_forcings`.
         """
         if not self._configure_forcings_called:
             raise RuntimeError(
@@ -806,11 +778,12 @@ class Case:
 
     @property
     def name(self) -> str:
+        """The case name: the last part of `caseroot`."""
         return self.caseroot.name
 
     @property
     def expt(self) -> rmom6.experiment:
-
+        """This case as a regional_mom6 ``experiment``; dummy dates until configured."""
         if not hasattr(self, "date_range"):
             print("Date not found so using a dummy date of 1850-1851")
             date_range = ("1850-01-01 00:00:00", "1851-01-01 00:00:00")  # Dummy times
@@ -1191,7 +1164,7 @@ class Case:
             )
 
     def validate_case(self):
-
+        """Print each forcing type whose output files aren't in ``inputdir/ocn`` yet."""
         # Ensure configurations are done
         for name, configurator in self.fcr.active_configurators.items():
             if not configurator.validate_output_filepaths(self.inputdir / "ocn"):

@@ -1,10 +1,9 @@
-"""
-recipe.py — Creating a Case directly from a YAML config dict or file.
+"""Create a case from a YAML config, and write a config from an existing case.
 
-Built on top of case.py, which handles the actual case creation through API calls,
-This module adds the layer for creating a case from a yaml file, which is a convenient way to create a case without having to write a script.
-The YAML file can be generated from an existing case using the case_to_yaml function, which reads the case's state files and reconstructs a config dict suitable for passing to create_case_from_yaml.
-
+A config has five sections: ``grid``, ``topo`` and ``vgrid`` describe the
+domain, ``case`` holds `CrocoDash.case.Case` arguments and ``forcings``
+`CrocoDash.case.Case.configure_forcings` arguments. ``crocodash create``
+and ``crocodash dump`` use this module.
 """
 
 from datetime import datetime
@@ -34,7 +33,7 @@ _VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
 
 
 def load_config(path):
-    """Read a YAML case config file, validate its structure, and return the config dict."""
+    """Read a YAML case config and check it with `validate_config_structure`."""
     with open(path) as f:
         config = yaml.safe_load(f)
     validate_config_structure(config)
@@ -42,7 +41,11 @@ def load_config(path):
 
 
 def validate_config_structure(config):
-    """Fast pre-flight structural checks on a config dict before any expensive work."""
+    """Check a config's sections and keys before any expensive work.
+
+    Raises ValueError at the first problem. Values are checked later, by
+    `CrocoDash.case.Case`.
+    """
     required_top = {"grid", "topo", "vgrid", "case", "forcings"}
     missing = required_top - set(config.keys())
     if missing:
@@ -83,7 +86,11 @@ def validate_config_structure(config):
 
 
 def build_grid(grid_cfg):
-    """Build a Grid from a config dict. Uses supergrid_path for file-based grids."""
+    """Build the horizontal grid from a config's ``grid`` section.
+
+    With ``supergrid_path`` it is read from that file (``name`` renames it);
+    otherwise the keys are `CrocoDash.grid.Grid` arguments.
+    """
     if "supergrid_path" in grid_cfg:
         grid = Grid.from_supergrid(grid_cfg["supergrid_path"])
         if grid_cfg.get("name"):
@@ -93,7 +100,12 @@ def build_grid(grid_cfg):
 
 
 def build_topo(topo_cfg, grid):
-    """Build a Topo from a config dict. Dispatches on topo.source.type."""
+    """Build the topography from a config's ``topo`` section.
+
+    ``source.type`` is ``"flat"`` (default; takes ``depth``), ``"dataset"``
+    (other keys go to `CrocoDash.topo.Topo.set_from_dataset`) or
+    ``"from_file"`` (takes ``topo_file_path``).
+    """
     min_depth = topo_cfg["min_depth"]
     source = topo_cfg.get("source", {})
     source_type = source.get("type", "flat")
@@ -114,7 +126,13 @@ def build_topo(topo_cfg, grid):
 
 
 def build_vgrid(vgrid_cfg, topo):
-    """Build a VGrid from a config dict. If depth is omitted, uses topo.max_depth."""
+    """Build the vertical grid from a config's ``vgrid`` section.
+
+    ``type`` is ``"uniform"`` (default) or ``"hyperbolic"``, taking the
+    arguments of that `CrocoDash.vgrid.VGrid` method (``depth`` defaults to
+    the topography's maximum depth), or ``"from_file"``, taking those of
+    `CrocoDash.vgrid.VGrid.from_file`.
+    """
     vgrid_type = vgrid_cfg.get("type", "uniform")
 
     if vgrid_type == "from_file":
@@ -133,19 +151,25 @@ def build_vgrid(vgrid_cfg, topo):
 
 
 def create_case_from_yaml(config, override=False, configure_only=False):
-    """
-    Run the full case creation workflow from a config dict.
+    """Create a case, its grids and its forcing from a config dict.
 
-    Builds Grid, Topo, and VGrid objects, creates the CESM case, then calls
-    configure_forcings and process_forcings. A forcings section is required.
-    Returns the Case.
+    Runs ``configure_forcings`` and, unless `configure_only`,
+    ``process_forcings``. The commands are in :ref:`cli-reference`.
 
     Parameters
     ----------
-    configure_only : bool
-        If True, skip process_forcings. Useful when you only need the case
-        configured (e.g. to diff against a reference case) without running
-        the expensive forcing extraction step.
+    config : dict
+        A config, e.g. from `load_config` (not a file path). Its
+        ``forcings`` section is required, but checked only after the case
+        is created.
+    override : bool, default False
+        As for `CrocoDash.case.Case`: delete an existing caseroot, inputdir
+        and build/run directory first.
+
+    Examples
+    --------
+    >>> config = load_config("case.yaml")
+    >>> case = create_case_from_yaml(config)
     """
     grid = build_grid(config["grid"])
     topo = build_topo(config["topo"], grid)
@@ -172,7 +196,10 @@ def create_case_from_yaml(config, override=False, configure_only=False):
 
 
 def generate_configure_forcing_args(forcing_config, remove_configs=None):
-    """Convert a config.json forcing_config dict into configure_forcings kwargs."""
+    """Turn a case's ``config.json`` back into ``configure_forcings`` arguments.
+
+    `remove_configs` names forcing types to leave out, e.g. ``["tides"]``.
+    """
     if remove_configs is None:
         remove_configs = []
     logger.info("Setup configuration arguments...")
@@ -240,13 +267,10 @@ def generate_configure_forcing_args(forcing_config, remove_configs=None):
 
 
 def case_to_yaml(caseroot):
-    """
-    Reconstruct a YAML config dict from an existing case's state files.
+    """Rebuild an existing case's config, for `create_case_from_yaml` or ``yaml.dump``.
 
-    Reads _crocodash_state.json (written by Case.__init__) and, if present,
-    extract_forcings/config.json (written by Case.configure_forcings).
-    Returns a dict suitable for passing to create_case_from_yaml or writing
-    to a YAML file with yaml.dump().
+    Reads ``_crocodash_state.json`` and, if forcings were configured,
+    ``extract_forcings/config.json``; the grids point at the case's own files.
     """
     caseroot = Path(caseroot)
     state = case_state.read(caseroot)

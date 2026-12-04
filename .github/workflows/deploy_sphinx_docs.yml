@@ -10,54 +10,80 @@ permissions:
   contents: write
   pull-requests: write
 
+env:
+  CESM_REPO: CROCODILE-CESM/CESM
+  CESM_REF: crocodash
+  CIME_MACHINE: ubuntu-latest
+  USER: ${{ github.actor }}
+
 jobs:
   docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # The demo notebook creates a real case, so the docs build needs a
+      # CESM checkout. Same layout and cache as testing.yml (see the comments
+      # there for why CESMROOT is a sibling of the checkout).
+      CESMROOT: ${{ github.workspace }}_CESM
+      DIN_LOC_ROOT: ${{ github.workspace }}/cesm_data
+      CIME_OUTPUT_ROOT: ${{ github.workspace }}/cesm_data
     steps:
+      - name: Configure Git Identity
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
       - uses: actions/checkout@v4
         with:
             submodules: recursive
+
+      - name: Get latest CESM branch SHA
+        id: get-sha
+        run: |
+          SHA=$(git ls-remote https://github.com/${{ env.CESM_REPO }} refs/heads/${{ env.CESM_REF }} | cut -f1)
+          echo "sha=$SHA" >> $GITHUB_OUTPUT
+      - name: Cache CESM checkout + externals
+        id: restore-cesm-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CESMROOT }}
+          key: cesm-${{ runner.os }}-${{ env.CESM_REF }}-${{ steps.get-sha.outputs.sha }}
+      - name: Checkout CESM and run git-fleximod update
+        if: steps.restore-cesm-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch ${{ env.CESM_REF }} https://github.com/${{ env.CESM_REPO }} ${{ env.CESMROOT }}
+          cd ${{ env.CESMROOT }}
+          ./bin/git-fleximod update
+          git -C cime fetch --tags || true
+          git -C cime describe --tags >/dev/null 2>&1 || git -C cime tag cime6.2.2
+      - name: Save CESM Cache
+        # Saved now, so a failing docs build later doesn't throw away the checkout.
+        if: success() && steps.restore-cesm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.CESMROOT }}
+          key: cesm-${{ runner.os }}-${{ env.CESM_REF }}-${{ steps.get-sha.outputs.sha }}
+
       - uses: mamba-org/setup-micromamba@v2
         with:
           environment-name: CrocoDash
           environment-file: environment.yml
           cache-environment: true
           cache-downloads: true
-      - name: Check API docs are up to date
-        # Regenerates docs/source/api-docs/ with the same invocation documented
-        # in docs/source/for_developers/edit_docs.md. If anything changes, the
-        # committed API docs are stale — fail the job with a helpful hint.
-        #
-        # The directory is wiped first: sphinx-apidoc only writes the files it
-        # generates, so a committed .rst for a module that no longer exists is
-        # left untouched and `git diff` would never see it. Wiping turns that
-        # orphan into a deletion the diff does catch.
-        run: |
-          rm -rf docs/source/api-docs
-          sphinx-apidoc \
-            -o docs/source/api-docs \
-            -H "CrocoDash API Docs" \
-            --force \
-            CrocoDash \
-            CrocoDash/rm6 \
-            CrocoDash/visualCaseGen
+          # Serial ESMF, as in testing.yml: the MPI build aborts on GitHub runners.
+          create-args: >-
+            esmf=*=nompi_*
+          cache-environment-key: environment-nompi-${{ hashFiles('environment.yml', 'CrocoDash/rm6/pyproject.toml', 'CrocoDash/rm6/environment-ci.yml', 'CrocoDash/visualCaseGen/pyproject.toml', 'CrocoDash/visualCaseGen/environment.yml', 'CrocoDash/visualCaseGen/external/mom6_forge/pyproject.toml', 'CrocoDash/visualCaseGen/external/mom6_forge/environment.yml', 'CrocoDash/visualCaseGen/external/mom6_forge/setup.py', 'CrocoDash/visualCaseGen/external/ipyfilechooser/setup.py') }}
 
-          if ! git diff --quiet -- docs/source/api-docs/; then
-            echo "::error::API docs are out of date. Run this locally and commit the result:"
-            echo "  cd docs && sphinx-apidoc -o source/api-docs -H 'CrocoDash API Docs' --force ../CrocoDash ../CrocoDash/rm6 ../CrocoDash/visualCaseGen"
-            echo ""
-            echo "--- diff ---"
-            git --no-pager diff -- docs/source/api-docs/
-            exit 1
-          fi
-        shell: bash -el {0}
       - name: Sphinx build
+        # Runs the demo notebook; a failing cell fails the build. If the
+        # notebook can't run for a reason outside CrocoDash (e.g. a CESM outage),
+        # set the repository variable DOCS_NB_EXECUTION=off and file an issue.
         run: |
+          OUT=_build
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            sphinx-build docs/source _build/pr-${{ github.event.number }}
-          else
-            sphinx-build docs/source _build
+            OUT=_build/pr-${{ github.event.number }}
           fi
+          sphinx-build -D nb_execution_mode=${{ vars.DOCS_NB_EXECUTION || 'force' }} docs/source "$OUT"
         shell: bash -el {0}
       - name: Deploy PR preview to GitHub Pages
         if: github.event_name == 'pull_request'

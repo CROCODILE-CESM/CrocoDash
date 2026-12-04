@@ -1,0 +1,82 @@
+# Build, run and share a case
+
+Once {doc}`forcings` are processed, the case is ready to build and run. You can also copy it
+to new paths or to someone else.
+
+(build-and-run)=
+## Build and run
+
+`Case(...)` already ran `./case.setup`. From the caseroot:
+
+```bash
+cd /path/to/croc_cases/panama
+./case.build
+./case.submit
+```
+
+- After changing the processor layout ({ref}`processor-layout`), run `./case.setup --reset`
+  before building.
+- `configure_forcings` sets the start date (`RUN_STARTDATE`), the run length (`STOP_N` days)
+  and `CALENDAR` from `date_range`, so one `./case.submit` runs the whole range. The forcing
+  files cover only that range.
+- To run the range in several jobs, shorten each job and resubmit:
+  `./xmlchange STOP_N=90,RESUBMIT=3` runs 360 days as four 90-day jobs. CESM sets
+  `CONTINUE_RUN=TRUE` on each resubmission, so each job starts from the last restart. Keep
+  `STOP_N` × (`RESUBMIT` + 1) within the range. To continue by hand,
+  `./xmlchange CONTINUE_RUN=TRUE` and `./case.submit` again.
+- To run past the range, the case needs forcing for a longer `date_range`: create a new case
+  with a later end date.
+
+Everything else about building and running is in the
+[CESM documentation](https://escomp.github.io/CESM/).
+
+(cli-sharing)=
+## Share and copy cases
+
+A copied case keeps the changes made after creating it: `xmlchange` calls, `user_nl_*`
+parameters, SourceMods and extra XML files. The new caseroot and inputdir are deleted and
+recreated if they already exist.
+
+| To | Python (`CrocoDash.shareable`) | Command |
+|---|---|---|
+| Package a case for someone else | `CaseBundle(...).bundle` | `crocodash bundle` |
+| Create a case from a bundle | `ForkBundle(...).fork` | `crocodash fork` |
+| Copy a case on the same machine | `duplicate_case` | `crocodash duplicate` |
+
+### Package a case for someone else
+
+`bundle` writes `<output_dir>/<case name>_case_bundle` with the case settings, ocean input files and
+your CESM changes, found by diffing against a temporary reference case.
+
+```bash
+crocodash bundle --caseroot /path/to/case --output-dir /path/to/bundle_dir \
+    --cesmroot /path/to/cesm --machine derecho --project PROJ123
+```
+
+### Create a case from a bundle
+
+`fork` recreates the case on the recipient's machine. Grid, bathymetry, forcing files and
+CESM changes come from the bundle.
+
+```bash
+crocodash fork --bundle /path/to/bundle \
+    --caseroot /path/to/new_case --inputdir /path/to/new_inputdir \
+    --cesmroot /path/to/cesm --machine derecho --project PROJ123 \
+    --plan '{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'
+```
+
+`fork` asks for anything you didn't pass (Enter keeps the bundle's value), offers the case settings in
+`$EDITOR`, then asks which CESM changes to copy; `--plan` answers that last question.
+
+### Copy a case on the same machine
+
+`duplicate` copies a case to new paths, with its CESM root, machine and project.
+
+```bash
+crocodash duplicate --source /path/to/existing_case \
+    --case /path/to/new_case --inputdir /path/to/new_inputdir
+```
+
+`--bundle-dir` also keeps a bundle.
+
+Reference: {ref}`Python API <api-reference>` · {ref}`crocodash command <cli-reference>` · Background: {ref}`how CrocoDash works <explanation>`

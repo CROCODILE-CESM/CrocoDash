@@ -18,7 +18,7 @@ class RunoffConfigurator(BaseConfigurator):
         InputValueParam("case_compset_lname", comment="Case compset"),
         InputValueParam("case_inputdir", comment="Case input directory"),
         InputValueParam(
-            "rmax", comment="Smoothing radius (in meters) for runoff mapping generation"
+            "rmax", comment="Smoothing radius (km) for runoff mapping generation"
         ),
         InputValueParam(
             "rof_grid_name", comment="Name of the runoff grid used in the case"
@@ -57,7 +57,7 @@ class RunoffConfigurator(BaseConfigurator):
     ):
         """
         rmax : float, optional
-            If passed, specifies the smoothing radius (in meters) for runoff mapping generation.
+            If passed, specifies the smoothing radius (km) for runoff mapping generation.
             If not provided, a suggested value based on the ocean grid will be used.
         fold : float, optional
             If passed, specifies the smoothing fold parameter for runoff mapping generation.

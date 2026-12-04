@@ -10,30 +10,38 @@ def json_safe(args):
 
 
 class ProductRegistry:
-    """Static registry that tracks all products and provides driver-like introspection."""
+    """Registry of the data products CrocoDash can read.
+
+    Products register themselves when their module is imported; `load`
+    imports them all. Names are case-insensitive.
+    """
 
     loaded = False
     products = {}  # product_name → class
 
     @classmethod
     def register(cls, product_cls):
-        """Register a product class."""
+        """Add a product class under its lower-cased ``product_name``."""
         cls.products[product_cls.product_name.lower()] = product_cls
 
     @classmethod
     def list_products(cls):
+        """Names of the registered products, in lower case."""
         return list(cls.products.keys())
 
     @classmethod
     def product_exists(cls, name):
+        """Whether a product is registered."""
         return name.lower() in cls.products
 
     @classmethod
     def product_is_of_type(cls, name, the_class):
+        """Whether a product's class is `the_class` or a subclass of it."""
         return issubclass(cls.products[name.lower()], the_class)
 
     @classmethod
     def get_product(cls, name):
+        """A product's class; raises KeyError, listing known products, if unknown."""
         key = name.lower()
         if key not in cls.products:
             raise KeyError(
@@ -43,12 +51,13 @@ class ProductRegistry:
 
     @classmethod
     def list_access_methods(cls, name):
+        """Names of a product's access methods."""
         product = cls.get_product(name)
         return list(product._access_methods.keys())
 
     @classmethod
     def get_access_function(cls, product_name, method_name):
-        """Return the raw function (unbound), even if staticmethod."""
+        """A product's access method, to call with keyword arguments."""
         product = cls.get_product(product_name)
         func = product._access_methods[method_name]
 
@@ -56,11 +65,13 @@ class ProductRegistry:
 
     @classmethod
     def validate_function(cls, product_name, method_name):
+        """Test an access method with a small call (`BaseProduct.validate_method`)."""
         product = cls.get_product(product_name)
         return product.validate_method(method_name)
 
     @classmethod
     def call(cls, product_name, method_name, **kwargs):
+        """Call an access method, checking that it gets the ``required_args``."""
         product = cls.get_product(product_name)
         product.validate_call(method_name, **kwargs)
         method = product._access_methods[method_name]
@@ -68,9 +79,12 @@ class ProductRegistry:
 
     @classmethod
     def get_function_default_args(cls, product_name, function_name, serializable=False):
-        """Return a dict of {param: default} for all non-required parameters of
-        an access method; with serializable, as config.json stores them
-        (json_safe)."""
+        """The optional arguments of an access method and their defaults.
+
+        These are what ``function_overrides`` in
+        `CrocoDash.case.Case.configure_forcings` can set. With `serializable`,
+        values are as ``config.json`` stores them.
+        """
         product = cls.get_product(product_name)
         func = product._access_methods[function_name].__func__
         sig = inspect.signature(func)
@@ -84,5 +98,6 @@ class ProductRegistry:
 
     @classmethod
     def load(cls):
+        """Import every dataset module, so that all products are registered."""
         loaded = True
         load_all_datasets()
