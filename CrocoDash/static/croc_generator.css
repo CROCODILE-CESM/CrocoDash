@@ -83,6 +83,17 @@
   margin-top: -0.2em;
 }
 
+.croc-how {
+  grid-column: 2;
+  border-left: 3px solid var(--croc-accent);
+  padding: 0.1em 0 0.1em 0.7em;
+  color: var(--croc-muted);
+}
+
+.croc-how p {
+  margin: 0.2em 0;
+}
+
 .croc-checks label {
   margin-right: 0.8em;
 }

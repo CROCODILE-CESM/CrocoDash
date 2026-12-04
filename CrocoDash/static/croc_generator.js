@@ -115,15 +115,26 @@
   }
 
   // An access-method select follows the product select it belongs to, and the
-  // overrides field follows the access method: its defaults, to change.
+  // overrides field follows the access method: its defaults, to change. The
+  // method's description and how-to-use show as a note under its select.
   function linkFunctions(items) {
     items.filter((i) => i.f.kind === "function").forEach((fn) => {
       const prod = items.find((i) => i.f.name === fn.f.name.replace("function_name", "product_name"));
       const ov = items.find((i) => i.f.kind === "overrides" && i.f.function_field === fn.f.name);
       if (!prod) return;
+      const note = el("div", { className: "croc-how" });
+      fn.el.after(note);
+      const method = () => fn.product && fn.product.functions.find((x) => x.value === fn.el.value);
+      const fillNote = () => {
+        const m = method();
+        note.replaceChildren(...(m && m.description ? [el("p", { textContent: m.description })] : []),
+          ...(m && m.how ? [el("p", {}, el("strong", { textContent: "How to use: " }), m.how)] : []));
+        note.hidden = !note.childElementCount;
+      };
       const fillOverrides = () => {
+        fillNote();
         if (!ov) return;
-        const m = fn.product && fn.product.functions.find((x) => x.value === fn.el.value);
+        const m = method();
         ov.items = m ? m.defaults.map((d) => input(d, `${ov.key}.${m.value}.`)) : [];
         const box = el("div", { className: "croc-rows" });
         ov.items.forEach((i) => box.append(el("label", { textContent: i.f.name }), i.el));
@@ -354,8 +365,6 @@
       const machine = value(get(stepOf("case"), "machine"));
       if (/rda/.test(value(fn)) && machine !== "derecho")
         w.push(`${value(fn)} only works on GLADE (machine derecho).`);
-      const m = fn.product && fn.product.functions.find((x) => x.value === value(fn));
-      if (m && m.how) w.push(m.how);
     }
     return w;
   }
