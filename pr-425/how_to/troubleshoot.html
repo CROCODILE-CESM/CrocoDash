@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/troubleshoot';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -436,7 +434,7 @@
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text"><code class="docutils literal notranslate"><span class="pre">Given</span> <span class="pre">caseroot</span> <span class="pre">...</span> <span class="pre">already</span> <span class="pre">exists!</span></code> (or <code class="docutils literal notranslate"><span class="pre">Given</span> <span class="pre">inputdir</span> <span class="pre">...</span></code>)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text"><strong>Cause:</strong> <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> only creates new directories.</p>
-<p class="sd-card-text"><strong>Fix:</strong> Pick new paths, or pass <code class="docutils literal notranslate"><span class="pre">override=True</span></code> (<code class="docutils literal notranslate"><span class="pre">--override</span></code> for <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span></code>).
+<p class="sd-card-text"><strong>Fix:</strong> Pick new paths, or pass <code class="docutils literal notranslate"><span class="pre">override=True</span></code>.
 <code class="docutils literal notranslate"><span class="pre">override=True</span></code> deletes the whole <code class="docutils literal notranslate"><span class="pre">inputdir</span></code>, forcing included: read the warning in
 <a class="reference internal" href="create_case.html#case-standalone"><span class="std std-ref">Create a case</span></a> first.</p>
 </div>

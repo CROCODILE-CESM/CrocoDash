@@ -9,7 +9,7 @@ Each forcing type is a configurator class. `configure_forcings` hands every keyw
 (compset-reference)=
 ## Regional compsets
 
-The compset aliases CESM defines for regional MOM6 cases. Any other combination of components can be written as a long name; see {ref}`own-domain`.
+The compset aliases CESM defines for regional MOM6 cases. Any other combination of components can be written as a long name; see {ref}`explanation-compsets`.
 
 | Compset | Long name | Required forcings | Optional forcings |
 |---|---|---|---|

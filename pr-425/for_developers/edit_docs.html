@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'for_developers/edit_docs';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -447,8 +445,8 @@ answers &quot;how do I use CrocoDash, or a part of it?&quot; belongs here instea
 <td><p>hand</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_started/</span></code></p></td>
-<td><p>Tutorials: install (<code class="docutils literal notranslate"><span class="pre">index.md</span></code>), the demo (<code class="docutils literal notranslate"><span class="pre">demo.ipynb</span></code>, run on every build) and <code class="docutils literal notranslate"><span class="pre">own_domain.md</span></code></p></td>
-<td><p>hand; <code class="docutils literal notranslate"><span class="pre">own_domain.md</span></code> includes the compset picker, <code class="docutils literal notranslate"><span class="pre">_compset_picker.md</span></code>, which is <strong>generated</strong></p></td>
+<td><p>Tutorials: install (<code class="docutils literal notranslate"><span class="pre">index.md</span></code>) and the demo (<code class="docutils literal notranslate"><span class="pre">demo.ipynb</span></code>, run on every build)</p></td>
+<td><p>hand</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">how_to/</span></code></p></td>
 <td><p>How-to guides, one task per page</p></td>
@@ -489,7 +487,7 @@ answers &quot;how do I use CrocoDash, or a part of it?&quot; belongs here instea
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> writes <code class="docutils literal notranslate"><span class="pre">get_started/_compset_picker.md</span></code>, <code class="docutils literal notranslate"><span class="pre">reference/forcing_configurators.md</span></code> and
+<p><code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> writes <code class="docutils literal notranslate"><span class="pre">reference/forcing_configurators.md</span></code> and
 <code class="docutils literal notranslate"><span class="pre">reference/_datasets_tables.md</span></code> before each build. They are gitignored, so a new configurator,
 argument, data product, access method or compset appears in the docs without editing a page.
 <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> excludes <code class="docutils literal notranslate"><span class="pre">**/_*.md</span></code>: a file whose name starts with <code class="docutils literal notranslate"><span class="pre">_</span></code> is a piece that the page next to
@@ -497,12 +495,6 @@ it includes, not a page of its own.</p>
 <p>To change what the generated pages say, change the code: a configurator's <code class="docutils literal notranslate"><span class="pre">input_params</span></code>
 comments, an <code class="docutils literal notranslate"><span class="pre">&#64;accessmethod</span></code>'s <code class="docutils literal notranslate"><span class="pre">description</span></code> and <code class="docutils literal notranslate"><span class="pre">how_to_use</span></code>, a product's <code class="docutils literal notranslate"><span class="pre">description</span></code>. Compsets
 come from CESM's MOM_interface (<code class="docutils literal notranslate"><span class="pre">$CESMROOT/components/mom/cime_config/config_compsets.xml</span></code>).</p>
-<p>Apart from a small banner script (<code class="docutils literal notranslate"><span class="pre">_static/announcement.js</span></code>), the compset picker is the only
-JavaScript on the site: <code class="docutils literal notranslate"><span class="pre">_static/compset_picker.js</span></code>, about 170 lines that only display the data
-<code class="docutils literal notranslate"><span class="pre">explorer.py</span></code> writes; all logic stays in Python. CI checks it with <code class="docutils literal notranslate"><span class="pre">docs/check_compset_picker.py</span></code>,
-which clicks through every compset and optional forcing in a headless browser and fails on any
-JavaScript error. Run it locally with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/check_compset_picker.py</span> <span class="pre">_build</span></code> (needs
-playwright).</p>
 </section>
 <section id="which-section-does-my-page-go-in">
 <h2>Which section does my page go in?<a class="headerlink" href="#which-section-does-my-page-go-in" title="Link to this heading">#</a></h2>
@@ -544,38 +536,17 @@ CESM checkout and your machine name (and a project code on NCAR machines):</p>
 sphinx-build<span class="w"> </span>docs/source<span class="w"> </span>_build
 </pre></div>
 </div>
-<p>Without <code class="docutils literal notranslate"><span class="pre">CESMROOT</span></code>, the compset picker and the compset table show a note instead. Open
+<p>Without <code class="docutils literal notranslate"><span class="pre">CESMROOT</span></code>, the compset table shows a note instead. Open
 <code class="docutils literal notranslate"><span class="pre">_build/index.html</span></code> to look at the result.</p>
 </section>
 <section id="writing-pages">
 <h2>Writing pages<a class="headerlink" href="#writing-pages" title="Link to this heading">#</a></h2>
-<ul>
+<ul class="simple">
 <li><p>Use MyST: <code class="docutils literal notranslate"><span class="pre">{ref}</span></code> for labels, <code class="docutils literal notranslate"><span class="pre">{doc}</span></code> for pages, <code class="docutils literal notranslate"><span class="pre">{py:class}</span></code>, <code class="docutils literal notranslate"><span class="pre">{py:meth}</span></code> and <code class="docutils literal notranslate"><span class="pre">{py:func}</span></code> for
 the API. Give sections that other pages or sites link to an explicit label, e.g.
 <code class="docutils literal notranslate"><span class="pre">(forcings-tides)=</span></code> above the heading, and never rename one (CrocoGallery links to them). When a
 page moves, keep its labels and add the old path to <code class="docutils literal notranslate"><span class="pre">redirects</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p></li>
-<li><p>Show both interfaces with synced tabs so a reader picks Python or YAML once per page:</p>
-<div class="highlight-md notranslate"><div class="highlight"><pre><span></span>::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
-<span class="sb">```python</span>
-<span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span><span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">])</span>
-<span class="sb">```</span>
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-<span class="sb">```yaml</span>
-<span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">...</span><span class="p p-Indicator">]</span>
-<span class="sb">```</span>
-:::
-::::
-</pre></div>
-</div>
-</li>
+<li><p>How-to pages show Python.</p></li>
 <li><p>Cards, grids and dropdowns come from <a class="reference external" href="https://sphinx-design.readthedocs.io/">sphinx-design</a>.</p></li>
 <li><p>Code in <code class="docutils literal notranslate"><span class="pre">.md</span></code> pages is not run. Check it against the code when you change an API.</p></li>
 </ul>

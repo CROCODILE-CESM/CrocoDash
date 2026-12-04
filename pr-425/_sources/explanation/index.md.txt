@@ -11,7 +11,6 @@ case that says which models run, and forcing: the ocean state at the start and a
 edges, plus what the other components read. CrocoDash makes them in that order. `Grid`, `Topo`
 and `VGrid` describe the domain; `Case` writes its files and creates the CESM case;
 `configure_forcings` and `process_forcings` make the forcing. Then CESM builds and runs the model.
-The YAML recipe and the `crocodash` command run the same steps, one YAML section per call.
 
 (explanation-configure-process)=
 ## Configure, then process
@@ -93,8 +92,8 @@ parts:
 | `_GLOFAS` | GLOFAS data runoff (plain `_JRA` has none) |
 | `_RYF` | repeat-year (1990–91) JRA |
 
-Any other combination works as a long name; the picker on {ref}`own-domain` composes one. Your
-CESM's aliases are listed in {ref}`compset-reference`.
+Any other combination works as a long name. Your CESM's aliases are listed in
+{ref}`compset-reference`.
 
 The data atmosphere's forcing comes on its own grid, `atm_grid_name`, and only matching pairs are
 allowed: JRA forcing (any `DATM%JRA…`) needs `TL319`, the default; the CORE2 forcings `NYF` and

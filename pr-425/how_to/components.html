@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/components';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -429,16 +427,12 @@
                   
   <section id="add-sea-ice-waves-and-other-forcings">
 <h1>Add sea ice, waves and other forcings<a class="headerlink" href="#add-sea-ice-waves-and-other-forcings" title="Link to this heading">#</a></h1>
-<p>Each section covers what the case needs and what to pass to <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>. The picker
-on <a class="reference internal" href="../get_started/own_domain.html#own-domain"><span class="std std-ref">Set up your own domain</span></a> shows which of these your compset needs.</p>
+<p>Each section covers what the case needs and what to pass to <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>.
+<a class="reference internal" href="../reference/forcing_configurators.html#compset-reference"><span class="std std-ref">Regional compsets</span></a> lists which of these each regional compset needs.</p>
 <section id="tides">
 <span id="forcings-tides"></span><h2>Tides<a class="headerlink" href="#tides" title="Link to this heading">#</a></h2>
 <p>Any compset. Tides turn on when you pass all three arguments, on the same open <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>
 as the boundary conditions.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-0">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">tidal_constituents</span><span class="o">=</span><span class="p">[</span><span class="s2">"M2"</span><span class="p">,</span> <span class="s2">"S2"</span><span class="p">,</span> <span class="s2">"K1"</span><span class="p">,</span> <span class="s2">"O1"</span><span class="p">],</span>
@@ -446,19 +440,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
     <span class="n">tpxo_velocity_filepath</span><span class="o">=</span><span class="s2">"/path/to/u_tpxo9.v1.nc"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-1">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">tidal_constituents</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">M2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">S2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">K1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">O1</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">tpxo_elevation_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/h_tpxo9.v1.nc</span>
-<span class="w">  </span><span class="nt">tpxo_velocity_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/u_tpxo9.v1.nc</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p>Constituents: <code class="docutils literal notranslate"><span class="pre">M2</span></code>, <code class="docutils literal notranslate"><span class="pre">S2</span></code>, <code class="docutils literal notranslate"><span class="pre">N2</span></code>, <code class="docutils literal notranslate"><span class="pre">K2</span></code>, <code class="docutils literal notranslate"><span class="pre">K1</span></code>, <code class="docutils literal notranslate"><span class="pre">O1</span></code>, <code class="docutils literal notranslate"><span class="pre">P1</span></code>, <code class="docutils literal notranslate"><span class="pre">Q1</span></code>, <code class="docutils literal notranslate"><span class="pre">MM</span></code>, <code class="docutils literal notranslate"><span class="pre">MF</span></code>.</p></li>
@@ -546,10 +527,6 @@ ocean points per core when CrocoDash sizes the processor layout (<a class="refer
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> then needs <code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code> and an ocean product with MARBL tracers:</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-02-01 00:00:00"</span><span class="p">],</span>
     <span class="n">product_name</span><span class="o">=</span><span class="s2">"cesm_pop_output"</span><span class="p">,</span>
@@ -559,20 +536,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
     <span class="n">global_river_nutrients_filepath</span><span class="o">=</span><span class="s2">"/path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2000-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2000-02-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cesm_pop_output</span>
-<span class="w">  </span><span class="nt">function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cesm_single_variable_data</span>
-<span class="w">  </span><span class="nt">marbl_ic_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc</span>
-<span class="w">  </span><span class="nt">global_river_nutrients_filepath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">product_name</span></code> must carry MARBL tracers (<code class="docutils literal notranslate"><span class="pre">cesm_pop_output</span></code>, <code class="docutils literal notranslate"><span class="pre">reference_ocean</span></code>); GLORYS is
@@ -595,10 +558,6 @@ rejected. Off GLADE, give <code class="docutils literal notranslate"><span class
 <p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes a CICE grid to <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ice/</span></code> and sets the substeps <code class="docutils literal notranslate"><span class="pre">ndtd</span></code> in
 <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code>. CICE starts from its default state, and its boundaries are always
 zero-gradient. Restoring the boundary toward a source is optional:</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">restore_ice</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -610,22 +569,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-5">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">restore_ice</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">  </span><span class="nt">cice_product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cice_restart</span>
-<span class="w">  </span><span class="nt">cice_function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cice_restart_subset</span>
-<span class="w">  </span><span class="nt">cice_function_args</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">restart_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/global.cice.r.0201-01-01-00000.nc</span>
-<span class="w">    </span><span class="nt">grid_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/cice_grid.nc</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p>Pass all of <code class="docutils literal notranslate"><span class="pre">restore_ice=True</span></code>, <code class="docutils literal notranslate"><span class="pre">cice_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">cice_function_name</span></code>, or none;
@@ -667,28 +610,12 @@ are global, not regional.</p>
 <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav/</span></code> and its time steps to <code class="docutils literal notranslate"><span class="pre">user_nl_ww3</span></code>. <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> then needs
 <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code>: the source of the boundary wave spectra on the open <code class="docutils literal notranslate"><span class="pre">boundaries</span></code>, or
 <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code> for calm boundaries.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-6">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">ww3_obc_product_name</span><span class="o">=</span><span class="s2">"CESM-WW3-JRA"</span><span class="p">,</span>
     <span class="n">ww3_obc_function_name</span><span class="o">=</span><span class="s2">"get_cesm_ww3_jra_spectra"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-7">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">ww3_obc_product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CESM-WW3-JRA</span>
-<span class="w">  </span><span class="nt">ww3_obc_function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cesm_ww3_jra_spectra</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p>Wave products and what each needs: <a class="reference internal" href="../reference/datasets.html"><span class="doc">Data products</span></a>. For a quick test, use

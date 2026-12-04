@@ -4,18 +4,11 @@ After `Case(...)`,
 {py:meth}`case.configure_forcings(...) <CrocoDash.case.Case.configure_forcings>` declares the
 forcings and writes the CESM settings;
 {py:meth}`case.process_forcings() <CrocoDash.case.Case.process_forcings>` writes the files.
-The picker on {ref}`Set up your own domain <own-domain>` gives a call for your compset to
-start from. In YAML, the arguments go in the `forcings:` section of a `crocodash create`
-config ({doc}`run_and_share`). Background: {ref}`explanation-configure-process`.
+Each forcing's arguments are in {ref}`forcing-reference`. Background: {ref}`explanation-configure-process`.
 
 (forcings-date-range)=
 ## Date range and boundaries
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 case.configure_forcings(
     date_range=["2020-01-01 00:00:00", "2020-01-09 00:00:00"],
@@ -24,19 +17,6 @@ case.configure_forcings(
     function_name="get_glorys_data_from_rda",
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-forcings:
-  date_range: ["2020-01-01 00:00:00", "2020-01-09 00:00:00"]
-  boundaries: [south, east, west]
-  product_name: GLORYS
-  function_name: get_glorys_data_from_rda
-```
-:::
-::::
 
 - `date_range` (required): start and end. The initial condition is at the start; boundary
   conditions cover the range. It also sets the run length, `CALENDAR` and, with a JRA
@@ -68,11 +48,6 @@ WW3). All products: {doc}`/reference/datasets`.
 `function_overrides` sets an access method's optional arguments. Here, a CESM2 Large
 Ensemble member:
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 case.configure_forcings(
     date_range=["2000-01-01 00:00:00", "2000-02-01 00:00:00"],
@@ -84,21 +59,6 @@ case.configure_forcings(
     },
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-forcings:
-  date_range: ["2000-01-01 00:00:00", "2000-02-01 00:00:00"]
-  product_name: cesm_pop_output
-  function_name: get_cesm_single_variable_data
-  function_overrides:
-    dataset_path: /gdex/data/d651056/CESM2-LE/ocn/proc/tseries/month_1
-    member: LE2-1001.001
-```
-:::
-::::
 
 Any other key raises an error. To list the allowed ones, run `ProductRegistry.load()`, then
 `ProductRegistry.get_function_default_args(product_name, function_name)`
@@ -128,8 +88,8 @@ It ends with `Case is ready to be built: <caseroot>`; then run `./case.build` an
 (cli-process)=
 ### From a shell or batch job
 
-`crocodash process` does the same from a shell: in a batch job, after
-`crocodash create --configure-only` or a download script, or to redo one part. It reads
+`crocodash process` does the same from a shell: in a batch job, after a download script, or
+to redo one part. It reads
 `<inputdir>/extract_forcings/config.json`.
 
 ```bash

@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/domain';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -429,16 +427,11 @@
                   
   <section id="domain-grid-bathymetry-and-vertical-grid">
 <h1>Domain: grid, bathymetry and vertical grid<a class="headerlink" href="#domain-grid-bathymetry-and-vertical-grid" title="Link to this heading">#</a></h1>
-<p>Build the horizontal grid, then the bathymetry, then the vertical grid. YAML tabs show the
-matching <a class="reference internal" href="../get_started/own_domain.html#cli-recipe"><span class="std std-ref">recipe</span></a> section; no YAML tab means Python only.</p>
+<p>Build the horizontal grid, then the bathymetry, then the vertical grid.</p>
 <section id="horizontal-grid">
 <span id="grids-horizontal"></span><h2>Horizontal grid<a class="headerlink" href="#horizontal-grid" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid" title="CrocoDash.grid.Grid"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></a> builds a regular latitude-longitude grid from its
 south-west corner, extent and resolution, all in degrees.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-0">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
 
 <span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
@@ -450,21 +443,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
     <span class="n">name</span><span class="o">=</span><span class="s2">"panama1"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-1">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">grid</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
-<span class="w">  </span><span class="nt">xstart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">278.0</span>
-<span class="w">  </span><span class="nt">lenx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
-<span class="w">  </span><span class="nt">ystart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7.0</span>
-<span class="w">  </span><span class="nt">leny</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">panama1</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p>Give <code class="docutils literal notranslate"><span class="pre">resolution</span></code>, or both <code class="docutils literal notranslate"><span class="pre">nx</span></code> and <code class="docutils literal notranslate"><span class="pre">ny</span></code>.</p></li>
@@ -478,28 +456,11 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <span id="grids-load-files"></span><h4>Load a supergrid file<a class="headerlink" href="#load-a-supergrid-file" title="Link to this heading">#</a></h4>
 <p><a class="reference internal" href="../reference/generated/CrocoDash.grid.Grid.html#CrocoDash.grid.Grid.from_supergrid" title="CrocoDash.grid.Grid.from_supergrid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_supergrid()</span></code></a> loads a rectilinear or curvilinear
 supergrid.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="o">.</span><span class="n">from_supergrid</span><span class="p">(</span><span class="s2">"/path/to/ocean_hgrid.nc"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"nwa12"</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">grid</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">supergrid_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/ocean_hgrid.nc</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nwa12</span>
-</pre></div>
-</div>
-</div>
-</div>
 <ul class="simple">
 <li><p>Without <code class="docutils literal notranslate"><span class="pre">name</span></code>, the grid takes the file name (<code class="docutils literal notranslate"><span class="pre">ocean_hgrid</span></code>).</p></li>
-<li><p>To use a Python-only grid (subset, projected, rotated) in YAML, save it with
-<code class="docutils literal notranslate"><span class="pre">grid.write_supergrid(&quot;ocean_hgrid.nc&quot;)</span></code> and load it this way.</p></li>
 <li><p>On GLADE, the Northwest Atlantic (NWA12) <code class="docutils literal notranslate"><span class="pre">ocean_hgrid.nc</span></code> and <code class="docutils literal notranslate"><span class="pre">ocean_topo.nc</span></code> are in
 <code class="docutils literal notranslate"><span class="pre">/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/grids/nwa/</span></code>.</p></li>
 </ul>
@@ -580,10 +541,6 @@ decides land instead, and shallower ocean cells are set 0.1 m deeper than <code 
 <span id="topo-remap"></span><h3>From a bathymetry dataset<a class="headerlink" href="#from-a-bathymetry-dataset" title="Link to this heading">#</a></h3>
 <p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_from_dataset" title="CrocoDash.topo.Topo.set_from_dataset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_from_dataset()</span></code></a> maps a gridded dataset such as
 <a class="reference external" href="https://www.gebco.net/">GEBCO</a> onto the grid.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-4">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
 
 <span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">9.5</span><span class="p">)</span>
@@ -596,22 +553,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
 <span class="n">topo</span><span class="o">.</span><span class="n">masked_depth</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
-<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-5">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">topo</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">min_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9.5</span>
-<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dataset</span>
-<span class="w">    </span><span class="nt">bathymetry_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/gebco.nc</span>
-<span class="w">    </span><span class="nt">longitude_coordinate_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lon</span>
-<span class="w">    </span><span class="nt">latitude_coordinate_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lat</span>
-<span class="w">    </span><span class="nt">vertical_coordinate_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">elevation</span>
-</pre></div>
-</div>
-</div>
-</div>
 <ul class="simple">
 <li><p>On GLADE, GEBCO 2026 is
 <code class="docutils literal notranslate"><span class="pre">/glade/campaign/cgd/oce/projects/CROCODILE/workshops/2026/CrocoDash/data/gebco_2026/GEBCO_2026.nc</span></code>.
@@ -620,7 +561,7 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 with Cressman averaging when grid cells are at least 12× the dataset spacing, otherwise
 the Natural Earth coastline with xESMF.</p></li>
 </ul>
-<p>Options (in YAML, under <code class="docutils literal notranslate"><span class="pre">source</span></code>); the rest are in
+<p>Options; the rest are in
 <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_from_dataset" title="CrocoDash.topo.Topo.set_from_dataset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_from_dataset()</span></code></a>:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -676,25 +617,8 @@ branches and <a class="reference internal" href="../reference/generated/CrocoDas
 <section id="load-a-topography-file">
 <span id="topo-load-file"></span><h4>Load a topography file<a class="headerlink" href="#load-a-topography-file" title="Link to this heading">#</a></h4>
 <p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.from_topo_file" title="CrocoDash.topo.Topo.from_topo_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_topo_file()</span></code></a> loads an existing MOM6 topography file.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-6">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="o">.</span><span class="n">from_topo_file</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"/path/to/ocean_topo.nc"</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
-<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-7">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">topo</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">min_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
-<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">from_file</span>
-<span class="w">    </span><span class="nt">topo_file_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/ocean_topo.nc</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p>The file needs a <code class="docutils literal notranslate"><span class="pre">depth</span></code> variable (positive down). In Python, <code class="docutils literal notranslate"><span class="pre">varname=</span></code> reads another.</p></li>
@@ -706,26 +630,9 @@ YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
 <span id="topo-flat"></span><h4>Flat bottom<a class="headerlink" href="#flat-bottom" title="Link to this heading">#</a></h4>
 <p><a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.set_flat" title="CrocoDash.topo.Topo.set_flat"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_flat()</span></code></a> gives every cell one depth, for idealized and
 test cases.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
-<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-8">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
 <span class="n">topo</span><span class="o">.</span><span class="n">set_flat</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
-<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-9">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">topo</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">min_depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span>
-<span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flat</span>
-<span class="w">    </span><span class="nt">depth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000.0</span>
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="topo-synthetic">
@@ -751,71 +658,23 @@ the edges.</p></li>
 <section id="vertical-grid">
 <span id="grids-vertical"></span><h2>Vertical grid<a class="headerlink" href="#vertical-grid" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="../reference/generated/CrocoDash.vgrid.VGrid.html#CrocoDash.vgrid.VGrid" title="CrocoDash.vgrid.VGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">VGrid</span></code></a> sets the layer thicknesses. Its depth is normally
-<code class="docutils literal notranslate"><span class="pre">topo.max_depth</span></code>, which YAML uses when <code class="docutils literal notranslate"><span class="pre">depth</span></code> is left out.</p>
+<code class="docutils literal notranslate"><span class="pre">topo.max_depth</span></code>.</p>
 <p><strong>Uniform</strong>: equal layers, for idealized and test cases.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
-<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-10">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
 
 <span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">nk</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="n">topo</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"panama1"</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
-<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-11">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">vgrid</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">uniform</span>
-<span class="w">  </span><span class="nt">nk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">panama1</span>
-</pre></div>
-</div>
-</div>
-</div>
 <p><strong>Hyperbolic</strong>: thin near the surface, thick at depth. <code class="docutils literal notranslate"><span class="pre">ratio</span></code> is bottom over top layer
 thickness.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
-<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-12">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">hyperbolic</span><span class="p">(</span><span class="n">nk</span><span class="o">=</span><span class="mi">75</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="n">topo</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
-<label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-13">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">vgrid</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hyperbolic</span>
-<span class="w">  </span><span class="nt">nk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">75</span>
-<span class="w">  </span><span class="nt">ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20.0</span>
-</pre></div>
-</div>
-</div>
 </div>
 <p><strong>From a netCDF file</strong>, e.g. an existing run's or one saved with <code class="docutils literal notranslate"><span class="pre">vgrid.write(...)</span></code>.
 <code class="docutils literal notranslate"><span class="pre">variable_type</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;layer_thickness&quot;</span></code> (default, <code class="docutils literal notranslate"><span class="pre">nk</span></code> values), <code class="docutils literal notranslate"><span class="pre">&quot;cell_center&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">nk</span></code>) or
 <code class="docutils literal notranslate"><span class="pre">&quot;cell_interface&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">nk</span> <span class="pre">+</span> <span class="pre">1</span></code>).</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
-<label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-14">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"/path/to/vgrid.nc"</span><span class="p">,</span> <span class="n">variable_name</span><span class="o">=</span><span class="s2">"dz"</span><span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
-<label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-15">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">vgrid</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">from_file</span>
-<span class="w">  </span><span class="nt">filename</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/vgrid.nc</span>
-<span class="w">  </span><span class="nt">variable_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dz</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p>Check the result with <code class="docutils literal notranslate"><span class="pre">vgrid.dz</span></code>, <code class="docutils literal notranslate"><span class="pre">vgrid.zl</span></code> and <code class="docutils literal notranslate"><span class="pre">vgrid.zi</span></code> (thicknesses, centre and

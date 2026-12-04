@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'explanation/index';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -426,8 +424,7 @@ need. For tasks, see the <a class="reference internal" href="../how_to/index.htm
 case that says which models run, and forcing: the ocean state at the start and along the open
 edges, plus what the other components read. CrocoDash makes them in that order. <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Topo</span></code>
 and <code class="docutils literal notranslate"><span class="pre">VGrid</span></code> describe the domain; <code class="docutils literal notranslate"><span class="pre">Case</span></code> writes its files and creates the CESM case;
-<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> and <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> make the forcing. Then CESM builds and runs the model.
-The YAML recipe and the <code class="docutils literal notranslate"><span class="pre">crocodash</span></code> command run the same steps, one YAML section per call.</p>
+<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> and <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> make the forcing. Then CESM builds and runs the model.</p>
 </section>
 <section id="configure-then-process">
 <span id="explanation-configure-process"></span><h2>Configure, then process<a class="headerlink" href="#configure-then-process" title="Link to this heading">#</a></h2>
@@ -512,8 +509,8 @@ parts:</p>
 </tbody>
 </table>
 </div>
-<p>Any other combination works as a long name; the picker on <a class="reference internal" href="../get_started/own_domain.html#own-domain"><span class="std std-ref">Set up your own domain</span></a> composes one. Your
-CESM's aliases are listed in <a class="reference internal" href="../reference/forcing_configurators.html#compset-reference"><span class="std std-ref">Regional compsets</span></a>.</p>
+<p>Any other combination works as a long name. Your CESM's aliases are listed in
+<a class="reference internal" href="../reference/forcing_configurators.html#compset-reference"><span class="std std-ref">Regional compsets</span></a>.</p>
 <p>The data atmosphere's forcing comes on its own grid, <code class="docutils literal notranslate"><span class="pre">atm_grid_name</span></code>, and only matching pairs are
 allowed: JRA forcing (any <code class="docutils literal notranslate"><span class="pre">DATM%JRA…</span></code>) needs <code class="docutils literal notranslate"><span class="pre">TL319</span></code>, the default; the CORE2 forcings <code class="docutils literal notranslate"><span class="pre">NYF</span></code> and
 <code class="docutils literal notranslate"><span class="pre">IAF</span></code> need <code class="docutils literal notranslate"><span class="pre">T62</span></code>.</p>

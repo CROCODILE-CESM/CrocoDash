@@ -10,7 +10,6 @@ the basics and go straight to the options.
 
 **Case**
 - {doc}`create_case`: the `Case`, processor layout and MOM6 parameters
-- Pick a compset with the picker on {ref}`Set up your own domain <own-domain>`
 
 **Forcings**
 - {doc}`forcings`: initial and boundary conditions, then processing them

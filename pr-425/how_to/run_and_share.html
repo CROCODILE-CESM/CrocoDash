@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/run_and_share';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -429,8 +427,8 @@
                   
   <section id="build-run-and-share-a-case">
 <h1>Build, run and share a case<a class="headerlink" href="#build-run-and-share-a-case" title="Link to this heading">#</a></h1>
-<p>Once <a class="reference internal" href="forcings.html"><span class="doc">Configure and process forcings</span></a> are processed, the case is ready to build and run. You can also save it
-as a YAML recipe, or copy it to new paths or to someone else.</p>
+<p>Once <a class="reference internal" href="forcings.html"><span class="doc">Configure and process forcings</span></a> are processed, the case is ready to build and run. You can also copy it
+to new paths or to someone else.</p>
 <section id="build-and-run">
 <span id="id1"></span><h2>Build and run<a class="headerlink" href="#build-and-run" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> already ran <code class="docutils literal notranslate"><span class="pre">./case.setup</span></code>. From the caseroot:</p>
@@ -450,21 +448,11 @@ files cover only that range.</p></li>
 <code class="docutils literal notranslate"><span class="pre">CONTINUE_RUN=TRUE</span></code> on each resubmission, so each job starts from the last restart. Keep
 <code class="docutils literal notranslate"><span class="pre">STOP_N</span></code> × (<code class="docutils literal notranslate"><span class="pre">RESUBMIT</span></code> + 1) within the range. To continue by hand,
 <code class="docutils literal notranslate"><span class="pre">./xmlchange</span> <span class="pre">CONTINUE_RUN=TRUE</span></code> and <code class="docutils literal notranslate"><span class="pre">./case.submit</span></code> again.</p></li>
-<li><p>To run past the range, the case needs forcing for a longer <code class="docutils literal notranslate"><span class="pre">date_range</span></code>: save it as YAML
-(<a class="reference internal" href="#case-dump"><span class="std std-ref">Save a case as YAML</span></a>), set a later end date and new paths, and create a new case from it.</p></li>
+<li><p>To run past the range, the case needs forcing for a longer <code class="docutils literal notranslate"><span class="pre">date_range</span></code>: create a new case
+with a later end date.</p></li>
 </ul>
 <p>Everything else about building and running is in the
 <a class="reference external" href="https://escomp.github.io/CESM/">CESM documentation</a>.</p>
-</section>
-<section id="save-a-case-as-yaml">
-<span id="case-dump"></span><h2>Save a case as YAML<a class="headerlink" href="#save-a-case-as-yaml" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">dump</span></code> prints a case as a recipe (<a class="reference internal" href="../get_started/own_domain.html#cli-recipe"><span class="std std-ref">3. Edit it</span></a>). Its <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">topo</span></code> and
-<code class="docutils literal notranslate"><span class="pre">vgrid</span></code> point at the case's own files, so the domain stays the same. Use it to make a variant:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>dump<span class="w"> </span>--caseroot<span class="w"> </span>/path/to/cases/panama<span class="w"> </span>&gt;<span class="w"> </span>panama2.yaml
-<span class="c1"># set new caseroot and inputdir paths, change what you need</span>
-crocodash<span class="w"> </span>create<span class="w"> </span>--config<span class="w"> </span>panama2.yaml
-</pre></div>
-</div>
 </section>
 <section id="share-and-copy-cases">
 <span id="cli-sharing"></span><h2>Share and copy cases<a class="headerlink" href="#share-and-copy-cases" title="Link to this heading">#</a></h2>
@@ -496,7 +484,7 @@ recreated if they already exist.</p>
 </div>
 <section id="package-a-case-for-someone-else">
 <h3>Package a case for someone else<a class="headerlink" href="#package-a-case-for-someone-else" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">bundle</span></code> writes <code class="docutils literal notranslate"><span class="pre">&lt;output_dir&gt;/&lt;case</span> <span class="pre">name&gt;_case_bundle</span></code> with the recipe, ocean input files and
+<p><code class="docutils literal notranslate"><span class="pre">bundle</span></code> writes <code class="docutils literal notranslate"><span class="pre">&lt;output_dir&gt;/&lt;case</span> <span class="pre">name&gt;_case_bundle</span></code> with the case settings, ocean input files and
 your CESM changes, found by diffing against a temporary reference case.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>bundle<span class="w"> </span>--caseroot<span class="w"> </span>/path/to/case<span class="w"> </span>--output-dir<span class="w"> </span>/path/to/bundle_dir<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--cesmroot<span class="w"> </span>/path/to/cesm<span class="w"> </span>--machine<span class="w"> </span>derecho<span class="w"> </span>--project<span class="w"> </span>PROJ123
@@ -513,7 +501,7 @@ CESM changes come from the bundle.</p>
 <span class="w">    </span>--plan<span class="w"> </span><span class="s1">'{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">fork</span></code> asks for anything you didn't pass (Enter keeps the bundle's value), offers the recipe in
+<p><code class="docutils literal notranslate"><span class="pre">fork</span></code> asks for anything you didn't pass (Enter keeps the bundle's value), offers the case settings in
 <code class="docutils literal notranslate"><span class="pre">$EDITOR</span></code>, then asks which CESM changes to copy; <code class="docutils literal notranslate"><span class="pre">--plan</span></code> answers that last question.</p>
 </section>
 <section id="copy-a-case-on-the-same-machine">
@@ -577,7 +565,6 @@ CESM changes come from the bundle.</p>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-run">Build and run</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-a-case-as-yaml">Save a case as YAML</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#share-and-copy-cases">Share and copy cases</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#package-a-case-for-someone-else">Package a case for someone else</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-case-from-a-bundle">Create a case from a bundle</a></li>

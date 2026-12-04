@@ -35,7 +35,6 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
-    <link rel="stylesheet" type="text/css" href="../_static/compset_picker.css?v=dfc56a51" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -51,7 +50,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/forcings';</script>
     <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
-    <script defer="defer" src="../_static/compset_picker.js?v=8091ee53"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -433,15 +431,9 @@
 <a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.configure_forcings" title="CrocoDash.case.Case.configure_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.configure_forcings(...)</span></code></a> declares the
 forcings and writes the CESM settings;
 <a class="reference internal" href="../reference/generated/CrocoDash.case.Case.html#CrocoDash.case.Case.process_forcings" title="CrocoDash.case.Case.process_forcings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">case.process_forcings()</span></code></a> writes the files.
-The picker on <a class="reference internal" href="../get_started/own_domain.html#own-domain"><span class="std std-ref">Set up your own domain</span></a> gives a call for your compset to
-start from. In YAML, the arguments go in the <code class="docutils literal notranslate"><span class="pre">forcings:</span></code> section of a <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span></code>
-config (<a class="reference internal" href="run_and_share.html"><span class="doc">Build, run and share a case</span></a>). Background: <a class="reference internal" href="../explanation/index.html#explanation-configure-process"><span class="std std-ref">Configure, then process</span></a>.</p>
+Each forcing's arguments are in <a class="reference internal" href="../reference/forcing_configurators.html#forcing-reference"><span class="std std-ref">Compsets and forcing arguments</span></a>. Background: <a class="reference internal" href="../explanation/index.html#explanation-configure-process"><span class="std std-ref">Configure, then process</span></a>.</p>
 <section id="date-range-and-boundaries">
 <span id="forcings-date-range"></span><h2>Date range and boundaries<a class="headerlink" href="#date-range-and-boundaries" title="Link to this heading">#</a></h2>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-0">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-09 00:00:00"</span><span class="p">],</span>
     <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="s2">"south"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">],</span>
@@ -449,19 +441,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
     <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_glorys_data_from_rda"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-1">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2020-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2020-01-09</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">boundaries</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">south</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">east</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">west</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GLORYS</span>
-<span class="w">  </span><span class="nt">function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_glorys_data_from_rda</span>
-</pre></div>
-</div>
-</div>
 </div>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">date_range</span></code> (required): start and end. The initial condition is at the start; boundary
@@ -517,10 +496,6 @@ WW3). All products: <a class="reference internal" href="../reference/datasets.ht
 <h3>Change an access method's defaults<a class="headerlink" href="#change-an-access-method-s-defaults" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">function_overrides</span></code> sets an access method's optional arguments. Here, a CESM2 Large
 Ensemble member:</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-2">
-Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
     <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-02-01 00:00:00"</span><span class="p">],</span>
     <span class="n">product_name</span><span class="o">=</span><span class="s2">"cesm_pop_output"</span><span class="p">,</span>
@@ -531,21 +506,6 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
     <span class="p">},</span>
 <span class="p">)</span>
 </pre></div>
-</div>
-</div>
-<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
-<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="yaml" for="sd-tab-item-3">
-YAML</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">forcings</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">date_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"2000-01-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"2000-02-01</span><span class="nv"> </span><span class="s">00:00:00"</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="nt">product_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cesm_pop_output</span>
-<span class="w">  </span><span class="nt">function_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">get_cesm_single_variable_data</span>
-<span class="w">  </span><span class="nt">function_overrides</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">dataset_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/gdex/data/d651056/CESM2-LE/ocn/proc/tseries/month_1</span>
-<span class="w">    </span><span class="nt">member</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LE2-1001.001</span>
-</pre></div>
-</div>
-</div>
 </div>
 <p>Any other key raises an error. To list the allowed ones, run <code class="docutils literal notranslate"><span class="pre">ProductRegistry.load()</span></code>, then
 <code class="docutils literal notranslate"><span class="pre">ProductRegistry.get_function_default_args(product_name,</span> <span class="pre">function_name)</span></code>
@@ -569,8 +529,8 @@ login node. When it fails: <a class="reference internal" href="troubleshoot.html
 </section>
 <section id="from-a-shell-or-batch-job">
 <span id="cli-process"></span><span id="process-offline"></span><h3>From a shell or batch job<a class="headerlink" href="#from-a-shell-or-batch-job" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> does the same from a shell: in a batch job, after
-<code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span> <span class="pre">--configure-only</span></code> or a download script, or to redo one part. It reads
+<p><code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> does the same from a shell: in a batch job, after a download script, or
+to redo one part. It reads
 <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/extract_forcings/config.json</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>process<span class="w"> </span>--caseroot<span class="w"> </span>/path/to/croc_cases/panama<span class="w"> </span>--all
 </pre></div>
