@@ -8,7 +8,7 @@ Find the message you see, then open it for the cause and the fix.
 :::{dropdown} `Given caseroot ... already exists!` (or `Given inputdir ...`)
 **Cause:** `Case(...)` only creates new directories.
 
-**Fix:** Pick new paths, or pass `override=True` (`--override` for `crocodash create`).
+**Fix:** Pick new paths, or pass `override=True`.
 `override=True` deletes the whole `inputdir`, forcing included: read the warning in
 {ref}`case-standalone` first.
 :::

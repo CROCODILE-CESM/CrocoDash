@@ -6,11 +6,6 @@ MOM6 case. Its forcings come next, in {doc}`forcings`.
 (case-standalone)=
 ## Create a case
 
-::::{tab-set}
-:sync-group: interface
-
-:::{tab-item} Python
-:sync: python
 ```python
 from pathlib import Path
 from CrocoDash.case import Case
@@ -29,27 +24,8 @@ case = Case(
     project="ABCD0001",  # your project code
 )
 ```
-:::
-
-:::{tab-item} YAML
-:sync: yaml
-```yaml
-# The case section of a `crocodash create` config file
-case:
-  cesmroot: /path/to/CESM
-  caseroot: /path/to/croc_cases/panama
-  inputdir: /path/to/croc_input/panama
-  compset: CR_JRA
-  machine: derecho
-  project: ABCD0001   # your project code
-```
-:::
-::::
 
 - Every argument is described on {py:class}`CrocoDash.case.Case`.
-- In YAML, the domain comes from the `grid`, `topo` and `vgrid` sections, and
-  `crocodash create --config case.yaml` runs every step ({ref}`cli-reference`). Overwriting
-  is the `--override` flag, not a YAML key.
 - Write absolute paths: CrocoDash doesn't expand `~`.
 - On GLADE, keep cases under `/glade/u/home/$USER` or `/glade/work/$USER`, and input
   directories under `/glade/work/$USER` or scratch (purged when unused).
@@ -82,7 +58,7 @@ core (60 with MARBL), rounded up to whole nodes, then CESM's `S` (1 node), `M` (
 
 ## Pick a compset
 
-Pick a compset with the picker on {ref}`Set up your own domain <own-domain>`. How compset
+How compset
 names work is in {ref}`explanation-compsets`; CESM's named regional compsets are in
 {ref}`compset-reference`. Sea ice, waves and biogeochemistry: {doc}`components`.
 

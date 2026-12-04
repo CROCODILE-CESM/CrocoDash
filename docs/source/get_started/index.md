@@ -4,7 +4,7 @@
 
 1. Install CESM and CrocoDash (below).
 2. Run the {ref}`demo <walkthrough>`: a small synthetic case, start to finish, in a few minutes.
-3. Set up {ref}`your own domain <own-domain>`.
+3. Build your own case with the {ref}`how-to guides <how-to>`.
 
 ## Install
 
@@ -46,5 +46,4 @@ testing tool).
 :hidden:
 
 Demo <demo>
-Set up your own domain <own_domain>
 ```

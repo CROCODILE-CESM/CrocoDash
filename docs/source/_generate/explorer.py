@@ -1,10 +1,8 @@
-"""Write the compset picker data and the forcing and dataset reference from CrocoDash's registries.
+"""Write the forcing and dataset reference from CrocoDash's registries.
 
 conf.py runs ``write_all`` before every build. Everything here is read from the code, so a new
 compset, forcing type, argument or data product shows up in the docs without editing a page:
 
-- ``get_started/_compset_picker.md``: the compset picker data on ``get_started/own_domain.md``
-  (shown by ``_static/compset_picker.js``).
 - ``reference/forcing_configurators.md``: the named regional compsets, and every forcing
   configurator and its arguments.
 - ``reference/_datasets_tables.md``: data products and their access methods.
@@ -15,7 +13,6 @@ lists should come from it instead of from ``__init__`` signatures, and ``FILLED_
 """
 
 import inspect
-import json
 import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -43,18 +40,6 @@ COMMON = {
     name: p.default
     for name, p in inspect.signature(Case.configure_forcings).parameters.items()
     if name not in ("self", "kwargs")
-}
-
-# Which kind of product each product argument takes.
-PRODUCT_ARGS = {
-    "product_name": MOM6ForcingProduct,
-    "cice_product_name": CICEForcingProduct,
-    "ww3_obc_product_name": WW3ForcingProduct,
-}
-
-EXAMPLE_VALUES = {
-    "date_range": ["2020-01-01 00:00:00", "2020-02-01 00:00:00"],
-    "tidal_constituents": ["M2", "S2", "K1", "O1"],
 }
 
 
@@ -122,18 +107,15 @@ def rule_text(cfg):
     return req, avail
 
 
-def products_of(kind):
-    ProductRegistry.load()
-    return [
-        (name, cls)
-        for name, cls in sorted(ProductRegistry.products.items())
-        if issubclass(cls, kind)
-    ]
-
-
 def access_methods(cls):
     for name, method in cls._access_methods.items():
         yield name, method._description or "", method._type or "", method._how_to_use
+
+
+def cesm_xml(path):
+    root = os.environ.get("CESMROOT")
+    xml = Path(root) / path if root else None
+    return ET.parse(xml).getroot() if xml and xml.exists() else None
 
 
 def regional_compsets():
@@ -154,22 +136,6 @@ def regional_compsets():
 
 def cell(text):
     return " ".join(str(text).split()).replace("|", "\\|")
-
-
-def py_value(name, default, required):
-    if name in EXAMPLE_VALUES:
-        return repr(EXAMPLE_VALUES[name])
-    if required:
-        return repr(f"<{name}>")
-    return repr(default)
-
-
-def yaml_value(name, default, required):
-    if name in EXAMPLE_VALUES:
-        return json.dumps(EXAMPLE_VALUES[name])
-    if required:
-        return json.dumps(f"<{name}>")
-    return json.dumps(default, default=str)
 
 
 def compset_table():
@@ -202,7 +168,7 @@ def forcing_reference():
     lines.append("(compset-reference)=\n## Regional compsets\n")
     lines.append(
         "The compset aliases CESM defines for regional MOM6 cases. Any other combination of "
-        "components can be written as a long name; see {ref}`own-domain`.\n"
+        "components can be written as a long name; see {ref}`explanation-compsets`.\n"
     )
     lines += compset_table()
     lines.append("## Arguments every case takes\n")
@@ -289,200 +255,7 @@ def _write(path, text):
         path.write_text(text)
 
 
-# -- Compset picker ------------------------------------------------------------
-# The picker composes a long name from component choices, like visualCaseGen does.
-# Every choice below is read from CESM except the short lists of regional components.
-
-OCEAN = {"MOM6%REGIONAL": "MOM6", "MOM6%REGIONAL%MARBL-BIO": "MOM6 + MARBL"}
-SEA_ICE = {"DICE%SSMI": "Data ice", "CICE": "CICE", "SICE": "None"}
-WAVES = {"SWAV": "None", "WW3": "WW3"}
-RUNOFF = {"SROF": "None", "DROF%GLOFAS": "GLOFAS"}
-# CDEPS DATM options that only force a land model.
-LAND_FORCING = {
-    "QIA",
-    "WISOQIA",
-    "CRUJRA2024",
-    "CRUJRA2024b",
-    "CRUv7",
-    "GSWP3v1",
-    "NLDAS2",
-    "1PT",
-    "MOSARTTEST",
-}
-# WW3's validate_args needs these, though its signature defaults them to None.
-# ParamSpec (forcing-param-specs) will say so itself.
-REQUIRED_IN_PRACTICE = {"ww3_obc_product_name", "ww3_obc_function_name"}
-
-
-def cesm_xml(path):
-    root = os.environ.get("CESMROOT")
-    xml = Path(root) / path if root else None
-    return ET.parse(xml).getroot() if xml and xml.exists() else None
-
-
-def datm_options():
-    """CDEPS's DATM compset options and their descriptions, minus land-only forcing."""
-    root = cesm_xml("components/cdeps/datm/cime_config/config_component.xml")
-    if root is None:
-        return {}
-    block = root.find("description")
-    return {
-        d.get("option"): " ".join((d.text or "").split())
-        for d in block.iter("desc")
-        if d.get("option") and d.get("option") not in LAND_FORCING
-    }
-
-
-def time_prefixes():
-    """The time-period prefix CESM's ocean compsets use with each DATM option."""
-    regional, other = {}, {}
-    root = os.environ.get("CESMROOT")
-    for xml in (
-        Path(root).glob("components/*/cime_config/config_compsets.xml") if root else []
-    ):
-        for node in ET.parse(xml).getroot().iter("compset"):
-            lname = (node.findtext("lname") or "").strip()
-            parts = lname.split("_")
-            datm = next((p[5:] for p in parts if p.startswith("DATM%")), None)
-            if datm and any(p.startswith(("MOM6", "POP2", "BLOM")) for p in parts):
-                (regional if "REGIONAL" in lname else other).setdefault(datm, parts[0])
-    return other | regional
-
-
-def atm_grid(datm):
-    """visualCaseGen's rule (specs/relational_constraints.py): JRA needs TL319, CORE2 T62."""
-    if "JRA" in datm:
-        return "TL319"
-    return "T62" if datm in ("NYF", "IAF") else None
-
-
-def lname_of(choice, prefix):
-    c = choice
-    return f"{prefix}_DATM%{c['atm']}_SLND_{c['ice']}_{c['ocn']}_{c['rof']}_SGLC_{c['wav']}"
-
-
-def required_args(cfg):
-    return [a for a in own_arguments(cfg) if a[1] or a[0] in REQUIRED_IN_PRACTICE]
-
-
-def code_block(cfg):
-    """A configurator's lines in the configure_forcings call, or None if it needs nothing."""
-    args = required_args(cfg)
-    if not args:
-        return None
-    py, yml = [f"    # {cfg.name}"], [f"  # {cfg.name}"]
-    for name, _, default, _ in args:
-        py.append(f"    {name}={py_value(name, default, True)},")
-        yml.append(f"  {name}: {yaml_value(name, default, True)}")
-    return {"py": "\n".join(py), "yaml": "\n".join(yml)}
-
-
-def picker_entry(choice, lname, alias, grid):
-    """One combination: its forcings split into required, on automatically and optional."""
-    req = [c for c in configurators() if status(c, lname) == "required"]
-    opt = [c for c in configurators() if status(c, lname) == "optional"]
-    auto = [c for c in opt if not required_args(c)]  # optional, but nothing to pass
-    return {
-        "lname": lname,
-        "alias": alias,
-        "grid": grid,
-        "choice": choice,
-        "required": [c.name.lower() for c in req],
-        "auto": [c.name.lower() for c in auto],
-        "optional": [c.name.lower() for c in opt if c not in auto],
-        "note": (
-            "With MARBL, product_name needs MARBL tracers: use cesm_pop_output "
-            "(or reference_ocean to test); GLORYS fails."
-            if "MARBL" in lname
-            else None
-        ),
-    }
-
-
-def picker_data():
-    datms = datm_options()
-    prefixes = time_prefixes()
-    aliases = {lname: alias for alias, lname in regional_compsets() or []}
-    head_py, head_yml = ["case.configure_forcings("], ["forcings:"]
-    for name, default in COMMON.items():
-        if default is None:
-            continue  # optional; listed under the code
-        required = default is inspect.Parameter.empty
-        head_py.append(f"    {name}={py_value(name, default, required)},")
-        head_yml.append(f"  {name}: {yaml_value(name, default, required)}")
-    dims = [
-        ("atm", "Atmosphere", {k: f"{k}: {v}" for k, v in datms.items()}),
-        ("ocn", "Ocean", OCEAN),
-        ("ice", "Sea ice", SEA_ICE),
-        ("wav", "Waves", WAVES),
-        ("rof", "Runoff", RUNOFF),
-    ]
-    compsets = []
-    for atm in datms:
-        for ocn in OCEAN:
-            for ice in SEA_ICE:
-                for wav in WAVES:
-                    for rof in RUNOFF:
-                        choice = {
-                            "atm": atm,
-                            "ocn": ocn,
-                            "ice": ice,
-                            "wav": wav,
-                            "rof": rof,
-                        }
-                        lname = lname_of(choice, prefixes.get(atm, "2000"))
-                        compsets.append(
-                            picker_entry(
-                                choice, lname, aliases.get(lname), atm_grid(atm)
-                            )
-                        )
-    forcings = {
-        cfg.name.lower(): {
-            "name": cfg.name,
-            "url": f"../reference/forcing_configurators.html#{label(cfg)}",
-            "switch": switch(cfg).replace("`", ""),
-            "code": code_block(cfg),
-            "more": [a[0] for a in own_arguments(cfg) if a not in required_args(cfg)],
-        }
-        for cfg in configurators()
-    }
-    return {
-        "dimensions": [
-            {
-                "key": k,
-                "label": t,
-                "options": [{"value": v, "label": l} for v, l in opts.items()],
-            }
-            for k, t, opts in dims
-        ],
-        "forcings": forcings,
-        "head": {"py": "\n".join(head_py), "yaml": "\n".join(head_yml)},
-        "more": [n for n, d in COMMON.items() if d is None],
-        "compsets": compsets,
-    }
-
-
-def picker_page():
-    compsets = regional_compsets()
-    if not compsets or not datm_options():
-        return GENERATED_NOTE + (
-            ":::{note}\nThis build had no CESM checkout (`CESMROOT` unset), so there are no "
-            "compsets to pick from. The published docs have them.\n:::\n"
-        )
-    data = json.dumps(picker_data(), separators=(",", ":")).replace("</", "<\\/")
-    lines = [GENERATED_NOTE]
-    lines.append(
-        "```{raw} html\n"
-        '<div id="compset-picker"><noscript>The picker needs JavaScript; the named compsets '
-        "are listed in the reference.</noscript></div>\n"
-        f'<script type="application/json" id="compset-picker-data">{data}</script>\n'
-        "```\n"
-    )
-    return "\n".join(lines) + "\n"
-
-
 def write_all(source_dir):
     source_dir = Path(source_dir)
-    _write(source_dir / "get_started" / "_compset_picker.md", picker_page())
     _write(source_dir / "reference" / "forcing_configurators.md", forcing_reference())
     _write(source_dir / "reference" / "_datasets_tables.md", datasets_tables())

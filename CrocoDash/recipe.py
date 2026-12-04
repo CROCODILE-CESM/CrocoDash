@@ -154,7 +154,7 @@ def create_case_from_yaml(config, override=False, configure_only=False):
     """Create a case, its grids and its forcing from a config dict.
 
     Runs ``configure_forcings`` and, unless `configure_only`,
-    ``process_forcings``. The config format is in :ref:`cli-recipe`.
+    ``process_forcings``. The commands are in :ref:`cli-reference`.
 
     Parameters
     ----------
