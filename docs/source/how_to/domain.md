@@ -196,8 +196,8 @@ don't reach those files: write both again over them. The mesh matters whenever a
 turns land into ocean or ocean into land, since the coupler reads the mask from it.
 
 ```python
-topo.write_topo(case.topo_path)  # or the path of ocean_topog_*.nc
-topo.write_esmf_mesh(case.esmf_mesh_path)  # or the path of ESMF_mesh_*.nc
+topo.write_topo_file(case.topo_path)  # or the path of ocean_topog_*.nc
+topo.write_esmf_mesh_file(case.esmf_mesh_path)  # or the path of ESMF_mesh_*.nc
 ```
 
 (topo-pregenerated)=

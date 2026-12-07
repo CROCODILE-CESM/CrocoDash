@@ -11,7 +11,7 @@ its forcing. `crocodash create` turns it into a case, with no Python.
 ## Build the recipe
 
 Go through the steps. The recipe on the right grows as you go, and each step lists what is easy to
-miss, with links to the details. Copy or download it at the end. Paths you don't have yet (your
+miss, with links to the details. Copy or download it at any step. Paths you don't have yet (your
 CESM checkout, a bathymetry dataset) start as `FILL IN WHEN READY`: replace them in the file before
 you run it; `crocodash create` stops and lists any left.
 

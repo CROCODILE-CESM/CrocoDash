@@ -86,7 +86,7 @@ jobs:
           sphinx-build -D nb_execution_mode=${{ vars.DOCS_NB_EXECUTION || 'force' }} docs/source "$OUT"
         shell: bash -el {0}
       - name: Check the recipe builder in a headless browser
-        # Clicks through every compset and optional forcing on how_to/recipe.html;
+        # Clicks through every compset and optional forcing on get_started/create_your_own.html;
         # fails on any JavaScript error or a recipe that doesn't validate.
         run: |
           OUT=_build
