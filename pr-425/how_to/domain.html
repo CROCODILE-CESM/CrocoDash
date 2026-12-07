@@ -610,6 +610,17 @@ branches and <a class="reference internal" href="../reference/generated/CrocoDas
 <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.fill_inland_lakes_and_channels" title="CrocoDash.topo.Topo.fill_inland_lakes_and_channels"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fill_inland_lakes_and_channels()</span></code></a>,
 <a class="reference internal" href="../reference/generated/CrocoDash.topo.Topo.html#CrocoDash.topo.Topo.edit_depth" title="CrocoDash.topo.Topo.edit_depth"><code class="xref py py-meth docutils literal notranslate"><span class="pre">edit_depth()</span></code></a>.</p></li>
 </ul>
+<section id="edit-after-the-case-exists">
+<span id="topo-edit-after-case"></span><h4>Edit after the case exists<a class="headerlink" href="#edit-after-the-case-exists" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">Case</span></code> writes the topography and the ESMF mesh, which carries the land mask, to
+<code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ocn/</span></code> (<code class="docutils literal notranslate"><span class="pre">ocean_topog_*.nc</span></code> and <code class="docutils literal notranslate"><span class="pre">ESMF_mesh_*.nc</span></code>) when it is created. Later edits
+don't reach those files: write both again over them. The mesh matters whenever an edit
+turns land into ocean or ocean into land, since the coupler reads the mask from it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span><span class="o">.</span><span class="n">write_topo</span><span class="p">(</span><span class="n">case</span><span class="o">.</span><span class="n">topo_path</span><span class="p">)</span>  <span class="c1"># or the path of ocean_topog_*.nc</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">write_esmf_mesh</span><span class="p">(</span><span class="n">case</span><span class="o">.</span><span class="n">esmf_mesh_path</span><span class="p">)</span>  <span class="c1"># or the path of ESMF_mesh_*.nc</span>
+</pre></div>
+</div>
+</section>
 </section>
 <section id="pre-generated-or-synthetic-bathymetry">
 <span id="topo-pregenerated"></span><h3>Pre-generated or synthetic bathymetry<a class="headerlink" href="#pre-generated-or-synthetic-bathymetry" title="Link to this heading">#</a></h3>
@@ -754,7 +765,10 @@ deeper.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bathymetry">Bathymetry</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-bathymetry-dataset">From a bathymetry dataset</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-by-hand-topoeditor">Edit by hand (TopoEditor)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-by-hand-topoeditor">Edit by hand (TopoEditor)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-after-the-case-exists">Edit after the case exists</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-generated-or-synthetic-bathymetry">Pre-generated or synthetic bathymetry</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#load-a-topography-file">Load a topography file</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flat-bottom">Flat bottom</a></li>
