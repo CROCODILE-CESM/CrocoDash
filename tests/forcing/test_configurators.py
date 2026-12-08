@@ -1,4 +1,5 @@
 from CrocoDash.forcing.base import *
+from CrocoDash.forcing import datm
 from CrocoDash.raw_data_access.base import NOLEAP
 import pytest
 from types import SimpleNamespace
@@ -36,7 +37,7 @@ def test_all_configurators_args_synced():
         config_class.check_output_params_exist()
 
 
-def test_all_configurators_smoke(fake_param_case, fake_forcing_product):
+def test_all_configurators_smoke(fake_param_case, fake_forcing_product, monkeypatch):
 
     ## Set up some dummy args
     dummy_str = "123"
@@ -45,6 +46,16 @@ def test_all_configurators_smoke(fake_param_case, fake_forcing_product):
     dummy_path = fake_param_case / "dummy_path"
     dummy_dir = fake_param_case
     dummy_path.touch()
+    # DATM reads the data years from CESM's CDEPS, which isn't here.
+    monkeypatch.setattr(
+        datm,
+        "_default_years",
+        lambda srcroot, component, compset: {
+            "DATM_YR_ALIGN": 1,
+            "DATM_YR_START": 1958,
+            "DATM_YR_END": 2023,
+        },
+    )
 
     ## Iterate through config classes
     for config_class in ForcingConfigRegistry.registered_types:
@@ -77,7 +88,13 @@ def test_all_configurators_smoke(fake_param_case, fake_forcing_product):
                 ctor_args[a] = dummy_str
         instance = config_class(**ctor_args)
         instance.registry = SimpleNamespace(
-            case=SimpleNamespace(caseroot=fake_param_case, ninst=1),
+            case=SimpleNamespace(
+                caseroot=fake_param_case,
+                ninst=1,
+                compset_lname=dummy_str,
+                cesmroot=dummy_dir,
+                date_range=dummy_date_range,
+            ),
             is_active=lambda name: False,
         )
 
