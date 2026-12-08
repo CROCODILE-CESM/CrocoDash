@@ -1,3 +1,5 @@
+from pathlib import Path
+import shlex
 from CrocoDash.raw_data_access.datasets import glorys as gl
 import os
 import pytest
@@ -133,6 +135,35 @@ def test_get_glorys_data_from_rda_near_global_box_has_no_duplicate_longitudes(
     assert len(out_lon) == len(np.unique(out_lon))
 
 
+def test_get_glorys_data_from_rda_reads_only_the_sampled_days(tmp_path, monkeypatch):
+    """freq="MS" reads the month starts in the window and nothing else;
+    without freq it reads every day."""
+    requested = []
+    monkeypatch.setattr(
+        gl.glob, "glob", lambda pattern: requested.append(pattern) or ["dummy.nc"]
+    )
+    monkeypatch.setattr(gl.xr, "open_mfdataset", lambda *a, **k: _fake_full_globe_ds())
+
+    def days_read(**kwargs):
+        requested.clear()
+        gl.GLORYS.get_glorys_data_from_rda(
+            ["2020-01-10", "2020-03-05"],
+            30,
+            31,
+            10,
+            20,
+            output_folder=tmp_path,
+            output_filename="temp.nc",
+            variables=["zos"],
+            **kwargs,
+        )
+        return [os.path.basename(pattern).split("_")[1] for pattern in requested]
+
+    assert days_read(freq="MS") == ["20200201", "20200301"]
+    daily = days_read()
+    assert (len(daily), daily[0], daily[-1]) == (56, "20200110", "20200305")
+
+
 @pytest.mark.slow
 def test_get_glorys_data_from_rda(skip_if_not_glade, tmp_path):
     dates = ["2000-01-01", "2000-01-05"]
@@ -165,6 +196,8 @@ def test_get_glorys_data_from_cds_api(tmp_path):
     lat_max = 61
     lon_min = -35
     lon_max = -34
+    # A partial file left by an interrupted download is replaced.
+    (tmp_path / "temp.nc").write_bytes(b"partial")
     res = gl.GLORYS.get_glorys_data_from_cds_api(
         dates,
         lat_min,
@@ -174,6 +207,7 @@ def test_get_glorys_data_from_cds_api(tmp_path):
         output_folder=tmp_path,
         output_filename="temp.nc",
     )
+    assert list(tmp_path.iterdir()) == [res]
     dataset = xr.open_dataset(res)
     assert dataset.time.values[0] == np.datetime64("2000-01-01T00:00:00.000000000")
     assert dataset.time.values[-1] == np.datetime64("2000-01-05T00:00:00.000000000")
@@ -189,15 +223,20 @@ def test_get_glorys_data_script_for_cli(tmp_path):
     lat_max = 61
     lon_min = -101
     lon_max = -34
+    folder = tmp_path / "with space"
+    folder.mkdir()
     path = gl.GLORYS.get_glorys_data_script_for_cli(
         dates,
         lat_min,
         lat_max,
         lon_min,
         lon_max,
-        output_folder=tmp_path,
+        output_folder=folder,
         output_filename="temp",
     )
 
-    # Just testing if it exists, this function just calls a regional_mom6 function
-    assert os.path.exists(path)
+    # The script survives a space in the inputdir path.
+    request = shlex.split(Path(path).read_text().splitlines()[-1])
+    assert request[request.index("-o") + 1] == str(folder)
+    # Rerunning the script after a failure skips the chunks already fetched.
+    assert "--skip-existing" in request

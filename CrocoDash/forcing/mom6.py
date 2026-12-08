@@ -11,6 +11,8 @@ the GET step (turning a forcing product's own u/v/eta/tracer var-name
 metadata into a download request).
 """
 
+import copy
+import math
 import os
 from functools import partial
 from pathlib import Path
@@ -20,6 +22,7 @@ import netCDF4
 import regional_mom6 as rm6
 from regional_mom6.segment import Segment
 import mom6_forge as m6b
+import pandas as pd
 import xarray as xr
 from CrocoDash import logging
 from CrocoDash.forcing import ic as ic_mod, obc, utils
@@ -27,9 +30,49 @@ from CrocoDash.forcing.base import *
 from CrocoDash.grid import Grid
 from CrocoDash.topo import Topo
 from CrocoDash.raw_data_access.registry import ProductRegistry
-from CrocoDash.raw_data_access.base import Calendar, MOM6ForcingProduct
+from CrocoDash.raw_data_access.base import (
+    Calendar,
+    MOM6ForcingProduct,
+    resolve_time_sampling,
+)
 
 logger = logging.setup_logger(__name__)
+
+# Days per GET and REGRID chunk for daily data (see
+# ConditionsConfigurator.configure and chunk_days).
+GET_STEP_DAYS = 7
+REGRID_STEP_DAYS = 30
+
+
+def record_spacing_days(freq) -> int:
+    """The longest gap between records at freq, a pandas alias, in whole days
+    and at least one: 31 for "MS", 1 for daily or finer data and for a static
+    snapshot (freq None)."""
+    if freq is None:
+        return 1
+    stamps = pd.date_range("2000-01-01", periods=25, freq=freq)
+    return max(1, math.ceil((stamps[1:] - stamps[:-1]).max() / pd.Timedelta(days=1)))
+
+
+def chunk_days(spacing: int) -> tuple[int, int]:
+    """GET and REGRID chunk sizes for records spacing days apart: at least one
+    spacing per GET chunk and two per REGRID chunk, so no chunk falls between
+    two records (a 30-day chunk of monthly data can)."""
+    return max(GET_STEP_DAYS, spacing), max(REGRID_STEP_DAYS, 2 * spacing)
+
+
+def boundary_window(start, end, spacing: int):
+    """The days to fetch boundary data for: the run, padded by one record
+    spacing on each side so its records bracket the run (MOM6 interpolates
+    between them and stops on a model time outside them). Daily data isn't
+    padded: every day of the run holds its own record."""
+    pad = pd.Timedelta(days=spacing if spacing > 1 else 0)
+    return pd.Timestamp(start) - pad, pd.Timestamp(end) + pad
+
+
+# rm6's mask_dataset fills OBC land points with -1e20; values at or below this
+# are land, not data.
+_LAND_FILL_THRESHOLD = -1e19
 
 
 def build_forcing_request(
@@ -115,7 +158,7 @@ def _regrid_obc_chunk(
     tmp_file = outfolder / f"_tmp_{boundary}_segment_{seg_id:03d}.nc"
     # Serialised deliberately. This dataset is dask-backed, and writing it
     # through dask's threaded scheduler deadlocks intermittently inside
-    # HDF5: a CrocoDash domain sweep in crocontainer wedged here on 3 of 16
+    # HDF5: a CrocoDash domain sweep in CrocoDashContainer wedged here on 3 of 16
     # domains in one run and a disjoint 4 of 16 in the next, always with the
     # main thread parked in dask.local.queue_get waiting on a worker that
     # never returns. Which domain hits it is random -- the topology is not
@@ -221,9 +264,18 @@ def _split_bgc_tracers_into_files(
                         f"{seg_files[seg]}. Expected it there because {var!r} was "
                         "included in the regridded tracer set."
                     )
-                # Left lazy so to_netcdf streams from the open source file
-                # rather than materialising every segment first.
-                ds_var[var_name] = ds[var_name]
+                # Clipped at zero: source models such as POP don't keep BGC
+                # tracers positive (e.g. NO3 and DOC in oxygen-minimum zones,
+                # phytoplankton below the euphotic zone). MARBL clips them
+                # internally, so a negative boundary value breaks its column
+                # conservation checks. Land points keep rm6's -1e20 fill
+                # (and any NaN), and this stays lazy, so to_netcdf still
+                # streams from the open source file.
+                da = ds[var_name]
+                ds_var[var_name] = da.clip(min=0, keep_attrs=True).where(
+                    da > _LAND_FILL_THRESHOLD, da
+                )
+                ds_var[var_name].encoding = da.encoding
                 dz_var_name = f"dz_{var_name}"
                 if dz_var_name in ds:
                     ds_var[dz_var_name] = ds[dz_var_name]
@@ -343,7 +395,13 @@ def _regrid_ic(
     if _all_written([output_dir / f"{n}.nc" for n in names]):
         logger.info("Initial condition files already exist. They will be skipped.")
     else:
-        expt.setup_initial_condition(raw_file, dataset_varnames, arakawa_grid=None)
+        # rm6 narrows a list depth_coord (POP's ["z_t", "z_t_150m"]) to its
+        # first entry in the mapping it is given. This mapping is also the one
+        # process_bc hands to the boundaries, where tracers on z_t_150m then
+        # lose their vertical encoding and dz, so rm6 gets a copy.
+        expt.setup_initial_condition(
+            raw_file, copy.deepcopy(dataset_varnames), arakawa_grid=None
+        )
 
     if _all_written([output_dir / f"{n}_filled.nc" for n in names]):
         logger.info(
@@ -585,9 +643,11 @@ class ConditionsConfigurator(BaseConfigurator):
         #
         # REGRID stays at 30 days. Its per-chunk cost is real work rather than
         # waiting, so slicing it finer mostly buys more chunk files to merge.
-        # Power users can override either in config.json.
-        self.set_output_param("get_step_days", 7)
-        self.set_output_param("regrid_step_days", 30)
+        # Data coarser than daily gets longer chunks (see chunk_days). Power
+        # users can override either in config.json.
+        get_step, regrid_step = chunk_days(self._record_spacing_days())
+        self.set_output_param("get_step_days", get_step)
+        self.set_output_param("regrid_step_days", regrid_step)
         self.set_output_param(
             "boundary_number_conversion",
             {b: i + 1 for i, b in enumerate(boundaries)},
@@ -744,13 +804,27 @@ class ConditionsConfigurator(BaseConfigurator):
 
     @classmethod
     def _fingerprint(cls, entry):
+        """What the files depend on. Leaves out what a newer CrocoDash adds
+        without changing a file, so upgrading doesn't look like a change: an
+        access-function argument left at None (None and absent both mean its
+        default, while a freq the user sets is a string and still counts) and
+        the product's declared time_sampling, which product_name pins."""
         if entry is None:
             return None
+
+        def set_args(args):
+            return {k: v for k, v in (args or {}).items() if v is not None}
+
+        inputs = dict(entry.get("inputs") or {})
+        inputs["function_args"] = set_args(inputs.get("function_args"))
         outputs = entry.get("outputs", {})
-        return {
-            "inputs": entry.get("inputs"),
-            "outputs": {k: outputs.get(k) for k in cls._PROCESS_OUTPUTS},
-        }
+        outputs = {k: outputs.get(k) for k in cls._PROCESS_OUTPUTS}
+        outputs["function_args"] = set_args(outputs["function_args"])
+        if outputs["information"] is not None:
+            outputs["information"] = {
+                k: v for k, v in outputs["information"].items() if k != "time_sampling"
+            }
+        return {"inputs": inputs, "outputs": outputs}
 
     def stale_outputs(self, previous_config, current_config, inputdir):
         """process_ic/process_bc skip every file they find already written --
@@ -784,6 +858,22 @@ class ConditionsConfigurator(BaseConfigurator):
         candidates += [extract / "raw_data", extract / "regridded_data"]
         return [path for path in candidates if path.exists()]
 
+    def _record_spacing_days(self):
+        """The longest gap, in whole days, between the records the access
+        function returns: freq if it thins them, else data_freq or the
+        product's own time sampling."""
+        product = ProductRegistry.get_product(
+            self.get_input_param("product_name").lower()
+        )
+        args = self.get_input_param("function_args") or {}
+        freq = resolve_time_sampling(
+            product,
+            self.get_input_param("function_name"),
+            args.get("data_freq"),
+            args.get("freq"),
+        )
+        return record_spacing_days(freq)
+
     # ---- process (extraction) ----
 
     def process_bc(self, ctx):
@@ -792,11 +882,19 @@ class ConditionsConfigurator(BaseConfigurator):
         product_info = self.get_output_param("information")
         function_args = self.get_output_param("function_args") or {}
         preview = ctx.preview
+        spacing = self._record_spacing_days()
+        start_date, end_date = boundary_window(
+            pd.to_datetime(
+                self.get_input_param("start_date"), format=self._DATE_FORMAT
+            ),
+            pd.to_datetime(self.get_input_param("end_date"), format=self._DATE_FORMAT),
+            spacing,
+        )
 
         if preview:
             return obc.process_obc_conditions(
-                start_date=self.get_input_param("start_date"),
-                end_date=self.get_input_param("end_date"),
+                start_date=start_date,
+                end_date=end_date,
                 boundary_number_conversion=self.get_output_param(
                     "boundary_number_conversion"
                 ),
@@ -811,8 +909,11 @@ class ConditionsConfigurator(BaseConfigurator):
                 output_path=ctx.output_path,
                 regrid_chunk_fn=_regrid_obc_chunk,
                 bathymetry_path=ctx.topo_path,
-                get_step_days=int(self.get_output_param("get_step_days")),
-                regrid_step_days=int(self.get_output_param("regrid_step_days")),
+                get_step_days=max(int(self.get_output_param("get_step_days")), spacing),
+                regrid_step_days=max(
+                    int(self.get_output_param("regrid_step_days")), spacing
+                ),
+                min_chunk_days=spacing,
                 preview=True,
             )
 
@@ -824,8 +925,8 @@ class ConditionsConfigurator(BaseConfigurator):
             )
 
         result = obc.process_obc_conditions(
-            start_date=self.get_input_param("start_date"),
-            end_date=self.get_input_param("end_date"),
+            start_date=start_date,
+            end_date=end_date,
             boundary_number_conversion=self.get_output_param(
                 "boundary_number_conversion"
             ),
@@ -840,8 +941,11 @@ class ConditionsConfigurator(BaseConfigurator):
             output_path=ctx.output_path,
             regrid_chunk_fn=partial(_regrid_obc_chunk, bathymetry_path=ctx.topo_path),
             bathymetry_path=ctx.topo_path,
-            get_step_days=int(self.get_output_param("get_step_days")),
-            regrid_step_days=int(self.get_output_param("regrid_step_days")),
+            get_step_days=max(int(self.get_output_param("get_step_days")), spacing),
+            regrid_step_days=max(
+                int(self.get_output_param("regrid_step_days")), spacing
+            ),
+            min_chunk_days=spacing,
             preview=False,
         )
 
