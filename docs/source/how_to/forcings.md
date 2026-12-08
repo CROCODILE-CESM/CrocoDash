@@ -5,7 +5,10 @@ After `Case(...)`,
 forcings and writes the CESM settings;
 {py:meth}`case.process_forcings() <CrocoDash.case.Case.process_forcings>` writes the files.
 The {ref}`recipe builder <recipe-builder>` lists the forcings your compset needs and their
-arguments. Background: {ref}`explanation-configure-process`.
+arguments; in Python, `ForcingConfigRegistry.param_specs(compset)` does (in
+`CrocoDash.forcing.base`). An optional forcing such as tides is on only when every argument it
+needs is given, and an argument no forcing takes is ignored with a warning. Background:
+{ref}`explanation-configure-process`.
 
 (forcings-date-range)=
 ## Date range and boundaries

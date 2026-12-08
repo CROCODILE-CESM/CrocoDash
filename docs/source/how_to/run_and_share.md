@@ -91,4 +91,8 @@ crocodash duplicate --source /path/to/existing_case \
 
 `--bundle-dir` also keeps a bundle.
 
+For `fork` and `duplicate`, the new caseroot and inputdir must not exist yet: they stop rather
+than delete them. A duplicate also needs its own case name, since CIME keeps each case's build
+and run folders in `CIME_OUTPUT_ROOT/<case name>`.
+
 Reference: {ref}`Python API <api-reference>` · {ref}`crocodash command <cli-reference>` · Background: {ref}`how CrocoDash works <explanation>`

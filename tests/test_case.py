@@ -235,41 +235,6 @@ def test_overlapping_caseroot_and_inputdir_are_refused_up_front(
         )
 
 
-def test_ntasks_ocn_is_followed_by_a_case_setup_reset(monkeypatch, tmp_path):
-    """case.setup has already locked the PE layout, so changing NTASKS_OCN needs a
-    reset before CIME will build; nothing else in this step changes the layout."""
-    from types import SimpleNamespace
-    import CrocoDash.case as case_mod
-
-    case, changed = _stub_case_for_xmlchanges(monkeypatch, "pbs", ["develop"])
-    case.caseroot = tmp_path
-    ran = []
-    monkeypatch.setattr(
-        case_mod.subprocess,
-        "run",
-        lambda cmd, **kw: ran.append(cmd) or SimpleNamespace(returncode=0, stderr=""),
-    )
-    case._apply_final_xmlchanges(job_queue="develop")
-    assert ran == []
-    case._apply_final_xmlchanges(ntasks_ocn=4)
-    assert changed["NTASKS_OCN"] == 4
-    assert ran == [["./case.setup", "--reset"]]
-
-    # A case made for another machine needs --non-local, as xmlchange does.
-    case.is_non_local = True
-    case._apply_final_xmlchanges(ntasks_ocn=4)
-    assert ran[-1] == ["./case.setup", "--reset", "--non-local"]
-
-    # A failed reset says why, with CIME's own message.
-    monkeypatch.setattr(
-        case_mod.subprocess,
-        "run",
-        lambda cmd, **kw: SimpleNamespace(returncode=1, stderr="ERROR: locked file"),
-    )
-    with pytest.raises(RuntimeError, match="ERROR: locked file"):
-        case._apply_final_xmlchanges(ntasks_ocn=4)
-
-
 def test_a_configuration_error_raises_instead_of_returning_a_half_built_case(
     CrocoDash_case_factory, tmp_path, monkeypatch
 ):
@@ -282,6 +247,22 @@ def test_a_configuration_error_raises_instead_of_returning_a_half_built_case(
     monkeypatch.setattr(case_mod.Case, "_configure_case", fail)
     with pytest.raises(RuntimeError, match="Case configuration failed: no such grid"):
         CrocoDash_case_factory(tmp_path)
+
+
+def test_relative_paths_in_missing_folders_give_a_case_with_absolute_paths(
+    CrocoDash_case_factory, tmp_path, monkeypatch
+):
+    """visualCaseGen refused a path whose parent folder was missing. A relative
+    inputdir went as is into user_nl_mom and the state file, which are read from
+    other folders, and create_newcase put a relative caseroot under $HOME."""
+    monkeypatch.chdir(tmp_path)
+    name = f"case-{uuid4().hex}"  # the run dir is named after it
+    case = CrocoDash_case_factory(
+        tmp_path, caseroot=f"cases/{name}", inputdir=f"input/{name}"
+    )
+    assert case.caseroot == tmp_path.resolve() / "cases" / name
+    ocn = tmp_path.resolve() / "input" / name / "ocn"
+    assert f"INPUTDIR = {ocn}\n" in (case.caseroot / "user_nl_mom").read_text()
 
 
 def _fail_create_case(monkeypatch, exc):
@@ -341,3 +322,24 @@ def test_a_failed_attempt_leaves_a_preexisting_dir_alone(tmp_path):
     )
     assert sorted(p.name for p in tmp_path.iterdir()) == ["bld_run"]
     assert (bld_run / "marker").read_text() == "earlier run"
+
+
+def test_a_mom6_compset_without_regional_is_refused(tmp_path, gen_grid_topo_vgrid):
+    """Without %REGIONAL the case silently gets MOM6's global parameter defaults."""
+    from CrocoDash.case import Case
+
+    grid, topo, vgrid = gen_grid_topo_vgrid
+    unread = dict.fromkeys(["cime", "atm_grid_name", "rof_grid_name", "ninst"])
+    with pytest.raises(ValueError, match="%REGIONAL"):
+        Case.init_args_check(
+            **unread,
+            caseroot=tmp_path / "case",
+            inputdir=tmp_path / "input",
+            ocn_grid=grid,
+            ocn_topo=topo,
+            ocn_vgrid=vgrid,
+            compset_lname="1850_DATM%JRA_SLND_SICE_MOM6_SROF_SGLC_SWAV",
+            machine=None,
+            project=None,
+            override=False,
+        )
