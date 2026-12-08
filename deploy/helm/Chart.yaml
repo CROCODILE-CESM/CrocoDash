@@ -1,0 +1,6 @@
+apiVersion: v2
+name: crocodash
+description: The CrocoDash recipe builder's server (CrocoDash/server.py) on CIRRUS
+type: application
+version: 0.1.0      # this chart's version: increment when the templates change
+appVersion: "1.1.0" # the CrocoDash release the image is built from
