@@ -10,20 +10,42 @@ its forcing. `crocodash create` turns it into a case, with no Python.
 
 ## Build the recipe
 
-Go through the steps. The recipe on the right grows as you go, and each step lists what is easy to
-miss, with links to the details. Copy or download it at any step. Paths you don't have yet (your
-CESM checkout, a bathymetry dataset) start as `FILL IN WHEN READY`: replace them in the file before
-you run it; `crocodash create` stops and lists any left.
+Go through the steps. The recipe on the right grows as you go; copy or download it at any step.
+Required values you leave blank (your CESM checkout, a bathymetry file) are written as
+`FILL IN WHEN READY`: replace them in the file before you run it. `crocodash create` stops and
+lists any left.
 
 ```{raw} html
-<div id="croc-gen" data-src="../_static/croc_builder_data.json" data-docs="../">
+<div id="croc-gen" data-api="https://crocodash.k8s.ucar.edu" data-docs="../">
   <noscript>The recipe builder needs JavaScript; the format is in the CLI reference.</noscript>
 </div>
 ```
 
-The compsets here are from CROCODILE's CESM. To use your own checkout's, run the builder locally:
-`CESMROOT=/path/to/cesm crocodash explore`. In Jupyter, start it with `--no-browser`, then
-`from CrocoDash.server import show; show()`.
+The builder runs on a server at NCAR. To run it on your own machine, use `crocodash explore`. In
+Jupyter, start it with `--no-browser`, then `from CrocoDash.server import show; show()`.
+
+### What is easy to miss
+
+- **Grid:** `subgrid_from_supergrid` cuts your domain out of a bigger grid file, `from_projection`
+  makes polar grids and `from_center` a rotated box ({ref}`grids-subset-supergrid`). For a
+  hand-made grid, save it in Python and use `from_supergrid_file`. `cyclic_x` makes the grid
+  periodic east-west ({ref}`grids-horizontal`).
+- **Bathymetry:** `from_dataset` regrids a dataset such as GEBCO onto your grid and fills small
+  channels and lakes ({ref}`topo-remap`). Make hand edits (open a strait, deepen a channel) in
+  the TopoEditor in Python, save the result and use `depth_via_topog_file` ({ref}`topo-editor`).
+  `min_depth` masks every cell shallower than it as land.
+- **Vertical grid:** leave `depth` blank to use the deepest point of your topography.
+  `hyperbolic` puts thin layers near the surface and thick ones at depth, the usual choice for a
+  realistic case ({ref}`grids-vertical`).
+- **Case:** the compset decides which forcings the next step asks for: sea ice, waves, runoff and
+  BGC each add their own ({ref}`explanation`). `ntasks_ocn`, `job_queue` and
+  `job_wallclock_time` set the processor layout and the batch job ({ref}`processor-layout`). MOM6
+  parameters are changed after creation, in `user_nl_mom` ({ref}`case-mom6-parameters`).
+- **Forcings:** `boundaries` left out are closed walls; list only the sides open to the ocean
+  ({ref}`forcings-date-range`). `get_glorys_data_from_rda` reads GLORYS on GLADE; elsewhere
+  `get_glorys_data_script_for_cli` writes a download script to run first
+  ({ref}`forcings-data-products`). Tides, chlorophyll and river runoff are optional forcings most
+  realistic cases want.
 
 ## Create the case
 

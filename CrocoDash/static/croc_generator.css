@@ -29,11 +29,6 @@
   color: #fff;
 }
 
-.croc-nav button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
 .croc-body {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -83,21 +78,6 @@
   margin-top: -0.2em;
 }
 
-.croc-how {
-  grid-column: 2;
-  border-left: 3px solid var(--croc-accent);
-  padding: 0.1em 0 0.1em 0.7em;
-  color: var(--croc-muted);
-}
-
-.croc-how p {
-  margin: 0.2em 0;
-}
-
-.croc-checks label {
-  margin-right: 0.8em;
-}
-
 #croc-gen details {
   margin: 0.3em 0;
 }
@@ -107,31 +87,15 @@
   color: var(--croc-muted);
 }
 
-.croc-result code {
-  word-break: break-all;
-}
-
 .croc-cfg {
   border-left: 3px solid var(--croc-border);
   padding-left: 0.7em;
   margin: 0.6em 0;
 }
 
-.croc-cfg-head em,
-.croc-off {
-  color: var(--croc-muted);
-}
-
 ul.croc-warn {
   color: #b35c00;
   margin: 0.6em 0 0;
-}
-
-ul.croc-tips {
-  margin: 0.8em 0 0;
-  padding: 0.5em 0.5em 0.5em 1.6em;
-  background: var(--pst-color-surface, #f6f8fa);
-  border-radius: 4px;
 }
 
 .croc-buttons {
@@ -156,8 +120,4 @@ ul.croc-tips {
   overflow: auto;
   max-height: 75vh;
   margin: 0.3em 0 0.5em;
-}
-
-#croc-gen input:invalid {
-  border-color: #c33;
 }

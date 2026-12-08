@@ -1,113 +1,128 @@
-"""Click through the recipe builder in a built docs site and check the recipe it writes.
+"""Click through the recipe builder and check the recipe it writes.
 
-    python docs/check_recipe_builder.py <built html dir>
+    python docs/check_recipe_builder.py
 
-For every compset: pick its components, check the long name shown, tick every optional
-forcing, walk to the last step, and check the YAML parses and passes
-``validate_config_structure`` with that compset and a section for each forcing argument.
-Fails on any JavaScript error. Needs playwright
+Starts the builder's server (`CrocoDash.server`) and, in a headless browser,
+tries every grid source and every compset with all its optional forcings open,
+checking that the YAML parses and passes ``validate_config_structure`` with the
+compset and every required forcing argument. Then picks another product, checks
+its access method follows, reloads, and downloads. Fails on any JavaScript
+error. Needs playwright
 (``pip install playwright && python -m playwright install chromium``).
 """
 
-import functools
-import http.server
-import json
-import sys
+import socket
 import threading
+import time
 from pathlib import Path
 
+import uvicorn
 import yaml
 from playwright.sync_api import sync_playwright
 
-from CrocoDash.recipe import validate_config_structure
+from CrocoDash.recipe import forcing_specs, recipe_schema, validate_config_structure
+from CrocoDash.server import app
 
+with socket.socket() as s:
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+server = uvicorn.Server(
+    uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
+)
+threading.Thread(target=server.run, daemon=True).start()
+while not server.started:
+    time.sleep(0.1)
 
-class QuietHandler(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-# Serve the site over http, as GitHub Pages does (file:// blocks fetch and the theme's fonts).
-site = Path(sys.argv[1])
-handler = functools.partial(QuietHandler, directory=site)
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-threading.Thread(target=server.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{server.server_port}/get_started/create_your_own.html"
-data = json.loads((site / "_static" / "croc_builder_data.json").read_text())
-
+schema = recipe_schema()
 errors = []
 
-
-def console_error(msg):
-    # Only errors from the builder's own script; the theme logs its own.
-    if msg.type == "error" and "croc_generator" in msg.location.get("url", ""):
-        errors.append(msg.text)
-
+# Counts the page's requests in flight, so the check can wait for the form to settle.
+COUNT_FETCHES = """
+window.__pending = 0;
+const fetch_ = window.fetch;
+window.fetch = (...args) => {
+  window.__pending++;
+  return fetch_(...args).finally(() => setTimeout(() => window.__pending--, 0));
+};
+"""
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", console_error)
-    page.goto(url)
-    nav = page.locator(".croc-nav button")
-    nav.first.wait_for()
-    for i in range(nav.count()):  # reach every step once, so all are unlocked
-        nav.nth(i).click()
+    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.add_init_script(COUNT_FETCHES)
 
-    # Every grid source writes a recipe that passes the checks; file paths
-    # are left for the user, and the last step lists them.
-    nav.first.click()
-    for option in data["steps"][0]["variant"]["options"]:
-        page.select_option(".croc-step:not([hidden]) select", option["value"])
-        recipe = yaml.safe_load(page.text_content("#croc-yaml"))
-        validate_config_structure(recipe)
-        assert recipe["grid"]["source"] == option["value"], option["value"]
-    nav.last.click()
-    todo = page.text_content(".croc-step:not([hidden]) .croc-warn")
-    assert "grid.file_path" in todo and "case.cesmroot" in todo, todo
+    def recipe():
+        """The recipe shown, once the form has stopped posting."""
+        last = None
+        while True:
+            page.wait_for_timeout(250)  # the form posts 150 ms after a change
+            page.wait_for_function("window.__pending === 0")
+            text = page.text_content("#croc-yaml")
+            if text == last:
+                return yaml.safe_load(text)
+            last = text
 
-    case_step = [s["key"] for s in data["steps"]].index("case")
-    forcing_step = [s["key"] for s in data["steps"]].index("forcings")
-    for combo in data["compsets"]["combos"]:
-        nav.nth(case_step).click()
-        for dim, value in combo["choice"].items():
-            page.select_option(f'select[data-dim="{dim}"]', value)
-        assert combo["lname"] in page.text_content(".croc-result"), combo["lname"]
+    def step(title):
+        page.click(f'.croc-nav button:has-text("{title}")')
 
-        nav.nth(forcing_step).click()
-        for box in page.locator(".croc-cfg-head input[type=checkbox]").all():
-            box.check()
-        nav.last.click()
-        recipe = yaml.safe_load(page.text_content("#croc-yaml"))
-        validate_config_structure(recipe)
-        assert recipe["case"]["compset"] == combo["lname"], combo["lname"]
-        for name in combo["required"] + combo["auto"] + combo["optional"]:
-            for f in data["configurators"][name]["fields"]:
-                if f["required"]:
-                    assert f["name"] in recipe["forcings"], (combo["lname"], f["name"])
+    def visible(selector):
+        return page.locator(f".croc-step:not([hidden]) {selector}")
 
-    # An access function's defaults can be overridden; the change is written
-    # as function_overrides.
-    nav.nth(forcing_step).click()
-    product = page.locator(".croc-step:not([hidden]) select").first
-    product.select_option("glorys")
-    page.locator(".croc-step:not([hidden]) select").nth(1).select_option(
-        "get_glorys_data_from_rda"
+    page.goto(f"http://127.0.0.1:{port}/")
+    page.locator(".croc-nav button").first.wait_for()
+
+    step("Forcings")
+    recipe()
+    visible('input[placeholder="required"]').first.fill(
+        '["2020-01-01 00:00:00", "2020-01-31 00:00:00"]'
     )
-    page.locator(".croc-step:not([hidden]) details").first.evaluate(
-        "d => d.open = true"
+
+    # Every grid source writes a recipe that passes the checks.
+    step("Horizontal grid")
+    for source in schema["grid"]["options"]:
+        visible("select").first.select_option(source)
+        config = recipe()
+        validate_config_structure(config)
+        assert config["grid"]["source"] == source, source
+
+    # Every compset, with every optional forcing open.
+    for alias in schema["case"]["choices"]["compset"]:
+        step("Case and compset")
+        page.select_option(".croc-step:not([hidden]) select", alias)
+        recipe()
+        step("Forcings")
+        for d in visible("details").all():
+            d.evaluate("d => d.open = true")
+        config = recipe()
+        validate_config_structure(config)
+        assert config["case"]["compset"] == alias, alias
+        for spec in forcing_specs(alias):
+            if spec.required:
+                assert spec.name in config["forcings"], (alias, spec.name)
+
+    # Another product: its access method follows, and both are written.
+    step("Case and compset")
+    page.select_option(".croc-step:not([hidden]) select", "CR_JRA")
+    recipe()
+    step("Forcings")
+    visible('select:has(option[value="reference_ocean"])').select_option(
+        "reference_ocean"
     )
-    buf = page.locator(".croc-overrides input").first
-    buf.fill("2.5")
-    recipe = yaml.safe_load(page.text_content("#croc-yaml"))
-    assert recipe["forcings"]["function_overrides"] == {"buf": 2.5}, recipe["forcings"]
+    config = recipe()
+    assert config["forcings"]["product_name"] == "reference_ocean", config["forcings"]
+    assert config["forcings"]["function_name"] == "get_reference_ocean_data", config[
+        "forcings"
+    ]
 
     # A reload keeps the step and what was typed.
     page.reload()
-    nav.first.wait_for()
-    assert page.locator(".croc-overrides input").first.input_value() == "2.5"
-    assert "croc-on" in nav.nth(forcing_step).get_attribute("class")
+    page.locator(".croc-nav button").first.wait_for()
+    assert recipe()["forcings"]["product_name"] == "reference_ocean"
+    assert "croc-on" in page.get_attribute(
+        '.croc-nav button:has-text("Forcings")', "class"
+    )
 
     # Download saves the recipe shown.
     with page.expect_download() as dl:
@@ -115,7 +130,7 @@ with sync_playwright() as p:
     assert Path(dl.value.path()).read_text() == page.text_content("#croc-yaml")
 
     browser.close()
-server.shutdown()
+server.should_exit = True
 
 assert not errors, errors
-print(f"recipe builder OK: {len(data['compsets']['combos'])} compsets")
+print(f"recipe builder OK: {len(schema['case']['choices']['compset'])} compsets")

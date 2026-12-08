@@ -10,6 +10,7 @@ Covers:
 """
 
 import copy
+import json
 from pathlib import Path
 
 import pytest
@@ -56,6 +57,7 @@ from CrocoDash.recipe import (
     build_topo,
     build_vgrid,
     case_to_yaml,
+    forcing_specs,
     load_config,
     validate_config_structure,
     generate_configure_forcing_args,
@@ -583,3 +585,24 @@ def test_configure_forcing_args_missing_required_arg_raises(sample_forcing_confi
 
     with pytest.raises(ValueError, match="marbl_ic_filepath"):
         generate_configure_forcing_args(forcing_config)
+
+
+def test_forcing_specs_take_a_compset_alias():
+    specs = {s.name: s for s in forcing_specs("CWR_JRA")}
+    assert specs["ww3_obc_product_name"].required
+    assert "function_overrides" in specs
+
+
+def test_recipe_builder_writes_what_load_config_reads(tmp_path):
+    pytest.importorskip("fastapi")
+    from CrocoDash.server import RecipeRequest, recipe
+
+    form = {
+        section: {k: v if isinstance(v, str) else json.dumps(v) for k, v in f.items()}
+        for section, f in MINIMAL_VALID_CONFIG.items()
+    }
+    out = recipe(RecipeRequest(sections=form))
+    assert out["error"] is None and out["fill_in"] == []
+    path = tmp_path / "recipe.yaml"
+    path.write_text(out["yaml"])
+    assert load_config(path)["grid"] == MINIMAL_VALID_CONFIG["grid"]

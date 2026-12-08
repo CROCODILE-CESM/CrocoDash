@@ -1,34 +1,27 @@
-"""Write the recipe builder data and the forcing and dataset reference from CrocoDash's registries.
+"""Write the forcing and dataset reference from CrocoDash's registries.
 
 conf.py runs ``write_all`` before every build. Everything here is read from the code, so a new
 compset, forcing type, argument or data product shows up in the docs without editing a page:
 
-- ``_static/croc_builder_data.json``: the recipe builder's data
-  (`CrocoDash.builder.builder_data`, shown by ``CrocoDash/static/croc_generator.js``).
 - ``reference/forcing_configurators.md``: the named regional compsets, and every forcing
   configurator and its arguments.
 - ``reference/_datasets_tables.md``: data products and their access methods.
 
-Compsets come from CESM (``$CESMROOT/components/mom/cime_config/config_compsets.xml``).
-All generated files are gitignored. When ``ForcingConfigRegistry.param_specs`` lands, the argument
-lists should come from it instead of from ``__init__`` signatures, and ``FILLED_BY_CASE`` goes away.
+Compsets come from `CrocoDash.case.REGIONAL_COMPSETS`, arguments from each configurator's
+``param_specs``. All generated files are gitignored.
 """
 
 import inspect
 from pathlib import Path
 
-from CrocoDash.builder import (
-    COMMON,
-    PRODUCT_ARGS,
-    access_methods,
-    arguments,
-    configurators,
-    forcings_for,
-    regional_compsets,
-    switch,
-    write_json,
+import CrocoDash.forcing  # noqa: F401  (registers every configurator)
+from CrocoDash.case import REGIONAL_COMPSETS, Case
+from CrocoDash.forcing.base import ForcingConfigRegistry, UserNLConfigParam
+from CrocoDash.raw_data_access.base import (
+    CICEForcingProduct,
+    MOM6ForcingProduct,
+    WW3ForcingProduct,
 )
-from CrocoDash.forcing.base import UserNLConfigParam
 from CrocoDash.raw_data_access.registry import ProductRegistry
 
 GENERATED_NOTE = (
@@ -36,9 +29,53 @@ GENERATED_NOTE = (
     "registries. Do not edit by hand. -->\n\n"
 )
 
+# configure_forcings' own arguments, shared by several configurators.
+COMMON = {
+    name: p.default
+    for name, p in inspect.signature(Case.configure_forcings).parameters.items()
+    if name not in ("self", "kwargs")
+}
+
+
+# -- Reading the registries ---------------------------------------------------
+
+
+def configurators():
+    return sorted(ForcingConfigRegistry.registered_types, key=lambda c: c.name.lower())
+
 
 def label(cfg):
     return f"forcing-ref-{cfg.name.lower()}"
+
+
+def arguments(cfg):
+    """The arguments a user passes for this configurator when it is active:
+    (name, required, default, comment)."""
+    out = []
+    for s in cfg.param_specs(required=True, inputs={}):
+        required, default = s.required, s.default
+        # A shared argument's default is configure_forcings', not the configurator's.
+        if s.name in COMMON:
+            required = COMMON[s.name] is inspect.Parameter.empty
+            default = None if required else COMMON[s.name]
+        out.append((s.name, required, default, s.comment or ""))
+    return out
+
+
+def status(cfg, lname):
+    if cfg.is_required(lname):
+        return "required"
+    if cfg.validate_compset_compatibility(lname):
+        return "optional"
+    return None
+
+
+def switch(cfg):
+    """What turns an optional configurator on."""
+    needed = [a[0] for a in arguments(cfg) if a[1] and a[0] not in COMMON]
+    if not needed:
+        return "on automatically"
+    return "pass " + ", ".join(f"`{n}`" for n in needed)
 
 
 def rule_text(cfg):
@@ -53,6 +90,11 @@ def rule_text(cfg):
     return req, avail
 
 
+def access_methods(cls):
+    for name, method in cls._access_methods.items():
+        yield name, method._description or "", method._type or "", method._how_to_use
+
+
 # -- Formatting ----------------------------------------------------------------
 
 
@@ -61,18 +103,19 @@ def cell(text):
 
 
 def compset_table():
-    """The named regional compsets CESM defines, with their forcings."""
-    compsets = regional_compsets()
-    if not compsets:
-        return ["No CESM checkout in this build, so no compsets are listed.\n"]
+    """The named regional compsets, with their forcings."""
     lines = [
         "| Compset | Long name | Required forcings | Optional forcings |",
         "|---|---|---|---|",
     ]
-    for alias, lname in compsets:
-        req, auto, opt = forcings_for(lname)
-        opt = sorted(auto + opt, key=str.lower)
-        lines.append(f"| `{alias}` | `{lname}` | {', '.join(req)} | {', '.join(opt)} |")
+    for alias, lname in REGIONAL_COMPSETS.items():
+        req = ", ".join(
+            c.name for c in configurators() if status(c, lname) == "required"
+        )
+        opt = ", ".join(
+            c.name for c in configurators() if status(c, lname) == "optional"
+        )
+        lines.append(f"| `{alias}` | `{lname}` | {req} | {opt} |")
     return lines + [""]
 
 
@@ -86,7 +129,7 @@ def forcing_reference():
     lines.append("(compset-reference)=\n## Regional compsets\n")
     lines.append(
         "The compset aliases CESM defines for regional MOM6 cases. Any other combination of "
-        "components can be written as a long name; the {ref}`recipe builder <recipe-builder>` composes one.\n"
+        "components can be written as a long name; see {ref}`explanation-compsets`.\n"
     )
     lines += compset_table()
     lines.append("## Arguments every case takes\n")
@@ -137,12 +180,11 @@ def forcing_reference():
 
 def datasets_tables():
     ProductRegistry.load()
-    uses = {
-        "product_name": "Ocean initial and boundary conditions",
-        "cice_product_name": "Sea-ice initial conditions",
-        "ww3_obc_product_name": "Wave boundary spectra",
-    }
-    kinds = [(PRODUCT_ARGS[a], f"{u} (`{a}`)") for a, u in uses.items()]
+    kinds = (
+        (MOM6ForcingProduct, "Ocean initial and boundary conditions (`product_name`)"),
+        (CICEForcingProduct, "Sea-ice initial conditions (`cice_product_name`)"),
+        (WW3ForcingProduct, "Wave boundary spectra (`ww3_obc_product_name`)"),
+    )
     lines = [GENERATED_NOTE, "| Product | Used for | Description |\n|---|---|---|"]
     for name, cls in sorted(ProductRegistry.products.items()):
         use = next((u for k, u in kinds if issubclass(cls, k)), "Other inputs")
@@ -176,6 +218,5 @@ def _write(path, text):
 
 def write_all(source_dir):
     source_dir = Path(source_dir)
-    write_json(source_dir / "_static" / "croc_builder_data.json")
     _write(source_dir / "reference" / "forcing_configurators.md", forcing_reference())
     _write(source_dir / "reference" / "_datasets_tables.md", datasets_tables())

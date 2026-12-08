@@ -12,7 +12,7 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 |---|---|---|
 | `index.md` | Landing page and the top navigation bar (its toctree) | hand |
 | `get_started/` | Tutorials: install (`index.md`) and the demo (`demo.ipynb`, run on every build) | hand |
-| `how_to/` | How-to guides, one task per page; `recipe.md` holds the recipe builder | hand; the builder's data, `_static/croc_builder_data.json`, is **generated** |
+| `how_to/` | How-to guides, one task per page | hand |
 | `explanation/` | How CrocoDash works, and why | hand |
 | `reference/api.md` | The curated list of public objects | hand; pages under `reference/generated/` are **generated** by autosummary |
 | `reference/cli.md` | The recipe format and the `crocodash` command | hand recipe table + **generated** from `cli.build_parser()` by sphinx-argparse |
@@ -20,25 +20,28 @@ answers "how do I use CrocoDash, or a part of it?" belongs here instead.
 | `reference/datasets.md` | Data products and access methods | hand intro + **generated** tables (`_datasets_tables.md`) |
 | `reference/index.md` | Reference overview, glossary and changelog link | hand |
 | `for_developers/` | Architecture and extension guides | hand |
-| `_generate/reference.py` | Writes the generated files from the forcing and product registries and CESM's XML | hand |
+| `_generate/reference.py` | Writes the generated files from the forcing and product registries | hand |
 
-`reference.py` writes `_static/croc_builder_data.json`, `reference/forcing_configurators.md` and
-`reference/_datasets_tables.md` before each build. They are gitignored, so a new configurator,
+`reference.py` writes `reference/forcing_configurators.md` and `reference/_datasets_tables.md`
+before each build. They are gitignored, so a new configurator,
 argument, data product, access method or compset appears in the docs without editing a page.
 `conf.py` excludes `**/_*.md`: a file whose name starts with `_` is a piece that the page next to
 it includes, not a page of its own.
 
 To change what the generated pages say, change the code: a configurator's `input_params`
 comments, an `@accessmethod`'s `description` and `how_to_use`, a product's `description`. Compsets
-come from CESM's MOM_interface (`$CESMROOT/components/mom/cime_config/config_compsets.xml`).
+come from `CrocoDash.case.REGIONAL_COMPSETS`.
 
 Apart from a small banner script (`_static/announcement.js`), the recipe builder is the only
 JavaScript on the site: `CrocoDash/static/croc_generator.js`, shared with `crocodash explore`. It
-only renders the data `CrocoDash.builder.builder_data()` returns; fields, options and hints are
-added there, in Python. CI checks it with `docs/check_recipe_builder.py`, which clicks through
-every compset and optional forcing in a headless browser and fails on any JavaScript error or a
-recipe that doesn't validate. Run it locally with `python docs/check_recipe_builder.py _build`
-(needs playwright).
+renders what its server, `CrocoDash/server.py`, returns: the fields come from
+`CrocoDash.recipe.recipe_schema()` and `forcing_specs()`, which read mom6_forge's YAML schema,
+`Case`'s arguments, `REGIONAL_COMPSETS` and each configurator's `param_specs`, and the server
+writes and checks the YAML. A new field or option is added in that code, not in the JS. The docs
+page calls the hosted server (`deploy/`). CI checks the builder with `docs/check_recipe_builder.py`,
+which starts the server, clicks through every compset and optional forcing in a headless browser,
+and fails on any JavaScript error or a recipe that doesn't validate. Run it locally with
+`python docs/check_recipe_builder.py` (needs playwright).
 
 ## Which section does my page go in?
 

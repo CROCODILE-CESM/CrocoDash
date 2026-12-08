@@ -170,6 +170,5 @@ cython_debug/
 #.idea/
 
 # Written by docs/source/_generate/reference.py at build time
-docs/source/_static/croc_builder_data.json
 docs/source/reference/forcing_configurators.md
 docs/source/reference/_datasets_tables.md

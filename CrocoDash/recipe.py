@@ -6,6 +6,7 @@ domain, ``case`` holds `CrocoDash.case.Case` arguments and ``forcings``
 and ``crocodash dump`` use this module.
 """
 
+import inspect
 import os
 from datetime import datetime
 from pathlib import Path
@@ -14,18 +15,23 @@ import xarray as xr
 import yaml
 from mom6_forge.yaml_schema import (
     GRID_YAML_SOURCES,
+    REQUIRED,
     TOPO_YAML_SOURCES,
     VGRID_YAML_TYPES,
     grid_from_yaml,
+    grid_sources,
     topo_from_yaml,
+    topo_sources,
     vgrid_from_yaml,
+    vgrid_types,
 )
 
-from CrocoDash.case import Case
+from CrocoDash.case import REGIONAL_COMPSETS, Case
 from CrocoDash import case_state
 from CrocoDash.forcing.base import (
     CONFIG_FILENAME,
     ForcingConfigRegistry,
+    ParamSpec,
     iter_configurator_entries,
     read_config,
 )
@@ -38,8 +44,12 @@ from CrocoDash.logging import setup_logger
 logger = setup_logger(__name__)
 
 _CASE_PATH_KEYS = ("cesmroot", "caseroot", "inputdir")
+_REQUIRED_CASE_KEYS = _CASE_PATH_KEYS + ("compset", "machine")
+# Case arguments a recipe doesn't hold: the other sections build the grids, and
+# override is a `crocodash create` flag.
+_CASE_NOT_IN_RECIPE = ("self", "ocn_grid", "ocn_topo", "ocn_vgrid", "override")
 
-# The recipe builder writes this in place of paths the user hasn't got yet.
+# The recipe builder writes this in place of values the user hasn't given yet.
 FILL_IN = "FILL IN WHEN READY"
 
 
@@ -83,7 +93,7 @@ def validate_config_structure(config):
         raise ValueError(f"Config missing required top-level sections: {missing}")
 
     case_cfg = config["case"]
-    for key in ("cesmroot", "caseroot", "inputdir", "compset", "machine"):
+    for key in _REQUIRED_CASE_KEYS:
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
 
@@ -116,6 +126,69 @@ def validate_config_structure(config):
                 raise ValueError(
                     f"forcings.{tide_key} is required when tidal_constituents is set"
                 )
+
+
+def recipe_schema():
+    """A recipe's grid, topo, vgrid and case sections, described for a
+    front-end such as the recipe builder (`CrocoDash.server`).
+
+    Each field maps to its default, or `REQUIRED`. In grid, topo and vgrid,
+    the ``choose`` key (``source`` or ``type``) picks a mom6_forge method,
+    whose fields ``options`` lists. ``choices`` holds the values a field may
+    take. The forcings section depends on the compset: see `forcing_specs`.
+    """
+    vgrid = vgrid_types()
+    for vtype in ("uniform", "hyperbolic"):
+        vgrid[vtype]["depth"] = None  # build_vgrid takes the topography's
+    case = {
+        name: REQUIRED if name in _REQUIRED_CASE_KEYS else p.default
+        for name, p in inspect.signature(Case.__init__).parameters.items()
+        if name not in _CASE_NOT_IN_RECIPE
+    }
+    return {
+        "grid": {
+            "fields": {"name": REQUIRED},
+            "choose": "source",
+            "options": grid_sources(),
+        },
+        "topo": {
+            "fields": {"min_depth": REQUIRED},
+            "choose": "source",
+            "options": topo_sources(),
+        },
+        "vgrid": {"fields": {}, "choose": "type", "options": vgrid},
+        "case": {"fields": case, "choices": {"compset": list(REGIONAL_COMPSETS)}},
+        "required": REQUIRED,
+    }
+
+
+def forcing_specs(compset, values=None):
+    """The forcings section's arguments for compset (an alias or long name):
+    `ForcingConfigRegistry.param_specs`, plus configure_forcings' own
+    function_overrides.
+
+    values ({name: value}) are the ones given so far: they replace the
+    defaults and narrow the choices that depend on them, such as a product's
+    access methods.
+    """
+    values = values or {}
+    config = {
+        cfg.name.lower(): {"inputs": values}
+        for cfg in ForcingConfigRegistry.registered_types
+    }
+    specs = ForcingConfigRegistry.param_specs(
+        REGIONAL_COMPSETS.get(compset, compset), config
+    )
+    specs.append(
+        ParamSpec(
+            "function_overrides",
+            "conditions",
+            required=False,
+            default=values.get("function_overrides"),
+            comment="Optional arguments of function_name to change, as {name: value}",
+        )
+    )
+    return specs
 
 
 def build_grid(grid_cfg):
