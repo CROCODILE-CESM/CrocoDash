@@ -96,8 +96,8 @@ Any other combination works as a long name; the {ref}`recipe builder <recipe-bui
 CESM's aliases are listed in {ref}`compset-reference`.
 
 The data atmosphere's forcing comes on its own grid, `atm_grid_name`, and only matching pairs are
-allowed: JRA forcing (any `DATM%JRA…`) needs `TL319`, the default; the CORE2 forcings `NYF` and
-`IAF` need `T62`.
+allowed: JRA forcing (any `DATM%JRA…`) needs `TL319`; the CORE2 forcings `NYF` and `IAF` need
+`T62`. CrocoDash picks it from the compset unless you pass one.
 
 The compset also decides which forcings CrocoDash must make: initial and boundary conditions
 always, plus one for each component that needs input (data runoff, MARBL, CICE, WW3, and stream

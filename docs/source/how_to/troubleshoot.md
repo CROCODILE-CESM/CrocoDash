@@ -28,10 +28,10 @@ was deleted without `override=True`.
 :::
 
 :::{dropdown} `Based on the compset, the valid atmosphere grid name is ..., but got ...`
-**Cause:** The compset's data atmosphere allows only one grid, and `atm_grid_name` (default
-`TL319`) isn't it. `DATM%NYF`, for example, needs `T62`.
+**Cause:** The compset's data atmosphere allows only one grid, and the `atm_grid_name` you passed
+isn't it. `DATM%NYF`, for example, needs `T62`.
 
-**Fix:** Pass the grid the message names as `atm_grid_name`.
+**Fix:** Leave `atm_grid_name` out, and CrocoDash picks the compset's grid.
 :::
 
 :::{dropdown} `Runoff grid name (rof_grid_name) must be provided.`
