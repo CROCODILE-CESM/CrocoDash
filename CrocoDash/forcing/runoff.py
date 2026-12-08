@@ -3,7 +3,7 @@ from pathlib import Path
 from mom6_forge import mapping
 
 from CrocoDash.forcing.base import *
-from CrocoDash.forcing.datm import stream_years
+from CrocoDash.forcing.datm import INTERANNUAL_MODES, MIN_CDEPS, stream_years
 
 
 @register
@@ -105,8 +105,19 @@ class RunoffConfigurator(BaseConfigurator):
         # A JRA or GLOFAS DROF reads the run's own years of its runoff. Set
         # here, not declared as outputs: an NYF DROF has none, and the run
         # dates stay out of Runoff's config.json entry and the map made from it.
-        for name, year in (stream_years(caseroot, "drof") or {}).items():
-            xmlchange(name, year, caseroot=caseroot, is_non_local=self.is_non_local)
+        case = self.registry.case
+        if any(mode in case.compset_lname for mode in INTERANNUAL_MODES["drof"]):
+            years = stream_years(
+                "drof", case.compset_lname, case.cesmroot, case.date_range
+            )
+            if years is None:
+                logger.warning(
+                    f"This CESM's CDEPS is older than {MIN_CDEPS}: DROF reads the "
+                    "years its streams list, not the run's. Use a CESM with "
+                    f"{MIN_CDEPS} or later for runoff from the run's own years."
+                )
+            for name, year in (years or {}).items():
+                xmlchange(name, year, caseroot=caseroot, is_non_local=self.is_non_local)
         super().configure()
 
     def validate_args(self, **kwargs):

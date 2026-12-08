@@ -200,7 +200,12 @@ def test_golden_configs_load(path):
     """config.json files real cases wrote with earlier CrocoDash versions
     still load. Add one here when a change could break old configs."""
     ProductRegistry.load()
-    ForcingConfigRegistry.resolve_process_targets(read_config(path))
+    targets = ForcingConfigRegistry.resolve_process_targets(read_config(path))
+    # Processing reads the runoff grid and mesh, inputs before 1.1.
+    if "runoff" in targets:
+        runoff, _ = targets["runoff"]
+        assert runoff.get_output_param("rof_grid_name")
+        assert runoff.get_output_param("rof_esmf_mesh_filepath")
 
 
 def test_config_json_is_only_read_through_read_config():

@@ -7,6 +7,7 @@ import pytest
 import xarray as xr
 
 from CrocoDash.forcing import mom6, obc, tides
+from CrocoDash.forcing.base import xmlquery
 from tests.user_nl_helpers import keys as _keys, mom_parser
 
 COMPSET = "2000_DATM%JRA_SLND_CICE%PRES_MOM6_SROF_SGLC_SWAV"
@@ -136,23 +137,28 @@ def test_a_new_date_range_regenerates_the_ic_and_obcs(case):
 
 def test_a_failed_call_leaves_the_case_as_it_was(case, monkeypatch):
     """A configurator that raises after others have written their blocks: the
-    user_nl files and config.json stay as the previous call left them, so the
-    next call still knows what the existing forcing files were made from."""
+    user_nl files, the case's xml (run dates, DATM's years) and config.json
+    stay as the previous call left them, so the next call still knows what the
+    existing forcing files were made from."""
     case.configure_forcings(date_range=DATES, **TIDES)
     _write_forcing_outputs(case)
     config_path = case.inputdir / "extract_forcings" / "config.json"
     user_nl, config = _user_nl(case), config_path.read_text()
+    xml_vars = ["RUN_STARTDATE", "STOP_N", "DATM_YR_START", "DATM_YR_END"]
+    xml = {var: xmlquery(var, caseroot=case.caseroot) for var in xml_vars}
 
     def fail(self):
         raise RuntimeError("configure() failed")
 
+    # DATM runs before Tides, so it has set 2004-2006 by the time Tides fails.
     monkeypatch.setattr(tides.TidesConfigurator, "configure", fail)
     with pytest.raises(RuntimeError, match=r"configure\(\) failed"):
         case.configure_forcings(
-            date_range=["2015-01-02 00:00:00", "2015-01-11 00:00:00"],
+            date_range=["2005-01-02 00:00:00", "2005-01-11 00:00:00"],
             boundaries=["south", "north"],
             **TIDES,
         )
     assert _user_nl(case) == user_nl
     assert config_path.read_text() == config
+    assert {var: xmlquery(var, caseroot=case.caseroot) for var in xml_vars} == xml
     assert (case.inputdir / "ocn" / "init_eta_filled.nc").exists()

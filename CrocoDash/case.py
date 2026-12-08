@@ -665,8 +665,44 @@ class Case:
         }
 
         self.fcr = ForcingConfigRegistry(self.compset_lname, inputs, self)
-        # The run dates go on the case before the configurators run: DATM and
-        # Runoff read them from its xml.
+        # Every input is validated by now, so replace the previous call's
+        # user_nl entries. If anything from here on fails, the user_nl files
+        # and the xml variables the configurators changed are put back, and
+        # config.json -- the record stale_outputs() compares against -- is
+        # left as it was.
+        user_nl_before = user_nl_blocks.snapshot(self.caseroot)
+        xml_before = {
+            path: path.read_text() for path in self.caseroot.glob("env_*.xml")
+        }
+        try:
+            edited = user_nl_blocks.strip(self.caseroot, USER_NL_TAG)
+            config = {"caseroot": str(self.caseroot)}
+            config |= self.fcr.run_configurators()
+            user_nl_blocks.report_edits(self.caseroot, edited, USER_NL_TAG)
+
+            stale = self.fcr.stale_outputs(previous_config, config, self.inputdir)
+            for path in stale:
+                if path.is_dir():
+                    shutil.rmtree(path)
+                else:
+                    path.unlink()
+            if self.override is True and self.extract_forcings_path.exists():
+                shutil.rmtree(self.extract_forcings_path)
+            # Last, so that it never describes files that are still to be removed.
+            self.extract_forcings_path.mkdir(parents=True, exist_ok=True)
+            write_config(config_path, config)
+        except BaseException:
+            user_nl_blocks.restore(self.caseroot, user_nl_before)
+            for path, text in xml_before.items():
+                path.write_text(text)
+            raise
+        if stale:
+            print(
+                "Removed forcing files made for another configuration "
+                "(process_forcings() regenerates them): "
+                + ", ".join(str(path.relative_to(self.inputdir)) for path in stale)
+            )
+
         xmlchange(
             "CALENDAR",
             self.forcing_product.calendar.cesm,
@@ -691,43 +727,9 @@ class Case:
             caseroot=self.caseroot,
             is_non_local=self.is_non_local,
         )
-        # Every input is validated by now, so replace the previous call's
-        # user_nl entries. If anything from here on fails, the user_nl files
-        # are put back, and config.json -- the record stale_outputs() compares
-        # against -- is left as it was.
-        user_nl_before = user_nl_blocks.snapshot(self.caseroot)
-        try:
-            edited = user_nl_blocks.strip(self.caseroot, USER_NL_TAG)
-            config = {"caseroot": str(self.caseroot)}
-            config |= self.fcr.run_configurators()
-            user_nl_blocks.report_edits(self.caseroot, edited, USER_NL_TAG)
-
-            stale = self.fcr.stale_outputs(previous_config, config, self.inputdir)
-            for path in stale:
-                if path.is_dir():
-                    shutil.rmtree(path)
-                else:
-                    path.unlink()
-            if self.override is True and self.extract_forcings_path.exists():
-                shutil.rmtree(self.extract_forcings_path)
-            # Last, so that it never describes files that are still to be removed.
-            self.extract_forcings_path.mkdir(parents=True, exist_ok=True)
-            write_config(config_path, config)
-        except BaseException:
-            user_nl_blocks.restore(self.caseroot, user_nl_before)
-            raise
-        if stale:
-            print(
-                "Removed forcing files made for another configuration "
-                "(process_forcings() regenerates them): "
-                + ", ".join(str(path.relative_to(self.inputdir)) for path in stale)
-            )
-
         # Every xml change since Case() went through ./xmlchange, which the
         # open case object doesn't see, so read the case again.
-        self._cime_case = self.cime.get_case(
-            self.caseroot, non_local=self.is_non_local
-        )
+        self._cime_case = self.cime.get_case(self.caseroot, non_local=self.is_non_local)
         if self._configure_forcings_called:
             print(
                 "configure_forcings() replaced this case's previous forcing configuration."

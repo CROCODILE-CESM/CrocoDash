@@ -55,16 +55,29 @@ def write_config(path, config):
 # the next version, with schema_version set to that version.
 
 
-def _drop_stream_years(config):
-    """1.0 -> 1.1: StreamYears is gone. The stream years are now DATM_YR_* and
-    DROF_YR_* xml variables, set by the DATM and Runoff configurators when
-    configure_forcings() runs, and processing never read the entry."""
+def _from_1_0(config):
+    """1.0 -> 1.1:
+    - StreamYears is gone. The stream years are now DATM_YR_* and DROF_YR_*
+      xml variables, set by the DATM and Runoff configurators when
+      configure_forcings() runs, and processing never read the entry.
+    - Runoff's rof_grid_name and rof_esmf_mesh_filepath moved from its inputs
+      to its outputs: configure() reads them from the case."""
     config = {k: v for k, v in config.items() if k != "streamyears"}
+    if "runoff" in config:
+        runoff = config["runoff"]
+        inputs = dict(runoff.get("inputs", {}))
+        outputs = dict(runoff.get("outputs", {}))
+        for name in ("rof_grid_name", "rof_esmf_mesh_filepath"):
+            # A value never set stays missing, so reading it asks to reconfigure.
+            if inputs.get(name) is not None:
+                outputs[name] = inputs[name]
+            inputs.pop(name, None)
+        config["runoff"] = runoff | {"inputs": inputs, "outputs": outputs}
     config["schema_version"] = "1.1.0"
     return config
 
 
-CONFIG_MIGRATIONS = {"1.0": _drop_stream_years}
+CONFIG_MIGRATIONS = {"1.0": _from_1_0}
 
 
 def read_config(path):
