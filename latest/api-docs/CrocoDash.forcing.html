@@ -583,6 +583,18 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.allowed_compsets</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.configure()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.input_params</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.output_params</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.pe_layout"><code class="docutils literal notranslate"><span class="pre">pe_layout()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff module</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.runoff.RunoffConfigurator"><code class="docutils literal notranslate"><span class="pre">RunoffConfigurator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.runoff.RunoffConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">RunoffConfigurator.allowed_compsets</span></code></a></li>
@@ -1021,7 +1033,7 @@ never configured this case).</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="CrocoDash.forcing.base.ForcingConfigRegistry.registered_types">
-<span class="sig-name descname"><span class="pre">registered_types</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">type</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'CrocoDash.forcing.atm.StreamYearConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCICConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCIronForcingConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.chl.ChlConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.cice.CICEConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.mom6.ConditionsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.runoff.RunoffConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.tides.TidesConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.ww3.WW3Configurator'&gt;]</span></em><a class="headerlink" href="#CrocoDash.forcing.base.ForcingConfigRegistry.registered_types" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">registered_types</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">type</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'CrocoDash.forcing.atm.StreamYearConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCICConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCIronForcingConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.chl.ChlConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.cice.CICEConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.mom6.ConditionsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.pe_layout.PELayoutConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.runoff.RunoffConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.tides.TidesConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.ww3.WW3Configurator'&gt;]</span></em><a class="headerlink" href="#CrocoDash.forcing.base.ForcingConfigRegistry.registered_types" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1975,6 +1987,79 @@ executing any downloads or regridding.</p></li>
 </dd></dl>
 
 </section>
+<section id="module-CrocoDash.forcing.pe_layout">
+<span id="crocodash-forcing-pe-layout-module"></span><h2>CrocoDash.forcing.pe_layout module<a class="headerlink" href="#module-CrocoDash.forcing.pe_layout" title="Link to this heading">#</a></h2>
+<p>Set the case’s PE layout (NTASKS/ROOTPE) from how much ocean it has.</p>
+<p>The PELayout configurator runs in configure_forcings() for every MOM6 case and
+sets this layout:</p>
+<ul class="simple">
+<li><p>Every component starts at PE 0. The components share the same cores and
+take turns on them, so the case’s run time is the sum of the components’
+times, and the job uses as many PEs as the largest count below.</p></li>
+<li><p>MOM6 gets one task per 170 ocean points, or one per 60 with MARBL (from
+tx2_3v3 benchmarks), counted from the topography file’s mask. <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>
+given to the Case replaces this count.</p></li>
+<li><p>CICE and WW3, when the compset has them, get MOM6’s count. They run on
+MOM6’s grid and on its cores, so fewer tasks would only leave cores idle
+while they run. Their own cost is not benchmarked: the count is sized for
+MOM6 alone, so a case with CICE or WW3 runs slower than MOM6 alone would on
+the same count.</p></li>
+<li><p>The stub components (SICE, SWAV, SLND, SGLC) get MOM6’s count too. They do
+no work, so the count costs nothing; it lets one NTASKS xmlchange set every
+component.</p></li>
+<li><p>DATM, DROF and the mediator get MOM6’s count, raised to at least
+DATA_NTASKS (56) and capped at one node (MAX_MPITASKS_PER_NODE). On 4 tasks,
+reading the global JRA and GLOFAS streams took over an hour at startup in
+CrocoDashChecks’ weekly Derecho runs. The cap keeps a case whose MOM6 fits
+on one node on one node. The runoff gets this count even when it’s a stub
+(SROF).</p></li>
+<li><p>ESP keeps CIME’s 1 task.</p></li>
+</ul>
+<p>visualCaseGen has already run case.setup by the time forcings are configured,
+and CIME won’t build a case whose layout changed until <code class="docutils literal notranslate"><span class="pre">case.setup</span> <span class="pre">--reset</span></code>
+runs, so a change is followed by one. A reset also forces a rebuild, so it runs
+only when the layout changed; xmlchanging a value to what it already is changes
+nothing.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.pe_layout.</span></span><span class="sig-name descname"><span class="pre">PELayoutConfigurator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_caseroot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case_topo_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case_compset_lname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case_ntasks_ocn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#CrocoDash.forcing.base.BaseConfigurator" title="CrocoDash.forcing.base.BaseConfigurator"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseConfigurator</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets">
+<span class="sig-name descname"><span class="pre">allowed_compsets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['MOM6']</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure">
+<span class="sig-name descname"><span class="pre">configure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure" title="Link to this definition">#</a></dt>
+<dd><p>Bind input values to parameters and files.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params">
+<span class="sig-name descname"><span class="pre">input_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.Param" title="CrocoDash.forcing.base.Param"><span class="pre">Param</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[InputValueParam(name='case_caseroot'),</span> <span class="pre">InputFileParam(name='case_topo_path'),</span> <span class="pre">InputValueParam(name='case_compset_lname'),</span> <span class="pre">InputValueParam(name='case_ntasks_ocn')]</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PELayout'</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params">
+<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[XMLConfigParam(name='NTASKS'),</span> <span class="pre">XMLConfigParam(name='ROOTPE'),</span> <span class="pre">XMLConfigParam(name='NTASKS_ATM'),</span> <span class="pre">XMLConfigParam(name='NTASKS_ROF'),</span> <span class="pre">XMLConfigParam(name='NTASKS_CPL')]</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.pe_layout">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.pe_layout.</span></span><span class="sig-name descname"><span class="pre">pe_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ocean_points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tasks_per_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marbl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntasks_ocn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.pe_layout.pe_layout" title="Link to this definition">#</a></dt>
+<dd><p>{xml variable: value}, applied in this order: NTASKS and ROOTPE place
+every component, then DATM, DROF and the mediator get their own count.</p>
+</dd></dl>
+
+</section>
 <section id="module-CrocoDash.forcing.runoff">
 <span id="crocodash-forcing-runoff-module"></span><h2>CrocoDash.forcing.runoff module<a class="headerlink" href="#module-CrocoDash.forcing.runoff" title="Link to this heading">#</a></h2>
 <dl class="py class">
@@ -2772,6 +2857,18 @@ needs to import it by name.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.obc">CrocoDash.forcing.obc module</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.available_cpus"><code class="docutils literal notranslate"><span class="pre">available_cpus()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.allowed_compsets</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.configure()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.input_params</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.output_params</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.pe_layout"><code class="docutils literal notranslate"><span class="pre">pe_layout()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff module</a><ul class="nav section-nav flex-column">
