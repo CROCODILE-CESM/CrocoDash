@@ -78,7 +78,7 @@ case:
   compset:   "CR_JRA"          # alias or full long name
   machine:   "derecho"
   project:   "NCGD0011"
-  atm_grid_name: "TL319"       # optional, default TL319
+  atm_grid_name: "TL319"       # optional, picked from the compset
 
 # --- Forcings (required) ---
 forcings:

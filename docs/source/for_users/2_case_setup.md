@@ -66,7 +66,7 @@ and which model components each activates.
 |---|---|---|
 | `machine` | `None` | CESM machine name (e.g. `"derecho"`). Required — `Case` raises a `ValueError` if it can't be determined. |
 | `project` | `None` | Project/account code. Required on machines that use accounting. |
-| `atm_grid_name` | `"TL319"` | Atmosphere grid (data-atmosphere resolution). |
+| `atm_grid_name` | `None` | Atmosphere grid (data-atmosphere resolution). Picked from the compset (TL319 for JRA, T62 for NYF and IAF); needed only when the compset allows several. |
 | `rof_grid_name` | `None` | Runoff grid. Auto-inferred from compset; required only when multiple options are available. |
 | `ntasks_ocn` | From ocean points | Number of MPI tasks for MOM6, and for CICE and WW3 when active. Without it, `configure_forcings()` gives one task per 170 ocean points (60 with MARBL). DATM, DROF and the mediator get at least 56 tasks, up to one node. |
 | `job_queue` | CESM default | Batch queue. |

@@ -35,6 +35,23 @@ from CrocoDash.logging import quiet_visualcasegen_info
 
 quiet_visualcasegen_info()
 
+# The regional compsets CrocoDash supports, by alias: those the CROCODILE-CESM
+# MOM_interface fork defines (cime_config/config_compsets.xml). C: data ice,
+# G: CICE; W: WW3 waves; MARBL: biogeochemistry. Case also takes any long name
+# whose MOM6 has %REGIONAL.
+REGIONAL_COMPSETS = {
+    "CR_JRA": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV",
+    "CR_JRA_RYF": "2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV",
+    "CWR_JRA": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3",
+    "CWR_JRA_RYF": "2000_DATM%JRA-RYF9091_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3",
+    "GR_JRA": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV",
+    "GWR_JRA": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL_DROF%GLOFAS_SGLC_WW3",
+    "CR1850MARBL_JRA": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV",
+    "CWR1850MARBL_JRA": "1850_DATM%JRA-1p5-2023_SLND_DICE%SSMI_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3",
+    "GR1850MARBL_JRA": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_SWAV",
+    "GWR1850MARBL_JRA": "1850_DATM%JRA-1p5-2023_SLND_CICE_MOM6%REGIONAL%MARBL-BIO_DROF%GLOFAS_SGLC_WW3",
+}
+
 
 def _remove_previous(path):
     """Delete a directory left by an earlier case of the same name (override=True)."""
@@ -78,7 +95,7 @@ class Case:
         ocn_grid: Grid,
         ocn_topo: Topo,
         ocn_vgrid: VGrid,
-        atm_grid_name: str = "TL319",
+        atm_grid_name: str | None = None,
         rof_grid_name: str | None = None,
         ninst: int = 1,
         machine: str | None = None,
@@ -102,9 +119,9 @@ class Case:
             or inside it, and the caseroot can't be inside the folders CrocoDash
             makes in it (ocn, ice, wav, mapping, extract_forcings).
         compset : str
-            The component set alias (e.g. "CR_JRA") or long name
-            (e.g. "1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV") for the case.
-            MOM6 must have the %REGIONAL modifier.
+            The component set alias (e.g. "CR_JRA", see REGIONAL_COMPSETS) or long
+            name (e.g. "1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV") for
+            the case. MOM6 must have the %REGIONAL modifier.
         ocn_grid : Grid
             The ocean grid object to be used in the case.
         ocn_topo : Topo
@@ -112,7 +129,9 @@ class Case:
         ocn_vgrid : VGrid
             The ocean vertical grid object to be used in the case.
         atm_grid_name : str, optional
-            The atmosphere grid name of the case. Default is "TL319".
+            The atmosphere grid name of the case. Default None: the grid the
+            compset's data atmosphere needs (TL319 for JRA, T62 for NYF and IAF).
+            Needed only when the compset allows several.
         rof_grid_name : str | None, optional
             The runoff grid name of the case. Default is None.
             If None, it will be set according to the compset. If multiple
@@ -357,9 +376,9 @@ class Case:
                 f"compset {compset_lname} has no %REGIONAL modifier on MOM6. "
                 "%REGIONAL sets MOM6_DOMAIN_TYPE=REGIONAL, which gives MOM6 its "
                 "regional parameter defaults; without it the case silently gets the "
-                "global ones. Use a regional alias (CR_*, GR_*, CWR_* or GWR_*, e.g. "
-                "CR_JRA) or add %REGIONAL to MOM6 in the long name "
-                "(e.g. 1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV)."
+                "global ones. Use a regional alias (one of "
+                f"{', '.join(REGIONAL_COMPSETS)}) or add %REGIONAL to MOM6 in the "
+                "long name (e.g. 1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV)."
             )
         assert "SLND" in compset_lname, (
             "Currently, active or data land models are not supported by CrocoDash."
@@ -375,7 +394,9 @@ class Case:
         )
         if not isinstance(ocn_topo, Topo):
             raise TypeError("ocn_topo must be a Topo object.")
-        if atm_grid_name not in (available_atm_grids := cime.domains["atm"].keys()):
+        if atm_grid_name is not None and atm_grid_name not in (
+            available_atm_grids := cime.domains["atm"].keys()
+        ):
             raise ValueError(f"atm_grid_name must be one of {available_atm_grids}.")
         if rof_grid_name is not None:
             assert "SROF" not in compset_lname, (
@@ -993,6 +1014,7 @@ class Case:
                 raise ValueError(
                     f"Based on the compset, the valid atmosphere grid name is {valid_atm_grid_name}, but got {atm_grid_name}."
                 )
+        self.atm_grid_name = cvars["CUSTOM_ATM_GRID"].value
 
     def _configure_custom_ocean_grid(self):
         """Configure the ocean grid for the case. To be called by _configure_custom_grid()"""
