@@ -1,35 +1,15 @@
-/* CrocoDash recipe builder (croc_generator.js). Theme colours where the docs set them. */
+/* The recipe builder's page (CrocoDash/server.py). */
 
-#croc-gen {
+body {
+  font-family: system-ui, sans-serif;
   font-size: 0.9em;
-  --croc-border: var(--pst-color-border, #ccc);
-  --croc-muted: var(--pst-color-text-muted, #666);
-  --croc-accent: var(--pst-color-primary, #2a6db0);
+  margin: 1em auto;
+  max-width: 80em;
+  padding: 0 1em;
 }
 
-.croc-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3em;
-  margin-bottom: 0.8em;
-}
-
-.croc-nav button {
-  border: 1px solid var(--croc-border);
-  border-radius: 1em;
-  background: none;
-  color: inherit;
-  padding: 0.15em 0.8em;
-  cursor: pointer;
-}
-
-.croc-nav button.croc-on {
-  border-color: var(--croc-accent);
-  background: var(--croc-accent);
-  color: #fff;
-}
-
-.croc-body {
+/* Fields on the left, the recipe on the right. */
+#croc-form {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 1.2em;
@@ -37,19 +17,23 @@
 }
 
 @media (max-width: 900px) {
-  .croc-body {
+  #croc-form {
     grid-template-columns: 1fr;
   }
 }
 
-.croc-step {
-  border: 1px solid var(--croc-border);
-  border-radius: 4px;
-  padding: 0.4em 0.9em 0.8em;
-  margin: 0;
+[hidden] {
+  display: none !important;
 }
 
-.croc-step legend {
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.4em 0.9em 0.8em;
+  margin: 0 0 1em;
+}
+
+legend {
   font-weight: bold;
   padding: 0 0.4em;
 }
@@ -66,7 +50,7 @@
   text-align: right;
 }
 
-.croc-rows input:not([type="checkbox"]),
+.croc-rows input,
 .croc-rows select {
   width: 100%;
   box-sizing: border-box;
@@ -74,50 +58,43 @@
 
 .croc-hint {
   grid-column: 2;
-  color: var(--croc-muted);
+  color: #666;
   margin-top: -0.2em;
 }
 
-#croc-gen details {
+.croc-more {
+  display: block;
+  color: #666;
+  cursor: pointer;
   margin: 0.3em 0;
 }
 
-#croc-gen summary {
-  cursor: pointer;
-  color: var(--croc-muted);
-}
-
 .croc-cfg {
-  border-left: 3px solid var(--croc-border);
+  border-left: 3px solid #ccc;
   padding-left: 0.7em;
   margin: 0.6em 0;
 }
 
-ul.croc-warn {
+.croc-warn {
   color: #b35c00;
   margin: 0.6em 0 0;
 }
 
-.croc-buttons {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.6em;
+#croc-out {
+  position: sticky;
+  top: 0.5em;
 }
 
-.croc-out {
-  position: sticky;
-  top: 4.5em;
+#croc-out pre {
+  font-size: 0.85em;
+  background: #f8f8f8;
+  padding: 0.9em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: auto;
+  margin: 0.3em 0 0.5em;
 }
 
 #croc-yaml {
-  font-family: monospace;
-  font-size: 0.85em;
-  white-space: pre;
-  background: var(--pst-color-surface, #f8f8f8);
-  padding: 0.9em;
-  border: 1px solid var(--croc-border);
-  border-radius: 4px;
-  overflow: auto;
-  max-height: 75vh;
-  margin: 0.3em 0 0.5em;
+  max-height: 60vh;
 }

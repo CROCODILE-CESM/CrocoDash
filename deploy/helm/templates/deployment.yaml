@@ -32,12 +32,12 @@ spec:
         # The server answers once CrocoDash is imported (a few seconds).
         readinessProbe:
           httpGet:
-            path: /api/health
+            path: /health
             port: {{ .Values.webapp.container.port }}
           periodSeconds: 10
         livenessProbe:
           httpGet:
-            path: /api/health
+            path: /health
             port: {{ .Values.webapp.container.port }}
           initialDelaySeconds: 30
           periodSeconds: 30

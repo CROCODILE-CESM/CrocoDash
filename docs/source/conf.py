@@ -117,8 +117,7 @@ redirects = {
 # -- HTML output -------------------------------------------------------------
 
 html_theme = "pydata_sphinx_theme"
-# ../../CrocoDash/static: the recipe builder JS/CSS, shared with `crocodash explore`.
-html_static_path = ["_static", "../../CrocoDash/static"]
+html_static_path = ["_static"]
 html_logo = "_static/crocodile.png"
 html_favicon = "_static/crocodile.png"
 html_title = "CrocoDash"
@@ -149,16 +148,13 @@ html_context = {
     "github_version": "main",
     "doc_path": "docs/source",
 }
-html_css_files = ["announcement.css", "croc_generator.css"]
-html_js_files = [
-    ("announcement.js", {"data-key": ANNOUNCEMENT}),
-    ("croc_generator.js", {"defer": "defer"}),
-]
+html_css_files = ["announcement.css"]
+html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
 
 
 # -- Generated pages ---------------------------------------------------------
-# The recipe builder's data and the forcing reference are written from the forcing
-# and product registries before every build (see _generate/reference.py).
+# The forcing reference is written from the forcing and product registries before
+# every build (see _generate/reference.py).
 
 
 def _generate_pages(app):

@@ -59,6 +59,8 @@ from CrocoDash.recipe import (
     case_to_yaml,
     forcing_specs,
     load_config,
+    recipe_schema,
+    unfilled,
     validate_config_structure,
     generate_configure_forcing_args,
 )
@@ -595,14 +597,31 @@ def test_forcing_specs_take_a_compset_alias():
 
 def test_recipe_builder_writes_what_load_config_reads(tmp_path):
     pytest.importorskip("fastapi")
-    from CrocoDash.server import RecipeRequest, recipe
+    import html
+    import re
 
-    form = {
-        section: {k: v if isinstance(v, str) else json.dumps(v) for k, v in f.items()}
-        for section, f in MINIMAL_VALID_CONFIG.items()
-    }
-    out = recipe(RecipeRequest(sections=form))
-    assert out["error"] is None and out["fill_in"] == []
+    from fastapi.testclient import TestClient
+
+    from CrocoDash.server import app
+
+    config = copy.deepcopy(MINIMAL_VALID_CONFIG)
+    config["grid"] = {"name": "box", "source": "box", **config["grid"]}
+    # The form's names: section.key, and section.method.key for a method's own.
+    schema = recipe_schema()
+    form = {}
+    for section, values in config.items():
+        sec = schema.get(section, {})
+        method = values.get(sec.get("choose"))
+        for key, value in values.items():
+            own = key not in sec.get("fields", values) and key != sec.get("choose")
+            name = f"{section}.{method}.{key}" if own else f"{section}.{key}"
+            form[name] = value if isinstance(value, str) else json.dumps(value)
+
+    page = TestClient(app).post("/", data=form).text
     path = tmp_path / "recipe.yaml"
-    path.write_text(out["yaml"])
-    assert load_config(path)["grid"] == MINIMAL_VALID_CONFIG["grid"]
+    yaml_text = re.search(r'<pre id="croc-yaml">(.*?)</pre>', page, re.S).group(1)
+    path.write_text(html.unescape(yaml_text))
+    loaded = load_config(path)
+    assert unfilled(loaded) == []
+    for section in ("grid", "topo", "vgrid", "case"):
+        assert loaded[section] == config[section]

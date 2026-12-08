@@ -1,8 +1,8 @@
 # Hosting the recipe builder
 
-The docs page *Create your own* runs the recipe builder in the reader's browser. The page asks a
-small server what to show and to write the YAML: `CrocoDash/server.py`, hosted on NCAR's CIRRUS
-(Kubernetes) at `https://crocodash.k8s.ucar.edu`.
+The recipe builder is a web page written by a small Python server, `CrocoDash/server.py`, hosted
+on NCAR's CIRRUS (Kubernetes) at `https://crocodash.k8s.ucar.edu`. The docs page *Create your
+own* shows that page in a frame.
 
 | File | What it does |
 |---|---|
@@ -28,5 +28,4 @@ small server what to show and to write the YAML: `CrocoDash/server.py`, hosted o
 
 `crocodash explore` runs the same server on your machine. Or run the image:
 `docker run -p 8080:8080 ghcr.io/crocodile-cesm/crocodash-builder:<tag>`, then open
-`http://localhost:8080`. A page served from another site may call the server only if that site is
-in `CROCODASH_CORS_ORIGINS` (default `https://crocodile-cesm.github.io`).
+`http://localhost:8080`.

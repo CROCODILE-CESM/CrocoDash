@@ -10,19 +10,19 @@ its forcing. `crocodash create` turns it into a case, with no Python.
 
 ## Build the recipe
 
-Go through the steps. The recipe on the right grows as you go; copy or download it at any step.
-Required values you leave blank (your CESM checkout, a bathymetry file) are written as
+Fill in the form from the top. The recipe beside it follows as you go; download it at any
+point. Required values you leave blank (your CESM checkout, a bathymetry file) are written as
 `FILL IN WHEN READY`: replace them in the file before you run it. `crocodash create` stops and
-lists any left.
+lists any left. Optional values go in the recipe only when you change them.
 
 ```{raw} html
-<div id="croc-gen" data-api="https://crocodash.k8s.ucar.edu" data-docs="../">
-  <noscript>The recipe builder needs JavaScript; the format is in the CLI reference.</noscript>
-</div>
+<iframe src="https://crocodash.k8s.ucar.edu/" title="CrocoDash recipe builder"
+        style="width: 100%; height: 1100px; border: 1px solid #ccc; border-radius: 4px;"></iframe>
 ```
 
-The builder runs on a server at NCAR. To run it on your own machine, use `crocodash explore`. In
-Jupyter, start it with `--no-browser`, then `from CrocoDash.server import show; show()`.
+The builder runs on a server at NCAR. If it doesn't load, or to run it on your own machine, use
+`crocodash explore`. In Jupyter, start it with `--no-browser`, then
+`from CrocoDash.server import show; show()`.
 
 ### What is easy to miss
 

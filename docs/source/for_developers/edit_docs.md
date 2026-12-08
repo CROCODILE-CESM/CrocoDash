@@ -32,16 +32,16 @@ To change what the generated pages say, change the code: a configurator's `input
 comments, an `@accessmethod`'s `description` and `how_to_use`, a product's `description`. Compsets
 come from `CrocoDash.case.REGIONAL_COMPSETS`.
 
-Apart from a small banner script (`_static/announcement.js`), the recipe builder is the only
-JavaScript on the site: `CrocoDash/static/croc_generator.js`, shared with `crocodash explore`. It
-renders what its server, `CrocoDash/server.py`, returns: the fields come from
+The recipe builder is a page written in Python: `CrocoDash/server.py`, which `crocodash explore`
+runs locally and `deploy/` hosts for the docs, which show it in a frame. Its fields come from
 `CrocoDash.recipe.recipe_schema()` and `forcing_specs()`, which read mom6_forge's YAML schema,
-`Case`'s arguments, `REGIONAL_COMPSETS` and each configurator's `param_specs`, and the server
-writes and checks the YAML. A new field or option is added in that code, not in the JS. The docs
-page calls the hosted server (`deploy/`). CI checks the builder with `docs/check_recipe_builder.py`,
-which starts the server, clicks through every compset and optional forcing in a headless browser,
-and fails on any JavaScript error or a recipe that doesn't validate. Run it locally with
-`python docs/check_recipe_builder.py` (needs playwright).
+`Case`'s arguments, `REGIONAL_COMPSETS` and each configurator's `param_specs`; a new field or
+option is added in that code, not in the page. The page has no JavaScript of its own: htmx
+(`CrocoDash/static/htmx.min.js`, a library used as is) posts the form when a field changes, and
+the server sends back the form or the recipe. CI checks the builder with
+`docs/check_recipe_builder.py`, which starts the server, clicks through every grid source and
+compset in a headless browser, and fails on any browser error or a recipe that doesn't validate.
+Run it locally with `python docs/check_recipe_builder.py` (needs playwright).
 
 ## Which section does my page go in?
 
@@ -74,8 +74,7 @@ export CESMROOT=/path/to/CESM CIME_MACHINE=derecho PROJECT=<project code>
 sphinx-build docs/source _build
 ```
 
-Without `CESMROOT`, the recipe builder has no compsets and the compset table shows a note. Open
-`_build/index.html` to look at the result.
+Open `_build/index.html` to look at the result.
 
 ## Writing pages
 

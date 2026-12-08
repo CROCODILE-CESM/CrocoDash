@@ -11,6 +11,7 @@ on:
       - deploy/**
       - environment.yml
       - CrocoDash/server.py
+      - CrocoDash/static/**
       - CrocoDash/recipe.py
       - .github/workflows/builder_image.yml
   workflow_dispatch:
@@ -31,10 +32,9 @@ jobs:
       - name: Check the server answers
         run: |
           docker run -d --name builder -p 8080:8080 crocodash-builder
-          for i in $(seq 60); do curl -fs localhost:8080/api/health && break; sleep 2; done
-          curl -fs localhost:8080/api/schema > /dev/null
-          curl -fs -X POST localhost:8080/api/forcings \
-            -H 'Content-Type: application/json' -d '{"compset": "CR_JRA"}' > /dev/null
+          for i in $(seq 60); do curl -fs localhost:8080/health && break; sleep 2; done
+          curl -fs localhost:8080/ | grep -q 'name="case.compset"'
+          curl -fs -d 'case.compset=CWR_JRA' localhost:8080/ | grep -q ww3_obc_product_name
       - name: Server log
         if: failure()
         run: docker logs builder
