@@ -1385,6 +1385,9 @@ When omitted the recipient is asked interactively for each category.</p></li>
 identifies any non-standard CESM state, recreates the case via recipe.py, and
 transfers the non-standard state to the new location. Pass bundle_dir to also save
 a portable bundle as a side effect.</p>
+<p>The new caseroot and inputdir must not exist yet, and the new case needs
+its own name: CIME keeps each case’s bld and run dirs in
+&lt;CIME_OUTPUT_ROOT&gt;/&lt;case name&gt;, so a copy with the source’s name is refused.</p>
 </dd></dl>
 
 </section>
