@@ -283,9 +283,9 @@ class BGCRiverNutrientsConfigurator(BaseConfigurator):
             "din_riv_flux",
             "dip_riv_flux",
             "don_riv_flux",
-            "don_riv_flux",
+            "dop_riv_flux",
             "dsi_riv_flux",
-            "dsi_riv_flux",
+            "dfe_riv_flux",
             "dic_riv_flux",
             "alk_riv_flux",
             "doc_riv_flux",
@@ -293,7 +293,7 @@ class BGCRiverNutrientsConfigurator(BaseConfigurator):
         conversion_factor = 0.01  # nmol/cm^2/s -> mmol/m^2/s
         for v in vars:
             global_river_nutrients[v] = global_river_nutrients[v] * conversion_factor
-            global_river_nutrients[v].attrs["units"] = "mmol/cm^2/s"
+            global_river_nutrients[v].attrs["units"] = "mmol/m^2/s"
 
         print("Regridding river nutrients...")
         river_nutrients_remapped = regridder(global_river_nutrients)
@@ -344,7 +344,7 @@ class BGCRiverNutrientsConfigurator(BaseConfigurator):
 
         # add units to all data vars
         for var in vars:
-            river_nutrients_remapped_time_added[var].attrs["units"] = "mmol/cm^2/s"
+            river_nutrients_remapped_time_added[var].attrs["units"] = "mmol/m^2/s"
         # Reference date after 1582: before it, cftime's "standard" calendar is
         # Julian while FMS's "gregorian" is proleptic Gregorian, so a
         # 0001-01-01 reference put every record 2 days late in MOM6 and the
