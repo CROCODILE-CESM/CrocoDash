@@ -270,3 +270,21 @@ def test_get_glorys_data_from_rda_reads_from_data_path(tmp_path, monkeypatch):
             data_path=str(tmp_path),
         )
     assert opened == [str(day_file)]
+
+
+def test_default_data_path_keeps_older_cases_fingerprint():
+    """A case configured before data_path existed has function_args
+    {"buf": 1.0}. Rerunning configure_forcings with the same arguments must
+    not look like a change, or stale_outputs() deletes its forcing files."""
+    from CrocoDash.forcing.mom6 import ConditionsConfigurator
+    from CrocoDash.raw_data_access.registry import ProductRegistry
+
+    ProductRegistry.load()
+    args = ProductRegistry.get_function_default_args(
+        "glorys", "get_glorys_data_from_rda", serializable=True
+    )
+    old = {"function_args": {"buf": 1.0}}
+    new = {"function_args": args}
+    assert ConditionsConfigurator._fingerprint(
+        {"inputs": new, "outputs": new}
+    ) == ConditionsConfigurator._fingerprint({"inputs": old, "outputs": old})
