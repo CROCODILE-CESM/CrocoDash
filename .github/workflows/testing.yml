@@ -156,7 +156,7 @@ jobs:
           name: cesm-bundle-actions_case
           path: ${{ github.workspace }}/bundle_output
           retention-days: 1
-  run_cesm_crocontainer:
+  run_cesm_crocodashcontainer:
     needs: pytest
     runs-on: gha-runner-crocodash
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
@@ -183,10 +183,11 @@ jobs:
           APPTAINER_DOCKER_USERNAME: ${{ github.actor }}
           APPTAINER_DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         # The image's CESM must be the same branch as CESM_REF, which built the
-        # bundle; sha-acfa305 is crocontainer main built against CESM crocodash.
+        # bundle; sha-2f2bc2c is CrocoDashContainer main built against CESM
+        # crocodash at 16a1423 (cdeps1.0.114).
         run: |
           apptainer build --sandbox workspace_sandbox/ \
-            docker://ghcr.io/crocodile-cesm/crocontainer:sha-acfa305
+            docker://ghcr.io/crocodile-cesm/crocodashcontainer:sha-2f2bc2c
 
       # Copy the current CrocoDash into the sandbox container to ensure the latest code is used
       - uses: actions/checkout@v4
@@ -218,7 +219,7 @@ jobs:
             printf "Metadata-Version: 2.1\nName: rm6\nVersion: 0.1.0\n" > CrocoDash/rm6/PKG-INFO
             conda env update -n CrocoDash -f environment.yml'
       
-        # This is warning that CIRRUS runners may not pull the most up-to-date image from crocontainer, you may need a new tag name. 
+        # This is warning that CIRRUS runners may not pull the most up-to-date image from CrocoDashContainer, you may need a new tag name. 
       - name: Run CESM
         run: |
           mkdir ${{ github.workspace }}/cesm_scratch

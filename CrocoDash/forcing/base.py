@@ -726,7 +726,7 @@ class BaseConfigurator(ABC):
         """Bind input values to parameters and files."""
         # Input files are checked here, not in validate_args: that also runs
         # when config.json is read back, e.g. where the case won't be processed
-        # (a bundle created into crocontainer), and only processing reads them.
+        # (a bundle created into CrocoDashContainer), and only processing reads them.
         for p in self.input_params:
             if isinstance(p, InputFileParam) and p.value and not Path(p.value).exists():
                 logger.warning(

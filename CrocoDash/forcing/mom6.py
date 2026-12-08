@@ -11,6 +11,7 @@ the GET step (turning a forcing product's own u/v/eta/tracer var-name
 metadata into a download request).
 """
 
+import copy
 import os
 from functools import partial
 from pathlib import Path
@@ -30,6 +31,13 @@ from CrocoDash.raw_data_access.registry import ProductRegistry
 from CrocoDash.raw_data_access.base import Calendar, MOM6ForcingProduct
 
 logger = logging.setup_logger(__name__)
+
+# Days per GET chunk (see ConditionsConfigurator.configure).
+GET_STEP_DAYS = 7
+
+# rm6's mask_dataset fills OBC land points with -1e20; values at or below this
+# are land, not data.
+_LAND_FILL_THRESHOLD = -1e19
 
 
 def build_forcing_request(
@@ -108,7 +116,7 @@ def _regrid_obc_chunk(
     tmp_file = outfolder / f"_tmp_{boundary}_segment_{seg_id:03d}.nc"
     # Serialised deliberately. This dataset is dask-backed, and writing it
     # through dask's threaded scheduler deadlocks intermittently inside
-    # HDF5: a CrocoDash domain sweep in crocontainer wedged here on 3 of 16
+    # HDF5: a CrocoDash domain sweep in CrocoDashContainer wedged here on 3 of 16
     # domains in one run and a disjoint 4 of 16 in the next, always with the
     # main thread parked in dask.local.queue_get waiting on a worker that
     # never returns. Which domain hits it is random -- the topology is not
@@ -213,9 +221,18 @@ def _split_bgc_tracers_into_files(
                         f"{seg_files[seg]}. Expected it there because {var!r} was "
                         "included in the regridded tracer set."
                     )
-                # Left lazy so to_netcdf streams from the open source file
-                # rather than materialising every segment first.
-                ds_var[var_name] = ds[var_name]
+                # Clipped at zero: source models such as POP don't keep BGC
+                # tracers positive (e.g. NO3 and DOC in oxygen-minimum zones,
+                # phytoplankton below the euphotic zone). MARBL clips them
+                # internally, so a negative boundary value breaks its column
+                # conservation checks. Land points keep rm6's -1e20 fill
+                # (and any NaN), and this stays lazy, so to_netcdf still
+                # streams from the open source file.
+                da = ds[var_name]
+                ds_var[var_name] = da.clip(min=0, keep_attrs=True).where(
+                    da > _LAND_FILL_THRESHOLD, da
+                )
+                ds_var[var_name].encoding = da.encoding
                 dz_var_name = f"dz_{var_name}"
                 if dz_var_name in ds:
                     ds_var[dz_var_name] = ds[dz_var_name]
@@ -335,7 +352,13 @@ def _regrid_ic(
     if _all_written([output_dir / f"{n}.nc" for n in names]):
         logger.info("Initial condition files already exist. They will be skipped.")
     else:
-        expt.setup_initial_condition(raw_file, dataset_varnames, arakawa_grid=None)
+        # rm6 narrows a list depth_coord (POP's ["z_t", "z_t_150m"]) to its
+        # first entry in the mapping it is given. This mapping is also the one
+        # process_bc hands to the boundaries, where tracers on z_t_150m then
+        # lose their vertical encoding and dz, so rm6 gets a copy.
+        expt.setup_initial_condition(
+            raw_file, copy.deepcopy(dataset_varnames), arakawa_grid=None
+        )
 
     if _all_written([output_dir / f"{n}_filled.nc" for n in names]):
         logger.info(
@@ -578,7 +601,7 @@ class ConditionsConfigurator(BaseConfigurator):
         # REGRID stays at 30 days. Its per-chunk cost is real work rather than
         # waiting, so slicing it finer mostly buys more chunk files to merge.
         # Power users can override either in config.json.
-        self.set_output_param("get_step_days", 7)
+        self.set_output_param("get_step_days", GET_STEP_DAYS)
         self.set_output_param("regrid_step_days", 30)
         self.set_output_param(
             "boundary_number_conversion",
@@ -736,13 +759,27 @@ class ConditionsConfigurator(BaseConfigurator):
 
     @classmethod
     def _fingerprint(cls, entry):
+        """What the files depend on. Leaves out what a newer CrocoDash adds
+        without changing a file, so upgrading doesn't look like a change: an
+        access-function argument left at None (None and absent both mean its
+        default, while a freq the user sets is a string and still counts) and
+        the product's declared time_sampling, which product_name pins."""
         if entry is None:
             return None
+
+        def set_args(args):
+            return {k: v for k, v in (args or {}).items() if v is not None}
+
+        inputs = dict(entry.get("inputs") or {})
+        inputs["function_args"] = set_args(inputs.get("function_args"))
         outputs = entry.get("outputs", {})
-        return {
-            "inputs": entry.get("inputs"),
-            "outputs": {k: outputs.get(k) for k in cls._PROCESS_OUTPUTS},
-        }
+        outputs = {k: outputs.get(k) for k in cls._PROCESS_OUTPUTS}
+        outputs["function_args"] = set_args(outputs["function_args"])
+        if outputs["information"] is not None:
+            outputs["information"] = {
+                k: v for k, v in outputs["information"].items() if k != "time_sampling"
+            }
+        return {"inputs": inputs, "outputs": outputs}
 
     def stale_outputs(self, previous_config, current_config, inputdir):
         """process_ic/process_bc skip every file they find already written --
