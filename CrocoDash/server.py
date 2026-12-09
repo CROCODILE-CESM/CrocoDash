@@ -1,13 +1,12 @@
 """The recipe builder: a web page that writes a ``crocodash create`` recipe.
 
 ``crocodash explore`` runs it on your machine; ``deploy/`` hosts it for the
-docs, which show it in a frame. Python writes the whole page: the fields come
-from `CrocoDash.recipe.recipe_schema` and `CrocoDash.recipe.forcing_specs`, the
-YAML from what the form holds. There is no JavaScript of our own: htmx
-(``static/htmx.min.js``, version 2.0.11, used as is) posts the form when a
-field changes and puts the reply in place. A select or a tick box can change
-which fields there are, so it brings back the whole form; a text field only
-the recipe.
+docs, which show it in a frame. It is a plain HTML form in steps, with no
+JavaScript: Next, Back, Update and the step buttons post the whole form, and
+the server sends back a page. The fields come from
+`CrocoDash.recipe.recipe_schema` and `CrocoDash.recipe.forcing_specs`, the
+YAML beside them from what the form holds. The server keeps nothing between
+requests: the other steps' answers ride along in hidden fields.
 
 Form values arrive as text: JSON (numbers, true/false, lists) or a YAML flow
 list, or else the text itself. A blank required field is written as
@@ -17,6 +16,7 @@ default. Requires fastapi and uvicorn
 """
 
 import json
+import zlib
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -39,17 +39,14 @@ from CrocoDash.recipe import (
 )
 
 PORT = 8766
-TITLES = {
+STEPS = {
     "grid": "Horizontal grid",
     "topo": "Bathymetry",
     "vgrid": "Vertical grid",
     "case": "Case and compset",
+    "forcings": "Forcings",
+    "run": "Create and run",
 }
-# What a text field does on a change: post the form and swap in the recipe.
-_TEXT_POSTS = (
-    'hx-post="./" hx-trigger="change consume" '
-    'hx-target="#croc-out" hx-select="#croc-out"'
-)
 
 app = FastAPI(title="CrocoDash recipe builder")
 app.mount(
@@ -60,26 +57,13 @@ _schema = cache(recipe_schema)
 
 @app.get("/", response_class=HTMLResponse)
 def index():
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CrocoDash recipe builder</title>
-<link rel="stylesheet" href="static/croc_generator.css">
-<script src="static/htmx.min.js"></script>
-</head>
-<body>
-{_form([])}
-</body>
-</html>
-"""
+    return _page([])
 
 
 @app.post("/", response_class=HTMLResponse)
 async def update(request: Request):
     pairs = parse_qsl((await request.body()).decode(), keep_blank_values=True)
-    return await run_in_threadpool(_form, pairs)
+    return await run_in_threadpool(_page, pairs)
 
 
 @app.get("/health")
@@ -88,33 +72,88 @@ def health():
 
 
 class _Field(NamedTuple):
+    key: str  # its name in the form
     name: str  # its key in the recipe
     text: str  # what the form shows
     required: bool
     written: bool  # whether the recipe holds it
     row: str  # its label and input
+    shape: str  # its key, and its choices if a select
+    group: str = ""  # its forcing configurator
 
 
-def _form(pairs):
-    """The form for the (name, value) pairs it posted, and the recipe beside it."""
+def _page(pairs):
+    """The page for the posted (name, value) pairs: the step asked for, with
+    the recipe beside it. A step whose fields changed (another grid source or
+    product) is shown again before Next moves on."""
     form = dict(pairs)
-    more = {value for name, value in pairs if name == "more"}
-    schema = _schema()
-    config, boxes = {}, []
-    for key, title in TITLES.items():
-        fields = _section_fields(key, schema[key], form)
-        config[key] = _written(fields)
-        boxes.append(
-            f"<fieldset><legend>{title}</legend>{_rows(key, fields, more)}</fieldset>"
-        )
-    fields, box = _forcings(config["case"]["compset"], form, more)
-    config["forcings"] = _written(fields)
-    boxes.append(box)
-    return (
-        '<form id="croc-form" autocomplete="off" hx-post="./" hx-trigger="change" '
-        'hx-target="this" hx-swap="outerHTML" hx-sync="closest form:replace">'
-        f'<div>{"".join(boxes)}</div>{_recipe(config)}</form>'
+    step = int(form.pop("step", 0))
+    go = int(form.pop("go", step))
+    shape = form.pop("shape", None)
+    fields, config = _fields(form)
+    keys = list(STEPS)
+    if go > step and _shape(fields[keys[step]]) != shape:
+        go = step
+    step = min(max(go, 0), len(keys) - 1)
+    key = keys[step]
+    here = fields[key]
+    shown = {f.key for f in here}
+    hidden = "".join(
+        f'<input type="hidden" name="{escape(k)}" value="{escape(v)}">'
+        for k, v in form.items()
+        if k not in shown
     )
+    # The first button is the one Enter presses, so Next comes first.
+    buttons = []
+    if step < len(keys) - 1:
+        buttons.append(f'<button name="go" value="{step + 1}">Next →</button>')
+    if here:
+        buttons.append(f'<button name="go" value="{step}">Update</button>')
+    if step > 0:
+        buttons.append(f'<button name="go" value="{step - 1}">← Back</button>')
+    nav = "".join(
+        f'<button name="go" value="{i}"{" class=croc-on" if i == step else ""}>'
+        f"{i + 1}. {title}</button>"
+        for i, title in enumerate(STEPS.values())
+    )
+    body = _run(config) if key == "run" else _step(key, here)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrocoDash recipe builder</title>
+<link rel="stylesheet" href="static/croc_generator.css">
+</head>
+<body>
+<form method="post" action="./" autocomplete="off">
+<input type="hidden" name="step" value="{step}">
+<input type="hidden" name="shape" value="{_shape(here)}">
+{hidden}
+<div class="croc-main">
+<fieldset><legend>{STEPS[key]}</legend>{body}</fieldset>
+<div class="croc-buttons">{"".join(buttons)}</div>
+<nav class="croc-nav">{nav}</nav>
+</div>
+{_recipe(config)}
+</form>
+</body>
+</html>
+"""
+
+
+def _fields(form):
+    """Every step's fields for what the form holds, and the recipe they write."""
+    schema = _schema()
+    fields = {
+        key: _section_fields(key, schema[key], form)
+        for key in ("grid", "topo", "vgrid", "case")
+    }
+    config = {key: _written(f) for key, f in fields.items()}
+    fields["forcings"] = _forcing_fields(config["case"]["compset"], form)
+    config["forcings"] = _written(fields["forcings"])
+    fields["run"] = []
+    return fields, config
 
 
 def _section_fields(key, section, form):
@@ -143,10 +182,10 @@ def _defaults(compset):
     return {spec.name: spec.default for spec in forcing_specs(compset)}
 
 
-def _forcings(compset, form, more):
-    """The compset's forcing fields, and their box: one part per configurator.
-    A value can change another field's choices (a product, its access
-    methods), so the fields are worked out again until they hold still."""
+def _forcing_fields(compset, form):
+    """The compset's forcing fields. A value can change another field's
+    choices (a product, its access methods), so the fields are worked out
+    again until they hold still."""
     texts = form
     for _ in range(3):
         values = {
@@ -154,7 +193,6 @@ def _forcings(compset, form, more):
             for key, text in texts.items()
             if key.startswith("forcings.") and text.strip()
         }
-        specs = forcing_specs(compset, values)
         fields = [
             _field(
                 texts,
@@ -167,23 +205,14 @@ def _forcings(compset, form, more):
                 ),
                 spec.choices,
                 spec.comment,
-            )
-            for spec in specs
+            )._replace(group=spec.configurator)
+            for spec in forcing_specs(compset, values)
         ]
-        shown = {f"forcings.{f.name}": f.text for f in fields}
+        shown = {f.key: f.text for f in fields}
         if all(texts.get(key, "").strip() == text for key, text in shown.items()):
             break
         texts = shown
-    parts = {}
-    for spec, field in zip(specs, fields):
-        parts.setdefault(spec.configurator, []).append(field)
-    box = "".join(
-        f'<div class="croc-cfg"><strong>{name}'
-        f'{"" if any(f.required for f in part) else " (optional)"}</strong>'
-        f'{_rows(f"forcings.{name}", part, more)}</div>'
-        for name, part in parts.items()
-    )
-    return fields, f"<fieldset><legend>Forcings</legend>{box}</fieldset>"
+    return fields
 
 
 def _field(form, key, name, default, choices=None, hint=None):
@@ -202,32 +231,56 @@ def _field(form, key, name, default, choices=None, hint=None):
             for o in options
         )
         control = f'<select id="{key}" name="{key}">{control}</select>'
+        shape = f"{key}={'/'.join(options)}"
     else:
         placeholder = ' placeholder="required"' if required else ""
         control = (
             f'<input type="text" id="{key}" name="{key}" value="{escape(text)}"'
-            f"{placeholder} {_TEXT_POSTS}>"
+            f"{placeholder}>"
         )
+        shape = key
     star = " *" if required else ""
     row = f'<label for="{key}">{escape(name)}{star}</label>{control}'
     if hint:
         row += f'<small class="croc-hint">{escape(hint)}</small>'
     written = required or bool(text and text.lower() != _shown(default).lower())
-    return _Field(name, text, required, written, row)
+    return _Field(key, name, text, required, written, row, shape)
 
 
-def _rows(key, fields, more):
-    """The required fields, then the optional ones: shown when the More
-    options box is ticked, and posted either way."""
+def _shape(fields):
+    """A short stamp of which fields a step shows and their choices."""
+    return str(zlib.crc32("|".join(f.shape for f in fields).encode()))
+
+
+def _step(key, fields):
+    """A step's fields; the forcings in one part per configurator."""
+    if key != "forcings":
+        return _rows(fields)
+    parts = {}
+    for f in fields:
+        parts.setdefault(f.group, []).append(f)
+    return "".join(
+        (
+            f'<div class="croc-cfg"><strong>{name}</strong>{_rows(part)}</div>'
+            if any(f.required for f in part)
+            else f'<div class="croc-cfg">{_rows(part, f"{name} (optional)")}</div>'
+        )
+        for name, part in parts.items()
+    )
+
+
+def _rows(fields, summary="More options"):
+    """The required fields, then the optional ones folded away: open when one
+    of them is changed. Folded fields are posted too."""
     html = "".join(f.row for f in fields if f.required)
     html = f'<div class="croc-rows">{html}</div>' if html else ""
-    optional = "".join(f.row for f in fields if not f.required)
+    optional = [f for f in fields if not f.required]
     if optional:
-        on = key in more
+        is_open = " open" if any(f.written for f in optional) else ""
+        rows = "".join(f.row for f in optional)
         html += (
-            f'<label class="croc-more"><input type="checkbox" id="more.{key}" '
-            f'name="more" value="{key}"{" checked" if on else ""}> More options</label>'
-            f'<div class="croc-rows"{"" if on else " hidden"}>{optional}</div>'
+            f"<details{is_open}><summary>{summary}</summary>"
+            f'<div class="croc-rows">{rows}</div></details>'
         )
     return html
 
@@ -237,7 +290,7 @@ def _written(fields):
 
 
 def _recipe(config):
-    """The recipe as YAML, what it still needs, and the commands that use it."""
+    """The recipe as YAML, and what it still needs."""
     text = yaml.safe_dump(config, sort_keys=False)
     missing = unfilled(config)
     todo = [f"Still to fill in: {', '.join(missing)}."] if missing else []
@@ -245,6 +298,18 @@ def _recipe(config):
         validate_config_structure(config)
     except ValueError as e:
         todo.append(str(e))
+    todo = "".join(f"<li>{escape(t)}</li>" for t in todo)
+    return f"""<div id="croc-out">
+<strong>recipe.yaml</strong>
+<ul class="croc-warn">{todo}</ul>
+<pre id="croc-yaml">{escape(text)}</pre>
+<a download="recipe.yaml" href="data:text/yaml;charset=utf-8,{quote(text)}">Download</a>
+· <a href="./">Start over</a>
+</div>"""
+
+
+def _run(config):
+    """The last step: the commands that use the recipe."""
     caseroot = config["case"]["caseroot"]
     caseroot = "<caseroot>" if caseroot == FILL_IN else caseroot
     commands = "\n".join(
@@ -260,16 +325,10 @@ def _recipe(config):
             f"cd {caseroot} && ./case.build && ./case.submit",
         ]
     )
-    todo = "".join(f"<li>{escape(t)}</li>" for t in todo)
-    return f"""<div id="croc-out">
-<strong>recipe.yaml</strong>
-<ul class="croc-warn">{todo}</ul>
-<pre id="croc-yaml">{escape(text)}</pre>
-<a download="recipe.yaml" href="data:text/yaml;charset=utf-8,{quote(text)}">Download</a>
-· <a href="./">Start over</a>
-<p>Save the recipe, then on a machine with CESM:</p>
-<pre>{escape(commands)}</pre>
-</div>"""
+    return (
+        "<p>Download the recipe, then on a machine with CESM:</p>"
+        f"<pre>{escape(commands)}</pre>"
+    )
 
 
 def _shown(value):

@@ -36,11 +36,11 @@ The recipe builder is a page written in Python: `CrocoDash/server.py`, which `cr
 runs locally and `deploy/` hosts for the docs, which show it in a frame. Its fields come from
 `CrocoDash.recipe.recipe_schema()` and `forcing_specs()`, which read mom6_forge's YAML schema,
 `Case`'s arguments, `REGIONAL_COMPSETS` and each configurator's `param_specs`; a new field or
-option is added in that code, not in the page. The page has no JavaScript of its own: htmx
-(`CrocoDash/static/htmx.min.js`, a library used as is) posts the form when a field changes, and
-the server sends back the form or the recipe. CI checks the builder with
-`docs/check_recipe_builder.py`, which starts the server, clicks through every grid source and
-compset in a headless browser, and fails on any browser error or a recipe that doesn't validate.
+option is added in that code, not in the page. The page is a plain HTML form in steps, with no
+JavaScript: each button posts the form and the server sends back the next page, with the other
+steps' answers in hidden fields. CI checks the builder with `docs/check_recipe_builder.py`, which
+starts the server, clicks through every grid source and compset in a headless browser, and fails
+on any browser error or a recipe that doesn't validate.
 Run it locally with `python docs/check_recipe_builder.py` (needs playwright).
 
 ## Which section does my page go in?

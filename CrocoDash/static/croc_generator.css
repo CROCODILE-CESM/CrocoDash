@@ -8,8 +8,8 @@ body {
   padding: 0 1em;
 }
 
-/* Fields on the left, the recipe on the right. */
-#croc-form {
+/* The step on the left, the recipe on the right. */
+form {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 1.2em;
@@ -17,13 +17,46 @@ body {
 }
 
 @media (max-width: 900px) {
-  #croc-form {
+  form {
     grid-template-columns: 1fr;
   }
 }
 
-[hidden] {
-  display: none !important;
+/* The step buttons show above the step; in the page they come after Next,
+   which is the button Enter presses. */
+.croc-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.croc-nav {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-bottom: 0.8em;
+}
+
+.croc-nav button {
+  border: 1px solid #ccc;
+  border-radius: 1em;
+  background: none;
+  padding: 0.15em 0.8em;
+  cursor: pointer;
+}
+
+.croc-nav button.croc-on {
+  border-color: #2a6db0;
+  background: #2a6db0;
+  color: #fff;
+}
+
+/* Back, Update, Next from left to right (Next comes first in the page). */
+.croc-buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.5em;
+  margin-top: 0.6em;
 }
 
 fieldset {
@@ -62,8 +95,7 @@ legend {
   margin-top: -0.2em;
 }
 
-.croc-more {
-  display: block;
+summary {
   color: #666;
   cursor: pointer;
   margin: 0.3em 0;

@@ -3,12 +3,12 @@
     python docs/check_recipe_builder.py
 
 Starts the builder's server (`CrocoDash.server`) and, in a headless browser,
-tries every grid source and every compset with all its optional fields shown,
-checking that the YAML passes ``validate_config_structure`` and holds the
-compset's required forcing arguments and nothing it didn't change. Then picks
-another product and checks its access method follows, checks a text field
-updates only the recipe, downloads, and starts over. Fails on any browser
-error. Needs playwright
+tries every grid source and every compset, checking that the YAML passes
+``validate_config_structure`` and holds the compset's required forcing
+arguments and nothing left at its default. Also checks that Enter and Next
+move on (but not past a step whose fields changed), that another product's
+access method follows, that answers survive moving between steps, and
+Download and Start over. Needs playwright
 (``pip install playwright && python -m playwright install chromium``).
 """
 
@@ -27,7 +27,7 @@ from CrocoDash.recipe import (
     recipe_schema,
     validate_config_structure,
 )
-from CrocoDash.server import app
+from CrocoDash.server import STEPS, app
 
 with socket.socket() as s:
     s.bind(("127.0.0.1", 0))
@@ -49,49 +49,56 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
 
-    def recipe():
-        """The recipe shown, once the page has stopped posting."""
-        last = None
-        while True:
-            page.wait_for_timeout(100)
-            page.wait_for_function("!document.querySelector('.htmx-request')")
-            text = page.text_content("#croc-yaml")
-            if text == last:
-                return yaml.safe_load(text)
-            last = text
+    def press(selector):
+        """Click a button (or link) and wait for the page it brings."""
+        page.click(selector)
+        page.wait_for_load_state()
 
-    def type_in(name, text):
-        """Type into a text field and leave it; the recipe once it has updated."""
-        page.fill(f'[name="{name}"]', text)
-        page.press(f'[name="{name}"]', "Tab")
-        return recipe()
+    def to(step):
+        press(f'.croc-nav button:has-text("{STEPS[step]}")')
+
+    def on():
+        return page.text_content("legend")
+
+    def recipe():
+        return yaml.safe_load(page.text_content("#croc-yaml"))
 
     page.goto(f"http://127.0.0.1:{port}/")
-    type_in("forcings.date_range", '["2020-01-01 00:00:00", "2020-01-31 00:00:00"]')
+
+    # Enter moves to the next step, keeping what was typed.
+    page.fill('[name="grid.name"]', "test")
+    page.press('[name="grid.name"]', "Enter")
+    page.wait_for_load_state()
+    assert on() == STEPS["topo"], on()
+    assert recipe()["grid"]["name"] == "test"
+
+    # A date range, typed on one step, rides along on the others.
+    to("forcings")
+    page.fill('[name="forcings.date_range"]', '["2020-01-01", "2020-01-31"]')
 
     # Every grid source writes a recipe that passes the checks.
+    to("grid")
     for source in schema["grid"]["options"]:
         page.select_option('[name="grid.source"]', source)
+        press('button:text-is("Update")')
         config = recipe()
         validate_config_structure(config)
         assert config["grid"]["source"] == source, source
 
-    # Optional fields show when their More options box is ticked.
+    # Next shows a step again when its fields changed, then moves on.
     page.select_option('[name="grid.source"]', "box")
-    recipe()
-    assert page.is_hidden('[name="grid.box.nx"]')
-    page.click('[name="more"][value="grid"]')
-    recipe()
-    assert page.is_visible('[name="grid.box.nx"]')
+    press('button:has-text("Next")')
+    assert on() == STEPS["grid"] and page.is_visible('[name="grid.box.lenx"]')
+    press('button:has-text("Next")')
+    assert on() == STEPS["topo"], on()
 
-    # Every compset, with every optional field shown: the recipe holds its
-    # required forcing arguments, and none of the optional ones left as they were.
+    # Every compset: the recipe holds its required forcing arguments and none
+    # of the optional ones left as they were.
     for alias in compsets:
+        to("case")
         page.select_option('[name="case.compset"]', alias)
-        recipe()
-        while (box := page.locator('[name="more"]:not(:checked)')).count():
-            box.first.click()
-            recipe()
+        press('button:has-text("Next")')
+        assert on() == STEPS["forcings"], (alias, on())
         config = recipe()
         validate_config_structure(config)
         assert config["case"]["compset"] == alias, alias
@@ -99,20 +106,22 @@ with sync_playwright() as p:
         assert set(config["forcings"]) == required, (alias, config["forcings"])
 
     # Another product: its access method follows, and both are written.
+    to("case")
     page.select_option('[name="case.compset"]', "CR_JRA")
-    recipe()
+    page.fill('[name="case.caseroot"]', "/tmp/cases/mine")
+    press('button:has-text("Next")')
+    page.click('.croc-cfg:has(strong:text-is("conditions")) summary')
     page.select_option('[name="forcings.product_name"]', "reference_ocean")
+    press('button:text-is("Update")')
     config = recipe()
     assert config["forcings"]["product_name"] == "reference_ocean", config
     assert config["forcings"]["function_name"] == "get_reference_ocean_data", config
 
-    # A text field updates the recipe and leaves the form in place.
-    page.evaluate("document.getElementById('croc-form').dataset.kept = 'yes'")
-    assert type_in("case.caseroot", "/tmp/cases/mine")["case"]["caseroot"] == (
-        "/tmp/cases/mine"
-    )
-    assert page.get_attribute("#croc-form", "data-kept") == "yes"
-    assert "--caseroot /tmp/cases/mine" in page.text_content("#croc-out")
+    # The last step shows the commands for this case; Back returns.
+    to("run")
+    assert "--caseroot /tmp/cases/mine" in page.text_content(".croc-main")
+    press('button:has-text("Back")')
+    assert on() == STEPS["forcings"], on()
 
     # Download saves the recipe shown.
     with page.expect_download() as dl:
@@ -120,7 +129,7 @@ with sync_playwright() as p:
     assert Path(dl.value.path()).read_text() == page.text_content("#croc-yaml")
 
     # Start over brings back a blank recipe.
-    page.click('#croc-out a:text-is("Start over")')
+    press('#croc-out a:text-is("Start over")')
     assert recipe()["case"]["caseroot"] == FILL_IN
 
     browser.close()
