@@ -74,7 +74,7 @@ straight through.
 Forcing compatibility rules live with the configurators, not scattered through
 the workflow. Examples enforced there:
 
-- Chlorophyll is forbidden when BGC is in the compset — MARBL computes its own
+- Chlorophyll is on by default and forbidden when BGC is in the compset — MARBL computes its own
   (`ChlConfigurator.forbidden_compsets = ["MARBL"]`)
 - River nutrients require both runoff and BGC in the compset
 - BGC configurators require `MARBL` in the compset longname

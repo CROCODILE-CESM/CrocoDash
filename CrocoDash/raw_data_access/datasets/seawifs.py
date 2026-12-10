@@ -7,6 +7,11 @@ class SeaWIFS(BaseProduct):
     product_name = "seawifs"
     description = "SEAWIFS is a Chlorophyll Dataset for MOM6"
     link = "https://oceandata.sci.gsfc.nasa.gov/getfile/SEASTAR_SEAWIFS_GAC.19980201_20100228.L3m.MC.CHL.chlor_a.9km.nc"
+    # The processed 0.25 degree climatology, where CESM inputdata keeps it.
+    processed_inputdata_relpath = (
+        "ocn/mom/croc/chl/data/SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc"
+    )
+    processed_url = f"{utils.INPUTDATA_URL}/{processed_inputdata_relpath}"
 
     @accessmethod(
         description="Generates bash script for direct CLI access to chlorophyll data (No Package Required)",
@@ -73,7 +78,7 @@ class SeaWIFS(BaseProduct):
         """
 
         return utils.write_bash_curl_script(
-            url="https://svn-ccsm-inputdata.cgd.ucar.edu/trunk/inputdata/ocn/mom/croc/chl/data/SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc",
+            url=SeaWIFS.processed_url,
             script_name="get_processed_seawifs.sh",
             output_folder=output_folder,
             output_filename=output_filename,
