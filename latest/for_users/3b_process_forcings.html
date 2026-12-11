@@ -438,6 +438,13 @@ separate components.</p>
 <section id="large-datasets">
 <h2>Large datasets<a class="headerlink" href="#large-datasets" title="Link to this heading">#</a></h2>
 <p>Large regional domains require large datasets. CrocoDash automatically switches to parallel downloading and regridding of Glorys data if multiple CPUs are available and a regridding step is provided in <code class="docutils literal notranslate"><span class="pre">config.json</span></code> (<a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/process-forcings/">see example here</a>). External infrastructure may set limits: for example, if using <code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_cds_api</span></code>, Copernicus Marine Services may throw a “Too many requests” error if too many CPUs are used and they all contact the server at once. <code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_rda</span></code> does not have this limitation but implies permission to access to NCAR’s RDA repository. Regridding has no limitations per se.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_glorys_data_from_rda</span></code> reads GDEX’s copy of GLORYS by default. To read another copy laid out the same way (one folder per year of daily files), give its folder in <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2000-01-02 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-12-30 00:00:00"</span><span class="p">],</span>
+    <span class="n">function_overrides</span><span class="o">=</span><span class="p">{</span><span class="s2">"data_path"</span><span class="p">:</span> <span class="s2">"/path/to/glorys"</span><span class="p">},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="python-api">
 <h2>Python API<a class="headerlink" href="#python-api" title="Link to this heading">#</a></h2>
