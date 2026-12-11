@@ -248,7 +248,7 @@ def case_to_yaml(caseroot):
     Returns a dict suitable for passing to create_case_from_yaml or writing
     to a YAML file with yaml.dump().
     """
-    caseroot = Path(caseroot)
+    caseroot = Path(caseroot).expanduser().absolute()
     state = case_state.read(caseroot)
 
     topo_ds = xr.open_dataset(state["topo_path"])
