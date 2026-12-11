@@ -50,7 +50,7 @@ def test_case_integration_config_cice_round_trip(CrocoDash_case_factory, tmp_pat
     through config.json into the exact keys CICEConfigurator.process reads
     (forcing/cice.py)."""
     case = CrocoDash_case_factory(
-        tmp_path, compset="2000_DATM%JRA_SLND_CICE%PRES_MOM6_SROF_SGLC_SWAV"
+        tmp_path, compset="2000_DATM%JRA_SLND_CICE%PRES_MOM6%REGIONAL_SROF_SGLC_SWAV"
     )
     case.configure_forcings(
         date_range=["2020-01-01 00:00:00", "2020-01-02 00:00:00"],
@@ -97,3 +97,30 @@ def test_driver_works(CrocoDash_case_factory, tmp_path):
     )
     assert result.returncode == 0
     assert "--all" in result.stdout
+
+
+def test_the_glorys_script_gets_every_request_in_one_pass(
+    CrocoDash_case_factory, tmp_path
+):
+    """With the CLI script, one process_forcings() writes the IC request and every
+    boundary chunk's into one script, then stops; running it again before the
+    script has run adds nothing."""
+    import shlex
+    import pytest
+    from CrocoDash.forcing.utils import DownloadScriptWritten
+
+    case = CrocoDash_case_factory(tmp_path)
+    case.configure_forcings(
+        date_range=["2020-01-01 00:00:00", "2020-01-20 00:00:00"],
+        boundaries=["north", "east"],
+        function_name="get_glorys_data_script_for_cli",
+    )
+    script = case.inputdir / "extract_forcings" / "raw_data" / "get_glorys_data.sh"
+    for _ in range(2):
+        with pytest.raises(DownloadScriptWritten, match="get_glorys_data.sh"):
+            case.process_forcings()
+        requests = script.read_text().splitlines()[1:]
+        args = [shlex.split(request) for request in requests]
+        files = [a[a.index("-f") + 1] for a in args]
+        assert len(set(files)) == len(files)
+        assert {f.split("_unprocessed")[0] for f in files} == {"ic", "north", "east"}
