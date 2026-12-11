@@ -859,11 +859,9 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ForcingConfigRegistry.all_process_flags">all_process_flags() (CrocoDash.forcing.base.ForcingConfigRegistry class method)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.allowed_compsets">allowed_compsets (CrocoDash.forcing.atm.StreamYearConfigurator attribute)</a>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.allowed_compsets">allowed_compsets (CrocoDash.forcing.base.BaseConfigurator attribute)</a>
 
       <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.allowed_compsets">(CrocoDash.forcing.base.BaseConfigurator attribute)</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCConfigurator.allowed_compsets">(CrocoDash.forcing.bgc.BGCConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCICConfigurator.allowed_compsets">(CrocoDash.forcing.bgc.BGCICConfigurator attribute)</a>
@@ -1053,11 +1051,9 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ConfigOutputParam">ConfigOutputParam (class in CrocoDash.forcing.base)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.configure">configure() (CrocoDash.forcing.atm.StreamYearConfigurator method)</a>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.configure">configure() (CrocoDash.forcing.base.BaseConfigurator method)</a>
 
       <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.configure">(CrocoDash.forcing.base.BaseConfigurator method)</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCConfigurator.configure">(CrocoDash.forcing.bgc.BGCConfigurator method)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCICConfigurator.configure">(CrocoDash.forcing.bgc.BGCICConfigurator method)</a>
@@ -1069,6 +1065,8 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator.configure">(CrocoDash.forcing.chl.ChlConfigurator method)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cice.CICEConfigurator.configure">(CrocoDash.forcing.cice.CICEConfigurator method)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.configure">(CrocoDash.forcing.datm.DATMConfigurator method)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.configure">(CrocoDash.forcing.mom6.ConditionsConfigurator method)</a>
 </li>
@@ -1098,8 +1096,6 @@ document.write(`
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.copy_user_nl_params_from_case">copy_user_nl_params_from_case() (in module CrocoDash.shareable)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.copy_xml_files_from_case">copy_xml_files_from_case() (in module CrocoDash.shareable)</a>
-</li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cdeps_streams.coverage">coverage() (in module CrocoDash.forcing.cdeps_streams)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.recipe.create_case_from_yaml">create_case_from_yaml() (in module CrocoDash.recipe)</a>
 </li>
@@ -1139,13 +1135,6 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    CrocoDash.forcing.atm
-
-      <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.atm">module</a>
-</li>
-      </ul></li>
-      <li>
     CrocoDash.forcing.base
 
       <ul>
@@ -1162,13 +1151,6 @@ document.write(`
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li>
-    CrocoDash.forcing.cdeps_streams
-
-      <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.cdeps_streams">module</a>
-</li>
-      </ul></li>
-      <li>
     CrocoDash.forcing.chl
 
       <ul>
@@ -1180,6 +1162,13 @@ document.write(`
 
       <ul>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.cice">module</a>
+</li>
+      </ul></li>
+      <li>
+    CrocoDash.forcing.datm
+
+      <ul>
+        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.datm">module</a>
 </li>
       </ul></li>
       <li>
@@ -1229,13 +1218,6 @@ document.write(`
 
       <ul>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.tides">module</a>
-</li>
-      </ul></li>
-      <li>
-    CrocoDash.forcing.user_nl_blocks
-
-      <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.user_nl_blocks">module</a>
 </li>
       </ul></li>
       <li>
@@ -1435,11 +1417,11 @@ document.write(`
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cdeps_streams.datafiles">datafiles() (in module CrocoDash.forcing.cdeps_streams)</a>
-</li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.date_means_at_interval_start">date_means_at_interval_start() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct">DatedBaseProduct (class in CrocoDash.raw_data_access.base)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator">DATMConfigurator (class in CrocoDash.forcing.datm)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.era5.decode_era5_spectra_grib">decode_era5_spectra_grib() (in module CrocoDash.raw_data_access.datasets.era5)</a>
 </li>
@@ -1805,11 +1787,9 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.case.Case.init_args_check">init_args_check() (CrocoDash.case.Case class method)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.input_params">input_params (CrocoDash.forcing.atm.StreamYearConfigurator attribute)</a>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.input_params">input_params (CrocoDash.forcing.base.BaseConfigurator attribute)</a>
 
       <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.input_params">(CrocoDash.forcing.base.BaseConfigurator attribute)</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCConfigurator.input_params">(CrocoDash.forcing.bgc.BGCConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCICConfigurator.input_params">(CrocoDash.forcing.bgc.BGCICConfigurator attribute)</a>
@@ -1821,6 +1801,8 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator.input_params">(CrocoDash.forcing.chl.ChlConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cice.CICEConfigurator.input_params">(CrocoDash.forcing.cice.CICEConfigurator attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.input_params">(CrocoDash.forcing.datm.DATMConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.input_params">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
@@ -2031,17 +2013,15 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing">CrocoDash.forcing</a>
 </li>
-        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.atm">CrocoDash.forcing.atm</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.base">CrocoDash.forcing.base</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.bgc">CrocoDash.forcing.bgc</a>
 </li>
-        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.cdeps_streams">CrocoDash.forcing.cdeps_streams</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.chl">CrocoDash.forcing.chl</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.cice">CrocoDash.forcing.cice</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.datm">CrocoDash.forcing.datm</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.driver">CrocoDash.forcing.driver</a>
 </li>
@@ -2056,8 +2036,6 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.tides">CrocoDash.forcing.tides</a>
-</li>
-        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.user_nl_blocks">CrocoDash.forcing.user_nl_blocks</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.utils">CrocoDash.forcing.utils</a>
 </li>
@@ -2131,8 +2109,6 @@ document.write(`
       <li><a href="api-docs/CrocoDash.html#CrocoDash.case.Case.name">name (CrocoDash.case.Case property)</a>
 
       <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.name">(CrocoDash.forcing.atm.StreamYearConfigurator attribute)</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.name">(CrocoDash.forcing.base.BaseConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCConfigurator.name">(CrocoDash.forcing.bgc.BGCConfigurator attribute)</a>
@@ -2146,6 +2122,8 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator.name">(CrocoDash.forcing.chl.ChlConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cice.CICEConfigurator.name">(CrocoDash.forcing.cice.CICEConfigurator attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.name">(CrocoDash.forcing.datm.DATMConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.name">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
@@ -2192,11 +2170,9 @@ document.write(`
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo_editor.TopoEditor.on_tag">on_tag() (CrocoDash.topo_editor.TopoEditor method)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.output_params">output_params (CrocoDash.forcing.atm.StreamYearConfigurator attribute)</a>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.output_params">output_params (CrocoDash.forcing.base.BaseConfigurator attribute)</a>
 
       <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.output_params">(CrocoDash.forcing.base.BaseConfigurator attribute)</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCConfigurator.output_params">(CrocoDash.forcing.bgc.BGCConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCICConfigurator.output_params">(CrocoDash.forcing.bgc.BGCICConfigurator attribute)</a>
@@ -2208,6 +2184,8 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator.output_params">(CrocoDash.forcing.chl.ChlConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cice.CICEConfigurator.output_params">(CrocoDash.forcing.cice.CICEConfigurator attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.output_params">(CrocoDash.forcing.datm.DATMConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.output_params">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
@@ -2396,8 +2374,6 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.registry">registry (CrocoDash.forcing.base.BaseConfigurator attribute)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.report_edits">report_edits() (in module CrocoDash.forcing.user_nl_blocks)</a>
-</li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ww3_jra.requested_timestamps">requested_timestamps() (in module CrocoDash.raw_data_access.datasets.cesm_ww3_jra)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.BaseProduct.required_args">required_args (CrocoDash.raw_data_access.base.BaseProduct attribute)</a>
@@ -2408,11 +2384,9 @@ document.write(`
         <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.ForcingProduct.required_args">(CrocoDash.raw_data_access.base.ForcingProduct attribute)</a>
 </li>
       </ul></li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.required_for_compsets">required_for_compsets (CrocoDash.forcing.atm.StreamYearConfigurator attribute)</a>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.required_for_compsets">required_for_compsets (CrocoDash.forcing.base.BaseConfigurator attribute)</a>
 
       <ul>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.required_for_compsets">(CrocoDash.forcing.base.BaseConfigurator attribute)</a>
-</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCConfigurator.required_for_compsets">(CrocoDash.forcing.bgc.BGCConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCICConfigurator.required_for_compsets">(CrocoDash.forcing.bgc.BGCICConfigurator attribute)</a>
@@ -2420,6 +2394,8 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.bgc.BGCIronForcingConfigurator.required_for_compsets">(CrocoDash.forcing.bgc.BGCIronForcingConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cice.CICEConfigurator.required_for_compsets">(CrocoDash.forcing.cice.CICEConfigurator attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.required_for_compsets">(CrocoDash.forcing.datm.DATMConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.required_for_compsets">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
@@ -2453,8 +2429,6 @@ document.write(`
       <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.resolve_time_sampling">resolve_time_sampling() (in module CrocoDash.raw_data_access.base)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ww3_jra.restart_filename">restart_filename() (in module CrocoDash.raw_data_access.datasets.cesm_ww3_jra)</a>
-</li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.restore">restore() (in module CrocoDash.forcing.user_nl_blocks)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ForcingConfigRegistry.return_missing_inputs">return_missing_inputs() (CrocoDash.forcing.base.ForcingConfigRegistry class method)</a>
 </li>
@@ -2510,15 +2484,13 @@ document.write(`
       </ul></li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.set_output_param">set_output_param() (CrocoDash.forcing.base.BaseConfigurator method)</a>
 </li>
-      <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.set_spoon">set_spoon() (CrocoDash.topo.Topo method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.set_spoon">set_spoon() (CrocoDash.topo.Topo method)</a>
+</li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.set_src">set_src() (CrocoDash.topo.Topo method)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.logging.setup_logger">setup_logger() (in module CrocoDash.logging)</a>
-</li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.snapshot">snapshot() (in module CrocoDash.forcing.user_nl_blocks)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.BundleDifferences.source_mods_missing_files">source_mods_missing_files (CrocoDash.shareable.BundleDifferences attribute)</a>
 </li>
@@ -2540,11 +2512,7 @@ document.write(`
       </ul></li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.stats">stats (CrocoDash.topo.Topo property)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cdeps_streams.stream_names">stream_names() (in module CrocoDash.forcing.cdeps_streams)</a>
-</li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator">StreamYearConfigurator (class in CrocoDash.forcing.atm)</a>
-</li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.strip">strip() (in module CrocoDash.forcing.user_nl_blocks)</a>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.stream_years">stream_years() (in module CrocoDash.forcing.datm)</a>
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.grid.Grid.subgrid_from_supergrid">subgrid_from_supergrid() (CrocoDash.grid.Grid class method)</a>
 </li>
@@ -2885,7 +2853,11 @@ document.write(`
       <li><a href="api-docs/CrocoDash.html#CrocoDash.case.Case.validate_case">validate_case() (CrocoDash.case.Case method)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.validate_compset_compatibility">validate_compset_compatibility() (CrocoDash.forcing.base.BaseConfigurator class method)</a>
+
+      <ul>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.validate_compset_compatibility">(CrocoDash.forcing.datm.DATMConfigurator class method)</a>
 </li>
+      </ul></li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.recipe.validate_config_structure">validate_config_structure() (in module CrocoDash.recipe)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.validate_dataset_path">validate_dataset_path() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
@@ -2929,8 +2901,6 @@ document.write(`
       <ul>
         <li><a href="api-docs/CrocoDash.html#CrocoDash.case_state.write">(in module CrocoDash.case_state)</a>
 </li>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.write">(in module CrocoDash.forcing.user_nl_blocks)</a>
-</li>
       </ul></li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.utils.write_bash_curl_script">write_bash_curl_script() (in module CrocoDash.raw_data_access.datasets.utils)</a>
 </li>
@@ -2948,10 +2918,10 @@ document.write(`
       </ul></li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.write_scrip_grid">write_scrip_grid() (CrocoDash.topo.Topo method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.ww3.write_spec_list">write_spec_list() (in module CrocoDash.forcing.ww3)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="for_users/1_grids.html#CrocoDash.grid.Grid.write_supergrid">write_supergrid() (CrocoDash.grid.Grid method)</a>
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.write_topo">write_topo() (CrocoDash.topo.Topo method)</a>
@@ -2982,11 +2952,13 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.BundleDifferences.xml_files_missing_in_new">xml_files_missing_in_new (CrocoDash.shareable.BundleDifferences attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.BundleDifferences.xmlchanges_missing">xmlchanges_missing (CrocoDash.shareable.BundleDifferences attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.XMLConfigParam">XMLConfigParam (class in CrocoDash.forcing.base)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.xmlquery">xmlquery() (in module CrocoDash.forcing.base)</a>
 </li>
   </ul></td>
 </tr></table>

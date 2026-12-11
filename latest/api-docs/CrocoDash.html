@@ -450,18 +450,6 @@ document.write(`
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="CrocoDash.forcing.html">CrocoDash.forcing package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#submodules">Submodules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.atm">CrocoDash.forcing.atm module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator.allowed_compsets</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator.configure()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator.input_params</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.name"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator.name</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator.output_params</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.atm.StreamYearConfigurator.required_for_compsets"><code class="docutils literal notranslate"><span class="pre">StreamYearConfigurator.required_for_compsets</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.base">CrocoDash.forcing.base module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator"><code class="docutils literal notranslate"><span class="pre">BaseConfigurator</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">BaseConfigurator.allowed_compsets</span></code></a></li>
@@ -563,6 +551,7 @@ document.write(`
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.base.read_config"><code class="docutils literal notranslate"><span class="pre">read_config()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.base.register"><code class="docutils literal notranslate"><span class="pre">register()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.base.write_config"><code class="docutils literal notranslate"><span class="pre">write_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.base.xmlquery"><code class="docutils literal notranslate"><span class="pre">xmlquery()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.bgc">CrocoDash.forcing.bgc module</a><ul>
@@ -610,12 +599,6 @@ document.write(`
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.cdeps_streams">CrocoDash.forcing.cdeps_streams module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.cdeps_streams.coverage"><code class="docutils literal notranslate"><span class="pre">coverage()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.cdeps_streams.datafiles"><code class="docutils literal notranslate"><span class="pre">datafiles()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.cdeps_streams.stream_names"><code class="docutils literal notranslate"><span class="pre">stream_names()</span></code></a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.chl">CrocoDash.forcing.chl module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator"><code class="docutils literal notranslate"><span class="pre">ChlConfigurator</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">ChlConfigurator.configure()</span></code></a></li>
@@ -645,6 +628,19 @@ document.write(`
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.cice.dynamics_substeps"><code class="docutils literal notranslate"><span class="pre">dynamics_substeps()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.datm">CrocoDash.forcing.datm module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.configure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.input_params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.name"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.output_params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.required_for_compsets"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.required_for_compsets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.validate_compset_compatibility"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.validate_compset_compatibility()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.stream_years"><code class="docutils literal notranslate"><span class="pre">stream_years()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.driver">CrocoDash.forcing.driver module</a><ul>
@@ -723,14 +719,6 @@ document.write(`
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.process_components"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator.process_components</span></code></a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.user_nl_blocks">CrocoDash.forcing.user_nl_blocks module</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.report_edits"><code class="docutils literal notranslate"><span class="pre">report_edits()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.restore"><code class="docutils literal notranslate"><span class="pre">restore()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.strip"><code class="docutils literal notranslate"><span class="pre">strip()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.user_nl_blocks.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.utils">CrocoDash.forcing.utils module</a><ul>
@@ -923,7 +911,6 @@ which previously could only be changed by hand-editing <cite>config.json</cite> 
     Also raised if an invalid product or function is provided, or if <cite>function_overrides</cite>
     contains a key that is not a valid overridable argument of <cite>function_name</cite>.</p></li>
 <li><p><strong>AssertionError</strong> – If the selected data product is not categorized as a forcing product.</p></li>
-<li><p><strong>RuntimeError</strong> – If another case was created after this one in the same session (see Notes).</p></li>
 </ul>
 </dd>
 </dl>
@@ -937,9 +924,6 @@ entries sit in <cite>! &gt;&gt;&gt; CrocoDash configure_forcings</cite> blocks, 
 rewrites; values set outside those blocks are kept and take precedence.
 Files <cite>process_forcings()</cite> made for a different configuration are removed,
 so that it regenerates them.</p></li>
-<li><p>With several cases in one session, call it on each case right after
-creating it: it writes through visualCaseGen’s global state, which belongs
-to the case created last, and raises a RuntimeError on any other case.</p></li>
 </ul>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
