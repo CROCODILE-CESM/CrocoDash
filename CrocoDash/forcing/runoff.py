@@ -182,14 +182,26 @@ class RunoffConfigurator(BaseConfigurator):
         if not runoff_mapping_file_nnsm.exists():
             print("Creating runoff mapping file(s)...")
             print(ocn_mesh_filepath)
-            mapping.gen_rof_maps(
-                rof_mesh_path=rof_esmf_mesh_filepath,
-                ocn_mesh_path=ocn_mesh_filepath,
-                output_dir=mapping_dir,
-                mapping_file_prefix=mapping_file_prefix,
-                rmax=int(rmax),
-                fold=int(fold),
-            )
+            try:
+                mapping.gen_rof_maps(
+                    rof_mesh_path=rof_esmf_mesh_filepath,
+                    ocn_mesh_path=ocn_mesh_filepath,
+                    output_dir=mapping_dir,
+                    mapping_file_prefix=mapping_file_prefix,
+                    rmax=int(rmax),
+                    fold=int(fold),
+                )
+            except ValueError as err:
+                if "maps no runoff at all" not in str(err):
+                    raise
+                raise ValueError(
+                    f"No runoff from the {rof_grid_name} grid reaches this domain. "
+                    "Either the domain has no coastline (an all-ocean box or flat "
+                    f"test bathymetry), or it lies outside the {rof_grid_name} grid "
+                    "(GLOFAS stops at 60S, so it has no rivers for Antarctic "
+                    "domains). Use a compset without runoff (SROF), or one whose "
+                    "runoff grid covers the domain."
+                ) from err
         else:
             print(
                 f"Runoff mapping file {runoff_mapping_file_nnsm} already exists, reusing it."
