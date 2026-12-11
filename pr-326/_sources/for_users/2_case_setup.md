@@ -68,11 +68,11 @@ and which model components each activates.
 | `project` | `None` | Project/account code. Required on machines that use accounting. |
 | `atm_grid_name` | `"TL319"` | Atmosphere grid (data-atmosphere resolution). |
 | `rof_grid_name` | `None` | Runoff grid. Auto-inferred from compset; required only when multiple options are available. |
-| `ntasks_ocn` | VCG default | Number of MPI tasks for MOM6. |
+| `ntasks_ocn` | From ocean points | Number of MPI tasks for MOM6, and for CICE and WW3 when active. Without it, `configure_forcings()` gives one task per 170 ocean points (60 with MARBL). DATM, DROF and the mediator get at least 56 tasks, up to one node. |
 | `job_queue` | CESM default | Batch queue. |
 | `job_wallclock_time` | CESM default | Wallclock (`hh:mm:ss`). |
 | `ninst` | `1` | Number of model instances (ensemble size). |
-| `override` | `False` | Allow overwriting an existing `caseroot` / `inputdir`. |
+| `override` | `False` | Delete an existing `caseroot` / `inputdir` first, along with the `bld` and `run` folders a case of the same name left in `CIME_OUTPUT_ROOT/<case name>`. Nothing else there is deleted. |
 
 ## What `Case.__init__` does, in order
 

@@ -29,6 +29,7 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/announcement.css?v=6bf2414c" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -558,6 +559,7 @@ mermaid.initialize(
 window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="_static/announcement.js?v=0d48301c"></script>
     <link rel="icon" href="_static/crocodile.png"/>
     <link rel="index" title="Index" href="#" />
     <link rel="search" title="Search" href="search.html" />
@@ -612,6 +614,9 @@ window.runMermaid = runMermaid;</script>
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
 
   
     <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
@@ -684,6 +689,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l2"><a class="reference internal" href="for_users/compsets_and_inputs.html">Regional Compsets &amp; Input Parameters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="for_users/datasets.html">Accessing Raw Data (raw_data_access)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="for_users/shareable.html">Sharing Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="for_users/container.html">Running in a Container</a></li>
 <li class="toctree-l2"><a class="reference internal" href="for_users/template.html">Templates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="for_users/additional_resources.html">Additional Resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="for_users/cli.html">Command Line Interface</a></li>
@@ -866,7 +872,7 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.cice.CICEConfigurator.allowed_compsets">(CrocoDash.forcing.cice.CICEConfigurator attribute)</a>
 </li>
-        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.allowed_compsets">(CrocoDash.forcing.datm.DATMConfigurator attribute)</a>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets">(CrocoDash.forcing.pe_layout.PELayoutConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.runoff.RunoffConfigurator.allowed_compsets">(CrocoDash.forcing.runoff.RunoffConfigurator attribute)</a>
 </li>
@@ -900,6 +906,8 @@ document.write(`
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.ask_string">ask_string() (in module CrocoDash.shareable)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.ask_yes_no">ask_yes_no() (in module CrocoDash.shareable)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.utils.atomic_write">atomic_write() (in module CrocoDash.forcing.utils)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.obc.available_cpus">available_cpus() (in module CrocoDash.forcing.obc)</a>
 </li>
@@ -943,6 +951,8 @@ document.write(`
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.boundary_window">boundary_window() (in module CrocoDash.forcing.mom6)</a>
+</li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.era5.build_era5_spectra_request">build_era5_spectra_request() (in module CrocoDash.raw_data_access.datasets.era5)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.build_forcing_request">build_forcing_request() (in module CrocoDash.forcing.mom6)</a>
@@ -1019,6 +1029,8 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.chl.ChlConfigurator">ChlConfigurator (class in CrocoDash.forcing.chl)</a>
 </li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.chunk_days">chunk_days() (in module CrocoDash.forcing.mom6)</a>
+</li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.case.Case.cice_in_compset">cice_in_compset (CrocoDash.case.Case property)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cice_output.CICE_RESTART">CICE_RESTART (class in CrocoDash.raw_data_access.datasets.cice_output)</a>
@@ -1057,6 +1069,8 @@ document.write(`
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.configure">(CrocoDash.forcing.datm.DATMConfigurator method)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.configure">(CrocoDash.forcing.mom6.ConditionsConfigurator method)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure">(CrocoDash.forcing.pe_layout.PELayoutConfigurator method)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.runoff.RunoffConfigurator.configure">(CrocoDash.forcing.runoff.RunoffConfigurator method)</a>
 </li>
@@ -1183,6 +1197,13 @@ document.write(`
 
       <ul>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.obc">module</a>
+</li>
+      </ul></li>
+      <li>
+    CrocoDash.forcing.pe_layout
+
+      <ul>
+        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.pe_layout">module</a>
 </li>
       </ul></li>
       <li>
@@ -1396,6 +1417,8 @@ document.write(`
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.date_means_at_interval_start">date_means_at_interval_start() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
+</li>
       <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct">DatedBaseProduct (class in CrocoDash.raw_data_access.base)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator">DATMConfigurator (class in CrocoDash.forcing.datm)</a>
@@ -1473,6 +1496,8 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.deserialize">(CrocoDash.forcing.mom6.ConditionsConfigurator class method)</a>
 </li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.deserialize">(CrocoDash.forcing.tides.TidesConfigurator class method)</a>
+</li>
       </ul></li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.diagnose_resolution">diagnose_resolution() (CrocoDash.topo.Topo method)</a>
 </li>
@@ -1489,6 +1514,8 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ww3_jra.discover_case_name">discover_case_name() (in module CrocoDash.raw_data_access.datasets.cesm_ww3_jra)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.utils.DownloadScriptWritten">DownloadScriptWritten</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.drop_extra_cftime_vars">drop_extra_cftime_vars() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
 </li>
@@ -1587,6 +1614,8 @@ document.write(`
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.ForkBundle.fork">fork() (CrocoDash.shareable.ForkBundle method)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.shareable.ForkBundle">ForkBundle (class in CrocoDash.shareable)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.frequency_step">frequency_step() (in module CrocoDash.raw_data_access.base)</a>
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.grid.Grid.from_center">from_center() (CrocoDash.grid.Grid class method)</a>
 </li>
@@ -1777,6 +1806,8 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.input_params">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params">(CrocoDash.forcing.pe_layout.PELayoutConfigurator attribute)</a>
+</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.runoff.RunoffConfigurator.input_params">(CrocoDash.forcing.runoff.RunoffConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.input_params">(CrocoDash.forcing.tides.TidesConfigurator attribute)</a>
@@ -1786,10 +1817,10 @@ document.write(`
       </ul></li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.InputFileParam">InputFileParam (class in CrocoDash.forcing.base)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.InputParam">InputParam (class in CrocoDash.forcing.base)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.InputParam">InputParam (class in CrocoDash.forcing.base)</a>
+</li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.InputValueParam">InputValueParam (class in CrocoDash.forcing.base)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.inspect">inspect() (CrocoDash.forcing.base.BaseConfigurator class method)</a>
@@ -2000,6 +2031,8 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.obc">CrocoDash.forcing.obc</a>
 </li>
+        <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout</a>
+</li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#module-CrocoDash.forcing.tides">CrocoDash.forcing.tides</a>
@@ -2094,6 +2127,8 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.name">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name">(CrocoDash.forcing.pe_layout.PELayoutConfigurator attribute)</a>
+</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.runoff.RunoffConfigurator.name">(CrocoDash.forcing.runoff.RunoffConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.name">(CrocoDash.forcing.tides.TidesConfigurator attribute)</a>
@@ -2154,6 +2189,8 @@ document.write(`
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.output_params">(CrocoDash.forcing.mom6.ConditionsConfigurator attribute)</a>
 </li>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params">(CrocoDash.forcing.pe_layout.PELayoutConfigurator attribute)</a>
+</li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.runoff.RunoffConfigurator.output_params">(CrocoDash.forcing.runoff.RunoffConfigurator attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.output_params">(CrocoDash.forcing.tides.TidesConfigurator attribute)</a>
@@ -2178,6 +2215,10 @@ document.write(`
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.parse_dataset">parse_dataset() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.utils.parse_dataset_folder">parse_dataset_folder() (in module CrocoDash.forcing.utils)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.pe_layout">pe_layout() (in module CrocoDash.forcing.pe_layout)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator">PELayoutConfigurator (class in CrocoDash.forcing.pe_layout)</a>
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.grid.Grid.plot">plot() (CrocoDash.grid.Grid method)</a>
 </li>
@@ -2309,6 +2350,8 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ReconfigureRequired">ReconfigureRequired</a>
 </li>
+      <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.mom6.record_spacing_days">record_spacing_days() (in module CrocoDash.forcing.mom6)</a>
+</li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo_editor.TopoEditor.redo_last_edit">redo_last_edit() (CrocoDash.topo_editor.TopoEditor method)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.reference.REFERENCE_ICE">REFERENCE_ICE (class in CrocoDash.raw_data_access.datasets.reference)</a>
@@ -2366,6 +2409,8 @@ document.write(`
       <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.BaseProduct.required_metadata">required_metadata (CrocoDash.raw_data_access.base.BaseProduct attribute)</a>
 
       <ul>
+        <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct.required_metadata">(CrocoDash.raw_data_access.base.DatedBaseProduct attribute)</a>
+</li>
         <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.ForcingProduct.required_metadata">(CrocoDash.raw_data_access.base.ForcingProduct attribute)</a>
 </li>
         <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.MOM6ForcingProduct.required_metadata">(CrocoDash.raw_data_access.base.MOM6ForcingProduct attribute)</a>
@@ -2381,9 +2426,13 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ForcingConfigRegistry.resolve_process_targets">resolve_process_targets() (CrocoDash.forcing.base.ForcingConfigRegistry class method)</a>
 </li>
+      <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.resolve_time_sampling">resolve_time_sampling() (in module CrocoDash.raw_data_access.base)</a>
+</li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ww3_jra.restart_filename">restart_filename() (in module CrocoDash.raw_data_access.datasets.cesm_ww3_jra)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ForcingConfigRegistry.return_missing_inputs">return_missing_inputs() (CrocoDash.forcing.base.ForcingConfigRegistry class method)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.rotate_to_east_north">rotate_to_east_north() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.ForcingConfigRegistry.run_configurators">run_configurators() (CrocoDash.forcing.base.ForcingConfigRegistry method)</a>
 </li>
@@ -2399,7 +2448,11 @@ document.write(`
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api-docs/CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.sample_dates">sample_dates() (in module CrocoDash.raw_data_access.base)</a>
+</li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.seawifs.SeaWIFS">SeaWIFS (class in CrocoDash.raw_data_access.datasets.seawifs)</a>
+</li>
+      <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.select_records">select_records() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.send_entire_depth_change_to_tcm">send_entire_depth_change_to_tcm() (CrocoDash.topo.Topo method)</a>
 </li>
@@ -2431,10 +2484,10 @@ document.write(`
       </ul></li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.set_output_param">set_output_param() (CrocoDash.forcing.base.BaseConfigurator method)</a>
 </li>
-      <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.set_spoon">set_spoon() (CrocoDash.topo.Topo method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.set_spoon">set_spoon() (CrocoDash.topo.Topo method)</a>
+</li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.set_src">set_src() (CrocoDash.topo.Topo method)</a>
 </li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.logging.setup_logger">setup_logger() (in module CrocoDash.logging)</a>
@@ -2465,8 +2518,6 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.subset_dataset">subset_dataset() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
 </li>
-      <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.subtract_month">subtract_month() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>
-</li>
       <li><a href="for_users/1_grids.html#CrocoDash.grid.Grid.supergrid">supergrid (CrocoDash.grid.Grid property)</a>
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.supergridmask">supergridmask (CrocoDash.topo.Topo property)</a>
@@ -2481,6 +2532,28 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator">TidesConfigurator (class in CrocoDash.forcing.tides)</a>
 </li>
+      <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_MOM_OUTPUT.time_sampling">time_sampling (CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_MOM_OUTPUT attribute)</a>
+
+      <ul>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_POP_OUTPUT.time_sampling">(CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_POP_OUTPUT attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ww3_jra.CESM_WW3_JRA.time_sampling">(CrocoDash.raw_data_access.datasets.cesm_ww3_jra.CESM_WW3_JRA attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cice_output.CICE_RESTART.time_sampling">(CrocoDash.raw_data_access.datasets.cice_output.CICE_RESTART attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.era5.ERA5_WAVE_SPECTRA.time_sampling">(CrocoDash.raw_data_access.datasets.era5.ERA5_WAVE_SPECTRA attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.glofas.GLOFAS.time_sampling">(CrocoDash.raw_data_access.datasets.glofas.GLOFAS attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.glorys.GLORYS.time_sampling">(CrocoDash.raw_data_access.datasets.glorys.GLORYS attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.reference.REFERENCE_ICE.time_sampling">(CrocoDash.raw_data_access.datasets.reference.REFERENCE_ICE attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.reference.REFERENCE_OCEAN.time_sampling">(CrocoDash.raw_data_access.datasets.reference.REFERENCE_OCEAN attribute)</a>
+</li>
+        <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.reference.REFERENCE_WAVES.time_sampling">(CrocoDash.raw_data_access.datasets.reference.REFERENCE_WAVES attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_MOM_OUTPUT.time_units">time_units (CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_MOM_OUTPUT attribute)</a>
 
       <ul>
@@ -2525,6 +2598,8 @@ document.write(`
 </li>
       <li><a href="for_users/1_grids.html#CrocoDash.grid.Grid.tlon">tlon (CrocoDash.grid.Grid attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="for_users/1_grids.html#CrocoDash.topo.Topo.tmask">tmask (CrocoDash.topo.Topo property)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.ww3.to_direction_to">to_direction_to() (in module CrocoDash.forcing.ww3)</a>
@@ -2535,8 +2610,6 @@ document.write(`
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.empty_products.TPXO">TPXO (class in CrocoDash.raw_data_access.datasets.empty_products)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_MOM_OUTPUT.tracer_lat_coord">tracer_lat_coord (CrocoDash.raw_data_access.datasets.cesm_ocean_output.CESM_MOM_OUTPUT attribute)</a>
 
       <ul>
@@ -2780,7 +2853,11 @@ document.write(`
       <li><a href="api-docs/CrocoDash.html#CrocoDash.case.Case.validate_case">validate_case() (CrocoDash.case.Case method)</a>
 </li>
       <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.base.BaseConfigurator.validate_compset_compatibility">validate_compset_compatibility() (CrocoDash.forcing.base.BaseConfigurator class method)</a>
+
+      <ul>
+        <li><a href="api-docs/CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.validate_compset_compatibility">(CrocoDash.forcing.datm.DATMConfigurator class method)</a>
 </li>
+      </ul></li>
       <li><a href="api-docs/CrocoDash.html#CrocoDash.recipe.validate_config_structure">validate_config_structure() (in module CrocoDash.recipe)</a>
 </li>
       <li><a href="api-docs/CrocoDash.raw_data_access.datasets.html#CrocoDash.raw_data_access.datasets.cesm_ocean_output.validate_dataset_path">validate_dataset_path() (in module CrocoDash.raw_data_access.datasets.cesm_ocean_output)</a>

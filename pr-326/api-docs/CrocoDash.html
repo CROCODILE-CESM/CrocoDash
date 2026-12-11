@@ -30,6 +30,7 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -42,6 +43,7 @@
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api-docs/CrocoDash';</script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -98,6 +100,9 @@
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
 
   
     <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
@@ -168,6 +173,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../for_users/compsets_and_inputs.html">Regional Compsets &amp; Input Parameters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_users/datasets.html">Accessing Raw Data (raw_data_access)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_users/shareable.html">Sharing Cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../for_users/container.html">Running in a Container</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_users/template.html">Templates</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_users/additional_resources.html">Additional Resources</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../for_users/cli.html">Command Line Interface</a></li>
@@ -626,12 +632,12 @@ document.write(`
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.datm">CrocoDash.forcing.datm module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.allowed_compsets</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.configure()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.input_params</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.name"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.output_params</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.required_for_compsets"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.required_for_compsets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.DATMConfigurator.validate_compset_compatibility"><code class="docutils literal notranslate"><span class="pre">DATMConfigurator.validate_compset_compatibility()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.datm.stream_years"><code class="docutils literal notranslate"><span class="pre">stream_years()</span></code></a></li>
@@ -661,13 +667,28 @@ document.write(`
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.validate_args"><code class="docutils literal notranslate"><span class="pre">ConditionsConfigurator.validate_args()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.boundary_window"><code class="docutils literal notranslate"><span class="pre">boundary_window()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.build_forcing_request"><code class="docutils literal notranslate"><span class="pre">build_forcing_request()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.chunk_days"><code class="docutils literal notranslate"><span class="pre">chunk_days()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.final_cleanliness_fill"><code class="docutils literal notranslate"><span class="pre">final_cleanliness_fill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.record_spacing_days"><code class="docutils literal notranslate"><span class="pre">record_spacing_days()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.obc">CrocoDash.forcing.obc module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.obc.available_cpus"><code class="docutils literal notranslate"><span class="pre">available_cpus()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.allowed_compsets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.configure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.input_params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.output_params</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.pe_layout"><code class="docutils literal notranslate"><span class="pre">pe_layout()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff module</a><ul>
@@ -689,6 +710,7 @@ document.write(`
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.tides">CrocoDash.forcing.tides module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator.configure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.deserialize"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator.deserialize()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.get_output_filepaths"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator.get_output_filepaths()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator.input_params</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.tides.TidesConfigurator.name"><code class="docutils literal notranslate"><span class="pre">TidesConfigurator.name</span></code></a></li>
@@ -700,6 +722,8 @@ document.write(`
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.utils">CrocoDash.forcing.utils module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.DownloadScriptWritten"><code class="docutils literal notranslate"><span class="pre">DownloadScriptWritten</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.atomic_write"><code class="docutils literal notranslate"><span class="pre">atomic_write()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.check_date_continuity"><code class="docutils literal notranslate"><span class="pre">check_date_continuity()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.fetch_raw_chunk"><code class="docutils literal notranslate"><span class="pre">fetch_raw_chunk()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.get_data_access_function"><code class="docutils literal notranslate"><span class="pre">get_data_access_function()</span></code></a></li>
@@ -776,6 +800,7 @@ document.write(`
 </li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct"><code class="docutils literal notranslate"><span class="pre">DatedBaseProduct</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct.required_args"><code class="docutils literal notranslate"><span class="pre">DatedBaseProduct.required_args</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct.required_metadata"><code class="docutils literal notranslate"><span class="pre">DatedBaseProduct.required_metadata</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.DatedBaseProduct.validate_method"><code class="docutils literal notranslate"><span class="pre">DatedBaseProduct.validate_method()</span></code></a></li>
 </ul>
 </li>
@@ -799,6 +824,9 @@ document.write(`
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.accessmethod"><code class="docutils literal notranslate"><span class="pre">accessmethod()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.frequency_step"><code class="docutils literal notranslate"><span class="pre">frequency_step()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.resolve_time_sampling"><code class="docutils literal notranslate"><span class="pre">resolve_time_sampling()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.raw_data_access.html#CrocoDash.raw_data_access.base.sample_dates"><code class="docutils literal notranslate"><span class="pre">sample_dates()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.raw_data_access.html#module-CrocoDash.raw_data_access.registry">CrocoDash.raw_data_access.registry module</a><ul>
@@ -1343,6 +1371,9 @@ When omitted the recipient is asked interactively for each category.</p></li>
 identifies any non-standard CESM state, recreates the case via recipe.py, and
 transfers the non-standard state to the new location. Pass bundle_dir to also save
 a portable bundle as a side effect.</p>
+<p>The new caseroot and inputdir must not exist yet, and the new case needs
+its own name: CIME keeps each case’s bld and run dirs in
+&lt;CIME_OUTPUT_ROOT&gt;/&lt;case name&gt;, so a copy with the source’s name is refused.</p>
 </dd></dl>
 
 </section>
