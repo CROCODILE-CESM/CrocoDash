@@ -9,10 +9,24 @@ import xarray as xr
 from CrocoDash.forcing.base import WorkflowContext
 from CrocoDash.raw_data_access.base import NOLEAP
 from CrocoDash.forcing.bgc import (
+    BGCConfigurator,
     BGCICConfigurator,
     BGCIronForcingConfigurator,
     BGCRiverNutrientsConfigurator,
 )
+
+# The river fluxes MOM6's MARBL_tracers.F90 reads, all in mmol/m^2/s.
+RIVER_FLUXES = [
+    "din_riv_flux",
+    "dip_riv_flux",
+    "don_riv_flux",
+    "dop_riv_flux",
+    "dsi_riv_flux",
+    "dfe_riv_flux",
+    "dic_riv_flux",
+    "alk_riv_flux",
+    "doc_riv_flux",
+]
 
 
 def _make_ctx(tmp_path, **overrides):
@@ -45,43 +59,57 @@ def test_bgcic_process_copies_file(tmp_path):
 
 
 def test_bgcironforcing_process(tmp_path):
+    import numpy as np
+
     (tmp_path / "ocn").mkdir()
-    depth, ny, nx = 103, 60, 60
+    depth, ny, nx = 103, 60, 50
 
     configurator = BGCIronForcingConfigurator(
         case_session_id="abc123", case_grid_name="test"
     )
-    configurator.set_output_param("MARBL_FESEDFLUX_FILE", "fesed.nc")
-    configurator.set_output_param("MARBL_FEVENTFLUX_FILE", "fevent.nc")
-    configurator.set_output_param("MARBL_FESEDFLUXRED_FILE", "fesedred.nc")
+    configurator.set_output_param("MARBL_FE_INTERIOR_SOURCE_FILE", "fe_sources.nc")
 
     ctx = _make_ctx(tmp_path)
-    ctx.grid = SimpleNamespace(nx=nx, ny=ny)
+    ctx.grid = SimpleNamespace(
+        nx=nx, ny=ny, tlat=np.zeros((ny, nx)), tlon=np.zeros((ny, nx))
+    )
 
     configurator.process(ctx)
 
-    assert (tmp_path / "ocn" / "fesed.nc").exists()
-    assert (tmp_path / "ocn" / "fevent.nc").exists()
-    for path, main_var in [
-        (tmp_path / "ocn" / "fesed.nc", "FESEDFLUXIN"),
-        (tmp_path / "ocn" / "fevent.nc", "FESEDFLUXIN"),
-    ]:
-        ds = xr.open_dataset(path)
-
+    assert sorted(p.name for p in (tmp_path / "ocn").iterdir()) == ["fe_sources.nc"]
+    with xr.open_dataset(tmp_path / "ocn" / "fe_sources.nc") as ds:
         assert ds.sizes["DEPTH"] == depth
+        assert ds.sizes["DEPTH_EDGES"] == depth + 1
         assert ds.sizes["ny"] == ny
         assert ds.sizes["nx"] == nx
-        assert ds.sizes["DEPTH_EDGES"] == depth + 1
+        for var in ["FE_SOURCE_SED", "FE_SOURCE_REDSED", "FE_SOURCE_VENT"]:
+            assert ds[var].dims == ("DEPTH", "ny", "nx")
+            assert ds[var].attrs["units"] == "micromol/m^2/d"
+            assert (ds[var] == 0).all()
+        assert "geolat" in ds and "geolon" in ds
 
-        assert main_var in ds
-        assert "DEPTH" in ds
-        assert "DEPTH_EDGES" in ds
-        assert "KMT" in ds
-        assert "TAREA" in ds
 
-        assert ds[main_var].shape == (depth, ny, nx)
+@pytest.mark.parametrize(
+    "registry, read_riv_fluxes",
+    [
+        (None, "False"),
+        (SimpleNamespace(is_active=lambda name: False), "False"),
+        (SimpleNamespace(is_active=lambda name: name == "bgcrivernutrients"), "True"),
+    ],
+)
+def test_bgc_configure_user_nl(registry, read_riv_fluxes):
+    configurator = BGCConfigurator()
+    configurator.registry = registry
 
-        ds.close()
+    with patch("CrocoDash.forcing.base.user_nl_blocks.write") as write:
+        configurator.configure()
+
+    written = {
+        model: {var: val for _, pairs in groups for var, val in pairs}
+        for _, model, groups in (c.args for c in write.call_args_list)
+    }
+    assert written["mom"]["READ_RIV_FLUXES"] == read_riv_fluxes
+    assert written["marbl"] == {"lvariable_NtoC": ".false."}
 
 
 @pytest.mark.slow
@@ -109,20 +137,10 @@ def test_bgcrivernutrients_process(tmp_path, is_glade_file_system, gen_grid_topo
     riv_file = xr.open_dataset(output_file)
     assert riv_file.sizes["ny"] == mapping_ds.sizes["nj_b"]
     assert riv_file.sizes["nx"] == mapping_ds.sizes["ni_b"]
-    required_vars = [
-        "din_riv_flux",
-        "dip_riv_flux",
-        "don_riv_flux",
-        "dsi_riv_flux",
-        "dic_riv_flux",
-        "alk_riv_flux",
-        "doc_riv_flux",
-    ]
-
-    for v in required_vars:
+    for v in RIVER_FLUXES:
         assert v in riv_file
         assert riv_file[v].dims == ("time", "ny", "nx")
-        assert riv_file[v].attrs["units"] == "mmol/cm^2/s"
+        assert riv_file[v].attrs["units"] == "mmol/m^2/s"
 
 
 # =============================================================================
@@ -141,18 +159,9 @@ def _make_fake_global_river_nutrients(nx_src=6, ny_src=5, nt=3):
     # Use cftime DatetimeNoLeap so downstream cftime.date2num works.
     time = np.array([cftime.DatetimeNoLeap(2000 + i, 1, 1) for i in range(nt)])
 
-    flux_vars = [
-        "din_riv_flux",
-        "dip_riv_flux",
-        "don_riv_flux",
-        "dsi_riv_flux",
-        "dic_riv_flux",
-        "alk_riv_flux",
-        "doc_riv_flux",
-    ]
     data_vars = {
         v: (("time", "lat", "lon"), rng.random((nt, ny_src, nx_src)).astype("f4"))
-        for v in flux_vars
+        for v in RIVER_FLUXES
     }
     # Extra vars that get dropped later
     data_vars.update(
@@ -176,9 +185,9 @@ def _make_fake_global_river_nutrients(nx_src=6, ny_src=5, nt=3):
 def test_bgcrivernutrients_process_mocked(tmp_path, monkeypatch):
     """Fast test of BGCRiverNutrientsConfigurator.process with xe.Regridder mocked out.
 
-    The regridder is replaced by a passthrough callable that returns a dataset
-    with the same variables regridded onto a small (ny, nx) target grid, which
-    is all that process() requires downstream.
+    The regridder is replaced by a passthrough that returns the source values
+    unchanged on a (ny, nx) grid of the same shape, so each output flux can be
+    checked against its source.
     """
     import numpy as np
 
@@ -188,7 +197,7 @@ def test_bgcrivernutrients_process_mocked(tmp_path, monkeypatch):
     src_ds.to_netcdf(src_path)
 
     # ---- Build a small target ocn grid (mock with tlon/tlat DataArrays) ----
-    ny_tgt, nx_tgt = 3, 4
+    ny_tgt, nx_tgt = src_ds.sizes["lat"], src_ds.sizes["lon"]
     tlon = xr.DataArray(
         np.broadcast_to(np.linspace(0.0, 10.0, nx_tgt), (ny_tgt, nx_tgt)).copy(),
         dims=("ny", "nx"),
@@ -203,26 +212,9 @@ def test_bgcrivernutrients_process_mocked(tmp_path, monkeypatch):
     ocn_grid.tlon = tlon
     ocn_grid.tlat = tlat
 
-    # ---- Mock xe.Regridder so it returns a (ny, nx)-shaped dataset ----
+    # ---- Mock xe.Regridder so it passes the source values through ----
     def _fake_regridder_call(ds):
-        nt = ds.sizes.get("time", 3)
-        new_data_vars = {}
-        for v in ds.data_vars:
-            if "time" in ds[v].dims:
-                new_data_vars[v] = (
-                    ("time", "ny", "nx"),
-                    np.ones((nt, ny_tgt, nx_tgt), dtype="f4"),
-                )
-            else:
-                # non-time-varying (LAT, LON, xc, xv, yc, yv, area, etc.)
-                new_data_vars[v] = (
-                    ("ny", "nx"),
-                    np.ones((ny_tgt, nx_tgt), dtype="f4"),
-                )
-        return xr.Dataset(
-            new_data_vars,
-            coords={"time": ds["time"].values},
-        )
+        return ds.drop_vars(["lat", "lon"]).rename_dims({"lat": "ny", "lon": "nx"})
 
     fake_regridder_instance = MagicMock(side_effect=_fake_regridder_call)
     fake_Regridder = MagicMock(return_value=fake_regridder_instance)
@@ -252,18 +244,13 @@ def test_bgcrivernutrients_process_mocked(tmp_path, monkeypatch):
     fake_regridder_instance.assert_called_once()
 
     out = xr.open_dataset(out_path)
-    required = [
-        "din_riv_flux",
-        "dip_riv_flux",
-        "don_riv_flux",
-        "dsi_riv_flux",
-        "dic_riv_flux",
-        "alk_riv_flux",
-        "doc_riv_flux",
-    ]
-    for v in required:
-        assert v in out
-        assert out[v].attrs["units"] == "mmol/cm^2/s"
+    # process() moves lon to 0..360 and sorts it; time 0 of the output is an
+    # added copy of the first source time.
+    src = src_ds.isel(lon=np.argsort((src_ds.lon.values + 360) % 360))
+    for v in RIVER_FLUXES:
+        # Each flux is converted once: nmol/cm^2/s * 0.01 = mmol/m^2/s.
+        np.testing.assert_allclose(out[v].values[1:], 0.01 * src[v].values, rtol=1e-6)
+        assert out[v].attrs["units"] == "mmol/m^2/s"
     # The dropped vars should NOT be present
     for dropped in ["LAT", "LON", "xc", "xv", "yc", "yv", "area"]:
         assert dropped not in out

@@ -1,9 +1,8 @@
 from pathlib import Path
+import re
 import uuid
 import shutil
-import subprocess
 from datetime import datetime
-import math
 import pandas as pd
 import regional_mom6 as rmom6
 from CrocoDash.grid import Grid
@@ -110,9 +109,12 @@ class Case:
             Path to the input directory to be created. It can't be the caseroot
             or inside it, and the caseroot can't be inside the folders CrocoDash
             makes in it (ocn, ice, wav, mapping, extract_forcings).
+            Its full path plus "/ocn" must be under 128 characters (MOM6 cuts a
+            longer INPUTDIR), and neither it nor the caseroot can contain spaces.
         compset : str
-            The component set alias (e.g. "G_JRA") or long name
-            (e.g. "1850_DATM%JRA_SLND_SICE_MOM6_SROF_SGLC_SWAV_SESP") for the case.
+            The component set alias (e.g. "CR_JRA") or long name
+            (e.g. "1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV") for the case.
+            MOM6 must have the %REGIONAL modifier.
         ocn_grid : Grid
             The ocean grid object to be used in the case.
         ocn_topo : Topo
@@ -137,7 +139,9 @@ class Case:
             bld and run directories a case of the same name left in
             <CIME_OUTPUT_ROOT>/<case name>. Nothing else there is deleted. Default is False.
         ntasks_ocn : int, optional
-            Number of tasks for the ocean model. If None, defaults to VisualCaseGen Grid Calculation.
+            Number of tasks for MOM6, and for CICE and WW3 when active. If None,
+            configure_forcings() sets it from the number of ocean points (see
+            forcing/pe_layout.py).
         job_queue: str, optional
             The queue to submit the CESM case to. If None, defaults to the CESM defaults (usually main).
             Must be one of the machine's queues. Ignored, with a warning, on a machine with no
@@ -151,6 +155,12 @@ class Case:
         self._init_args = {
             k: v for k, v in _locals.items() if k not in case_state.INIT_ARGS_EXCLUDE
         }
+
+        # Absolute paths: these are written into the case (user_nl_mom INPUTDIR, the
+        # mesh paths, the state file), which is read from other folders later.
+        cesmroot = Path(cesmroot).expanduser().resolve()
+        caseroot = Path(caseroot).expanduser().resolve()
+        inputdir = Path(inputdir).expanduser().resolve()
 
         # Initialize visualCaseGen system and get the CIME interface
         self.cime = initialize_visualCaseGen(cesmroot)
@@ -209,14 +219,14 @@ class Case:
         self.forcing_product_name = None
         self._configure_forcings_called = False
 
+        # visualCaseGen refuses a caseroot or inputdir whose parent folder is missing.
+        self.caseroot.parent.mkdir(parents=True, exist_ok=True)
+        self.inputdir.parent.mkdir(parents=True, exist_ok=True)
+
         # Using visualCaseGen's configuration system, set the configuration variables for the case
         # based on the provided arguments. This includes setting the compset, grid, and launch variables.
         try:
-            self._configure_case(
-                atm_grid_name,
-                rof_grid_name,
-                ntasks_ocn_specified=ntasks_ocn is not None,
-            )
+            self._configure_case(atm_grid_name, rof_grid_name)
         except Exception as e:
             raise RuntimeError(f"Case configuration failed: {e}") from e
 
@@ -257,7 +267,7 @@ class Case:
 
             self.is_non_local = self.cc._is_non_local()
 
-            self._apply_final_xmlchanges(ntasks_ocn, job_queue, job_wallclock_time)
+            self._apply_final_xmlchanges(job_queue, job_wallclock_time)
 
             self._write_state()
         except BaseException:
@@ -325,7 +335,7 @@ class Case:
         # The grid files are written to inputdir before create_newcase runs, and
         # create_newcase refuses a caseroot that already exists. The same goes
         # for the folders CrocoDash makes in the inputdir, and configure_forcings
-        # deletes extract_forcings on override.
+        # deletes folders in extract_forcings made for another configuration.
         caseroot_path = Path(caseroot).resolve()
         inputdir_path = Path(inputdir).resolve()
         if inputdir_path.is_relative_to(caseroot_path):
@@ -339,6 +349,24 @@ class Case:
                     f"caseroot {caseroot} can't be inside the inputdir's {folder} "
                     "folder, which CrocoDash writes to. Put the caseroot beside the "
                     "inputdir instead."
+                )
+        # MOM6 reads INPUTDIR (<inputdir>/ocn) into a 128-character buffer and
+        # then appends "/", so from 128 characters on the end of the path is lost.
+        ocn_dir = str(inputdir_path / "ocn")
+        if len(ocn_dir) >= 128:
+            raise ValueError(
+                f"inputdir {inputdir} is too long: MOM6's INPUTDIR {ocn_dir} is "
+                f"{len(ocn_dir)} characters. MOM6 reads it into a 128-character buffer "
+                'and appends "/", so the end is lost and the run can\'t find its input '
+                'files. Use an inputdir whose path plus "/ocn" is at most 127 characters.'
+            )
+        # CIME and NUOPC split the paths written into the case on whitespace.
+        for name, path in (("inputdir", inputdir_path), ("caseroot", caseroot_path)):
+            if any(c.isspace() for c in str(path)):
+                raise ValueError(
+                    f"{name} {path} contains whitespace. CIME and the model's run "
+                    "config (nuopc.runconfig) split paths on whitespace, so the run "
+                    "aborts at start without naming the path. Use a path without spaces."
                 )
         if Path(caseroot).exists() and not override:
             raise ValueError(
@@ -362,6 +390,15 @@ class Case:
         assert (
             "MOM6" in compset_lname
         ), "In CrocoDash, only MOM6-based compsets are supported."
+        if not re.search(r"_MOM6%[^_]*REGIONAL", compset_lname):
+            raise ValueError(
+                f"compset {compset_lname} has no %REGIONAL modifier on MOM6. "
+                "%REGIONAL sets MOM6_DOMAIN_TYPE=REGIONAL, which gives MOM6 its "
+                "regional parameter defaults; without it the case silently gets the "
+                "global ones. Use a regional alias (CR_*, GR_*, CWR_* or GWR_*, e.g. "
+                "CR_JRA) or add %REGIONAL to MOM6 in the long name "
+                "(e.g. 1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV)."
+            )
         assert "SLND" in compset_lname, (
             "Currently, active or data land models are not supported by CrocoDash."
             "Please use a compset with SLND."
@@ -517,9 +554,6 @@ class Case:
 
     def _create_newcase(self):
         """Create the case instance."""
-        if not self.caseroot.parent.exists():
-            self.caseroot.parent.mkdir(parents=True, exist_ok=False)
-
         self.cc = CaseCreator(
             self.cime, allow_xml_override=self.override, add_grids_to_ccs_config=False
         )
@@ -716,8 +750,6 @@ class Case:
                     shutil.rmtree(path)
                 else:
                     path.unlink()
-            if self.override is True and self.extract_forcings_path.exists():
-                shutil.rmtree(self.extract_forcings_path)
             # Last, so that it never describes files that are still to be removed.
             self.extract_forcings_path.mkdir(parents=True, exist_ok=True)
             write_config(config_path, config)
@@ -864,7 +896,7 @@ class Case:
         )
         return expt
 
-    def _configure_case(self, atm_grid_name, rof_grid_name, ntasks_ocn_specified=False):
+    def _configure_case(self, atm_grid_name, rof_grid_name):
         """Using visualCaseGen's case configuration pipeline, set the variables for the case based
         on the provided arguments. This includes setting the compset, grid, and launch variables.
         """
@@ -879,7 +911,7 @@ class Case:
         self._configure_custom_grid(atm_grid_name, rof_grid_name)
 
         # 3. Launch
-        self._configure_launch(ntasks_ocn_specified=ntasks_ocn_specified)
+        self._configure_launch()
 
     def _configure_standard_compset(self, compset_alias: str):
         """Configure the case for a standard component set."""
@@ -1069,61 +1101,7 @@ class Case:
             assert Stage.active().title == "Wave Input Files"
             cvars["WW3_INPUT_STATUS"].value = "Complete"
 
-    def _max_tasks_per_node(self):
-        """Return MAX_TASKS_PER_NODE for the target machine, or None if unavailable.
-
-        Read from the machine XML config rather than from a CIME case object, because
-        PECOUNT must be set before create_newcase runs, i.e. before self._cime_case
-        exists.
-        """
-        from CIME.XML.machines import Machines
-        from CIME.utils import CIMEError
-
-        machs_file = self.cime._files.get_value("MACHINES_SPEC_FILE")
-        try:
-            machines_obj = Machines(machs_file, machine=self.machine)
-        except CIMEError:
-            print(
-                f"WARNING: machine {self.machine} not found in the CESM machines XML "
-                "file, so MAX_TASKS_PER_NODE could not be determined."
-            )
-            return None
-
-        max_tasks_per_node = machines_obj.get_value("MAX_TASKS_PER_NODE")
-        if max_tasks_per_node is None:
-            print(f"WARNING: MAX_TASKS_PER_NODE is not set for machine {self.machine}.")
-            return None
-        return int(max_tasks_per_node)
-
-    def _compute_pecount(self):
-        """Compute the CIME pecount tier based on active ocean points and compset.
-
-        Uses target pts/core ratios derived from tx2_3v3 benchmarks:
-          - without MARBL: ~170 pts/core
-          - with MARBL:    ~60  pts/core
-
-        MOM6 is allocated whole nodes, so the active point count is converted to a
-        node count using the machine's MAX_TASKS_PER_NODE, and that node count is
-        mapped to a CIME --pecount keyword. Returns None when no tier should be
-        requested (the domain fits in the default layout, or the node size is
-        unknown), in which case CIME's default PE layout is left in place.
-        """
-        max_tasks_per_node = self._max_tasks_per_node()
-        if max_tasks_per_node is None:
-            return None
-        pts_per_core = 60 if self.bgc_in_compset else 170
-        ocean_pts = int(self.ocn_topo.tmask.sum())
-        nodes_needed = math.ceil(ocean_pts / (pts_per_core * max_tasks_per_node))
-        if nodes_needed < 1:
-            return None
-        elif nodes_needed == 1:
-            return "S"
-        elif nodes_needed <= 3:
-            return "M"
-        else:
-            return "L"
-
-    def _configure_launch(self, ntasks_ocn_specified=False):
+    def _configure_launch(self):
         """Assign the launch variables for the case."""
 
         assert Stage.active().title == "3. Launch"
@@ -1134,10 +1112,6 @@ class Case:
 
         # Variables that are not included in a stage:
         cvars["NINST"].value = self.ninst
-        if not ntasks_ocn_specified:
-            pecount = self._compute_pecount()
-            if pecount is not None:
-                cvars["PECOUNT"].value = pecount
 
     def _write_state(self):
         """Write case creation parameters to _crocodash_state.json in caseroot."""
@@ -1159,9 +1133,7 @@ class Case:
             },
         )
 
-    def _apply_final_xmlchanges(
-        self, ntasks_ocn=None, job_queue=None, job_wallclock_time=None
-    ):
+    def _apply_final_xmlchanges(self, job_queue=None, job_wallclock_time=None):
         """Apply final XML changes after the case has been configured, and before the user
         configures the forcings."""
 
@@ -1171,19 +1143,6 @@ class Case:
             is_non_local=self.is_non_local,
         )
 
-        if ntasks_ocn is not None:
-            xmlchange("NTASKS_OCN", ntasks_ocn, is_non_local=self.is_non_local)
-            # visualCaseGen has already run case.setup, which locked the PE
-            # layout, and CIME won't build a case whose layout changed until
-            # case.setup --reset runs.
-            cmd = ["./case.setup", "--reset"]
-            if self.is_non_local:
-                cmd.append("--non-local")
-            out = subprocess.run(cmd, cwd=self.caseroot, capture_output=True, text=True)
-            if out.returncode != 0:
-                raise RuntimeError(
-                    f"{' '.join(cmd)} failed in {self.caseroot}:\n{out.stderr}"
-                )
         # This will trigger for both the run and the archiver.
         if job_queue is not None:
             # xmlchange rejects a JOB_QUEUE the machine doesn't list, and a

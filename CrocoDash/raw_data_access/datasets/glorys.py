@@ -5,13 +5,16 @@ Data Access Module -> Glorys
 import xarray as xr
 import glob
 import os
+import shlex
 import copernicusmarine
-import regional_mom6 as rm6
 from pathlib import Path
 import pandas as pd
 from CrocoDash.raw_data_access.datasets.utils import make_dates_end_inclusive
 from CrocoDash.raw_data_access.base import *
 from mom6_forge.utils import longitude_slicer
+
+# GDEX's GLORYS (RDA d010049): one folder per year of daily files.
+GDEX_PATH = "/glade/campaign/collections/rda/data/d010049/"
 
 
 class GLORYS(MOM6ForcingProduct):
@@ -45,7 +48,7 @@ class GLORYS(MOM6ForcingProduct):
     @accessmethod(
         description="Gathers GLORYS data from RDA on computers with access to glade/rda",
         type="python",
-        how_to_use="Requires read access to /glade/campaign/collections/rda/data/d010049/ and the CrocoDash conda environment.",
+        how_to_use="Requires read access to /glade/campaign/collections/rda/data/d010049/ (or to a copy laid out the same way, given as data_path) and the CrocoDash conda environment.",
     )
     def get_glorys_data_from_rda(
         dates: list,
@@ -69,17 +72,23 @@ class GLORYS(MOM6ForcingProduct):
         ],
         buf=1.0,
         freq=None,
+        data_path=None,
     ) -> xr.Dataset:
         """
         Gather GLORYS Data on Derecho Computers from the campaign storage and return the dataset sliced to the llc and urc coordinates at the specific dates
+
+        data_path is the folder holding the archive: one folder per year of daily files named
+        ``*_YYYYMMDD_*.nc``, as GDEX (RDA d010049) has it. Point it at a copy laid out the same
+        way (e.g. one rechunked for faster regional reads) with
+        ``configure_forcings(function_overrides={"data_path": ...})``. None reads GDEX_PATH,
+        and keeps the path out of config.json.
         """
         freq = resolve_time_sampling(GLORYS, "get_glorys_data_from_rda", freq=freq)
         dates = sample_dates(dates[0], dates[1], freq).to_pydatetime().tolist()
         path = Path(output_folder) / output_filename
-        GLORYS.logger.info(f"Downloading Glorys data from RDA to {path}")
+        ds_in_path = GDEX_PATH if data_path is None else data_path
+        GLORYS.logger.info(f"Downloading Glorys data from {ds_in_path} to {path}")
 
-        # Access RDA Path
-        ds_in_path = "/glade/campaign/collections/rda/data/d010049/"
         ds_in_files = []
         date_strings = [date.strftime("%Y%m%d") for date in dates]
 
@@ -165,21 +174,37 @@ class GLORYS(MOM6ForcingProduct):
         variables=None,
         name=None,
         **kwargs,
-    ) -> None:
+    ) -> Path:
         """
-        Script to run the GLORYS data query for the CLI
+        Add this request's copernicusmarine subset line to get_glorys_data.sh
+        in output_folder, so one script fetches every chunk of every
+        boundary. A request already in it is not added again. variables=None
+        fetches every variable.
         """
-        modify_existing = False
-        if os.path.exists(output_folder / Path("get_glorys_data.sh")):
-            modify_existing = True
-        path = rm6.get_glorys_data(
-            [lon_min, lon_max],
-            [lat_min, lat_max],
-            list(make_dates_end_inclusive(dates)),
-            os.path.splitext(output_filename)[0],
-            output_folder,
-            modify_existing=modify_existing,
+        # Just under three GLORYS cells (3 x 1/12), as regional_mom6's script used.
+        buf = 0.24
+        start, end = make_dates_end_inclusive(dates)
+        line = (
+            "copernicusmarine subset --dataset-id cmems_mod_glo_phy_my_0.083deg_P1D-m"
+            + "".join(f" --variable {variable}" for variable in variables or [])
+            + f" --start-datetime {start.replace(' ', 'T')}"
+            f" --end-datetime {end.replace(' ', 'T')}"
+            f" --minimum-longitude {lon_min - buf:.4f}"
+            f" --maximum-longitude {lon_max + buf:.4f}"
+            f" --minimum-latitude {lat_min - buf:.4f}"
+            f" --maximum-latitude {lat_max + buf:.4f}"
+            " --minimum-depth 0 --maximum-depth 6000"
+            f" -o {shlex.quote(str(output_folder))} -f {shlex.quote(output_filename)}"
+            # A rerun after a failed download skips the chunks already fetched,
+            # instead of fetching them again as *_(1).nc copies.
+            " --skip-existing"
         )
+        path = Path(output_folder) / "get_glorys_data.sh"
+        if not path.exists():
+            path.write_text("#!/bin/bash\n")
+        if line not in path.read_text().splitlines():
+            with open(path, "a") as f:
+                f.write(line + "\n")
         GLORYS.logger.info(
             f"This data access method returns a script at path {path} to run to get access data "
         )
