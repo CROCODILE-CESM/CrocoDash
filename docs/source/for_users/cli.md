@@ -99,7 +99,7 @@ After `create` completes the caseroot contains a `_crocodash_state.json` recordi
 
 ## `crocodash dump`
 
-Prints a YAML representation of an existing case to stdout. The output can be saved, edited, and passed back to `create` — making `dump` the exact inverse of `create`.
+Prints a YAML representation of an existing case to stdout (log messages go to stderr). The output can be saved, edited, and passed back to `create` — making `dump` the exact inverse of `create`.
 
 ```bash
 # View the config for an existing case

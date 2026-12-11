@@ -1,4 +1,5 @@
 import argparse
+import contextlib
 import json
 import shlex
 import sys
@@ -42,10 +43,14 @@ def _create(args):
 
 
 def _dump(args):
-    from CrocoDash.recipe import case_to_yaml
     import yaml
 
-    config = case_to_yaml(args.caseroot)
+    # stdout carries only the YAML, so `crocodash dump > case.yaml` works. Log
+    # handlers bind sys.stdout when they are created, during this import and call.
+    with contextlib.redirect_stdout(sys.stderr):
+        from CrocoDash.recipe import case_to_yaml
+
+        config = case_to_yaml(args.caseroot)
     yaml.dump(config, sys.stdout, default_flow_style=False, sort_keys=False)
 
 

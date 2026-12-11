@@ -5,7 +5,11 @@ handler forwards -- and stub out the work itself. The behaviour behind each flag
 is covered by tests/test_recipe_functions.py.
 """
 
+import logging
+import sys
+
 import pytest
+import yaml
 
 import CrocoDash.cli as cli
 import CrocoDash.recipe as recipe
@@ -87,3 +91,23 @@ def test_create_says_which_command_to_run_after_a_download_script(
     err = capsys.readouterr().err
     assert str(script) in err
     assert f"crocodash process --caseroot {tmp_path}/cases/mycase --all" in err
+
+
+def test_dump_writes_only_yaml_to_stdout(monkeypatch, capsys):
+    """Log lines go to stderr, so `crocodash dump > case.yaml` gives a loadable file."""
+
+    def fake_case_to_yaml(caseroot):
+        # A handler made now binds sys.stdout, as CrocoDash's and visualCaseGen's do.
+        handler = logging.StreamHandler(sys.stdout)
+        logger = logging.getLogger("test_dump")
+        logger.addHandler(handler)
+        logger.warning("a log line")
+        logger.removeHandler(handler)
+        return {"case": {"caseroot": caseroot}}
+
+    monkeypatch.setattr(recipe, "case_to_yaml", fake_case_to_yaml)
+    monkeypatch.setattr("sys.argv", ["crocodash", "dump", "--caseroot", "/a/case"])
+    cli.main()
+    out, err = capsys.readouterr()
+    assert yaml.safe_load(out) == {"case": {"caseroot": "/a/case"}}
+    assert "a log line" in err
