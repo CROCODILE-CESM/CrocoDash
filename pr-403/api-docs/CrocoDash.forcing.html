@@ -571,13 +571,28 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.ConditionsConfigurator.validate_args"><code class="docutils literal notranslate"><span class="pre">ConditionsConfigurator.validate_args()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.boundary_window"><code class="docutils literal notranslate"><span class="pre">boundary_window()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.build_forcing_request"><code class="docutils literal notranslate"><span class="pre">build_forcing_request()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.chunk_days"><code class="docutils literal notranslate"><span class="pre">chunk_days()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.final_cleanliness_fill"><code class="docutils literal notranslate"><span class="pre">final_cleanliness_fill()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.record_spacing_days"><code class="docutils literal notranslate"><span class="pre">record_spacing_days()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.obc">CrocoDash.forcing.obc module</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.available_cpus"><code class="docutils literal notranslate"><span class="pre">available_cpus()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.allowed_compsets</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.configure()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.input_params</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.output_params</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.pe_layout"><code class="docutils literal notranslate"><span class="pre">pe_layout()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff module</a><ul class="nav section-nav flex-column">
@@ -618,6 +633,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.utils">CrocoDash.forcing.utils module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.DownloadScriptWritten"><code class="docutils literal notranslate"><span class="pre">DownloadScriptWritten</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.check_date_continuity"><code class="docutils literal notranslate"><span class="pre">check_date_continuity()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.fetch_raw_chunk"><code class="docutils literal notranslate"><span class="pre">fetch_raw_chunk()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.get_data_access_function"><code class="docutils literal notranslate"><span class="pre">get_data_access_function()</span></code></a></li>
@@ -1017,7 +1033,7 @@ never configured this case).</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="CrocoDash.forcing.base.ForcingConfigRegistry.registered_types">
-<span class="sig-name descname"><span class="pre">registered_types</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">type</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'CrocoDash.forcing.atm.StreamYearConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCICConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCIronForcingConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.chl.ChlConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.cice.CICEConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.mom6.ConditionsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.runoff.RunoffConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.tides.TidesConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.ww3.WW3Configurator'&gt;]</span></em><a class="headerlink" href="#CrocoDash.forcing.base.ForcingConfigRegistry.registered_types" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">registered_types</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">type</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;class</span> <span class="pre">'CrocoDash.forcing.atm.StreamYearConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCICConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCIronForcingConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.chl.ChlConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.cice.CICEConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.mom6.ConditionsConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.pe_layout.PELayoutConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.runoff.RunoffConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.tides.TidesConfigurator'&gt;,</span> <span class="pre">&lt;class</span> <span class="pre">'CrocoDash.forcing.ww3.WW3Configurator'&gt;]</span></em><a class="headerlink" href="#CrocoDash.forcing.base.ForcingConfigRegistry.registered_types" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1279,7 +1295,7 @@ configurators that actually produce BGC forcing files.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="CrocoDash.forcing.bgc.BGCConfigurator.output_params">
-<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[UserNLConfigParam(name='MAX_FIELDS')]</span></em><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCConfigurator.output_params" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[UserNLConfigParam(name='MAX_FIELDS'),</span> <span class="pre">UserNLConfigParam(name='READ_RIV_FLUXES'),</span> <span class="pre">UserNLConfigParam(name='lvariable_NtoC')]</span></em><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCConfigurator.output_params" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1364,13 +1380,15 @@ configurators that actually produce BGC forcing files.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="CrocoDash.forcing.bgc.BGCIronForcingConfigurator.output_params">
-<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[UserNLConfigParam(name='MARBL_FESEDFLUX_FILE'),</span> <span class="pre">UserNLConfigParam(name='MARBL_FEVENTFLUX_FILE'),</span> <span class="pre">UserNLConfigParam(name='MARBL_FESEDFLUXRED_FILE')]</span></em><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCIronForcingConfigurator.output_params" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[UserNLConfigParam(name='MARBL_FE_INTERIOR_SOURCE_FILE')]</span></em><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCIronForcingConfigurator.output_params" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.forcing.bgc.BGCIronForcingConfigurator.process">
 <span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ctx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCIronForcingConfigurator.process" title="Link to this definition">#</a></dt>
-<dd><p>Create dummy iron forcing files for MARBL.</p>
+<dd><p>Create a zero iron source file for MARBL, laid out like CESM’s
+fe_sources_*.nc files (FE_SOURCE_SED, FE_SOURCE_REDSED and
+FE_SOURCE_VENT on DEPTH x ny x nx).</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1417,7 +1435,7 @@ configurators that actually produce BGC forcing files.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator.output_params">
-<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[UserNLConfigParam(name='READ_RIV_FLUXES'),</span> <span class="pre">UserNLConfigParam(name='RIV_FLUX_FILE')]</span></em><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator.output_params" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[UserNLConfigParam(name='RIV_FLUX_FILE')]</span></em><a class="headerlink" href="#CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator.output_params" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1841,6 +1859,15 @@ date range overlap the new ones, which the OBC coverage check rejects.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.mom6.boundary_window">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.mom6.</span></span><span class="sig-name descname"><span class="pre">boundary_window</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.mom6.boundary_window" title="Link to this definition">#</a></dt>
+<dd><p>The days to fetch boundary data for: the run, padded by one record
+spacing on each side so its records bracket the run (MOM6 interpolates
+between them and stops on a model time outside them). Daily data isn’t
+padded: every day of the run holds its own record.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.forcing.mom6.build_forcing_request">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.mom6.</span></span><span class="sig-name descname"><span class="pre">build_forcing_request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#CrocoDash.forcing.mom6.build_forcing_request" title="Link to this definition">#</a></dt>
 <dd><p>Build the (variables, extra_args) an access function needs from a MOM6
@@ -1852,9 +1879,25 @@ into extra_args last so they take precedence over product_info-derived keys.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.mom6.chunk_days">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.mom6.</span></span><span class="sig-name descname"><span class="pre">chunk_days</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#CrocoDash.forcing.mom6.chunk_days" title="Link to this definition">#</a></dt>
+<dd><p>GET and REGRID chunk sizes for records spacing days apart: at least one
+spacing per GET chunk and two per REGRID chunk, so no chunk falls between
+two records (a 30-day chunk of monthly data can).</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.forcing.mom6.final_cleanliness_fill">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.mom6.</span></span><span class="sig-name descname"><span class="pre">final_cleanliness_fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.mom6.final_cleanliness_fill" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.mom6.record_spacing_days">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.mom6.</span></span><span class="sig-name descname"><span class="pre">record_spacing_days</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">freq</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#CrocoDash.forcing.mom6.record_spacing_days" title="Link to this definition">#</a></dt>
+<dd><p>The longest gap between records at freq, a pandas alias, in whole days
+and at least one: 31 for “MS”, 1 for daily or finer data and for a static
+snapshot (freq None).</p>
+</dd></dl>
 
 </section>
 <section id="module-CrocoDash.forcing.obc">
@@ -1901,7 +1944,7 @@ is only set inside a batch job, so it’s used here to tell the two apart.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.forcing.obc.process_obc_conditions">
-<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.obc.</span></span><span class="sig-name descname"><span class="pre">process_obc_conditions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_number_conversion</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_varnames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hgrid_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regridded_dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrid_chunk_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_step_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrid_step_days</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bathymetry_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preview</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.obc.process_obc_conditions" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.obc.</span></span><span class="sig-name descname"><span class="pre">process_obc_conditions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_number_conversion</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variables</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dataset_varnames</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hgrid_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regridded_dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrid_chunk_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_step_days</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regrid_step_days</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bathymetry_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">preview</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_chunk_days</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.obc.process_obc_conditions" title="Link to this definition">#</a></dt>
 <dd><p>Process boundary conditions through the GET → REGRID → MERGE pipeline.</p>
 <p>Each phase is idempotent. Re-running after a partial failure resumes from
 the last completed file.</p>
@@ -1929,6 +1972,8 @@ by the caller).</p></li>
 <li><p><strong>regrid_chunk_fn</strong> – Target-specific regrid step – see <code class="docutils literal notranslate"><span class="pre">_regrid_boundary</span></code>.</p></li>
 <li><p><strong>get_step_days</strong> – GET chunk size in days; None = full range in one request.</p></li>
 <li><p><strong>regrid_step_days</strong> – REGRID chunk size in days.</p></li>
+<li><p><strong>min_chunk_days</strong> – Shortest GET/REGRID chunk; a shorter trailing chunk
+joins the one before it. Set to the data’s record spacing.</p></li>
 <li><p><strong>bathymetry_path</strong> – Optional path to the case’s bathymetry file. When
 given, download bounding boxes are computed from the bathymetry
 ocean tmask (tighter than the full supergrid edge extent). When
@@ -1939,6 +1984,79 @@ executing any downloads or regridding.</p></li>
 </ul>
 </dd>
 </dl>
+</dd></dl>
+
+</section>
+<section id="module-CrocoDash.forcing.pe_layout">
+<span id="crocodash-forcing-pe-layout-module"></span><h2>CrocoDash.forcing.pe_layout module<a class="headerlink" href="#module-CrocoDash.forcing.pe_layout" title="Link to this heading">#</a></h2>
+<p>Set the case’s PE layout (NTASKS/ROOTPE) from how much ocean it has.</p>
+<p>The PELayout configurator runs in configure_forcings() for every MOM6 case and
+sets this layout:</p>
+<ul class="simple">
+<li><p>Every component starts at PE 0. The components share the same cores and
+take turns on them, so the case’s run time is the sum of the components’
+times, and the job uses as many PEs as the largest count below.</p></li>
+<li><p>MOM6 gets one task per 170 ocean points, or one per 60 with MARBL (from
+tx2_3v3 benchmarks), counted from the topography file’s mask. <code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code>
+given to the Case replaces this count.</p></li>
+<li><p>CICE and WW3, when the compset has them, get MOM6’s count. They run on
+MOM6’s grid and on its cores, so fewer tasks would only leave cores idle
+while they run. Their own cost is not benchmarked: the count is sized for
+MOM6 alone, so a case with CICE or WW3 runs slower than MOM6 alone would on
+the same count.</p></li>
+<li><p>The stub components (SICE, SWAV, SLND, SGLC) get MOM6’s count too. They do
+no work, so the count costs nothing; it lets one NTASKS xmlchange set every
+component.</p></li>
+<li><p>DATM, DROF and the mediator get MOM6’s count, raised to at least
+DATA_NTASKS (56) and capped at one node (MAX_MPITASKS_PER_NODE). On 4 tasks,
+reading the global JRA and GLOFAS streams took over an hour at startup in
+CrocoDashChecks’ weekly Derecho runs. The cap keeps a case whose MOM6 fits
+on one node on one node. The runoff gets this count even when it’s a stub
+(SROF).</p></li>
+<li><p>ESP keeps CIME’s 1 task.</p></li>
+</ul>
+<p>visualCaseGen has already run case.setup by the time forcings are configured,
+and CIME won’t build a case whose layout changed until <code class="docutils literal notranslate"><span class="pre">case.setup</span> <span class="pre">--reset</span></code>
+runs, so a change is followed by one. A reset also forces a rebuild, so it runs
+only when the layout changed; xmlchanging a value to what it already is changes
+nothing.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.pe_layout.</span></span><span class="sig-name descname"><span class="pre">PELayoutConfigurator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">case_caseroot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case_topo_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case_compset_lname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">case_ntasks_ocn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#CrocoDash.forcing.base.BaseConfigurator" title="CrocoDash.forcing.base.BaseConfigurator"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseConfigurator</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets">
+<span class="sig-name descname"><span class="pre">allowed_compsets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['MOM6']</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure">
+<span class="sig-name descname"><span class="pre">configure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure" title="Link to this definition">#</a></dt>
+<dd><p>Bind input values to parameters and files.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params">
+<span class="sig-name descname"><span class="pre">input_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.Param" title="CrocoDash.forcing.base.Param"><span class="pre">Param</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[InputValueParam(name='case_caseroot'),</span> <span class="pre">InputFileParam(name='case_topo_path'),</span> <span class="pre">InputValueParam(name='case_compset_lname'),</span> <span class="pre">InputValueParam(name='case_ntasks_ocn')]</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PELayout'</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params">
+<span class="sig-name descname"><span class="pre">output_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#CrocoDash.forcing.base.OutputParam" title="CrocoDash.forcing.base.OutputParam"><span class="pre">OutputParam</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[XMLConfigParam(name='NTASKS'),</span> <span class="pre">XMLConfigParam(name='ROOTPE'),</span> <span class="pre">XMLConfigParam(name='NTASKS_ATM'),</span> <span class="pre">XMLConfigParam(name='NTASKS_ROF'),</span> <span class="pre">XMLConfigParam(name='NTASKS_CPL')]</span></em><a class="headerlink" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.forcing.pe_layout.pe_layout">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.pe_layout.</span></span><span class="sig-name descname"><span class="pre">pe_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ocean_points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tasks_per_node</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">marbl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ntasks_ocn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.pe_layout.pe_layout" title="Link to this definition">#</a></dt>
+<dd><p>{xml variable: value}, applied in this order: NTASKS and ROOTPE place
+every component, then DATM, DROF and the mediator get their own count.</p>
 </dd></dl>
 
 </section>
@@ -2114,6 +2232,14 @@ blocks are left out (see the module docstring).</p>
 </section>
 <section id="module-CrocoDash.forcing.utils">
 <span id="crocodash-forcing-utils-module"></span><h2>CrocoDash.forcing.utils module<a class="headerlink" href="#module-CrocoDash.forcing.utils" title="Link to this heading">#</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="CrocoDash.forcing.utils.DownloadScriptWritten">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.utils.</span></span><span class="sig-name descname"><span class="pre">DownloadScriptWritten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scripts</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.utils.DownloadScriptWritten" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></p>
+<p>A script-type access method wrote download requests instead of
+downloading, so the data isn’t there until the script runs.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.forcing.utils.check_date_continuity">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.forcing.utils.</span></span><span class="sig-name descname"><span class="pre">check_date_continuity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">boundary_file_list</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.forcing.utils.check_date_continuity" title="Link to this definition">#</a></dt>
@@ -2126,7 +2252,8 @@ blocks are left out (see the module docstring).</p>
 <dd><p>Download one raw data chunk, skipping if a valid output file already exists.</p>
 <p>Shared by obc.py and ic.py — both fetch a chunk of raw data
 for a given date range and bounding box, and both need to be idempotent
-across re-runs.</p>
+across re-runs. Returns the raw file, or, for a script-type access method
+whose file isn’t there yet, the script it added the request to.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -2720,13 +2847,28 @@ needs to import it by name.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.ConditionsConfigurator.validate_args"><code class="docutils literal notranslate"><span class="pre">ConditionsConfigurator.validate_args()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.boundary_window"><code class="docutils literal notranslate"><span class="pre">boundary_window()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.build_forcing_request"><code class="docutils literal notranslate"><span class="pre">build_forcing_request()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.chunk_days"><code class="docutils literal notranslate"><span class="pre">chunk_days()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.final_cleanliness_fill"><code class="docutils literal notranslate"><span class="pre">final_cleanliness_fill()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.mom6.record_spacing_days"><code class="docutils literal notranslate"><span class="pre">record_spacing_days()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.obc">CrocoDash.forcing.obc module</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.available_cpus"><code class="docutils literal notranslate"><span class="pre">available_cpus()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.allowed_compsets</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.configure()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.input_params</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.output_params</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.pe_layout.pe_layout"><code class="docutils literal notranslate"><span class="pre">pe_layout()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff module</a><ul class="nav section-nav flex-column">
@@ -2767,6 +2909,7 @@ needs to import it by name.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-CrocoDash.forcing.utils">CrocoDash.forcing.utils module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.DownloadScriptWritten"><code class="docutils literal notranslate"><span class="pre">DownloadScriptWritten</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.check_date_continuity"><code class="docutils literal notranslate"><span class="pre">check_date_continuity()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.fetch_raw_chunk"><code class="docutils literal notranslate"><span class="pre">fetch_raw_chunk()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.forcing.utils.get_data_access_function"><code class="docutils literal notranslate"><span class="pre">get_data_access_function()</span></code></a></li>

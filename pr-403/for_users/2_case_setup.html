@@ -1003,8 +1003,8 @@ and which model components each activates.</p>
 <td><p>Runoff grid. Auto-inferred from compset; required only when multiple options are available.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code></p></td>
-<td><p>VCG default</p></td>
-<td><p>Number of MPI tasks for MOM6.</p></td>
+<td><p>From ocean points</p></td>
+<td><p>Number of MPI tasks for MOM6, and for CICE and WW3 when active. Without it, <code class="docutils literal notranslate"><span class="pre">configure_forcings()</span></code> gives one task per 170 ocean points (60 with MARBL). DATM, DROF and the mediator get at least 56 tasks, up to one node.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">job_queue</span></code></p></td>
 <td><p>CESM default</p></td>

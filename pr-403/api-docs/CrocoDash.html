@@ -671,13 +671,28 @@ document.write(`
 <li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.ConditionsConfigurator.validate_args"><code class="docutils literal notranslate"><span class="pre">ConditionsConfigurator.validate_args()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.boundary_window"><code class="docutils literal notranslate"><span class="pre">boundary_window()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.build_forcing_request"><code class="docutils literal notranslate"><span class="pre">build_forcing_request()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.chunk_days"><code class="docutils literal notranslate"><span class="pre">chunk_days()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.final_cleanliness_fill"><code class="docutils literal notranslate"><span class="pre">final_cleanliness_fill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.mom6.record_spacing_days"><code class="docutils literal notranslate"><span class="pre">record_spacing_days()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.obc">CrocoDash.forcing.obc module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.obc.available_cpus"><code class="docutils literal notranslate"><span class="pre">available_cpus()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.obc.process_obc_conditions"><code class="docutils literal notranslate"><span class="pre">process_obc_conditions()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.pe_layout">CrocoDash.forcing.pe_layout module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.allowed_compsets"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.allowed_compsets</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.configure"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.configure()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.input_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.input_params</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.name"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.PELayoutConfigurator.output_params"><code class="docutils literal notranslate"><span class="pre">PELayoutConfigurator.output_params</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.pe_layout.pe_layout"><code class="docutils literal notranslate"><span class="pre">pe_layout()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.runoff">CrocoDash.forcing.runoff module</a><ul>
@@ -718,6 +733,7 @@ document.write(`
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="CrocoDash.forcing.html#module-CrocoDash.forcing.utils">CrocoDash.forcing.utils module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.DownloadScriptWritten"><code class="docutils literal notranslate"><span class="pre">DownloadScriptWritten</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.check_date_continuity"><code class="docutils literal notranslate"><span class="pre">check_date_continuity()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.fetch_raw_chunk"><code class="docutils literal notranslate"><span class="pre">fetch_raw_chunk()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="CrocoDash.forcing.html#CrocoDash.forcing.utils.get_data_access_function"><code class="docutils literal notranslate"><span class="pre">get_data_access_function()</span></code></a></li>
@@ -1369,6 +1385,9 @@ When omitted the recipient is asked interactively for each category.</p></li>
 identifies any non-standard CESM state, recreates the case via recipe.py, and
 transfers the non-standard state to the new location. Pass bundle_dir to also save
 a portable bundle as a side effect.</p>
+<p>The new caseroot and inputdir must not exist yet, and the new case needs
+its own name: CIME keeps each case’s bld and run dirs in
+&lt;CIME_OUTPUT_ROOT&gt;/&lt;case name&gt;, so a copy with the source’s name is refused.</p>
 </dd></dl>
 
 </section>
