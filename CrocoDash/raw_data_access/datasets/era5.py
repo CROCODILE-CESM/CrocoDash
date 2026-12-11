@@ -51,12 +51,11 @@ correctly, so decoding into a clean, real-dimensioned NetCDF file (time,
 latitude, longitude, frequency, direction) happens here, at fetch time,
 before handing off to extract_forcings/ww3.py.
 
-One assumption is carried through UNVERIFIED by direct sanity check (no
-independent physical validation was done against a known reference
-spectrum, just documented ECMWF convention): direction is the "coming
-from" convention, clockwise from true north -- matches what
-extract_forcings/ww3.py's write_ww3_boundary_spectrum already expects/
-converts internally.
+Spectral directions are the direction the waves travel *to*, clockwise from
+true north, unlike ERA5's bulk mean wave direction (`mwd`, "coming from").
+Checked against data: a one-day pull off Nova Scotia has a mean direction
+within 6 degrees (median) of CESM-WW3-JRA's "to" direction at the same
+points and times.
 
 Requires a cdsapi config pointed at cds.climate.copernicus.eu with
 reanalysis-era5-complete access accepted on the CDS site -- NOT the
@@ -271,7 +270,7 @@ def _assemble_era5_dataset(
                 directions,
                 {
                     "units": "degree",
-                    "comment": "coming from, clockwise from true north",
+                    "comment": "going to, clockwise from true north",
                 },
             ),
         },
@@ -304,15 +303,9 @@ class ERA5_WAVE_SPECTRA(WW3ForcingProduct):
     time_units = "hours"
     calendar = GREGORIAN
     time_sampling = "h"  # instantaneous values
-    # ECMWF's documented convention for param 251.140, and what this module's
-    # own decode asserts on the `direction` coordinate it writes. It is NOT
-    # independently verified against a known reference spectrum (see the
-    # module docstring), and it is the assumption that makes forcing/ww3.py
-    # rotate this product 180 degrees before writing a boundary spectrum --
-    # because what ww3_bounc consumes is the "to" direction. If a check ever
-    # shows ECMWF actually publishes "to" here, this single attribute is the
-    # thing to change.
-    direction_convention = DIRECTION_COMING_FROM
+    # Param 251.140's directions are "going to" (see the module docstring), as
+    # ww3_bounc expects, so forcing/ww3.py writes them unrotated.
+    direction_convention = DIRECTION_TO
     # ERA5 ships no mask with the spectra: its land sentinel decodes to 0
     # (see _assemble_era5_dataset), so zero is all there is to go on.
     land_marker = LAND_ZERO
