@@ -495,7 +495,7 @@ class WW3Configurator(BaseConfigurator):
         self,
         case_inputdir,
         boundaries,
-        ww3_obc_product_name=None,
+        ww3_obc_product_name,
         ww3_obc_function_name=None,
         ww3_obc_function_overrides=None,
         get_step_days=None,
