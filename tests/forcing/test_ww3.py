@@ -10,7 +10,7 @@ import pytest
 import xarray as xr
 
 from CrocoDash.forcing import ww3
-from CrocoDash.forcing.base import WorkflowContext
+from CrocoDash.forcing.base import ForcingConfigRegistry, WorkflowContext
 from CrocoDash.forcing.ww3 import WAVE_SUBDIR, WW3Configurator
 from CrocoDash.raw_data_access.base import (
     DIRECTION_COMING_FROM,
@@ -160,7 +160,10 @@ def test_process_ww3_obc_skipped_with_none_product(tmp_path, gen_grid_topo_vgrid
             "ww3_obc_function_name",
         ),
         (
-            {"ww3_obc_function_name": "get_era5_2d_spectra"},
+            {
+                "ww3_obc_product_name": None,
+                "ww3_obc_function_name": "get_era5_2d_spectra",
+            },
             "ww3_obc_function_name",
             "ww3_obc_product_name",
         ),
@@ -776,9 +779,16 @@ def test_process_ww3_obc_with_cesm_ww3_jra(
 
 
 def test_ww3_configurator_requires_product():
-    # Leaving ww3_obc_product_name unset is an error; 'none' is the opt-out.
+    # The registry reports a missing product before building the configurator,
+    # None is rejected, and 'none' is the opt-out.
+    missing = ForcingConfigRegistry.return_missing_inputs(
+        WW3Configurator, {"boundaries": ["west"]}
+    )
+    assert "ww3_obc_product_name" in missing
     with pytest.raises(ValueError, match="ww3_obc_product_name is required"):
-        WW3Configurator(case_inputdir="dummy", boundaries=["west"])
+        WW3Configurator(
+            case_inputdir="dummy", boundaries=["west"], ww3_obc_product_name=None
+        )
     WW3Configurator(
         case_inputdir="dummy", boundaries=["west"], ww3_obc_product_name="none"
     )
