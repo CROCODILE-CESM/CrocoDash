@@ -6,9 +6,7 @@ permissions:
   contents: write
 env:
   CESM_REPO: CROCODILE-CESM/CESM
-  # TEMPORARY for #326, revert before merging: crocodash at 16a1423, with
-  # cdeps1.0.114, which crocodash itself gets back when #326 merges.
-  CESM_REF: crocodash-cdeps1.0.114
+  CESM_REF: crocodash
   CIME_MACHINE: ubuntu-latest
   USER: ${{ github.actor }}
 jobs:
