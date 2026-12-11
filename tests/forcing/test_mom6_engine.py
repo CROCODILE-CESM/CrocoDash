@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from CrocoDash.forcing import mom6
 from visualCaseGen import user_nl_blocks
 from CrocoDash.forcing.mom6 import _split_bgc_tracers_into_files
+from CrocoDash.forcing.obc import _make_date_pairs
 from CrocoDash.raw_data_access.registry import ProductRegistry
 
 
@@ -273,6 +274,34 @@ def test_process_bc_hands_the_engine_mom6s_own_pieces(tmp_path, monkeypatch):
         cfg.process_bc(ctx)
 
 
+@pytest.mark.parametrize(
+    "freq, stamp",
+    [
+        ("MS", "start"),  # CESM-POP monthly means, dated at the month's start
+        ("MS", "middle"),  # MOM6 monthly means, dated mid-month
+        ("5D", "start"),  # CESM-POP 5-day means
+    ],
+)
+def test_boundary_records_bracket_the_run_and_fill_every_chunk(freq, stamp):
+    """MOM6 interpolates boundary data in time and stops on a model time
+    outside its records. GET and REGRID fail on a chunk with no record, as a
+    30-day chunk of monthly data can be."""
+    edges = pd.date_range("1999-01-01", "2003-01-01", freq=freq)
+    offset = (edges[1:] - edges[:-1]) / 2 if stamp == "middle" else pd.Timedelta(0)
+    records = edges[:-1] + offset
+    spacing = mom6.record_spacing_days(freq)
+    day = pd.Timedelta(days=1)
+    for start in pd.date_range("2000-01-01", "2000-12-31", freq="3D"):
+        for run_days in (1, 9, 31, 45, 92, 366):
+            end = start + run_days * day
+            lo, hi = mom6.boundary_window(start, end, spacing)
+            assert ((records >= lo) & (records <= start)).any(), (lo, start)
+            assert ((records >= end) & (records < hi + day)).any(), (end, hi)
+            for step in mom6.chunk_days(spacing):
+                for a, b in _make_date_pairs(lo, hi, step, spacing):
+                    assert ((records >= a) & (records < b + day)).any(), (a, b)
+
+
 @pytest.mark.parametrize("with_bathymetry", [True, False])
 def test_regrid_obc_chunk_builds_the_segment_with_a_topo(
     get_rect_grid, tmp_path, monkeypatch, with_bathymetry
@@ -502,6 +531,36 @@ def test_regrid_ic_gives_the_vgrid_check_the_real_min_depth(
     monkeypatch.setattr(mom6.rm6.experiment, "create_empty", create_empty)
     _regrid_ic_until_setup(get_rect_grid, tmp_path, {})
     assert seen["min_depth"] == 9.5
+
+
+def test_regrid_ic_leaves_no_init_file_from_an_interrupted_run(
+    get_rect_grid, tmp_path, monkeypatch
+):
+    """rm6 writes init_vel, init_tracers, then init_eta. A run killed during the
+    last one left all three in place, so the rerun skipped the IC and kept a
+    file that reads back as all NaN."""
+
+    def killed(self, *args, **kwargs):
+        for name in ("init_vel", "init_tracers", "init_eta"):
+            xr.Dataset().to_netcdf(self.mom_input_dir / f"{name}.nc")
+        raise RuntimeError("killed mid-write")
+
+    monkeypatch.setattr(mom6.rm6.experiment, "setup_initial_condition", killed)
+    get_rect_grid.write_supergrid(tmp_path / "hgrid.nc")
+    xr.Dataset(attrs={"min_depth": 10.0}).to_netcdf(tmp_path / "topog.nc")
+    xr.Dataset({"dz": ("z", np.full(5, 20.0))}).to_netcdf(tmp_path / "vgrid.nc")
+    with pytest.raises(RuntimeError, match="killed"):
+        mom6._regrid_ic(
+            raw_file=tmp_path / "raw.nc",
+            hgrid=xr.open_dataset(tmp_path / "hgrid.nc"),
+            start_date="2020-01-01",
+            output_dir=tmp_path,
+            dataset_varnames={},
+            hgrid_path=tmp_path / "hgrid.nc",
+            vgrid_path=tmp_path / "vgrid.nc",
+            bathymetry_path=tmp_path / "topog.nc",
+        )
+    assert not list(tmp_path.glob("init_*.nc"))
 
 
 def test_regrid_ic_leaves_the_mapping_the_boundaries_use_unchanged(
