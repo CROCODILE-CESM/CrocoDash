@@ -1,5 +1,5 @@
 from CrocoDash.forcing.base import *
-from ProConPy.config_var import cvars
+from CrocoDash.forcing import datm
 from CrocoDash.raw_data_access.base import NOLEAP
 import pytest
 from types import SimpleNamespace
@@ -8,13 +8,6 @@ import pandas as pd
 
 @pytest.fixture
 def fake_param_case(tmp_path):
-    cvars["CASEROOT"] = SimpleNamespace(value=None)
-    cvars["CUSTOM_ROF_GRID"] = SimpleNamespace(value=None)
-    cvars["NINST"] = SimpleNamespace(value=None)
-    cvars["NINST"].value = None
-    cvars["CASEROOT"].value = tmp_path
-    cvars["CUSTOM_ROF_GRID"].value = "s"
-
     (tmp_path / "user_nl_mom").touch()
     (tmp_path / "user_nl_cice").touch()
     return tmp_path
@@ -34,7 +27,7 @@ def test_xml_apply(fake_param_case):
     with pytest.raises(RuntimeError):  # This is not a real case
         s = XMLConfigParam("test")
         s.set_item("test")
-        s.apply()
+        s.apply(fake_param_case)
 
 
 def test_all_configurators_args_synced():
@@ -44,7 +37,7 @@ def test_all_configurators_args_synced():
         config_class.check_output_params_exist()
 
 
-def test_all_configurators_smoke(fake_param_case, fake_cime, fake_forcing_product):
+def test_all_configurators_smoke(fake_param_case, fake_forcing_product, monkeypatch):
 
     ## Set up some dummy args
     dummy_str = "123"
@@ -53,6 +46,16 @@ def test_all_configurators_smoke(fake_param_case, fake_cime, fake_forcing_produc
     dummy_path = fake_param_case / "dummy_path"
     dummy_dir = fake_param_case
     dummy_path.touch()
+    # DATM reads the data years from CESM's CDEPS, which isn't here.
+    monkeypatch.setattr(
+        datm,
+        "_default_years",
+        lambda srcroot, component, compset: {
+            "DATM_YR_ALIGN": 1,
+            "DATM_YR_START": 1958,
+            "DATM_YR_END": 2023,
+        },
+    )
 
     ## Iterate through config classes
     for config_class in ForcingConfigRegistry.registered_types:
@@ -75,8 +78,6 @@ def test_all_configurators_smoke(fake_param_case, fake_cime, fake_forcing_produc
                 ctor_args[a] = dummy_path
             elif "dir" in a:
                 ctor_args[a] = dummy_dir
-            elif "cime" in a:
-                ctor_args[a] = fake_cime
             elif "forcing_product" in a:
                 ctor_args[a] = fake_forcing_product
             elif a == "calendar":
@@ -92,6 +93,16 @@ def test_all_configurators_smoke(fake_param_case, fake_cime, fake_forcing_produc
             else:
                 ctor_args[a] = dummy_str
         instance = config_class(**ctor_args)
+        instance.registry = SimpleNamespace(
+            case=SimpleNamespace(
+                caseroot=fake_param_case,
+                ninst=1,
+                compset_lname=dummy_str,
+                cesmroot=dummy_dir,
+                date_range=dummy_date_range,
+            ),
+            is_active=lambda name: False,
+        )
 
         # Smoke test
         if hasattr(instance, "output_params") and any(
