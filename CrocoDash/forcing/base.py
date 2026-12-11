@@ -576,7 +576,7 @@ class XMLConfigParam(OutputParam):
 
         xmlchange(
             self.name,
-            self.value,
+            str(self.value),
             caseroot=caseroot,
             is_non_local=self.is_non_local,
         )
