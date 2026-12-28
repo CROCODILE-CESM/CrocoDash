@@ -1,6 +1,6 @@
 """The recipe builder: a web page that writes a ``crocodash create`` recipe.
 
-``crocodash explore`` runs it on your machine; ``deploy/`` hosts it for the
+``crocodash explore`` runs it on your machine; a server at NCAR hosts it for the
 docs, which show it in a frame. It is a plain HTML form in steps, with no
 JavaScript: Next, Back, Update and the step buttons post the whole form, and
 the server sends back a page. The fields come from
