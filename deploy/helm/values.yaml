@@ -1,0 +1,21 @@
+# The recipe builder's server, measured at ~320 MiB and a few ms per request.
+replicaCount: 2                          # Number of identical pods to run
+
+webapp:
+  name: crocodash                       # Name for k8s objects
+  group: crocodash                      # Group label for related resources
+  path: /                               # URL path suffix
+  tls:
+    fqdn: crocodash.k8s.ucar.edu       # Must be unique and end in .k8s.ucar.edu
+    secretName: incommon-cert-crocodash # Unique TLS secret name for your FQDN
+  ingress:
+    visibility: external                # internal or external
+  container:
+    image: ghcr.io/crocodile-cesm/crocodash-builder:v1.1.0 # built by .github/workflows/builder_image.yml
+    port: 8080                            # Port your container listens on
+    requests:
+      memory: 512Mi                       # Guaranteed memory allocation
+      cpu: 250m                           # Guaranteed CPU allocation
+    limits:
+      memory: 1Gi                         # Maximum memory allowed
+      cpu: 1                              # Maximum CPU allowed

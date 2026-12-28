@@ -33,7 +33,7 @@ comments, an `@accessmethod`'s `description` and `how_to_use`, a product's `desc
 come from `CrocoDash.case.REGIONAL_COMPSETS`.
 
 The recipe builder is a page written in Python: `CrocoDash/server.py`, which `crocodash explore`
-runs locally and a server at NCAR hosts for the docs, which show it in a frame. Its fields come from
+runs locally and `deploy/` hosts for the docs, which show it in a frame. Its fields come from
 `CrocoDash.recipe.recipe_schema()` and `forcing_specs()`, which read mom6_forge's YAML schema,
 `Case`'s arguments, `REGIONAL_COMPSETS` and each configurator's `param_specs`; a new field or
 option is added in that code, not in the page. The page is a plain HTML form in steps, with no

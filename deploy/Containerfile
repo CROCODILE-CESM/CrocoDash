@@ -1,0 +1,15 @@
+# The recipe builder's server (CrocoDash/server.py), which the docs page calls.
+# Build from the repository root, with the submodules checked out:
+#   git submodule update --init --recursive
+#   docker build -f deploy/Containerfile -t crocodash-builder .
+#   docker run -p 8080:8080 crocodash-builder    # then open http://localhost:8080
+FROM mambaorg/micromamba:2.0.5
+
+WORKDIR /app
+# .git comes too: regional-mom6 reads its version from git.
+COPY --chown=$MAMBA_USER:$MAMBA_USER . .
+# CrocoDash's own environment, as CI and users install it.
+RUN micromamba install -y -n base -f environment.yml && micromamba clean -a -y
+
+EXPOSE 8080
+CMD ["uvicorn", "CrocoDash.server:app", "--host", "0.0.0.0", "--port", "8080"]
