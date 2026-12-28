@@ -92,12 +92,12 @@ redirects = {
     # reader's own #label, and every old label still exists on the new page.
     "installation": "get_started/index.html",
     "walkthrough": "get_started/demo.html",
-    "explore/index": "../get_started/index.html",
+    "explore/index": "../get_started/create_your_own.html",
     "for_users/index": "../how_to/index.html",
     "for_users/1_grids": "../how_to/domain.html",
     "for_users/2_case_setup": "../how_to/create_case.html",
     "for_users/3a_configure_forcings": "../how_to/forcings.html",
-    "for_users/cli": "../reference/cli.html",
+    "for_users/cli": "../get_started/create_your_own.html",
     "for_users/datasets": "../reference/datasets.html",
     "for_users/additional_resources": "../reference/additional_resources.html",
     # Pages merged away earlier
@@ -105,7 +105,7 @@ redirects = {
     "for_users/1b_bathymetry": "../how_to/domain.html#topo-remap",
     "for_users/compsets_and_inputs": "../how_to/create_case.html#case-mom6-parameters",
     "for_users/3b_process_forcings": "../how_to/forcings.html#processing",
-    "for_users/template": "../reference/cli.html",
+    "for_users/template": "../get_started/create_your_own.html",
     "for_users/shareable": "../how_to/run_and_share.html#cli-sharing",
     "api-docs/modules": "../reference/api.html",
     "api-docs/CrocoDash": "../reference/api.html",
@@ -149,14 +149,12 @@ html_context = {
     "doc_path": "docs/source",
 }
 html_css_files = ["announcement.css"]
-html_js_files = [
-    ("announcement.js", {"data-key": ANNOUNCEMENT}),
-]
+html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
 
 
 # -- Generated pages ---------------------------------------------------------
-# The forcing and dataset reference are written from the forcing
-# and product registries before every build (see _generate/reference.py).
+# The forcing reference is written from the forcing and product registries before
+# every build (see _generate/reference.py).
 
 
 def _generate_pages(app):

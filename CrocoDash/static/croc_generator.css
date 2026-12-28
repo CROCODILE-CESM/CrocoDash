@@ -1,0 +1,132 @@
+/* The recipe builder's page (CrocoDash/server.py). */
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 0.9em;
+  margin: 1em auto;
+  max-width: 80em;
+  padding: 0 1em;
+}
+
+/* The step on the left, the recipe on the right. */
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.2em;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The step buttons show above the step; in the page they come after Next,
+   which is the button Enter presses. */
+.croc-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.croc-nav {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-bottom: 0.8em;
+}
+
+.croc-nav button {
+  border: 1px solid #ccc;
+  border-radius: 1em;
+  background: none;
+  padding: 0.15em 0.8em;
+  cursor: pointer;
+}
+
+.croc-nav button.croc-on {
+  border-color: #2a6db0;
+  background: #2a6db0;
+  color: #fff;
+}
+
+/* Back, Update, Next from left to right (Next comes first in the page). */
+.croc-buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 0.5em;
+  margin-top: 0.6em;
+}
+
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.4em 0.9em 0.8em;
+  margin: 0 0 1em;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 0.4em;
+}
+
+.croc-rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3em 0.75em;
+  align-items: center;
+  margin: 0.3em 0;
+}
+
+.croc-rows label {
+  text-align: right;
+}
+
+.croc-rows input,
+.croc-rows select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.croc-hint {
+  grid-column: 2;
+  color: #666;
+  margin-top: -0.2em;
+}
+
+summary {
+  color: #666;
+  cursor: pointer;
+  margin: 0.3em 0;
+}
+
+.croc-cfg {
+  border-left: 3px solid #ccc;
+  padding-left: 0.7em;
+  margin: 0.6em 0;
+}
+
+.croc-warn {
+  color: #b35c00;
+  margin: 0.6em 0 0;
+}
+
+#croc-out {
+  position: sticky;
+  top: 0.5em;
+}
+
+#croc-out pre {
+  font-size: 0.85em;
+  background: #f8f8f8;
+  padding: 0.9em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: auto;
+  margin: 0.3em 0 0.5em;
+}
+
+#croc-yaml {
+  max-height: 60vh;
+}

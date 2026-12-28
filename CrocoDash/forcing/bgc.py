@@ -195,6 +195,7 @@ class BGCRiverNutrientsConfigurator(BaseConfigurator):
         InputValueParam(
             "calendar",
             comment="Calendar names (cf/cesm/mom6) for the river nutrients output",
+            derived=True,
         ),
     ]
     # READ_RIV_FLUXES is set by BGCConfigurator, which sees whether this

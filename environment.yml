@@ -17,6 +17,8 @@ dependencies:
   - h5netcdf>=1.7.3,<1.8.0
   - ruamel.yaml>=0.18.0,<0.20.0 # regional_mom6 imports this directly
   - sphinxcontrib-mermaid>=2.0.2,<2.1.0
+  - fastapi>=0.110 # crocodash explore (recipe builder server)
+  - uvicorn>=0.29
   - pip>=24.2,<24.3
   - pip:
     - -e ./CrocoDash/visualCaseGen/external/mom6_forge/ # We need to install this first because it is a dependency of rm6 (and we need it at a newer version for CrocoDash)

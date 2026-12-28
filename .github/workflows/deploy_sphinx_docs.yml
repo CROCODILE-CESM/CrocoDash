@@ -85,6 +85,14 @@ jobs:
           fi
           sphinx-build -D nb_execution_mode=${{ vars.DOCS_NB_EXECUTION || 'force' }} docs/source "$OUT"
         shell: bash -el {0}
+      - name: Check the recipe builder in a headless browser
+        # Starts the builder's server and clicks through every compset and optional forcing;
+        # fails on any JavaScript error or a recipe that doesn't validate.
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+          python docs/check_recipe_builder.py
+        shell: bash -el {0}
       - name: Deploy PR preview to GitHub Pages
         if: github.event_name == 'pull_request'
         uses: peaceiris/actions-gh-pages@v3

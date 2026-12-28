@@ -6,17 +6,32 @@ domain, ``case`` holds `CrocoDash.case.Case` arguments and ``forcings``
 and ``crocodash dump`` use this module.
 """
 
+import inspect
+import os
 from datetime import datetime
 from pathlib import Path
 
 import xarray as xr
 import yaml
+from mom6_forge.yaml_schema import (
+    GRID_YAML_SOURCES,
+    REQUIRED,
+    TOPO_YAML_SOURCES,
+    VGRID_YAML_TYPES,
+    grid_from_yaml,
+    grid_sources,
+    topo_from_yaml,
+    topo_sources,
+    vgrid_from_yaml,
+    vgrid_types,
+)
 
-from CrocoDash.case import Case
+from CrocoDash.case import REGIONAL_COMPSETS, Case
 from CrocoDash import case_state
 from CrocoDash.forcing.base import (
     CONFIG_FILENAME,
     ForcingConfigRegistry,
+    ParamSpec,
     iter_configurator_entries,
     read_config,
 )
@@ -28,15 +43,41 @@ from CrocoDash.logging import setup_logger
 
 logger = setup_logger(__name__)
 
-_TOPO_SOURCE_TYPES = {"flat", "dataset", "from_file"}
-_VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
+_CASE_PATH_KEYS = ("cesmroot", "caseroot", "inputdir")
+_REQUIRED_CASE_KEYS = _CASE_PATH_KEYS + ("compset", "machine")
+# Case arguments a recipe doesn't hold: the other sections build the grids, and
+# override is a `crocodash create` flag.
+_CASE_NOT_IN_RECIPE = ("self", "ocn_grid", "ocn_topo", "ocn_vgrid", "override")
+
+# The recipe builder writes this in place of values the user hasn't given yet.
+FILL_IN = "FILL IN WHEN READY"
+
+
+def unfilled(config, prefix=""):
+    """Keys (``case.cesmroot``, ...) whose value still starts with `FILL_IN`."""
+    if isinstance(config, dict):
+        items = config.items()
+    elif isinstance(config, list):
+        items = enumerate(config)
+    else:
+        return [prefix] if str(config).startswith(FILL_IN) else []
+    return [k for key, v in items for k in unfilled(v, f"{prefix}.{key}".lstrip("."))]
 
 
 def load_config(path):
-    """Read a YAML case config and check it with `validate_config_structure`."""
+    """Read a YAML case config and check it with `validate_config_structure`.
+
+    ``~`` in ``case.cesmroot``, ``case.caseroot`` and ``case.inputdir`` is
+    expanded.
+    """
     with open(path) as f:
         config = yaml.safe_load(f)
+    todo = unfilled(config)
+    if todo:
+        raise ValueError(f"Fill in {', '.join(todo)} in {path} first.")
     validate_config_structure(config)
+    for key in _CASE_PATH_KEYS:
+        config["case"][key] = os.path.expanduser(str(config["case"][key]))
     return config
 
 
@@ -52,19 +93,21 @@ def validate_config_structure(config):
         raise ValueError(f"Config missing required top-level sections: {missing}")
 
     case_cfg = config["case"]
-    for key in ("cesmroot", "caseroot", "inputdir", "compset", "machine"):
+    for key in _REQUIRED_CASE_KEYS:
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
 
-    topo_cfg = config.get("topo", {})
-    source_cfg = topo_cfg.get("source", {})
-    if "source" in topo_cfg and source_cfg.get("type") not in _TOPO_SOURCE_TYPES:
-        raise ValueError(f"topo.source.type must be one of {_TOPO_SOURCE_TYPES}")
+    source = (config.get("grid") or {}).get("source")
+    if source is not None and source not in GRID_YAML_SOURCES:
+        raise ValueError(f"grid.source must be one of {list(GRID_YAML_SOURCES)}")
 
-    vgrid_cfg = config.get("vgrid", {})
-    vgrid_type = vgrid_cfg.get("type")
-    if vgrid_type is not None and vgrid_type not in _VGRID_TYPES:
-        raise ValueError(f"vgrid.type must be one of {_VGRID_TYPES}")
+    source = (config.get("topo") or {}).get("source")
+    if source is not None and source not in TOPO_YAML_SOURCES:
+        raise ValueError(f"topo.source must be one of {list(TOPO_YAML_SOURCES)}")
+
+    vgrid_type = (config.get("vgrid") or {}).get("type")
+    if vgrid_type is not None and vgrid_type not in VGRID_YAML_TYPES:
+        raise ValueError(f"vgrid.type must be one of {list(VGRID_YAML_TYPES)}")
 
     forcings_cfg = config["forcings"]
     if "date_range" not in forcings_cfg:
@@ -85,76 +128,116 @@ def validate_config_structure(config):
                 )
 
 
+def recipe_schema():
+    """A recipe's grid, topo, vgrid and case sections, described for a
+    front-end such as the recipe builder (`CrocoDash.server`).
+
+    Each field maps to its default, or `REQUIRED`. In grid, topo and vgrid,
+    the ``choose`` key (``source`` or ``type``) picks a mom6_forge method,
+    whose fields ``options`` lists. ``choices`` holds the values a field may
+    take. The forcings section depends on the compset: see `forcing_specs`.
+    """
+    vgrid = vgrid_types()
+    for vtype in ("uniform", "hyperbolic"):
+        vgrid[vtype]["depth"] = None  # build_vgrid takes the topography's
+    case = {
+        name: REQUIRED if name in _REQUIRED_CASE_KEYS else p.default
+        for name, p in inspect.signature(Case.__init__).parameters.items()
+        if name not in _CASE_NOT_IN_RECIPE
+    }
+    return {
+        "grid": {
+            "fields": {"name": REQUIRED},
+            "choose": "source",
+            "options": grid_sources(),
+        },
+        "topo": {
+            "fields": {"min_depth": REQUIRED},
+            "choose": "source",
+            "options": topo_sources(),
+        },
+        "vgrid": {"fields": {}, "choose": "type", "options": vgrid},
+        "case": {"fields": case, "choices": {"compset": list(REGIONAL_COMPSETS)}},
+        "required": REQUIRED,
+    }
+
+
+def forcing_specs(compset, values=None):
+    """The forcings section's arguments for compset (an alias or long name):
+    `ForcingConfigRegistry.param_specs`, plus configure_forcings' own
+    function_overrides.
+
+    values ({name: value}) are the ones given so far: they replace the
+    defaults and narrow the choices that depend on them, such as a product's
+    access methods.
+    """
+    values = values or {}
+    config = {
+        cfg.name.lower(): {"inputs": values}
+        for cfg in ForcingConfigRegistry.registered_types
+    }
+    specs = ForcingConfigRegistry.param_specs(
+        REGIONAL_COMPSETS.get(compset, compset), config
+    )
+    specs.append(
+        ParamSpec(
+            "function_overrides",
+            "conditions",
+            required=False,
+            default=values.get("function_overrides"),
+            comment="Optional arguments of function_name to change, as {name: value}",
+        )
+    )
+    return specs
+
+
 def build_grid(grid_cfg):
     """Build the horizontal grid from a config's ``grid`` section.
 
-    With ``supergrid_path`` it is read from that file (``name`` renames it);
-    otherwise the keys are `CrocoDash.grid.Grid` arguments.
+    ``source`` names a `mom6_forge.yaml_schema.GRID_YAML_SOURCES` entry:
+    ``box`` (the default) takes `CrocoDash.grid.Grid` arguments, the others
+    (``from_center``, ``from_supergrid_file``, ...) that ``Grid`` class
+    method's arguments.
     """
-    if "supergrid_path" in grid_cfg:
-        grid = Grid.from_supergrid(grid_cfg["supergrid_path"])
-        if grid_cfg.get("name"):
-            grid.name = grid_cfg["name"]
-        return grid
-    return Grid(**grid_cfg)
+    cfg = dict(grid_cfg)
+    cfg.setdefault("source", "box")
+    return grid_from_yaml(cfg)
 
 
 def build_topo(topo_cfg, grid):
     """Build the topography from a config's ``topo`` section.
 
-    ``source.type`` is ``"flat"`` (default; takes ``depth``), ``"dataset"``
-    (other keys go to `CrocoDash.topo.Topo.set_from_dataset`) or
-    ``"from_file"`` (takes ``topo_file_path``).
+    ``source`` names a `mom6_forge.yaml_schema.TOPO_YAML_SOURCES` entry
+    (``flat``, ``from_dataset``, ``depth_via_topog_file``, ``spoon``,
+    ``bowl``); the other keys besides ``min_depth`` are that ``Topo.set_*``
+    method's arguments. It defaults to ``flat``.
     """
-    min_depth = topo_cfg["min_depth"]
-    source = topo_cfg.get("source", {})
-    source_type = source.get("type", "flat")
-
-    if source_type == "from_file":
-        return Topo.from_topo_file(grid, source["topo_file_path"], min_depth=min_depth)
-
-    topo = Topo(grid, min_depth)
-
-    if source_type == "flat":
-        topo.set_flat(source["depth"])
-    elif source_type == "dataset":
-        topo.set_from_dataset(**{k: v for k, v in source.items() if k != "type"})
-    else:
-        raise ValueError(f"Unknown topo.source.type: '{source_type}'")
-
-    return topo
+    cfg = dict(topo_cfg)
+    cfg.setdefault("source", "flat")
+    return topo_from_yaml(cfg, grid)
 
 
 def build_vgrid(vgrid_cfg, topo):
     """Build the vertical grid from a config's ``vgrid`` section.
 
-    ``type`` is ``"uniform"`` (default) or ``"hyperbolic"``, taking the
-    arguments of that `CrocoDash.vgrid.VGrid` method (``depth`` defaults to
-    the topography's maximum depth), or ``"from_file"``, taking those of
-    `CrocoDash.vgrid.VGrid.from_file`.
+    ``type`` names a `mom6_forge.yaml_schema.VGRID_YAML_TYPES` entry
+    (``uniform``, the default, ``hyperbolic`` or ``from_vgrid_file``); the
+    other keys are that `CrocoDash.vgrid.VGrid` method's arguments. For
+    ``uniform`` and ``hyperbolic``, ``depth`` defaults to the topography's
+    maximum depth.
     """
-    vgrid_type = vgrid_cfg.get("type", "uniform")
-
-    if vgrid_type == "from_file":
-        return VGrid.from_file(**{k: v for k, v in vgrid_cfg.items() if k != "type"})
-
-    depth = vgrid_cfg.get("depth") or topo.max_depth
-    kwargs = {k: v for k, v in vgrid_cfg.items() if k not in ("type", "depth")}
-    kwargs["depth"] = depth
-
-    if vgrid_type == "uniform":
-        return VGrid.uniform(**kwargs)
-    elif vgrid_type == "hyperbolic":
-        return VGrid.hyperbolic(**kwargs)
-    else:
-        raise ValueError(f"Unknown vgrid.type: '{vgrid_type}'")
+    cfg = dict(vgrid_cfg)
+    cfg.setdefault("type", "uniform")
+    if cfg["type"] in ("uniform", "hyperbolic") and not cfg.get("depth"):
+        cfg["depth"] = topo.max_depth
+    return vgrid_from_yaml(cfg)
 
 
 def create_case_from_yaml(config, override=False, configure_only=False):
     """Create a case, its grids and its forcing from a config dict.
 
     Runs ``configure_forcings`` and, unless `configure_only`,
-    ``process_forcings``. The commands are in :ref:`cli-reference`.
+    ``process_forcings``. The config format is in :ref:`cli-recipe`.
 
     Parameters
     ----------
@@ -251,9 +334,15 @@ def generate_configure_forcing_args(forcing_config, remove_configs=None):
             configurator_cls
         )
         stored_inputs = forcing_config[key].get("inputs", {})
+        derived = {p.name for p in configurator_cls.input_params if p.derived}
         for arg in all_args:
-            # case_* args are re-derived from the new Case, not round-tripped.
-            if arg.startswith("case_") or arg in configure_forcing_args:
+            # case_* args are re-derived from the new Case, and derived ones
+            # (dates, calendar) from the other args, not round-tripped.
+            if (
+                arg.startswith("case_")
+                or arg in derived
+                or arg in configure_forcing_args
+            ):
                 continue
             if arg in stored_inputs:
                 configure_forcing_args[arg] = stored_inputs[arg]
@@ -281,19 +370,18 @@ def case_to_yaml(caseroot):
 
     config = {
         "grid": {
-            "supergrid_path": state["supergrid_path"],
             "name": state["grid_name"],
+            "source": "from_supergrid_file",
+            "file_path": state["supergrid_path"],
         },
         "topo": {
             "min_depth": min_depth,
-            "source": {
-                "type": "from_file",
-                "topo_file_path": state["topo_path"],
-            },
+            "source": "depth_via_topog_file",
+            "file_path": state["topo_path"],
         },
         "vgrid": {
-            "type": "from_file",
-            "filename": state["vgrid_path"],
+            "type": "from_vgrid_file",
+            "file_path": state["vgrid_path"],
         },
         "case": {
             # Derived/resolved fields — require explicit mapping from state keys
