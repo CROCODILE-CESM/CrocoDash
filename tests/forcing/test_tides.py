@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from CrocoDash.forcing.base import WorkflowContext
@@ -44,3 +45,24 @@ def test_tides_process(mock_tides, tmp_path, gen_grid_topo_vgrid, dummy_tidal_da
     configurator.process(ctx)
 
     assert mock_tides.called
+
+
+def test_tides_configure_turns_on_each_requested_constituent(tmp_path):
+    """MOM6 applies interior tidal forcing only at constituents whose
+    TIDE_<C> is True, so those must match tidal_constituents."""
+    (tmp_path / "user_nl_mom").touch()
+
+    tides = TidesConfigurator(
+        tpxo_elevation_filepath=tmp_path / "h.nc",
+        tpxo_velocity_filepath=tmp_path / "u.nc",
+        tidal_constituents=["K1", "O1"],
+        boundaries=["east"],
+        start_date="2000, 1, 1",
+    )
+    tides.registry = SimpleNamespace(case=SimpleNamespace(caseroot=tmp_path, ninst=1))
+    tides.configure()
+
+    mom = (tmp_path / "user_nl_mom").read_text()
+    assert "TIDE_K1 = True" in mom
+    assert "TIDE_O1 = True" in mom
+    assert "TIDE_M2" not in mom

@@ -38,8 +38,7 @@ the same paths; common errors are in {ref}`troubleshoot`.
 
 :::{warning}
 `override=True` deletes an existing `caseroot` and the whole `inputdir`, generated forcing
-included, which can take hours to remake. On such a case, every `configure_forcings` call also
-deletes `<inputdir>/extract_forcings`, downloaded data included. Use a fresh `inputdir`, or back
+included, which can take hours to remake. Use a fresh `inputdir`, or back
 up `<inputdir>/extract_forcings/raw_data/` and copy it into the new case before
 `process_forcings` (same date range) to skip the downloads.
 :::
@@ -47,9 +46,9 @@ up `<inputdir>/extract_forcings/raw_data/` and copy it into the new case before
 (processor-layout)=
 ### Processor layout
 
-Without `ntasks_ocn`, CrocoDash sizes the layout from your domain: about 170 ocean points per
-core (60 with MARBL), rounded up to whole nodes, then CESM's `S` (1 node), `M` (2–3) or `L`
-(4+) layout. With `ntasks_ocn`, it sets only `NTASKS_OCN`.
+Without `ntasks_ocn`, CrocoDash sizes the layout from your domain: one MOM6 task per 170 ocean
+points (60 with MARBL). CICE and WW3 get the same count; DATM, DROF and the mediator get at least
+56 tasks, up to one node. `ntasks_ocn` replaces the MOM6 count.
 
 - See it: `./pelayout` in the case directory.
 - Change it before the first build (after, it forces a full rebuild):
