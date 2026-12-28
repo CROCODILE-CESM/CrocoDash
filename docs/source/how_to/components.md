@@ -98,8 +98,8 @@ this, so expect to iterate.
    ./xmlchange ROF_NX=3600,ROF_NY=1500
    ```
 
-4. **Build the runoff-to-ocean map from your mesh:** pass
-   `rof_esmf_mesh_filepath="/path/to/myrunoff_mesh.nc"` to `configure_forcings`.
+4. **Build the runoff-to-ocean map from your mesh:** run `configure_forcings` again; it maps
+   from the case's `ROF_GRID` and `ROF_DOMAIN_MESH`.
 
 Arguments: {ref}`forcing-ref-runoff`
 

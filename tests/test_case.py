@@ -162,13 +162,32 @@ def _stub_case_for_xmlchanges(monkeypatch, batch_system, queues):
     )
     case = case_mod.Case.__new__(case_mod.Case)
     case.machine = "some-machine"
+    case.caseroot = "/nonexistent/caseroot"
     case.is_non_local = False
     batch = SimpleNamespace(_get_all_queue_names=lambda: queues)
+    grids = {
+        "ATM_GRID": "TL319",
+        "LND_GRID": "TL319",
+        "ROF_GRID": "null",
+        "WAV_GRID": "null",
+    }
     case._cime_case = SimpleNamespace(
-        get_value={"BATCH_SYSTEM": batch_system}.__getitem__,
+        get_value={"BATCH_SYSTEM": batch_system, **grids}.__getitem__,
         get_env={"batch": batch}.__getitem__,
     )
+    tl319 = SimpleNamespace(nx="640", ny="320")
+    case.cime = SimpleNamespace(
+        domains={"atm": {"TL319": tl319}, "lnd": {"TL319": tl319}, "rof": {}, "wav": {}}
+    )
     return case, changed
+
+
+def test_standard_grids_get_their_nx_and_ny(monkeypatch):
+    """CDEPS stops at startup when a data component's NX*NY isn't its mesh size."""
+    case, changed = _stub_case_for_xmlchanges(monkeypatch, "pbs", [])
+    case._apply_final_xmlchanges()
+    assert (changed["ATM_NX"], changed["ATM_NY"]) == ("640", "320")
+    assert "ROF_NX" not in changed
 
 
 @pytest.mark.parametrize(
@@ -192,6 +211,29 @@ def test_an_unknown_job_queue_lists_the_valid_ones(monkeypatch):
     with pytest.raises(ValueError, match="Valid queues: develop, main"):
         case._apply_final_xmlchanges(job_queue="mian")
     assert "JOB_QUEUE" not in changed
+
+
+@pytest.mark.parametrize(
+    "caseroot, inputdir, match",
+    [
+        ("case", "my input", "whitespace"),
+        ("my case", "input", "whitespace"),
+        ("case", "x" * 128, "128-character"),
+    ],
+)
+def test_paths_the_model_cant_read_are_refused_up_front(
+    tmp_path, caseroot, inputdir, match
+):
+    """MOM6 cuts INPUTDIR at 128 characters, and CIME and NUOPC split paths on
+    whitespace. Either way the run failed at start without naming the path."""
+    import inspect
+    from CrocoDash.case import Case
+
+    # The paths are checked before any other argument is read, so those can be None.
+    args = dict.fromkeys(inspect.signature(Case.init_args_check).parameters)
+    args.update(caseroot=tmp_path / caseroot, inputdir=tmp_path / inputdir)
+    with pytest.raises(ValueError, match=match):
+        Case.init_args_check(**args)
 
 
 @pytest.mark.parametrize(
@@ -294,6 +336,38 @@ def test_a_failed_create_leaves_nothing_behind(
     with pytest.raises(type(exc)):
         CrocoDash_case_factory(tmp_path)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_override_leaves_the_rest_of_the_output_dir_alone(
+    CrocoDash_case_factory, tmp_path, monkeypatch
+):
+    """<CIME_OUTPUT_ROOT>/<case name> can be any folder there, such as archive/,
+    which holds every case's short-term archive. Override removes only the bld
+    and run in it, which create_newcase refuses to reuse."""
+    import CrocoDash.case as case_mod
+
+    scratch = tmp_path / "scratch"  # stands in for CIME_OUTPUT_ROOT
+    name = f"shared-{uuid4().hex}"
+    for file in ("bld/old.o", "run/old.nc", "othercase/hist/h.nc"):
+        (scratch / name / file).parent.mkdir(parents=True)
+        (scratch / name / file).write_text("")
+    initialize = case_mod.initialize_visualCaseGen
+
+    def initialize_with_scratch(cesmroot):
+        cime = initialize(cesmroot)
+        cime.cime_output_root = str(scratch)
+        return cime
+
+    monkeypatch.setattr(case_mod, "initialize_visualCaseGen", initialize_with_scratch)
+    _fail_create_case(monkeypatch, RuntimeError("create_newcase failed"))
+    with pytest.raises(RuntimeError, match="create_newcase failed"):
+        CrocoDash_case_factory(tmp_path / "cases", caseroot=tmp_path / "cases" / name)
+    left = sorted(p.relative_to(scratch / name) for p in (scratch / name).rglob("*"))
+    assert [str(p) for p in left] == [
+        "othercase",
+        "othercase/hist",
+        "othercase/hist/h.nc",
+    ]
 
 
 def test_override_says_what_it_removes(tmp_path, capsys):

@@ -92,7 +92,7 @@ forcing files. {ref}`forcing-reference` lists every configurator's arguments.
    CrocoDash.forcing.bgc.BGCRiverNutrientsConfigurator
    CrocoDash.forcing.cice.CICEConfigurator
    CrocoDash.forcing.ww3.WW3Configurator
-   CrocoDash.forcing.atm.StreamYearConfigurator
+   CrocoDash.forcing.datm.DATMConfigurator
 ```
 
 (data-access)=
@@ -158,7 +158,6 @@ Modules the classes above use. Their contents may change between releases.
    CrocoDash.forcing.ic
    CrocoDash.forcing.obc
    CrocoDash.forcing.utils
-   CrocoDash.forcing.user_nl_blocks
-   CrocoDash.forcing.cdeps_streams
+   CrocoDash.forcing.pe_layout
    CrocoDash.case_state
 ```

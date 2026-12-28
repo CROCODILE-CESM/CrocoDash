@@ -13,6 +13,7 @@ from CrocoDash.vgrid import VGrid
 from CrocoDash.forcing.base import (
     CONFIG_FILENAME,
     ForcingConfigRegistry,
+    USER_NL_TAG,
     read_config,
     write_config,
 )
@@ -28,8 +29,9 @@ from ProConPy.stage import Stage
 from ProConPy.dev_utils import ConstraintViolation
 from visualCaseGen.initialize import initialize as initialize_visualCaseGen
 from visualCaseGen.custom_widget_types.case_creator import CaseCreator
-from visualCaseGen.custom_widget_types.case_tools import xmlchange, append_user_nl
-from CrocoDash.forcing import cice, user_nl_blocks
+from visualCaseGen.custom_widget_types.case_tools import append_user_nl, xmlchange
+from visualCaseGen import user_nl_blocks
+from CrocoDash.forcing import cice
 from CrocoDash.forcing.mom6 import (
     DEFAULT_BOUNDARIES,
     DEFAULT_FUNCTION_NAME,
@@ -65,6 +67,14 @@ def _remove_previous(path):
     if path.exists():
         print(f"Removing previous case files: {path}")
         shutil.rmtree(path)
+
+
+def _remove_if_empty(path):
+    """Delete a directory only if nothing is left in it."""
+    try:
+        path.rmdir()
+    except OSError:
+        pass
 
 
 def _remove_failed_attempt(paths, preexisting):
@@ -103,12 +113,14 @@ class Case:
     caseroot : str or Path
         New CESM case directory.
     inputdir : str or Path
-        New directory for input files; not the caseroot or inside it, and not
-        holding the caseroot in a folder CrocoDash writes (ocn, ice, wav,
-        mapping, extract_forcings).
+        New directory for input files; not the caseroot or inside it, and the
+        caseroot not inside its CrocoDash folders. Its path plus ``/ocn`` must be
+        under 128 characters (MOM6 cuts a longer INPUTDIR); no spaces here or in
+        the caseroot.
     compset : str
         Regional compset alias (see `REGIONAL_COMPSETS`) or long name, e.g.
         ``"CR_JRA"`` or ``"1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"``.
+        MOM6 must have ``%REGIONAL``.
     ocn_grid : Grid
         Horizontal grid, with a name CESM doesn't know yet (unless `override`).
     ocn_topo : Topo
@@ -127,12 +139,13 @@ class Case:
     project : str, optional
         Batch account code, on machines that need one.
     override : bool, default False
-        Delete an existing caseroot, inputdir and build/run directory first, and
-        ``inputdir/extract_forcings`` on every `configure_forcings`.
+        Delete an existing caseroot and inputdir first, and the ``bld`` and
+        ``run`` folders a case of the same name left in
+        ``CIME_OUTPUT_ROOT/<case name>``; nothing else there.
     ntasks_ocn : int, optional
         MPI tasks for MOM6, and for CICE and WW3 when active. If None,
-        `configure_forcings` sets it from the ocean point count, ~170 points
-        per task (60 with MARBL); see ``forcing/pe_layout.py``.
+        `configure_forcings` sets it from the ocean point count, ~170 points per
+        task (60 with MARBL); see ``forcing/pe_layout.py``.
     job_queue : str, optional
         Batch queue; CESM's default if None. Ignored without a batch system.
     job_wallclock_time : str, optional
@@ -260,14 +273,25 @@ class Case:
         except Exception as e:
             raise RuntimeError(f"Case configuration failed: {e}") from e
 
+        # Read now: visualCaseGen's state belongs to the case created last.
+        self.session_id = cvars["MB_ATTEMPT_ID"].value
+        self.grid_name = ocn_grid.name
+
+        # Of <CIME_OUTPUT_ROOT>/<case name>, only bld and run (EXEROOT and
+        # RUNDIR) are the case's own: create_newcase refuses them if they
+        # exist. The rest can be anything, such as archive/, which holds every
+        # case's short-term archive.
+        output_dir = Path(self.cime.cime_output_root) / self.caseroot.name
         case_dirs = [
             self.inputdir,
             self.caseroot,
-            Path(self.cime.cime_output_root) / self.caseroot.name,
+            output_dir / "bld",
+            output_dir / "run",
         ]
         if override:
             for path in case_dirs:
                 _remove_previous(path)
+            _remove_if_empty(output_dir)
         preexisting = {path for path in case_dirs if path.exists()}
         try:
             # Before creating the case, we need to create the grid input files (except for mapping files,
@@ -276,10 +300,11 @@ class Case:
 
             # Having set the configuration variables and created the grid input files, we can now create the case instance.
             self._create_newcase()
+            self.is_non_local = self.cc._is_non_local()
 
             # After creating the case, instantiate the CIME case object for later use.
             self._cime_case = self.cime.get_case(
-                self.caseroot, non_local=self.cc._is_non_local()
+                self.caseroot, non_local=self.is_non_local
             )
 
             # Need the case: they read <COMP>_NCPL and write user_nl_<comp>.
@@ -288,13 +313,12 @@ class Case:
             if self.cice_in_compset:
                 self._set_cice_ndtd()
 
-            self.is_non_local = self.cc._is_non_local()
-
             self._apply_final_xmlchanges(job_queue, job_wallclock_time)
 
             self._write_state()
         except BaseException:
             _remove_failed_attempt(case_dirs, preexisting)
+            _remove_if_empty(output_dir)
             raise
 
         required_specs = [
@@ -367,6 +391,24 @@ class Case:
                     f"caseroot {caseroot} can't be inside the inputdir's {folder} "
                     "folder, which CrocoDash writes to. Put the caseroot beside the "
                     "inputdir instead."
+                )
+        # MOM6 reads INPUTDIR (<inputdir>/ocn) into a 128-character buffer and
+        # then appends "/", so from 128 characters on the end of the path is lost.
+        ocn_dir = str(inputdir_path / "ocn")
+        if len(ocn_dir) >= 128:
+            raise ValueError(
+                f"inputdir {inputdir} is too long: MOM6's INPUTDIR {ocn_dir} is "
+                f"{len(ocn_dir)} characters. MOM6 reads it into a 128-character buffer "
+                'and appends "/", so the end is lost and the run can\'t find its input '
+                'files. Use an inputdir whose path plus "/ocn" is at most 127 characters.'
+            )
+        # CIME and NUOPC split the paths written into the case on whitespace.
+        for name, path in (("inputdir", inputdir_path), ("caseroot", caseroot_path)):
+            if any(c.isspace() for c in str(path)):
+                raise ValueError(
+                    f"{name} {path} contains whitespace. CIME and the model's run "
+                    "config (nuopc.runconfig) split paths on whitespace, so the run "
+                    "aborts at start without naming the path. Use a path without spaces."
                 )
         if Path(caseroot).exists() and not override:
             raise ValueError(
@@ -469,8 +511,7 @@ class Case:
         ocn_dir.mkdir()
 
         # suffix for the MOM6 grid files
-        session_id = cvars["MB_ATTEMPT_ID"].value
-        suffix = f"{ocn_grid.name}_{session_id}"
+        suffix = f"{ocn_grid.name}_{self.session_id}"
 
         # MOM6 supergrid file
         self.supergrid_path = str(ocn_dir / f"ocean_hgrid_{suffix}.nc")
@@ -598,11 +639,17 @@ class Case:
             Access method. The default writes a download script to run before
             `process_forcings`; ``"get_glorys_data_from_rda"`` reads NCAR's copy.
         function_overrides : dict, optional
-            Values for `function_name`'s optional arguments, e.g. ``{"member": 3}``.
+            Values for `function_name`'s optional arguments, e.g. ``{"member": 3}``;
+            any other key raises ValueError.
         **kwargs
             Arguments of the forcing configurators the compset activates (see
             :ref:`forcing-reference`); an optional one such as tides is on when
             all its required arguments are given. Others are silently ignored.
+
+        Calling it again replaces the previous configuration: its user_nl entries
+        sit in ``! >>> CrocoDash configure_forcings`` blocks that every call
+        rewrites (values outside them are kept and win), and files
+        `process_forcings` made for a different configuration are removed.
         """
 
         # Set up Forcings Folder
@@ -688,32 +735,21 @@ class Case:
             "function_args": function_args,
         }
 
-        # Every user_nl and xml change below goes through visualCaseGen's global
-        # state, which belongs to the case created last in this session.
-        active_caseroot = Path(cvars["CASEROOT"].value)
-        if active_caseroot != self.caseroot:
-            raise RuntimeError(
-                f"configure_forcings() was called on {self.caseroot.name}, but "
-                f"{active_caseroot.name} was created after it in this session, and "
-                "the namelist and xml changes would be written into that case. "
-                "Call configure_forcings() on each case right after creating it, "
-                "before creating the next one."
-            )
-
-        self.session_id = cvars["MB_ATTEMPT_ID"].value
-        self.grid_name = self.ocn_grid.name
-
         self.fcr = ForcingConfigRegistry(self.compset_lname, inputs, self)
         # Every input is validated by now, so replace the previous call's
         # user_nl entries. If anything from here on fails, the user_nl files
-        # are put back, and config.json -- the record stale_outputs() compares
-        # against -- is left as it was.
+        # and the xml variables the configurators changed are put back, and
+        # config.json -- the record stale_outputs() compares against -- is
+        # left as it was.
         user_nl_before = user_nl_blocks.snapshot(self.caseroot)
+        xml_before = {
+            path: path.read_text() for path in self.caseroot.glob("env_*.xml")
+        }
         try:
-            edited = user_nl_blocks.strip(self.caseroot)
+            edited = user_nl_blocks.strip(self.caseroot, USER_NL_TAG)
             config = {"caseroot": str(self.caseroot)}
             config |= self.fcr.run_configurators()
-            user_nl_blocks.report_edits(self.caseroot, edited)
+            user_nl_blocks.report_edits(self.caseroot, edited, USER_NL_TAG)
 
             stale = self.fcr.stale_outputs(previous_config, config, self.inputdir)
             for path in stale:
@@ -726,6 +762,8 @@ class Case:
             write_config(config_path, config)
         except BaseException:
             user_nl_blocks.restore(self.caseroot, user_nl_before)
+            for path, text in xml_before.items():
+                path.write_text(text)
             raise
         if stale:
             print(
@@ -737,28 +775,30 @@ class Case:
         xmlchange(
             "CALENDAR",
             self.forcing_product.calendar.cesm,
-            is_non_local=self.cc._is_non_local(),
+            caseroot=self.caseroot,
+            is_non_local=self.is_non_local,
         )
         xmlchange(
             "RUN_STARTDATE",
             str(self.date_range[0])[:10],
-            is_non_local=self.cc._is_non_local(),
+            caseroot=self.caseroot,
+            is_non_local=self.is_non_local,
         )
         xmlchange(
             "STOP_OPTION",
             "ndays",
-            is_non_local=self.cc._is_non_local(),
+            caseroot=self.caseroot,
+            is_non_local=self.is_non_local,
         )
         xmlchange(
             "STOP_N",
             (self.date_range[1] - self.date_range[0]).days,
-            is_non_local=self.cc._is_non_local(),
+            caseroot=self.caseroot,
+            is_non_local=self.is_non_local,
         )
         # Every xml change since Case() went through ./xmlchange, which the
         # open case object doesn't see, so read the case again.
-        self._cime_case = self.cime.get_case(
-            self.caseroot, non_local=self.cc._is_non_local()
-        )
+        self._cime_case = self.cime.get_case(self.caseroot, non_local=self.is_non_local)
         if self._configure_forcings_called:
             print(
                 "configure_forcings() replaced this case's previous forcing configuration."
@@ -1080,8 +1120,8 @@ class Case:
                 "supergrid_path": self.supergrid_path,
                 "topo_path": self.topo_path,
                 "vgrid_path": self.vgrid_path,
-                "grid_name": self.ocn_grid.name,
-                "session_id": cvars["MB_ATTEMPT_ID"].value,
+                "grid_name": self.grid_name,
+                "session_id": self.session_id,
                 "compset_lname": self.compset_lname,
                 "machine": self.machine,
                 # Scalar init args captured at construction time
@@ -1093,9 +1133,29 @@ class Case:
         """Apply final XML changes after the case has been configured, and before the user
         configures the forcings."""
 
+        # visualCaseGen gives the components on standard grids (atm, lnd, rof, wav) a
+        # mesh but leaves their NX/NY at 0. CDEPS (cdeps1.0.105+) stops at startup
+        # unless NX*NY equals the mesh size, so set them from the grid's ccs_config entry.
+        for comp in ("ATM", "LND", "ROF", "WAV"):
+            domain = self.cime.domains[comp.lower()].get(
+                self._cime_case.get_value(f"{comp}_GRID")
+            )
+            if domain is not None and domain.nx and domain.ny:
+                for var, value in (
+                    (f"{comp}_NX", domain.nx),
+                    (f"{comp}_NY", domain.ny),
+                ):
+                    xmlchange(
+                        var,
+                        value,
+                        caseroot=self.caseroot,
+                        is_non_local=self.is_non_local,
+                    )
+
         xmlchange(
             "MOM6_MEMORY_MODE",
             "dynamic_symmetric",
+            caseroot=self.caseroot,
             is_non_local=self.is_non_local,
         )
 
@@ -1115,11 +1175,17 @@ class Case:
                         f"job_queue={job_queue!r} is not a queue on machine "
                         f"{self.machine}. Valid queues: {', '.join(queues) or 'none'}."
                     )
-                xmlchange("JOB_QUEUE", job_queue, is_non_local=self.is_non_local)
+                xmlchange(
+                    "JOB_QUEUE",
+                    job_queue,
+                    caseroot=self.caseroot,
+                    is_non_local=self.is_non_local,
+                )
         if job_wallclock_time is not None:
             xmlchange(
                 "JOB_WALLCLOCK_TIME",
                 job_wallclock_time,
+                caseroot=self.caseroot,
                 is_non_local=self.is_non_local,
             )
 
