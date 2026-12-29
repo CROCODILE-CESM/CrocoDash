@@ -66,5 +66,5 @@ To add a new forcing configuration, See [Adding Forcing Configurations](../for_d
 
 - **Next step:** [3b. Process Forcings](3b_process_forcings.md) — actually generate the forcing files
 - [Datasets](../reference/datasets.md) — what data sources can be used
-- [Compsets & Inputs](../reference/compsets_and_inputs.md) — valid compset options
+- [Regional Compsets](../reference/compsets.md) — valid compset options
 - [Tutorials](https://crocodile-cesm.github.io/CrocoGallery/) — working examples with real cases

@@ -50,7 +50,7 @@ redirects = {
     "for_users/3a_configure_forcings": "../explanation/3a_configure_forcings.html",
     "for_users/3b_process_forcings": "../explanation/3b_process_forcings.html",
     "for_users/cli": "../reference/cli.html",
-    "for_users/compsets_and_inputs": "../reference/compsets_and_inputs.html",
+    "for_users/compsets_and_inputs": "../reference/compsets.html",
     "for_users/datasets": "../reference/datasets.html",
     "for_users/additional_resources": "../reference/additional_resources.html",
     "for_users/container": "../how_to/container.html",

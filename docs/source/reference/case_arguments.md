@@ -7,7 +7,7 @@
 | `cesmroot` | path | Root of your existing CESM checkout. Must already exist. |
 | `caseroot` | path | Where the CESM case directory will be created. Must NOT already exist (unless `override=True`). |
 | `inputdir` | path | Where CrocoDash writes grid + forcing input files. Must NOT already exist (unless `override=True`). |
-| `compset` | str | Either an alias (e.g. `"CR_JRA"`) or a full long name. See [Compsets & Inputs](compsets_and_inputs.md). |
+| `compset` | str | Either an alias (e.g. `"CR_JRA"`) or a full long name. See [Regional Compsets](compsets.md). |
 | `ocn_grid` | `Grid` | Your horizontal grid from Step 1. |
 | `ocn_topo` | `Topo` | Your bathymetry from Step 1. |
 | `ocn_vgrid` | `VGrid` | Your vertical grid from Step 1. |
@@ -39,3 +39,27 @@
 
 These are handy for branching in user scripts and are also what the forcing
 configurators use internally to decide which configurators are compatible.
+
+## Case State File
+
+At the end of `Case.__init__`, CrocoDash writes a `_crocodash_state.json` file into the caseroot. It records the construction parameters needed to reconstruct or inspect the case later:
+
+```json
+{
+  "inputdir": "/path/to/croc_input/mycase",
+  "cesmroot": "/path/to/CROCESM",
+  "supergrid_path": "/path/to/.../ocean_hgrid_mygrid_abc123.nc",
+  "topo_path":      "/path/to/.../ocean_topog_mygrid_abc123.nc",
+  "vgrid_path":     "/path/to/.../ocean_vgrid_mygrid_abc123.nc",
+  "grid_name": "mygrid",
+  "session_id": "abc123",
+  "compset_lname": "1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV",
+  "machine": "derecho",
+  "project": "NCGD0011",
+  "atm_grid_name": "TL319"
+}
+```
+
+This file is read by `crocodash dump` to reconstruct a YAML config, and by `bundle`/`fork`/`duplicate` to avoid re-parsing CIME. It is the paired counterpart to `inputdir/extract_forcings/config.json`, which records forcing configuration written by `configure_forcings`.
+
+Both files carry a `schema_version`, each versioned on its own. Reading a file whose MAJOR.MINOR doesn't match what the installed CrocoDash supports raises an error; recreate the case with the current CrocoDash. A `config.json` written before versioning has no `schema_version` and is read as `1.0.0`; a `_crocodash_state.json` without one is accepted with a warning.

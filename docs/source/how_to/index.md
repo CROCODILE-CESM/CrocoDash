@@ -13,6 +13,7 @@ bathymetry
 :maxdepth: 1
 
 case_setup
+input_parameters
 Ocean + Waves <tutorial-ocn-wav>
 Ocean + Waves + Sea Ice <tutorial-ocn-wav-ice>
 ```
@@ -48,7 +49,7 @@ interior_obc_segments
 Follow the four workflow pages in order, or see the [Tutorials & Gallery](https://crocodile-cesm.github.io/CrocoGallery/) for worked examples.
 
 ### "What compset should I use?"
-See [Compsets & Inputs](../reference/compsets_and_inputs.md) for the aliases CrocoDash ships with.
+See [Regional Compsets](../reference/compsets.md) for the aliases CrocoDash ships with.
 
 ### "What forcing options does my compset require?"
 After you instantiate your `Case`, CrocoDash prints the required configurators.
@@ -58,7 +59,7 @@ You can also query the registry directly — see [Configure Forcings](../explana
 See [Datasets](../reference/datasets.md).
 
 ### "How do I change a MOM6 input parameter?"
-See the `user_nl_mom` section of [Compsets & Inputs](../reference/compsets_and_inputs.md).
+See the `user_nl_mom` section of [Input Parameters](input_parameters.md).
 
 ### "Where are the working examples?"
 [CrocoGallery](https://crocodile-cesm.github.io/CrocoGallery/) — notebooks and

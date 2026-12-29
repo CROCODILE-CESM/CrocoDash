@@ -4,7 +4,7 @@
 :maxdepth: 1
 
 cli
-compsets_and_inputs
+compsets
 datasets
 api
 additional_resources

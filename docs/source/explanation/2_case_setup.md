@@ -43,7 +43,7 @@ That one call:
 :::{admonition} Picking a compset
 :class: tip
 Not sure which `compset=` to pass? See the
-**[regional compsets table in Compsets & Inputs](../reference/compsets_and_inputs.md#available-compset-aliases)**
+**[regional compsets table in Regional Compsets](../reference/compsets.md#available-compset-aliases)**
 for the aliases CrocoDash ships with (`CR_JRA`, `CR1850MARBL_JRA_GLOFAS`, `GR_JRA`, …)
 and which model components each activates.
 :::
@@ -114,7 +114,7 @@ required = ForcingConfigRegistry.find_required_configurators(case.compset_lname)
 
 - **[3a. Configure Forcings](3a_configure_forcings.md)** — declare the data your case needs
 - **[3b. Process Forcings](3b_process_forcings.md)** — generate the forcing files
-- **[Compsets & Inputs](../reference/compsets_and_inputs.md)** — reference for compset aliases and MOM6 parameter tuning
+- **[Regional Compsets](../reference/compsets.md)** — reference for compset aliases and MOM6 parameter tuning
 
 ## See also
 
