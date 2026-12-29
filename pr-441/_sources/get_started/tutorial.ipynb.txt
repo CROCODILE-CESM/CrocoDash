@@ -23,7 +23,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "# SECTION 1: Generate a regional MOM6 domain\n",
+    "## SECTION 1: Generate a regional MOM6 domain\n",
     "\n",
     "We begin by defining a regional MOM6 domain using CrocoDash. To do so, we first generate a horizontal grid. We then generate the topography by remapping an existing bathymetric dataset to our horizontal grid. Finally, we define a vertical grid."
    ]
@@ -32,7 +32,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "## Step 1.1: Horizontal Grid\n",
+    "### Step 1.1: Horizontal Grid\n",
     "\n",
     "📖 [Grid documentation](../explanation/1_grids.md)"
    ]
@@ -59,7 +59,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "## Step 1.2: Topography\n"
+    "### Step 1.2: Topography\n"
    ]
   },
   {
@@ -135,7 +135,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "## Step 1.3: Vertical Grid\n",
+    "### Step 1.3: Vertical Grid\n",
     "\n",
     "📖 [Grid documentation](../explanation/1_grids.md)"
    ]
@@ -177,7 +177,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "# SECTION 2: Create the CESM case\n",
+    "## SECTION 2: Create the CESM case\n",
     "\n",
     "After generating the MOM6 domain, the next step is to create a CESM case using CrocoDash. This process is straightforward and involves instantiating the CrocoDash Case object. The Case object requires the following inputs:\n",
     "\n",
@@ -195,7 +195,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "## Step 2.1: Specify case name and directories:\n",
+    "### Step 2.1: Specify case name and directories:\n",
     "\n",
     "Begin by specifying the case name and the necessary directory paths. Ensure the CESM root directory points to your own local copy of CESM. Below is an example setup:"
    ]
@@ -225,7 +225,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "## Step 2.2: Create the Case\n",
+    "### Step 2.2: Create the Case\n",
     "\n",
     "To create the CESM case, instantiate the `Case` object as shown below. This will automatically set up the CESM case based on the provided inputs: The `cesmroot` argument specifies the path to your local CESM source directory.\n",
     "The `caseroot` argument defines the directory where the case will be created. CrocoDash will handle all necessary namelist modifications and XML changes to align with the MOM6 domain objects generated earlier.\n",
@@ -238,7 +238,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "### Compset quick-reference\n",
+    "#### Compset quick-reference\n",
     "\n",
     "The `compset` argument controls which model components are active. Start with the ocean-only default and swap or add stubs as needed:\n",
     "\n",
@@ -284,13 +284,13 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "# Section 3: Prepare ocean forcing data\n",
+    "## Section 3: Prepare ocean forcing data\n",
     "\n",
     "We need to cut out our ocean forcing. The package expects an initial condition and one time-dependent segment per non-land boundary. Naming convention is `\"east_unprocessed\"` for segments and `\"ic_unprocessed\"` for the initial condition.\n",
     "\n",
     "In this notebook, we are forcing with the Copernicus Marine \"Glorys\" reanalysis dataset. There's a function in the `CrocoDash` package, called `configure_forcings`, that generates a bash script to download the correct boundary forcing files for your experiment. First, you will need to create an account with Copernicus, and then call `copernicusmarine login` to set up your login details on your machine. Then you can run the `get_glorys_data.sh` bash script.\n",
     "\n",
-    "## Step 3.1 Configure Initial Conditions and Forcings\n",
+    "### Step 3.1 Configure Initial Conditions and Forcings\n",
     "\n",
     "📖 [Configure forcings docs](../explanation/3a_configure_forcings.md) · [Available datasets](../reference/datasets.md)"
    ]
@@ -329,7 +329,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "##  Step 3.3: Process forcing data\n",
+    "###  Step 3.3: Process forcing data\n",
     "\n",
     "In this final step, we call the `process_forcings` method of CrocoDash to cut out and interpolate the initial condition as well as all boundaries. CrocoDash also updates MOM6 runtime parameters and CESM xml variables accordingly."
    ]
@@ -360,7 +360,7 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "# Section 4: Build and run the case\n",
+    "## Section 4: Build and run the case\n",
     "\n",
     "After completing the previous steps, you are ready to build and run your CESM case. Begin by navigating to the case root directory specified during the case creation. Before proceeding, review the `user_nl_mom` file located in the case directory. This file contains MOM6 parameter settings that were automatically generated by CrocoDash. Carefully examine these parameters and make any necessary adjustments to fine-tune the model for your specific requirements. While CrocoDash aims to provide a solid starting point, further tuning and adjustments are typically necessary to improve the model for your use case.\n",
     "\n",
@@ -377,31 +377,31 @@
    "cell_type": "markdown",
    "metadata": {},
    "source": [
-    "# Where to go from here?\n",
+    "## Where to go from here?\n",
     "\n",
     "This tutorial covered the basics of CrocoDash. Extend it with features or jump into a real-world example:\n",
     "\n",
-    "## Add more components\n",
+    "### Add more components\n",
     "- [Case Setup: Coupling (CICE / BGC)](#case-cice): sea ice or biogeochemistry\n",
     "- [Configure Forcings: Tides](#forcings-tides)\n",
     "- [Configure Forcings: Chlorophyll](#forcings-chlorophyll)\n",
     "- [Configure Forcings: Runoff](#forcings-runoff)\n",
     "\n",
-    "## Try a different domain\n",
+    "### Try a different domain\n",
     "- [Grids: Polar Projections](#grids-polar): Arctic & Antarctic domains\n",
     "- [Grids: Pre-Generated or Subset](#grids-pregenerated): pre-generated supergrid or global subset\n",
     "\n",
-    "## Real-world examples\n",
+    "### Real-world examples\n",
     "- [NWA12 (North-West Atlantic 1/12°)](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary/)\n",
     "- [Antarctic CICE coupled run](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/mom6-cice-antarctica/)\n",
     "- [Low-resolution domain for data assimilation](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary-from-t232/)\n",
     "\n",
-    "## Explore model output\n",
+    "### Explore model output\n",
     "- [mom6-tools Diagnostics](https://crocodile-cesm.github.io/CrocoGallery/latest/mom6-tools/)\n",
     "- [CARIB12 EKE Analysis](https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/carib12-eke-ts/)\n",
     "- [Model–Observation Comparison](https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/)\n",
     "\n",
-    "## Full documentation\n",
+    "### Full documentation\n",
     "\n",
     "The complete CrocoDash reference is at **[https://crocodile-cesm.github.io/CrocoDash/latest/](../index.md)**:\n",
     "\n",

@@ -428,11 +428,6 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Basic CrocoDash Tutorial</a></li>
-
-
-
-
-
 </ul>
 </div>
 </nav></div>
@@ -504,12 +499,11 @@
 <li><p>Build and run the case.</p></li>
 </ol>
 <p>The first step in running CrocoDash is installing it! Please go to https://crocodile-cesm.github.io/CrocoDash/latest/get_started/installation.html to install CrocoDash!</p>
-</section>
 <section id="section-1-generate-a-regional-mom6-domain">
-<h1>SECTION 1: Generate a regional MOM6 domain<a class="headerlink" href="#section-1-generate-a-regional-mom6-domain" title="Link to this heading">#</a></h1>
+<h2>SECTION 1: Generate a regional MOM6 domain<a class="headerlink" href="#section-1-generate-a-regional-mom6-domain" title="Link to this heading">#</a></h2>
 <p>We begin by defining a regional MOM6 domain using CrocoDash. To do so, we first generate a horizontal grid. We then generate the topography by remapping an existing bathymetric dataset to our horizontal grid. Finally, we define a vertical grid.</p>
 <section id="step-1-1-horizontal-grid">
-<h2>Step 1.1: Horizontal Grid<a class="headerlink" href="#step-1-1-horizontal-grid" title="Link to this heading">#</a></h2>
+<h3>Step 1.1: Horizontal Grid<a class="headerlink" href="#step-1-1-horizontal-grid" title="Link to this heading">#</a></h3>
 <p>📖 <a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grid documentation</span></a></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -529,7 +523,7 @@
 </div>
 </section>
 <section id="step-1-2-topography">
-<h2>Step 1.2: Topography<a class="headerlink" href="#step-1-2-topography" title="Link to this heading">#</a></h2>
+<h3>Step 1.2: Topography<a class="headerlink" href="#step-1-2-topography" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
@@ -591,7 +585,7 @@
 </div>
 </section>
 <section id="step-1-3-vertical-grid">
-<h2>Step 1.3: Vertical Grid<a class="headerlink" href="#step-1-3-vertical-grid" title="Link to this heading">#</a></h2>
+<h3>Step 1.3: Vertical Grid<a class="headerlink" href="#step-1-3-vertical-grid" title="Link to this heading">#</a></h3>
 <p>📖 <a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grid documentation</span></a></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -625,7 +619,7 @@
 </section>
 </section>
 <section id="section-2-create-the-cesm-case">
-<h1>SECTION 2: Create the CESM case<a class="headerlink" href="#section-2-create-the-cesm-case" title="Link to this heading">#</a></h1>
+<h2>SECTION 2: Create the CESM case<a class="headerlink" href="#section-2-create-the-cesm-case" title="Link to this heading">#</a></h2>
 <p>After generating the MOM6 domain, the next step is to create a CESM case using CrocoDash. This process is straightforward and involves instantiating the CrocoDash Case object. The Case object requires the following inputs:</p>
 <ul class="simple">
 <li><p>CESM Source Directory: A local path to a compatible CESM source copy. For the workshop, this is the <code class="docutils literal notranslate"><span class="pre">CESM/</span></code> folder of your CROCODILEworkspace install.</p></li>
@@ -637,7 +631,7 @@
 </ul>
 <p>If you installed this notebook with CROCODILEworkspace, these paths and the project ID are already filled in for you in the code below.</p>
 <section id="step-2-1-specify-case-name-and-directories">
-<h2>Step 2.1: Specify case name and directories:<a class="headerlink" href="#step-2-1-specify-case-name-and-directories" title="Link to this heading">#</a></h2>
+<h3>Step 2.1: Specify case name and directories:<a class="headerlink" href="#step-2-1-specify-case-name-and-directories" title="Link to this heading">#</a></h3>
 <p>Begin by specifying the case name and the necessary directory paths. Ensure the CESM root directory points to your own local copy of CESM. Below is an example setup:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -660,13 +654,13 @@
 </div>
 </section>
 <section id="step-2-2-create-the-case">
-<h2>Step 2.2: Create the Case<a class="headerlink" href="#step-2-2-create-the-case" title="Link to this heading">#</a></h2>
+<h3>Step 2.2: Create the Case<a class="headerlink" href="#step-2-2-create-the-case" title="Link to this heading">#</a></h3>
 <p>To create the CESM case, instantiate the <code class="docutils literal notranslate"><span class="pre">Case</span></code> object as shown below. This will automatically set up the CESM case based on the provided inputs: The <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> argument specifies the path to your local CESM source directory.
 The <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> argument defines the directory where the case will be created. CrocoDash will handle all necessary namelist modifications and XML changes to align with the MOM6 domain objects generated earlier.
 The <code class="docutils literal notranslate"><span class="pre">job_queue</span></code> and <code class="docutils literal notranslate"><span class="pre">job_wallclock_time</span></code> arguments set the PBS queue and the walltime (<code class="docutils literal notranslate"><span class="pre">hh:mm:ss</span></code>) CESM requests when you submit the run; leave them out to use the machine defaults.</p>
 <p>📖 <a class="reference internal" href="../explanation/2_case_setup.html"><span class="std std-doc">Case documentation</span></a></p>
 <section id="compset-quick-reference">
-<h3>Compset quick-reference<a class="headerlink" href="#compset-quick-reference" title="Link to this heading">#</a></h3>
+<h4>Compset quick-reference<a class="headerlink" href="#compset-quick-reference" title="Link to this heading">#</a></h4>
 <p>The <code class="docutils literal notranslate"><span class="pre">compset</span></code> argument controls which model components are active. Start with the ocean-only default and swap or add stubs as needed:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -727,11 +721,11 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </section>
 </section>
 <section id="section-3-prepare-ocean-forcing-data">
-<h1>Section 3: Prepare ocean forcing data<a class="headerlink" href="#section-3-prepare-ocean-forcing-data" title="Link to this heading">#</a></h1>
+<h2>Section 3: Prepare ocean forcing data<a class="headerlink" href="#section-3-prepare-ocean-forcing-data" title="Link to this heading">#</a></h2>
 <p>We need to cut out our ocean forcing. The package expects an initial condition and one time-dependent segment per non-land boundary. Naming convention is <code class="docutils literal notranslate"><span class="pre">&quot;east_unprocessed&quot;</span></code> for segments and <code class="docutils literal notranslate"><span class="pre">&quot;ic_unprocessed&quot;</span></code> for the initial condition.</p>
 <p>In this notebook, we are forcing with the Copernicus Marine “Glorys” reanalysis dataset. There’s a function in the <code class="docutils literal notranslate"><span class="pre">CrocoDash</span></code> package, called <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>, that generates a bash script to download the correct boundary forcing files for your experiment. First, you will need to create an account with Copernicus, and then call <code class="docutils literal notranslate"><span class="pre">copernicusmarine</span> <span class="pre">login</span></code> to set up your login details on your machine. Then you can run the <code class="docutils literal notranslate"><span class="pre">get_glorys_data.sh</span></code> bash script.</p>
 <section id="step-3-1-configure-initial-conditions-and-forcings">
-<h2>Step 3.1 Configure Initial Conditions and Forcings<a class="headerlink" href="#step-3-1-configure-initial-conditions-and-forcings" title="Link to this heading">#</a></h2>
+<h3>Step 3.1 Configure Initial Conditions and Forcings<a class="headerlink" href="#step-3-1-configure-initial-conditions-and-forcings" title="Link to this heading">#</a></h3>
 <p>📖 <a class="reference internal" href="../explanation/3a_configure_forcings.html"><span class="std std-doc">Configure forcings docs</span></a> · <a class="reference internal" href="../reference/datasets.html"><span class="std std-doc">Available datasets</span></a></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -757,7 +751,7 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </div>
 </section>
 <section id="step-3-3-process-forcing-data">
-<h2>Step 3.3: Process forcing data<a class="headerlink" href="#step-3-3-process-forcing-data" title="Link to this heading">#</a></h2>
+<h3>Step 3.3: Process forcing data<a class="headerlink" href="#step-3-3-process-forcing-data" title="Link to this heading">#</a></h3>
 <p>In this final step, we call the <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> method of CrocoDash to cut out and interpolate the initial condition as well as all boundaries. CrocoDash also updates MOM6 runtime parameters and CESM xml variables accordingly.</p>
 <div class="cell tag_ci-skip docutils container">
 <div class="cell_input docutils container">
@@ -776,7 +770,7 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </section>
 </section>
 <section id="section-4-build-and-run-the-case">
-<h1>Section 4: Build and run the case<a class="headerlink" href="#section-4-build-and-run-the-case" title="Link to this heading">#</a></h1>
+<h2>Section 4: Build and run the case<a class="headerlink" href="#section-4-build-and-run-the-case" title="Link to this heading">#</a></h2>
 <p>After completing the previous steps, you are ready to build and run your CESM case. Begin by navigating to the case root directory specified during the case creation. Before proceeding, review the <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code> file located in the case directory. This file contains MOM6 parameter settings that were automatically generated by CrocoDash. Carefully examine these parameters and make any necessary adjustments to fine-tune the model for your specific requirements. While CrocoDash aims to provide a solid starting point, further tuning and adjustments are typically necessary to improve the model for your use case.</p>
 <p>Once you have reviewed and modified the parameters as needed, you can build and execute the case using the following commands. CESM cases must be built and submitted on the machine you passed as <code class="docutils literal notranslate"><span class="pre">machine</span></code> when creating the <code class="docutils literal notranslate"><span class="pre">Case</span></code>. For the workshop, that’s <strong>Derecho</strong> (not Casper), so the commands start by logging in to Derecho and going to the case directory:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="n">derecho</span>
@@ -787,10 +781,10 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </div>
 </section>
 <section id="where-to-go-from-here">
-<h1>Where to go from here?<a class="headerlink" href="#where-to-go-from-here" title="Link to this heading">#</a></h1>
+<h2>Where to go from here?<a class="headerlink" href="#where-to-go-from-here" title="Link to this heading">#</a></h2>
 <p>This tutorial covered the basics of CrocoDash. Extend it with features or jump into a real-world example:</p>
 <section id="add-more-components">
-<h2>Add more components<a class="headerlink" href="#add-more-components" title="Link to this heading">#</a></h2>
+<h3>Add more components<a class="headerlink" href="#add-more-components" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="../how_to/case_setup.html#case-cice"><span class="std std-ref">Case Setup: Coupling (CICE / BGC)</span></a>: sea ice or biogeochemistry</p></li>
 <li><p><a class="reference internal" href="../how_to/configure_forcings.html#forcings-tides"><span class="std std-ref">Configure Forcings: Tides</span></a></p></li>
@@ -799,14 +793,14 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </ul>
 </section>
 <section id="try-a-different-domain">
-<h2>Try a different domain<a class="headerlink" href="#try-a-different-domain" title="Link to this heading">#</a></h2>
+<h3>Try a different domain<a class="headerlink" href="#try-a-different-domain" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="../how_to/grids.html#grids-polar"><span class="std std-ref">Grids: Polar Projections</span></a>: Arctic &amp; Antarctic domains</p></li>
 <li><p><a class="reference internal" href="../how_to/grids.html#grids-pregenerated"><span class="std std-ref">Grids: Pre-Generated or Subset</span></a>: pre-generated supergrid or global subset</p></li>
 </ul>
 </section>
 <section id="real-world-examples">
-<h2>Real-world examples<a class="headerlink" href="#real-world-examples" title="Link to this heading">#</a></h2>
+<h3>Real-world examples<a class="headerlink" href="#real-world-examples" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary/">NWA12 (North-West Atlantic 1/12°)</a></p></li>
 <li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/mom6-cice-antarctica/">Antarctic CICE coupled run</a></p></li>
@@ -814,7 +808,7 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </ul>
 </section>
 <section id="explore-model-output">
-<h2>Explore model output<a class="headerlink" href="#explore-model-output" title="Link to this heading">#</a></h2>
+<h3>Explore model output<a class="headerlink" href="#explore-model-output" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/mom6-tools/">mom6-tools Diagnostics</a></p></li>
 <li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/carib12-eke-ts/">CARIB12 EKE Analysis</a></p></li>
@@ -822,7 +816,7 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </ul>
 </section>
 <section id="full-documentation">
-<h2>Full documentation<a class="headerlink" href="#full-documentation" title="Link to this heading">#</a></h2>
+<h3>Full documentation<a class="headerlink" href="#full-documentation" title="Link to this heading">#</a></h3>
 <p>The complete CrocoDash reference is at <strong><a class="reference internal" href="../index.html"><span class="std std-doc">https://crocodile-cesm.github.io/CrocoDash/latest/</span></a></strong>:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="installation.html"><span class="std std-doc">Installation</span></a></p></li>
@@ -833,6 +827,7 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 <li><p><a class="reference internal" href="../how_to/shareable.html"><span class="std std-doc">Bundling &amp; forking cases</span></a></p></li>
 <li><p><a class="reference internal" href="../api-docs/modules.html"><span class="std std-doc">API reference</span></a></p></li>
 </ul>
+</section>
 </section>
 </section>
 
@@ -883,37 +878,35 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Basic CrocoDash Tutorial</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-generate-a-regional-mom6-domain">SECTION 1: Generate a regional MOM6 domain</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-1-horizontal-grid">Step 1.1: Horizontal Grid</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-2-topography">Step 1.2: Topography</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-3-vertical-grid">Step 1.3: Vertical Grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-generate-a-regional-mom6-domain">SECTION 1: Generate a regional MOM6 domain</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-1-horizontal-grid">Step 1.1: Horizontal Grid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-2-topography">Step 1.2: Topography</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-3-vertical-grid">Step 1.3: Vertical Grid</a></li>
 </ul>
 </li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-create-the-cesm-case">SECTION 2: Create the CESM case</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-1-specify-case-name-and-directories">Step 2.1: Specify case name and directories:</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-2-create-the-case">Step 2.2: Create the Case</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-quick-reference">Compset quick-reference</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-prepare-ocean-forcing-data">Section 3: Prepare ocean forcing data</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-1-configure-initial-conditions-and-forcings">Step 3.1 Configure Initial Conditions and Forcings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-3-process-forcing-data">Step 3.3: Process forcing data</a></li>
-</ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-build-and-run-the-case">Section 4: Build and run the case</a></li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-from-here">Where to go from here?</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-more-components">Add more components</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-a-different-domain">Try a different domain</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#real-world-examples">Real-world examples</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-model-output">Explore model output</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-documentation">Full documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-create-the-cesm-case">SECTION 2: Create the CESM case</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-1-specify-case-name-and-directories">Step 2.1: Specify case name and directories:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-2-create-the-case">Step 2.2: Create the Case</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-quick-reference">Compset quick-reference</a></li>
 </ul>
 </li>
 </ul>
-
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-prepare-ocean-forcing-data">Section 3: Prepare ocean forcing data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-1-configure-initial-conditions-and-forcings">Step 3.1 Configure Initial Conditions and Forcings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-3-process-forcing-data">Step 3.3: Process forcing data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-build-and-run-the-case">Section 4: Build and run the case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-from-here">Where to go from here?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-more-components">Add more components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-a-different-domain">Try a different domain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-world-examples">Real-world examples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-model-output">Explore model output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-documentation">Full documentation</a></li>
+</ul>
+</li>
+</ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
