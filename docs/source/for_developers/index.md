@@ -27,14 +27,27 @@ extension points have dedicated guides:
   these docs.
 
 ```{toctree}
+:caption: Explanation
 :maxdepth: 1
 
 architecture
-adding_data_access
+```
+
+```{toctree}
+:caption: How-to
+:maxdepth: 1
+
 adding_forcing_configurations
-config_compatibility
-submodule_api_usage
+adding_data_access
 edit_docs
+```
+
+```{toctree}
+:caption: Reference
+:maxdepth: 1
+
+submodule_api_usage
+config_compatibility
 Semi-Official ChangeLog <https://github.com/CROCODILE-CESM/CrocoDash/discussions/138>
 ```
 
