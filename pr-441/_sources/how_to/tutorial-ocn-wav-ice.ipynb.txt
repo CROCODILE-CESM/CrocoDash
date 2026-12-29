@@ -1,0 +1,503 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Basic CrocoDash Tutorial: Ocean + Waves + Sea Ice\n",
+    "\n",
+    "Set up a regional MOM6 run coupled to the WW3 wave model and CICE sea ice model.\n",
+    "\n",
+    "What's different from the ocean-wave tutorial:\n",
+    "\n",
+    "1. **Compset:** `GWR_JRA` instead of `CWR_JRA`, which adds CICE.\n",
+    "2. **Sea Ice Outflow conditions**\n",
+    "3. **Sea Ice initial and boundary conditions**\n",
+    "\n",
+    "Recall that a typical workflow of utilizing CrocoDash consists of four main steps:\n",
+    "\n",
+    "1. Generate a regional MOM6 domain.\n",
+    "2. Create the CESM case.\n",
+    "3. Prepare forcing data.\n",
+    "4. Build and run the case.\n",
+    "\n",
+    "\n",
+    "The first step in running CrocoDash is installing it! Please go to https://crocodile-cesm.github.io/CrocoDash/latest/get_started/installation.html to install CrocoDash!"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# SECTION 1: Generate a regional MOM6 domain\n",
+    "\n",
+    "We begin by defining a regional MOM6 domain using CrocoDash. To do so, we first generate a horizontal grid. We then generate the topography by remapping an existing bathymetric dataset to our horizontal grid. Finally, we define a vertical grid."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Step 1.1: Horizontal Grid\n",
+    "\n",
+    "📖 [Grid documentation](../explanation/1_grids.md)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# from CrocoDash.grid import Grid\n",
+    "\n",
+    "# grid = Grid(\n",
+    "#  resolution = 1/8, # in degrees\n",
+    "#  xstart = 177, # min longitude in [0, 360]\n",
+    "#  lenx = 27.0, # longitude extent in degrees\n",
+    "#  ystart = 55.0, # min latitude in [-90, 90]\n",
+    "#  leny = 12.0, # latitude extent in degrees\n",
+    "#  name = \"bering\",\n",
+    "# )"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Step 1.2: Topography\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# from CrocoDash.topo import Topo\n",
+    "\n",
+    "# topo = Topo(\n",
+    "#     grid = grid,\n",
+    "#     min_depth = 9.5, # in meters\n",
+    "# )"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#from pathlib import Path\n",
+    "\n",
+    "#bathymetry_path= Path(\"<GEBCO_LOWRES>\")\n",
+    "# The GEBCO bathymetry path on Derecho is: <GEBCO>\n",
+    "\n",
+    "#if not bathymetry_path.exists():\n",
+    "#    raise FileNotFoundError(\"Bathymetry file not found, please replace with path to bathymetry file\")\n",
+    "\n",
+    "#topo.set_from_dataset(\n",
+    "#    bathymetry_path = bathymetry_path,\n",
+    "#    longitude_coordinate_name=\"lon\",\n",
+    "#    latitude_coordinate_name=\"lat\",\n",
+    "#    vertical_coordinate_name=\"elevation\",\n",
+    "#    depth_method = \"xesmf\",\n",
+    "#    mask_method = \"dataset\"\n",
+    "#)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# The grid and topography are the same as the ocean-wave tutorial (tutorial-ocn-wav.ipynb),\n",
+    "# so read them in from that tutorial's input directory. Run that tutorial first.\n",
+    "\n",
+    "from pathlib import Path\n",
+    "from CrocoDash.topo import Topo\n",
+    "from CrocoDash.grid import Grid\n",
+    "\n",
+    "ocn_wav_dir = Path(\"<inputdir>\") / \"bering_ocn_wav.001\" / \"ocn\"\n",
+    "\n",
+    "grid = Grid.from_supergrid(\n",
+    "    str(next(ocn_wav_dir.glob(\"ocean_hgrid_bering_*.nc\"))), # path to the regional supergrid\n",
+    "    name = \"bering\",\n",
+    ")\n",
+    "\n",
+    "bathymetry_path = next(ocn_wav_dir.glob(\"ocean_topog_bering_*.nc\"))\n",
+    "\n",
+    "topo = Topo.from_topo_file(\n",
+    "    grid=grid,\n",
+    "    topo_file_path=bathymetry_path,\n",
+    "    min_depth=9.5,\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "topo.basintmask.plot(size=4, aspect = grid.nx / grid.ny)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#topo.keep_largest_basin()\n",
+    "#topo.basintmask.plot(size=4, aspect = grid.nx / grid.ny)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "## Optionally, uncomment the below lines to further modify the topography interactively\n",
+    "#%matplotlib ipympl\n",
+    "#from CrocoDash.topo_editor import TopoEditor\n",
+    "#TopoEditor(topo)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Step 1.3: Vertical Grid\n",
+    "\n",
+    "📖 [Grid documentation](../explanation/1_grids.md)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#from CrocoDash.vgrid import VGrid\n",
+    "\n",
+    "#vgrid  = VGrid.hyperbolic(\n",
+    "#    nk = 32, # number of vertical levels\n",
+    "#    depth = topo.max_depth,\n",
+    "#    ratio=50.0 # target ratio of top to bottom layer thicknesses\n",
+    "#)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.vgrid import VGrid\n",
+    "\n",
+    "vgrid = VGrid.from_file(str(next(ocn_wav_dir.glob(\"ocean_vgrid_bering_*.nc\"))))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import matplotlib.pyplot as plt\n",
+    "plt.close()\n",
+    "# Create the plot\n",
+    "for depth in vgrid.zi:\n",
+    "    plt.axhline(y=depth, linestyle='-')  # Horizontal lines\n",
+    "\n",
+    "plt.ylim(max(vgrid.zi) + 10, min(vgrid.zi) - 10)  # Invert y-axis so deeper values go down\n",
+    "plt.ylabel(\"Depth\")\n",
+    "plt.title(\"Vertical Grid\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# SECTION 2: Create the CESM case\n",
+    "\n",
+    "After generating the MOM6 domain, the next step is to create a CESM case using CrocoDash. This process is straightforward and involves instantiating the CrocoDash Case object. The Case object requires the following inputs:\n",
+    "\n",
+    " - CESM Source Directory: A local path to a compatible CESM source copy. For the workshop, this is the `CESM/` folder of your CROCODILEworkspace install.\n",
+    " - Case Name: A unique name for the CESM case. For the workshop, cases go in the `croc_cases/` folder of your CROCODILEworkspace install, in a folder named after the case.\n",
+    " - Input Directory: The directory where all necessary input files will be written. You don't need to put anything in it: CrocoDash creates it and fills it with the grid, bathymetry and forcing files automatically. For the workshop, it's the `croc_input/` folder of your CROCODILEworkspace install.\n",
+    " - MOM6 Domain Objects: The horizontal grid, topography, and vertical grid created in the previous section.\n",
+    " - Project ID: (Optional) A project ID, if required by the machine. For the workshop, use `UCGD0009`.\n",
+    " - Compset: The set of models to be used in the Case. Standalone Ocean, Ocean-BGC, Ocean-Seaice, Ocean-Wave, etc.\n",
+    "\n",
+    "If you installed this notebook with CROCODILEworkspace, these paths and the project ID are already filled in for you in the code below."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Step 2.1: Specify case name and directories:\n",
+    "\n",
+    "Begin by specifying the case name and the necessary directory paths. Ensure the CESM root directory points to your own local copy of CESM. Below is an example setup:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from pathlib import Path\n",
+    "\n",
+    "# CESM case (experiment) name\n",
+    "casename = \"bering_ocn_wav_ice.001\"\n",
+    "\n",
+    "# CESM source root (Update this path accordingly!!!)\n",
+    "cesmroot =\"<CESM>\"\n",
+    "\n",
+    "# Place where all your input files go \n",
+    "inputdir = Path(\"<inputdir>\") / casename\n",
+    "    \n",
+    "# CESM case directory\n",
+    "caseroot = Path(\"<casedir>\") / casename"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Step 2.2: Create the Case\n",
+    "\n",
+    "To create the CESM case, instantiate the `Case` object as shown below. This will automatically set up the CESM case based on the provided inputs: The `cesmroot` argument specifies the path to your local CESM source directory.\n",
+    "The `caseroot` argument defines the directory where the case will be created. CrocoDash will handle all necessary namelist modifications and XML changes to align with the MOM6 domain objects generated earlier.\n",
+    "The `job_queue` and `job_wallclock_time` arguments set the PBS queue and the walltime (`hh:mm:ss`) CESM requests when you submit the run; leave them out to use the machine defaults.\n",
+    "\n",
+    "📖 [Case documentation](../explanation/2_case_setup.md)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Compset quick-reference\n",
+    "\n",
+    "The `compset` argument controls which model components are active. \n",
+    "\n",
+    "| What you want | Change in `compset=` |\n",
+    "|---|---|\n",
+    "| Ocean only (default) | `compset=\"CR_JRA\"` |\n",
+    "| + Waves (WW3) | `compset=\"CWR_JRA\"` |\n",
+    "| + **Sea ice (CICE6)** | **`compset=\"GWR_JRA\"`** |\n",
+    "| + Biogeochemistry (MARBL) | add `%MARBL-BIO` to the MOM6 component, e.g. `MOM6%REGIONAL%MARBL-BIO` |\n",
+    "| + Data runoff (GLOFAS) | use `CWR_JRA_GLOFAS` |\n",
+    "| + Data runoff (JRA) | use `CWR_JRA` with `DROF%JRA` (see runoff notebook) |\n",
+    "\n",
+    "**Note** that in this notebook, we are switching from `\"CR_JRA\"` to `\"GWR_JRA\"` to enable WW3 and CICE. \n",
+    "\n",
+    "For a deeper dive into each option:\n",
+    "- **CICE or BGC**: [Case Setup, Sections 3–4](#case-cice)\n",
+    "- **Runoff (GLOFAS / JRA / custom)**: [Configure Forcings, Section 5](#forcings-runoff)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.case import Case\n",
+    "\n",
+    "case = Case(\n",
+    "    cesmroot = cesmroot,\n",
+    "    caseroot = caseroot,\n",
+    "    inputdir = inputdir,\n",
+    "    ocn_grid = grid,\n",
+    "    ocn_vgrid = vgrid,\n",
+    "    ocn_topo = topo,\n",
+    "    project = '<PROJECT>', # Enter Project ID for PBS Queue\n",
+    "    job_queue = \"<JOB_QUEUE>\", # PBS queue the run is submitted to\n",
+    "    job_wallclock_time = \"<WALLCLOCK_1H>\", # hh:mm:ss walltime requested for the run\n",
+    "    override = True,\n",
+    "    machine = \"<MACHINE>\",\n",
+    "    compset = \"GWR_JRA\"\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Section 3: Prepare ocean, wave, and sea ice forcing data\n",
+    "\n",
+    "We need to cut out our ocean and waves forcing. The package expects an initial condition and one time-dependent segment per non-land boundary. Naming convention is `\"east_unprocessed\"` for segments and `\"ic_unprocessed\"` for the initial condition.\n",
+    "\n",
+    "In this notebook, we are forcing with the Copernicus Marine \"Glorys\" reanalysis dataset. There's a function in the `CrocoDash` package, called `configure_forcings`, that generates a bash script to download the correct boundary forcing files for your experiment. First, you will need to create an account with Copernicus, and then call `copernicusmarine login` to set up your login details on your machine. Then you can run the `get_glorys_data.sh` bash script.\n",
+    "\n",
+    "## Step 3.1 Configure Initial Conditions and Forcings\n",
+    "\n",
+    "📖 [Configure forcings docs](../explanation/3a_configure_forcings.md) · [Available datasets](../reference/datasets.md)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range = [\"2020-03-01 00:00:00\", \"2020-04-01 00:00:00\"],\n",
+    "    boundaries=[\"south\",\"north\",\"west\"],\n",
+    "    product_name = \"GLORYS\",\n",
+    "    function_name=\"get_glorys_data_from_rda\",\n",
+    "    ww3_obc_product_name='CESM-WW3-JRA',\n",
+    "    ww3_obc_function_name=\"get_cesm_ww3_jra_spectra\",        \n",
+    "    restore_ice=True,\n",
+    "    cice_product_name=\"cice_restart\",\n",
+    "    cice_function_name=\"get_cice_restart_subset\",\n",
+    "    cice_function_args={\n",
+    "        \"restart_path\": \"/glade/u/home/dbailey/b.e30_alpha09b.B1850C_MTso.ne30_t233_wgx3.360.cice.r.0201-01-01-00000.nc\",\n",
+    "        \"grid_path\": \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/tx2_3v3/cice_grid_tx2_3v3_260305_cdf5.nc\",\n",
+    "    },        \n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "Notice above that we add two new arguments, `\"ww3_obc_product_name\"` and `\"ww3_obc_function_name\"` for wave boundary conditions. Additionally, we add four arguments for sea ice. `restore_ice=True` together with `cice_product_name` and `cice_function_name` turns on CICE boundary restoring; you must give all three or none. The `cice_restart` product regrids a global CICE restart (`restart_path` and its grid file `grid_path`) onto our domain with a one-cell border. That single file is both CICE's initial condition and the state the boundary cells are restored toward. "
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "```{admonition} Optional forcing additions\n",
+    ":class: tip\n",
+    "\n",
+    "You can extend `configure_forcings` with any of these before calling `process_forcings`:\n",
+    "\n",
+    "- **Tides**: [Configure Forcings, Section 3](#forcings-tides)\n",
+    "- **Chlorophyll**: [Configure Forcings, Section 4](#forcings-chlorophyll)\n",
+    "- **Alternative data products** (not GLORYS), [Configure Forcings, Section 2](#forcings-data-products)\n",
+    "- **Long runs / offline OBC**: [Process Forcings, Section 2](#process-offline)\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "##  Step 3.3: Process forcing data\n",
+    "\n",
+    "In this final step, we call the `process_forcings` method of CrocoDash to cut out and interpolate the initial condition as well as all boundaries. CrocoDash also updates MOM6/WW3 runtime parameters and CESM xml variables accordingly."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.process_forcings()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(\"You can now build and run your case at\",caseroot)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Section 4: Build and run the case\n",
+    "\n",
+    "After completing the previous steps, you are ready to build and run your CESM case. Begin by navigating to the case root directory specified during the case creation. Before proceeding, review the `user_nl_mom` file located in the case directory. This file contains MOM6 parameter settings that were automatically generated by CrocoDash. Carefully examine these parameters and make any necessary adjustments to fine-tune the model for your specific requirements. While CrocoDash aims to provide a solid starting point, further tuning and adjustments are typically necessary to improve the model for your use case.\n",
+    "\n",
+    "Once you have reviewed and modified the parameters as needed, you can build and execute the case using the following commands. CESM cases must be built and submitted on the machine you passed as `machine` when creating the `Case`. For the workshop, that's **Derecho** (not Casper), so the commands start by logging in to Derecho and going to the case directory:\n",
+    "```\n",
+    "ssh derecho\n",
+    "cd <casedir>/bering_ocn_wav_ice.001\n",
+    "qcmd -A <PROJECT> -- ./case.build\n",
+    "./case.submit\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Where to go from here?\n",
+    "\n",
+    "This tutorial covered the basics of CrocoDash. Extend it with features or jump into a real-world example:\n",
+    "\n",
+    "## Add more components\n",
+    "- [Case Setup: Coupling (CICE / BGC)](#case-cice): sea ice or biogeochemistry\n",
+    "- [Configure Forcings: Tides](#forcings-tides)\n",
+    "- [Configure Forcings: Chlorophyll](#forcings-chlorophyll)\n",
+    "- [Configure Forcings: Runoff](#forcings-runoff)\n",
+    "\n",
+    "## Try a different domain\n",
+    "- [Grids: Polar Projections](#grids-polar): Arctic & Antarctic domains\n",
+    "- [Grids: Pre-Generated or Subset](#grids-pregenerated): pre-generated supergrid or global subset\n",
+    "\n",
+    "## Real-world examples\n",
+    "- [NWA12 (North-West Atlantic 1/12°)](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary/)\n",
+    "- [Antarctic CICE coupled run](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/mom6-cice-antarctica/)\n",
+    "- [Low-resolution domain for data assimilation](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary-from-t232/)\n",
+    "\n",
+    "## Explore model output\n",
+    "- [mom6-tools Diagnostics](https://crocodile-cesm.github.io/CrocoGallery/latest/mom6-tools/)\n",
+    "- [CARIB12 EKE Analysis](https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/carib12-eke-ts/)\n",
+    "- [Model–Observation Comparison](https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/)\n",
+    "\n",
+    "## Full documentation\n",
+    "\n",
+    "The complete CrocoDash reference is at **[https://crocodile-cesm.github.io/CrocoDash/latest/](../index.md)**:\n",
+    "\n",
+    "- [Installation](../get_started/installation.md)\n",
+    "- [Grids (horizontal, topography, vertical)](../explanation/1_grids.md)\n",
+    "- [Available datasets](../reference/datasets.md)\n",
+    "- [Forcing extraction](../explanation/3b_process_forcings.md)\n",
+    "- [Forcing configurations](../explanation/3a_configure_forcings.md)\n",
+    "- [Bundling & forking cases](../how_to/shareable.md)\n",
+    "- [API reference](../api-docs/modules.rst)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.13"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}

@@ -1,0 +1,753 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "title",
+   "metadata": {},
+   "source": [
+    "# Configure Forcings (`case.configure_forcings`)\n",
+    "\n",
+    "`configure_forcings` declares every forcing your case needs, initial conditions, open\n",
+    "boundary conditions, tides, biogeochemistry, chlorophyll, runoff, and is always\n",
+    "required before [Process Forcings](process_forcings.ipynb). What arguments you owe it\n",
+    "depends on your `compset` (see [Case Setup, Section 2](#case-compset-requires)\n",
+    "for how to discover the required list before you get here).\n",
+    "\n",
+    "This notebook covers:\n",
+    "- [Section 1](#forcings-date-range): the one always-required argument, `date_range`\n",
+    "- [Section 2](#forcings-data-products): switching data products/access functions (not GLORYS)\n",
+    "- [Section 3](#forcings-tides): tides\n",
+    "- [Section 4](#forcings-chlorophyll): chlorophyll\n",
+    "- [Section 5](#forcings-runoff): runoff (GLOFAS/JRA via compset, or a custom product)\n",
+    "- [Section 6](#forcings-bgc): biogeochemistry (MARBL), the kwargs half of [Case Setup, Section 4](#case-marbl)\n",
+    "- [Section 7](#forcings-cice): sea ice (CICE6), the kwargs half of [Case Setup, Section 3](#case-cice)\n",
+    "- [Section 8](#forcings-ww3): waves (WW3), the kwargs half of [Case Setup, Section 5](#case-ww3)\n",
+    "\n",
+    "📖 [CrocoDash configure_forcings docs](../explanation/3a_configure_forcings.md) · [Datasets](../reference/datasets.md)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s1-h",
+   "metadata": {},
+   "source": [
+    "(forcings-date-range)=\n",
+    "## Section 1: The Required Argument, `date_range`\n",
+    "\n",
+    "We need to cut out our ocean forcing. The package expects an initial condition and one\n",
+    "time-dependent segment per non-land boundary. Naming convention is `\"east_unprocessed\"`\n",
+    "for segments and `\"ic_unprocessed\"` for the initial condition.\n",
+    "\n",
+    "By default, `configure_forcings` forces with the Copernicus Marine \"Glorys\" reanalysis\n",
+    "dataset. `date_range` is always required. It drives the initial and boundary condition\n",
+    "extraction that every case needs, and optional configurators (like tides) derive their\n",
+    "reference dates from it."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s1-configure",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range = [\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "    boundaries=[\"south\",\"east\",\"west\"],\n",
+    "    function_name=\"get_glorys_data_from_rda\"\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s2-h",
+   "metadata": {},
+   "source": [
+    "(forcings-data-products)=\n",
+    "## Section 2: Switching Data Products\n",
+    "\n",
+    "This module can be used with `case.configure_forcings` to find different ways to access\n",
+    "raw data from data sources. Just supply a data product name and function name:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-placeholder",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(date_range = [\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "product_name = \"GLORYS\",\n",
+    "function_name = \"get_glorys_data_from_rda\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s2-doc-link",
+   "metadata": {},
+   "source": [
+    "Available products and functions can be found in the\n",
+    "[documentation](../reference/datasets.md)\n",
+    "and in the `raw_data_access` helper functions shown below."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-import",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.raw_data_access.registry import ProductRegistry"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-list-products",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ProductRegistry.load() # Static object, no need to instantiate it (It's a registry)\n",
+    "ProductRegistry.list_products() # List all registered products"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-list-methods",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ProductRegistry.list_access_methods(\"GLORYS\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-get-product",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ProductRegistry.get_product(\"GLORYS\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-example",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "# For example, with what we printed above, we can configure the case to use the GLORYS product and a function from that product as follows:\n",
+    "\n",
+    "case.configure_forcings(date_range = [\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "                       product_name = \"GLORYS\",\n",
+    "                       function_name = \"get_glorys_data_from_cds_api\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s2-nonforcing-h",
+   "metadata": {},
+   "source": [
+    "### Accessing Non-Forcing Raw Data\n",
+    "\n",
+    "Apart from accessing forcing products through `case.configure_forcings()`, we can access\n",
+    "products like GEBCO, SEAWIFS, GLOFAS, etc. by importing the raw data access module\n",
+    "directly."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-nonforcing-example",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "# Import the specific module (which can be found by looking at the API Documentation: https://crocodile-cesm.github.io/CrocoDash/latest/api-docs/CrocoDash.raw_data_access.datasets.html)\n",
+    "from CrocoDash.raw_data_access.datasets import glofas as gl\n",
+    "\n",
+    "# Then call the function\n",
+    "gl.GLOFAS.get_processed_global_glofas_script_for_cli(output_folder=\"sample\", output_filename=\"glofas_processed_data.nc\")\n",
+    "\n",
+    "\n",
+    "# OR\n",
+    "ProductRegistry.get_access_function(\"GLOFAS\",\"get_processed_global_glofas_script_for_cli\")(output_folder=\"sample\", output_filename=\"glofas_processed_data.nc\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s3-h",
+   "metadata": {},
+   "source": [
+    "(forcings-tides)=\n",
+    "## Section 3: Tides\n",
+    "\n",
+    "MOM6 can take tides data as a boundary condition in the regional domain. Many tides\n",
+    "parameters are impacted by this and can be seen in `case.process_forcings`.\n",
+    "\n",
+    "In our workflow, we take data from the TPXO tidal model and regrid onto our grid. TPXO\n",
+    "model data can be requested off of the TPXO website or is available on Derecho.\n",
+    "\n",
+    "The file paths of the tidal files can be passed into `configure_forcings` as shown below\n",
+    "with all wanted tidal constituents, like M2. There are three parameters in\n",
+    "`configure_forcings` and many parameters adjusted in MOM6."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s3-configure",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range = [\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "    tidal_constituents = ['M2'],\n",
+    "    tpxo_elevation_filepath = \"<TPXO_H>\",\n",
+    "    tpxo_velocity_filepath = \"<TPXO_U>\"\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s3-note",
+   "metadata": {},
+   "source": [
+    "```{note}\n",
+    "If you're working on **Derecho** or **Casper**, you can use the following paths:\n",
+    "\n",
+    "```{code-block} python\n",
+    "TPXO Elevation: \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/tpxo/h_tpxo9.v1.nc\"\n",
+    "TPXO Velocity: \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/crocogallerydata/tpxo/u_tpxo9.v1.nc\"\n",
+    "```\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s4-h",
+   "metadata": {},
+   "source": [
+    "(forcings-chlorophyll)=\n",
+    "## Section 4: Chlorophyll\n",
+    "\n",
+    "MOM6 can take chlorophyll data as a file in the regional domain. It impacts shortwave\n",
+    "penetration. MOM6 parameters that are impacted by it are `CHL_FROM_FILE`, `CHL_FILE`,\n",
+    "`VAR_PEN_SW`, and `PEN_SW_NBANDS`. In our workflow, we take raw data from SeaWIFS,\n",
+    "process it globally, and subset to our regional domain.\n",
+    "\n",
+    "Chlorophyll can be added into a CrocoDash case using functions from\n",
+    "`regional_mom6.chl`, called from `configure_forcings`. There is one parameter in\n",
+    "`configure_forcings` and four parameters in MOM6.\n",
+    "\n",
+    "```{caution}\n",
+    "This method does not do a great job of resolving chlorophyll in estuaries and similar\n",
+    "features. If possible, the generated chlorophyll file should be replaced with a better\n",
+    "product (which can be done by replacing the file in `CHL_FILE`).\n",
+    "```\n",
+    "\n",
+    "### CrocoDash Parameters\n",
+    "\n",
+    "In `case.configure_forcings()`, the argument `chl_processed_filepath` takes in a\n",
+    "processed global chlorophyll file. The global processed chlorophyll file is hosted on\n",
+    "the CESM inputdata svn server under `ocn/mom/croc/chl/data` and can be accessed through\n",
+    "the CrocoDash `raw_data_access` module like below:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s4-script",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "from CrocoDash.raw_data_access.datasets import seawifs as sw\n",
+    "sw.SeaWIFS.get_processed_global_seawifs_script_for_cli(\n",
+    "    output_folder=\"<insert_dir>\",\n",
+    "    output_filename=\"get_seawifs_data.sh\"\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s4-note1",
+   "metadata": {},
+   "source": [
+    "The file path of the global file (after running the script from the code block) can be passed into `configure_forcings` as shown in this demo:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s4-configure",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range = [\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "    chl_processed_filepath = \"<CHL>\",\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s4-note2",
+   "metadata": {},
+   "source": [
+    "```{note}\n",
+    "If you're working on **Derecho** or **Casper**, you can use the following path:\n",
+    "\n",
+    "```{code-block} python\n",
+    "chl_processed_filepath = \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/chl/data/SeaWIFS.L3m.MC.CHL.chlor_a.0.25deg.nc\"\n",
+    "```\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s5-h",
+   "metadata": {},
+   "source": [
+    "(forcings-runoff)=\n",
+    "## Section 5: Runoff\n",
+    "\n",
+    "River runoff adds fresh-water discharge at the ocean surface. CrocoDash supports two\n",
+    "routes:\n",
+    "\n",
+    "- **[Section 5.1](#forcings-runoff-compset)**: use GLOFAS or JRA runoff that ships with CESM (recommended starting point). The compset choice for this lives in [Case Setup](case_setup.ipynb) (see the compset quick-reference table).\n",
+    "- **[Section 5.2](#forcings-runoff-custom)**: plug in a custom runoff dataset (advanced)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s5-1-h",
+   "metadata": {},
+   "source": [
+    "(forcings-runoff-compset)=\n",
+    "### Section 5.1: GLOFAS or JRA via Compset\n",
+    "\n",
+    "Both GLOFAS and JRA runoff products ship with CESM. To activate either, build your\n",
+    "`Case` with a compset alias that includes runoff (e.g. `CR_JRA_GLOFAS`, see\n",
+    "[Case Setup](case_setup.ipynb)), then pass the ESMF mesh file for your chosen dataset to\n",
+    "`configure_forcings` so CrocoDash can compute the remapping weights."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s5-1-configure",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range=[\"2000-01-01 00:00:00\", \"2000-02-01 00:00:00\"],\n",
+    "    rof_esmf_mesh_filepath=\"<GLOFAS_MESH>\",\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s5-1-note",
+   "metadata": {},
+   "source": [
+    "```{note}\n",
+    "On **Derecho/Casper** the mesh files are already available:\n",
+    "\n",
+    "```{code-block} python\n",
+    "# GLOFAS\n",
+    "rof_esmf_mesh_filepath = \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/rof/glofas/dis24/GLOFAS_esmf_mesh_v4.nc\"\n",
+    "# JRA\n",
+    "rof_esmf_mesh_filepath = \"/glade/campaign/cesm/cesmdata/inputdata/lnd/dlnd7/JRA55/JRA.v1.4.runoff.1958_ESMFmesh_cdf5_20201020.nc\"\n",
+    "```\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s5-2-h",
+   "metadata": {},
+   "source": [
+    "(forcings-runoff-custom)=\n",
+    "### Section 5.2: Custom Runoff Product (Advanced)\n",
+    "\n",
+    "To use a custom runoff dataset you need three things: an ESMF mesh file, a stream\n",
+    "definition file, and the grid dimensions of your raw data.\n",
+    "\n",
+    "#### Step 1: Create an ESMF Mesh File\n",
+    "\n",
+    "Generate a mesh file from a `Grid` that matches your raw data's grid:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s5-2-mesh",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.grid import Grid\n",
+    "from CrocoDash.topo import Topo\n",
+    "\n",
+    "grid = Grid(\n",
+    "    lenx=360,\n",
+    "    leny=150,\n",
+    "    cyclic_x=True,\n",
+    "    ystart=-60,\n",
+    "    resolution=0.10,\n",
+    "    name=\"GLOFAS\",\n",
+    ")\n",
+    "topo = Topo(grid, min_depth=0)\n",
+    "topo.set_flat(10)\n",
+    "topo.write_esmf_mesh(\"<path>\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s5-2-rest",
+   "metadata": {},
+   "source": [
+    "#### Step 2: Stream Definition File\n",
+    "\n",
+    "In your case directory, create `drof.streams.xml` with the content below, replacing all\n",
+    "`<PLACEHOLDER>` values with your actual paths and variable names:\n",
+    "\n",
+    "```xml\n",
+    "<?xml version=\"1.0\"?>\n",
+    "<file id=\"stream\" version=\"2.0\">\n",
+    "  <stream_info name=\"rof.<PRODUCT_NAME>\">\n",
+    "    <taxmode>cycle</taxmode>\n",
+    "    <tintalgo>upper</tintalgo>\n",
+    "    <readmode>single</readmode>\n",
+    "    <mapalgo>bilinear</mapalgo>\n",
+    "    <dtlimit>3.0</dtlimit>\n",
+    "    <year_first>START_YEAR</year_first>\n",
+    "    <year_last>END_YEAR</year_last>\n",
+    "    <year_align>START_YEAR</year_align>\n",
+    "    <vectors>null</vectors>\n",
+    "    <meshfile>PATH_TO_ESMF_MESH_FILE</meshfile>\n",
+    "    <lev_dimname>null</lev_dimname>\n",
+    "    <datafiles>\n",
+    "      <file>PATH_TO_RAW_DATA_NETCDF3_64BIT_OFFSET</file>\n",
+    "    </datafiles>\n",
+    "    <datavars>\n",
+    "      <var>NETCDF_VARIABLE_NAME Forr_rofl</var>\n",
+    "    </datavars>\n",
+    "    <offset>0</offset>\n",
+    "  </stream_info>\n",
+    "</file>\n",
+    "```\n",
+    "\n",
+    "Also register your product in `components/cdeps/drof/namelist_definition_drof.xml` and\n",
+    "`config_component`. See the CESM docs for details.\n",
+    "\n",
+    "#### Step 3: Set Grid Dimensions\n",
+    "\n",
+    "Run these `xmlchange` commands in your case directory:\n",
+    "\n",
+    "```bash\n",
+    "./xmlchange ROF_NY=1500\n",
+    "./xmlchange ROF_NX=3600\n",
+    "./xmlchange ROF_DOMAIN_MESH=<MESH_PATH>\n",
+    "```\n",
+    "\n",
+    "Then pass your mesh file to `configure_forcings` as shown in Section 5.1 so CrocoDash\n",
+    "generates the ocean remapping weights."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s6-h",
+   "metadata": {},
+   "source": [
+    "(forcings-bgc)=\n",
+    "## Section 6: Biogeochemistry (MARBL)\n",
+    "\n",
+    "The compset choice for MARBL is covered in\n",
+    "[Case Setup, Section 4](#case-marbl). Once\n",
+    "that `Case` exists, here's the `configure_forcings` half:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s6-configure",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range=[\"2000-01-01 00:00:00\", \"2000-02-01 00:00:00\"],\n",
+    "    product_name=\"cesm_pop_output\",\n",
+    "    function_name=\"get_cesm_single_variable_data\",\n",
+    "    marbl_ic_filepath=\"\",      # path to MARBL global IC file\n",
+    "    # For river nutrients (requires GLOFAS runoff also enabled):\n",
+    "    # rof_esmf_mesh_filepath=\"\",\n",
+    "    # global_river_nutrients_filepath=\"\",\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s6-note",
+   "metadata": {},
+   "source": [
+    "```{note}\n",
+    "On **Derecho/Casper** the `cesm_pop_output` product's `get_cesm_single_variable_data`\n",
+    "function already defaults `dataset_path` to a CESM-HR run with the right variables:\n",
+    "\n",
+    "```{code-block} python\n",
+    "# dataset_path defaults to:\n",
+    "# /glade/campaign/collections/cmip/CMIP6/CESM-HR/FOSI_BGC/HR/g.e22.TL319_t13.G1850ECOIAF_JRA_HR.4p2z.001/ocn/proc/tseries/month_1\n",
+    "marbl_ic_filepath = \"/glade/campaign/collections/gdex/data/d651077/cesmdata/inputdata/ocn/mom/tx0.66v1/ecosys_jan_IC_omip_latlon_1x1_180W_c231221.nc\"\n",
+    "# River nutrients (optional):\n",
+    "rof_esmf_mesh_filepath = \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/rof/glofas/dis24/GLOFAS_esmf_mesh_v4.nc\"\n",
+    "global_river_nutrients_filepath = \"/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/croc/rof/river_nutrients/river_nutrients.GNEWS_GNM.glofas.20250916.64bit.nc\"\n",
+    "```\n",
+    "```"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0ff2ecc8",
+   "metadata": {},
+   "source": [
+    "(forcings-cice)=\n",
+    "## Section 7: Sea Ice (CICE6)\n",
+    "\n",
+    "The compset choice for CICE is covered in\n",
+    "[Case Setup, Section 3](#case-cice). Here's the `configure_forcings` half.\n",
+    "\n",
+    "CICE forcing is a single **restoring file**: your regional domain plus a one-T-cell\n",
+    "halo on every side (CICE's own ghost-cell width, so it isn't configurable), regridded from a CICE-shaped source onto every point\n",
+    "of that expanded grid. It carries no `time` dimension, it's one static snapshot, so unlike\n",
+    "MOM6's OBC there's no date chunking.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "64ade50b",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range=[\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "    # ... the usual MOM6 IC/OBC arguments from Sections 1-2 ...\n",
+    "    restore_ice=True,\n",
+    "    cice_product_name=\"cice_restart\",\n",
+    "    cice_function_name=\"get_cice_restart_subset\",\n",
+    "    cice_function_args={\n",
+    "        \"restart_path\": \"<CICE_RESTART>\",   # a global CICE restart, *.cice.r.*.nc\n",
+    "        \"grid_path\": \"<TX2_3V3_GRID>\",      # the restart's companion grid file\n",
+    "    },\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "77a2fa1c",
+   "metadata": {},
+   "source": [
+    "### The arguments\n",
+    "\n",
+    "| Argument | Default | What it's for |\n",
+    "|---|---|---|\n",
+    "| `restore_ice` | `False` | Turn on restoring of the boundary ghost cells toward the generated file |\n",
+    "| `cice_product_name` | `None` | Which CICE forcing product to source the restoring target from |\n",
+    "| `cice_function_name` | `None` | Which access function on that product to call |\n",
+    "| `cice_function_args` | `{}` | Extra kwargs the access function needs (`restart_path`/`grid_path` for `cice_restart`; none for `reference_ice`) |\n",
+    "\n",
+    "Restoring takes **all three** of `restore_ice=True`, `cice_product_name` and\n",
+    "`cice_function_name`; passing only some of them is an error. Pass none of them and CICE\n",
+    "runs with zero-gradient boundaries and no restoring, which is a valid configuration too.\n",
+    "The product arguments mirror the `product_name`/`function_name` pattern Sections 1–2 use\n",
+    "for MOM6's IC and OBC, and they're validated: passing a MOM6 forcing product as\n",
+    "`cice_product_name` is an error, it has to be a registered CICE forcing product.\n",
+    "\n",
+    "### The products\n",
+    "\n",
+    "| Product | Access function | Needs |\n",
+    "|---|---|---|\n",
+    "| `cice_restart` | `get_cice_restart_subset` | A real global CICE restart plus its companion grid file, index-subset to your domain's bounding box. On Derecho the tx2_3v3 grid lives at `/glade/campaign/cesm/cesmdata/inputdata/ocn/mom/tx2_3v3/cice_grid_tx2_3v3_260305_cdf5.nc` |\n",
+    "| `reference_ice` | `get_reference_ice_data` | Nothing. Synthetic ice concentration/volume/surface temperature and a small drift velocity, on a mesh it generates itself. Good for wiring tests and demos |\n",
+    "\n",
+    "### What it writes\n",
+    "\n",
+    "`user_nl_cice` gets the regional-domain settings:\n",
+    "\n",
+    "| `user_nl_cice` | Set to |\n",
+    "|---|---|\n",
+    "| `ns_boundary_type` / `ew_boundary_type` | `'zero_gradient'` |\n",
+    "| `advection` | `'upwind'` |\n",
+    "| `restart_ext` | `.true.` |\n",
+    "| `restore_ice` | `.true.` when restoring, otherwise `.false.` |\n",
+    "| `restore_timescale` | `90` |\n",
+    "| `restore_mask` / `restore_width` / `restore_data` | `'constant'` / `1` / `'initial'` |\n",
+    "| `restore_flds` | `'aicen','vicen','vsnon','trcrn','velocity'` |\n",
+    "| `ice_ic` | the generated restoring file when restoring, otherwise `'default'` |\n",
+    "| `restart_aero`, `restart_age`, `restart_fsd`, `restart_fy`, `restart_lvl`, `restart_pond_sealvl`, `restart_snow` | `.true.` when restoring, otherwise `.false.` |\n",
+    "\n",
+    "To start from a previous run's ice state, see the warm-start note in\n",
+    "[Case Setup, Section 3](#case-cice)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b6fe85c6",
+   "metadata": {},
+   "source": [
+    "(forcings-ww3)=\n",
+    "## Section 8: Waves (WW3)\n",
+    "\n",
+    "The compset choice and the grid input files WW3 needs are covered in\n",
+    "[Case Setup, Section 5](#case-ww3). Here's the `configure_forcings` half.\n",
+    "\n",
+    "WW3's boundary forcing is a set of 2-D spectra, energy density `E(f, θ)`, at stations\n",
+    "along your open boundaries. It runs through the same GET → REGRID → MERGE engine as MOM6's\n",
+    "OBC, so the same date-chunking controls apply.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "55f093a8",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range=[\"2020-01-01 00:00:00\", \"2020-01-09 00:00:00\"],\n",
+    "    # ... the usual MOM6 IC/OBC arguments from Sections 1-2 ...\n",
+    "    ww3_obc_product_name=\"era5_wave_spectra\",   # default\n",
+    "    ww3_obc_function_name=\"get_era5_2d_spectra\",  # default\n",
+    "    get_step_days=1,      # one CDS request per day per boundary\n",
+    "    regrid_step_days=1,\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "db7821df",
+   "metadata": {},
+   "source": [
+    "### The arguments\n",
+    "\n",
+    "| Argument | Default | What it's for |\n",
+    "|---|---|---|\n",
+    "| `ww3_obc_product_name` | required | Which product to source boundary spectra from, or `\"none\"` to run without boundary spectra |\n",
+    "| `ww3_obc_function_name` | required (unless the product is `\"none\"`) | Which access function on that product to call |\n",
+    "| `ww3_obc_function_overrides` | `None` | Overrides for the access function's own defaulted arguments, e.g. `{\"cdsapi_rc_path\": \"~/.cdsapirc_cds\"}` |\n",
+    "| `get_step_days` | whole `date_range` in one request | Chunk the GET step. Smaller requests turn around faster on rate-limited APIs, and a resumed run skips any chunk already on disk |\n",
+    "| `regrid_step_days` | whole `date_range` | Same, for the REGRID step |\n",
+    "\n",
+    "`boundaries` is shared with MOM6's OBC, the sides you already pass in Section 1 are the\n",
+    "sides WW3 generates spectra for.\n",
+    "\n",
+    "### The products\n",
+    "\n",
+    "| Product | Access function | Needs |\n",
+    "|---|---|---|\n",
+    "| `era5_wave_spectra` | `get_era5_2d_spectra` | ERA5's true 2-D spectrum (ECMWF param 251.140) from CDS's `reanalysis-era5-complete`, **not** the bulk wave stats on `reanalysis-era5-single-levels`. Requires its own CDS key |\n",
+    "| `CESM-WW3-JRA` | `get_cesm_ww3_jra_spectra` | Read access on GLADE to a global, JRA-forced CESM/WW3 run's restarts (defaults to `wi_jra.glo1p0.001`, useful from about 2018-12-01). No network or credentials, and its winds match a JRA-forced regional case |\n",
+    "| `reference_waves` | `get_reference_wave_spectra` | Nothing. Synthetic JONSWAP-shaped spectra with cosine-2s directional spreading, in the same shape the decoded ERA5 product uses. No network at all |\n",
+    "\n",
+    ":::{note}\n",
+    "`era5_wave_spectra` needs a **separate** CDS API key from the one GLOFAS uses. Register at\n",
+    "[cds.climate.copernicus.eu](https://cds.climate.copernicus.eu), accept the\n",
+    "`reanalysis-era5-complete` licence, and write your credentials to `~/.cdsapirc_era5`:\n",
+    "\n",
+    "```{code-block} text\n",
+    "url: https://cds.climate.copernicus.eu/api\n",
+    "key: <UID>:<API-key>\n",
+    "```\n",
+    "\n",
+    "Point somewhere else with the `cdsapi_rc_path` argument via `ww3_obc_function_overrides`.\n",
+    ":::\n",
+    "\n",
+    "### What it writes\n",
+    "\n",
+    "`process_forcings` writes the per-station boundary spectrum files into the case's wave\n",
+    "input directory, along with the `spec.list` that lists them and the `ww3_bounc.nml` that\n",
+    "reads them (`INTERP = 2`, linear interpolation between stations). It also sets\n",
+    "`WW3_GRID_INP_DIR` in the case XML to point at that directory."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "next-steps",
+   "metadata": {},
+   "source": [
+    "## Next steps\n",
+    "\n",
+    "Once configured, move to [Process Forcings](process_forcings.ipynb) to actually\n",
+    "generate the files."
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.15"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

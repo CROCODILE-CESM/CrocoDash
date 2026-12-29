@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Basic CrocoDash Tutorial: Ocean + Waves &#8212; CrocoDash  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/tutorial-ocn-wav';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://crocodile-cesm.github.io/CrocoDash/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <link rel="icon" href="../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Basic CrocoDash Tutorial: Ocean + Waves + Sea Ice" href="tutorial-ocn-wav-ice.html" />
+    <link rel="prev" title="Case Setup (Case object) &amp; Coupling" href="case_setup.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Domain</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="grids.html">Grids (Horizontal · Vertical)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bathymetry.html">Bathymetry</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="case_setup.html">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Basic CrocoDash Tutorial: Ocean + Waves</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav-ice.html">Basic CrocoDash Tutorial: Ocean + Waves + Sea Ice</a></li>
+
+
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Forcings</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="configure_forcings.html">Configure Forcings (<code class="docutils literal notranslate"><span class="pre">case.configure_forcings</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="process_forcings.html">Process Forcings (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Run and share</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cli_workflow.html">Running CrocoDash from the CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="container.html">Running in a Container</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="nesting_demo.html">One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interior_obc_segments.html">Interior OBC Segments</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-To Guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Basic CrocoDash Tutorial: Ocean + Waves</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="basic-crocodash-tutorial-ocean-waves">
+<h1>Basic CrocoDash Tutorial: Ocean + Waves<a class="headerlink" href="#basic-crocodash-tutorial-ocean-waves" title="Link to this heading">#</a></h1>
+<p>Set up a regional MOM6 run coupled to the WW3 wave model.</p>
+<p>What’s different from the ocean-only tutorial:</p>
+<ol class="arabic simple">
+<li><p><strong>Compset:</strong> <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> instead of <code class="docutils literal notranslate"><span class="pre">CR_JRA</span></code>, which adds WW3.</p></li>
+<li><p><strong>Wave boundary conditions:</strong> <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> also takes <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">ww3_obc_function_name</span></code>.</p></li>
+</ol>
+<p>Recall that a typical workflow of utilizing CrocoDash consists of four main steps:</p>
+<ol class="arabic simple">
+<li><p>Generate a regional MOM6 domain.</p></li>
+<li><p>Create the CESM case.</p></li>
+<li><p>Prepare forcing data.</p></li>
+<li><p>Build and run the case.</p></li>
+</ol>
+<p>The first step in running CrocoDash is installing it! Please go to https://crocodile-cesm.github.io/CrocoDash/latest/get_started/installation.html to install CrocoDash!</p>
+</section>
+<section id="section-1-generate-a-regional-mom6-domain">
+<h1>SECTION 1: Generate a regional MOM6 domain<a class="headerlink" href="#section-1-generate-a-regional-mom6-domain" title="Link to this heading">#</a></h1>
+<p>We begin by defining a regional MOM6 domain using CrocoDash. To do so, we first generate a horizontal grid. We then generate the topography by remapping an existing bathymetric dataset to our horizontal grid. Finally, we define a vertical grid.</p>
+<section id="step-1-1-horizontal-grid">
+<h2>Step 1.1: Horizontal Grid<a class="headerlink" href="#step-1-1-horizontal-grid" title="Link to this heading">#</a></h2>
+<p>📖 <a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grid documentation</span></a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+  <span class="n">resolution</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">8</span><span class="p">,</span> <span class="c1"># in degrees</span>
+  <span class="n">xstart</span> <span class="o">=</span> <span class="mi">177</span><span class="p">,</span> <span class="c1"># min longitude in [0, 360]</span>
+  <span class="n">lenx</span> <span class="o">=</span> <span class="mf">27.0</span><span class="p">,</span> <span class="c1"># longitude extent in degrees</span>
+  <span class="n">ystart</span> <span class="o">=</span> <span class="mf">55.0</span><span class="p">,</span> <span class="c1"># min latitude in [-90, 90]</span>
+  <span class="n">leny</span> <span class="o">=</span> <span class="mf">12.0</span><span class="p">,</span> <span class="c1"># latitude extent in degrees</span>
+  <span class="n">name</span> <span class="o">=</span> <span class="s2">"bering"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-1-2-topography">
+<h2>Step 1.2: Topography<a class="headerlink" href="#step-1-2-topography" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
+
+<span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">grid</span><span class="p">,</span>
+    <span class="n">min_depth</span> <span class="o">=</span> <span class="mf">9.5</span><span class="p">,</span> <span class="c1"># in meters</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">bathymetry_path</span><span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;GEBCO_LOWRES&gt;"</span><span class="p">)</span>
+<span class="c1"># The GEBCO bathymetry path on Derecho is: &lt;GEBCO&gt;</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">bathymetry_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">"Bathymetry file not found, please replace with path to bathymetry file"</span><span class="p">)</span>
+
+<span class="n">topo</span><span class="o">.</span><span class="n">set_from_dataset</span><span class="p">(</span>
+    <span class="n">bathymetry_path</span> <span class="o">=</span> <span class="n">bathymetry_path</span><span class="p">,</span>
+    <span class="n">longitude_coordinate_name</span><span class="o">=</span><span class="s2">"lon"</span><span class="p">,</span>
+    <span class="n">latitude_coordinate_name</span><span class="o">=</span><span class="s2">"lat"</span><span class="p">,</span>
+    <span class="n">vertical_coordinate_name</span><span class="o">=</span><span class="s2">"elevation"</span><span class="p">,</span>
+    <span class="n">depth_method</span> <span class="o">=</span> <span class="s2">"xesmf"</span><span class="p">,</span>
+    <span class="n">mask_method</span> <span class="o">=</span> <span class="s2">"dataset"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span><span class="o">.</span><span class="n">basintmask</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">aspect</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">nx</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">ny</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span><span class="o">.</span><span class="n">keep_largest_basin</span><span class="p">()</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">basintmask</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">aspect</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">nx</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">ny</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Optionally, uncomment the below lines to further modify the topography interactively</span>
+<span class="c1">#%matplotlib ipympl</span>
+<span class="c1">#from CrocoDash.topo_editor import TopoEditor</span>
+<span class="c1">#TopoEditor(topo)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-1-3-vertical-grid">
+<h2>Step 1.3: Vertical Grid<a class="headerlink" href="#step-1-3-vertical-grid" title="Link to this heading">#</a></h2>
+<p>📖 <a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grid documentation</span></a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
+
+<span class="n">vgrid</span>  <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">hyperbolic</span><span class="p">(</span>
+    <span class="n">nk</span> <span class="o">=</span> <span class="mi">32</span><span class="p">,</span> <span class="c1"># number of vertical levels</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="n">topo</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span>
+    <span class="n">ratio</span><span class="o">=</span><span class="mf">50.0</span> <span class="c1"># target ratio of top to bottom layer thicknesses</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="c1"># Create the plot</span>
+<span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="n">vgrid</span><span class="o">.</span><span class="n">zi</span><span class="p">:</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">)</span>  <span class="c1"># Horizontal lines</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">vgrid</span><span class="o">.</span><span class="n">zi</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">vgrid</span><span class="o">.</span><span class="n">zi</span><span class="p">)</span> <span class="o">-</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># Invert y-axis so deeper values go down</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Depth"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Vertical Grid"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="section-2-create-the-cesm-case">
+<h1>SECTION 2: Create the CESM case<a class="headerlink" href="#section-2-create-the-cesm-case" title="Link to this heading">#</a></h1>
+<p>After generating the MOM6 domain, the next step is to create a CESM case using CrocoDash. This process is straightforward and involves instantiating the CrocoDash Case object. The Case object requires the following inputs:</p>
+<ul class="simple">
+<li><p>CESM Source Directory: A local path to a compatible CESM source copy. For the workshop, this is the <code class="docutils literal notranslate"><span class="pre">CESM/</span></code> folder of your CROCODILEworkspace install.</p></li>
+<li><p>Case Name: A unique name for the CESM case. For the workshop, cases go in the <code class="docutils literal notranslate"><span class="pre">croc_cases/</span></code> folder of your CROCODILEworkspace install, in a folder named after the case.</p></li>
+<li><p>Input Directory: The directory where all necessary input files will be written. You don’t need to put anything in it: CrocoDash creates it and fills it with the grid, bathymetry and forcing files automatically. For the workshop, it’s the <code class="docutils literal notranslate"><span class="pre">croc_input/</span></code> folder of your CROCODILEworkspace install.</p></li>
+<li><p>MOM6 Domain Objects: The horizontal grid, topography, and vertical grid created in the previous section.</p></li>
+<li><p>Project ID: (Optional) A project ID, if required by the machine. For the workshop, use <code class="docutils literal notranslate"><span class="pre">UCGD0009</span></code>.</p></li>
+<li><p>Compset: The set of models to be used in the Case. Standalone Ocean, Ocean-BGC, Ocean-Seaice, Ocean-Wave, etc.</p></li>
+</ul>
+<p>If you installed this notebook with CROCODILEworkspace, these paths and the project ID are already filled in for you in the code below.</p>
+<section id="step-2-1-specify-case-name-and-directories">
+<h2>Step 2.1: Specify case name and directories:<a class="headerlink" href="#step-2-1-specify-case-name-and-directories" title="Link to this heading">#</a></h2>
+<p>Begin by specifying the case name and the necessary directory paths. Ensure the CESM root directory points to your own local copy of CESM. Below is an example setup:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># CESM case (experiment) name</span>
+<span class="n">casename</span> <span class="o">=</span> <span class="s2">"bering_ocn_wav.001"</span>
+
+<span class="c1"># CESM source root (Update this path accordingly!!!)</span>
+<span class="n">cesmroot</span> <span class="o">=</span><span class="s2">"&lt;CESM&gt;"</span>
+
+<span class="c1"># Place where all your input files go </span>
+<span class="n">inputdir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;inputdir&gt;"</span><span class="p">)</span> <span class="o">/</span> <span class="n">casename</span>
+    
+<span class="c1"># CESM case directory</span>
+<span class="n">caseroot</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;casedir&gt;"</span><span class="p">)</span> <span class="o">/</span> <span class="n">casename</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-2-2-create-the-case">
+<h2>Step 2.2: Create the Case<a class="headerlink" href="#step-2-2-create-the-case" title="Link to this heading">#</a></h2>
+<p>To create the CESM case, instantiate the <code class="docutils literal notranslate"><span class="pre">Case</span></code> object as shown below. This will automatically set up the CESM case based on the provided inputs: The <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> argument specifies the path to your local CESM source directory.
+The <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> argument defines the directory where the case will be created. CrocoDash will handle all necessary namelist modifications and XML changes to align with the MOM6 domain objects generated earlier.
+The <code class="docutils literal notranslate"><span class="pre">job_queue</span></code> and <code class="docutils literal notranslate"><span class="pre">job_wallclock_time</span></code> arguments set the PBS queue and the walltime (<code class="docutils literal notranslate"><span class="pre">hh:mm:ss</span></code>) CESM requests when you submit the run; leave them out to use the machine defaults.</p>
+<p>📖 <a class="reference internal" href="../explanation/2_case_setup.html"><span class="std std-doc">Case documentation</span></a></p>
+<section id="compset-quick-reference">
+<h3>Compset quick-reference<a class="headerlink" href="#compset-quick-reference" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">compset</span></code> argument controls which model components are active.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you want</p></th>
+<th class="head"><p>Change in <code class="docutils literal notranslate"><span class="pre">compset=</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ocean only (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compset=&quot;CR_JRA&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>+ <strong>Waves (WW3)</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">compset=&quot;CWR_JRA&quot;</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td><p>+ Sea ice (CICE6)</p></td>
+<td><p>change <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> → <code class="docutils literal notranslate"><span class="pre">GWR_JRA</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>+ Biogeochemistry (MARBL)</p></td>
+<td><p>add <code class="docutils literal notranslate"><span class="pre">%MARBL-BIO</span></code> to the MOM6 component, e.g. <code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>+ Data runoff (GLOFAS)</p></td>
+<td><p>use <code class="docutils literal notranslate"><span class="pre">CWR_JRA_GLOFAS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>+ Data runoff (JRA)</p></td>
+<td><p>use <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> with <code class="docutils literal notranslate"><span class="pre">DROF%JRA</span></code> (see runoff notebook)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Note</strong> that in this notebook, we are switching from <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">&quot;CWR_JRA&quot;</span></code> to enable WW3.</p>
+<p>For a deeper dive into each option:</p>
+<ul class="simple">
+<li><p><strong>CICE or BGC</strong>: <a class="reference internal" href="case_setup.html#case-cice"><span class="std std-ref">Case Setup, Sections 3–4</span></a></p></li>
+<li><p><strong>Runoff (GLOFAS / JRA / custom)</strong>: <a class="reference internal" href="configure_forcings.html#forcings-runoff"><span class="std std-ref">Configure Forcings, Section 5</span></a></p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+
+<span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span> <span class="o">=</span> <span class="n">cesmroot</span><span class="p">,</span>
+    <span class="n">caseroot</span> <span class="o">=</span> <span class="n">caseroot</span><span class="p">,</span>
+    <span class="n">inputdir</span> <span class="o">=</span> <span class="n">inputdir</span><span class="p">,</span>
+    <span class="n">ocn_grid</span> <span class="o">=</span> <span class="n">grid</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span> <span class="o">=</span> <span class="n">vgrid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span> <span class="o">=</span> <span class="n">topo</span><span class="p">,</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="s1">'&lt;PROJECT&gt;'</span><span class="p">,</span> <span class="c1"># Enter Project ID for PBS Queue</span>
+    <span class="n">job_queue</span> <span class="o">=</span> <span class="s2">"&lt;JOB_QUEUE&gt;"</span><span class="p">,</span> <span class="c1"># PBS queue the run is submitted to</span>
+    <span class="n">job_wallclock_time</span> <span class="o">=</span> <span class="s2">"&lt;WALLCLOCK_1H&gt;"</span><span class="p">,</span> <span class="c1"># hh:mm:ss walltime requested for the run</span>
+    <span class="n">override</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">machine</span> <span class="o">=</span> <span class="s2">"&lt;MACHINE&gt;"</span><span class="p">,</span>
+    <span class="n">compset</span> <span class="o">=</span> <span class="s2">"CWR_JRA"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="section-3-prepare-ocean-and-wave-forcing-data">
+<h1>Section 3: Prepare ocean and wave forcing data<a class="headerlink" href="#section-3-prepare-ocean-and-wave-forcing-data" title="Link to this heading">#</a></h1>
+<p>We need to cut out our ocean and waves forcing. The package expects an initial condition and one time-dependent segment per non-land boundary. Naming convention is <code class="docutils literal notranslate"><span class="pre">&quot;east_unprocessed&quot;</span></code> for segments and <code class="docutils literal notranslate"><span class="pre">&quot;ic_unprocessed&quot;</span></code> for the initial condition.</p>
+<p>In this notebook, we are forcing with the Copernicus Marine “Glorys” reanalysis dataset. There’s a function in the <code class="docutils literal notranslate"><span class="pre">CrocoDash</span></code> package, called <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>, that generates a bash script to download the correct boundary forcing files for your experiment. First, you will need to create an account with Copernicus, and then call <code class="docutils literal notranslate"><span class="pre">copernicusmarine</span> <span class="pre">login</span></code> to set up your login details on your machine. Then you can run the <code class="docutils literal notranslate"><span class="pre">get_glorys_data.sh</span></code> bash script.</p>
+<section id="step-3-1-configure-initial-conditions-and-forcings">
+<h2>Step 3.1 Configure Initial Conditions and Forcings<a class="headerlink" href="#step-3-1-configure-initial-conditions-and-forcings" title="Link to this heading">#</a></h2>
+<p>📖 <a class="reference internal" href="../explanation/3a_configure_forcings.html"><span class="std std-doc">Configure forcings docs</span></a> · <a class="reference internal" href="../reference/datasets.html"><span class="std std-doc">Available datasets</span></a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"2020-03-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-04-01 00:00:00"</span><span class="p">],</span>
+    <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="s2">"south"</span><span class="p">,</span><span class="s2">"north"</span><span class="p">,</span><span class="s2">"west"</span><span class="p">],</span>
+    <span class="n">product_name</span> <span class="o">=</span> <span class="s2">"GLORYS"</span><span class="p">,</span>
+    <span class="n">function_name</span><span class="o">=</span><span class="s2">"get_glorys_data_from_rda"</span><span class="p">,</span>
+    <span class="n">ww3_obc_product_name</span><span class="o">=</span><span class="s1">'CESM-WW3-JRA'</span><span class="p">,</span>
+    <span class="n">ww3_obc_function_name</span><span class="o">=</span><span class="s2">"get_cesm_ww3_jra_spectra"</span><span class="p">,</span>        
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notice above that we add two new arguments, <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">ww3_obc_function_name</span></code> for wave boundary conditions. <code class="docutils literal notranslate"><span class="pre">&quot;CESM-WW3-JRA&quot;</span></code> is spectra from a global 1-degree CESM-WW3 run forced by the same JRA winds. Alternatively, <code class="docutils literal notranslate"><span class="pre">ww3_obc_product_name=&quot;none&quot;</span></code> runs without wave boundary conditions.</p>
+<div class="tip admonition">
+<p class="admonition-title">Optional forcing additions</p>
+<p>You can extend <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> with any of these before calling <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Tides</strong>: <a class="reference internal" href="configure_forcings.html#forcings-tides"><span class="std std-ref">Configure Forcings, Section 3</span></a></p></li>
+<li><p><strong>Chlorophyll</strong>: <a class="reference internal" href="configure_forcings.html#forcings-chlorophyll"><span class="std std-ref">Configure Forcings, Section 4</span></a></p></li>
+<li><p><strong>Alternative data products</strong> (not GLORYS), <a class="reference internal" href="configure_forcings.html#forcings-data-products"><span class="std std-ref">Configure Forcings, Section 2</span></a></p></li>
+<li><p><strong>Long runs / offline OBC</strong>: <a class="reference internal" href="process_forcings.html#process-offline"><span class="std std-ref">Process Forcings, Section 2</span></a></p></li>
+</ul>
+</div>
+</section>
+<section id="step-3-3-process-forcing-data">
+<h2>Step 3.3: Process forcing data<a class="headerlink" href="#step-3-3-process-forcing-data" title="Link to this heading">#</a></h2>
+<p>In this final step, we call the <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> method of CrocoDash to cut out and interpolate the initial condition as well as all boundaries. CrocoDash also updates MOM6/WW3 runtime parameters and CESM xml variables accordingly.</p>
+<div class="cell tag_ci-skip docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">process_forcings</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"You can now build and run your case at"</span><span class="p">,</span><span class="n">caseroot</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="section-4-build-and-run-the-case">
+<h1>Section 4: Build and run the case<a class="headerlink" href="#section-4-build-and-run-the-case" title="Link to this heading">#</a></h1>
+<p>After completing the previous steps, you are ready to build and run your CESM case. Begin by navigating to the case root directory specified during the case creation. Before proceeding, review the <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code> and  <code class="docutils literal notranslate"><span class="pre">user_nl_ww3</span></code> files located in the case directory. These files contain the MOM6 and WW3 settings that were automatically generated by CrocoDash. Carefully examine these parameters and make any necessary adjustments to fine-tune the model for your specific requirements. While CrocoDash aims to provide a solid starting point, further tuning and adjustments are typically necessary to improve the model for your use case.</p>
+<p>Once you have reviewed and modified the parameters as needed, you can build and execute the case using the following commands. CESM cases must be built and submitted on the machine you passed as <code class="docutils literal notranslate"><span class="pre">machine</span></code> when creating the <code class="docutils literal notranslate"><span class="pre">Case</span></code>. For the workshop, that’s <strong>Derecho</strong> (not Casper), so the commands start by logging in to Derecho and going to the case directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="n">derecho</span>
+<span class="n">cd</span> <span class="o">&lt;</span><span class="n">casedir</span><span class="o">&gt;/</span><span class="n">bering_ocn_wav</span><span class="mf">.001</span>
+<span class="n">qcmd</span> <span class="o">-</span><span class="n">A</span> <span class="o">&lt;</span><span class="n">PROJECT</span><span class="o">&gt;</span> <span class="o">--</span> <span class="o">./</span><span class="n">case</span><span class="o">.</span><span class="n">build</span>
+<span class="o">./</span><span class="n">case</span><span class="o">.</span><span class="n">submit</span>
+</pre></div>
+</div>
+</section>
+<section id="where-to-go-from-here">
+<h1>Where to go from here?<a class="headerlink" href="#where-to-go-from-here" title="Link to this heading">#</a></h1>
+<p>This tutorial covered the basics of CrocoDash. Extend it with features or jump into a real-world example:</p>
+<section id="add-more-components">
+<h2>Add more components<a class="headerlink" href="#add-more-components" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="case_setup.html#case-cice"><span class="std std-ref">Case Setup: Coupling (CICE / BGC)</span></a>: sea ice or biogeochemistry</p></li>
+<li><p><a class="reference internal" href="configure_forcings.html#forcings-tides"><span class="std std-ref">Configure Forcings: Tides</span></a></p></li>
+<li><p><a class="reference internal" href="configure_forcings.html#forcings-chlorophyll"><span class="std std-ref">Configure Forcings: Chlorophyll</span></a></p></li>
+<li><p><a class="reference internal" href="configure_forcings.html#forcings-runoff"><span class="std std-ref">Configure Forcings: Runoff</span></a></p></li>
+</ul>
+</section>
+<section id="try-a-different-domain">
+<h2>Try a different domain<a class="headerlink" href="#try-a-different-domain" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="grids.html#grids-polar"><span class="std std-ref">Grids: Polar Projections</span></a>: Arctic &amp; Antarctic domains</p></li>
+<li><p><a class="reference internal" href="grids.html#grids-pregenerated"><span class="std std-ref">Grids: Pre-Generated or Subset</span></a>: pre-generated supergrid or global subset</p></li>
+</ul>
+</section>
+<section id="real-world-examples">
+<h2>Real-world examples<a class="headerlink" href="#real-world-examples" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary/">NWA12 (North-West Atlantic 1/12°)</a></p></li>
+<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/mom6-cice-antarctica/">Antarctic CICE coupled run</a></p></li>
+<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary-from-t232/">Low-resolution domain for data assimilation</a></p></li>
+</ul>
+</section>
+<section id="explore-model-output">
+<h2>Explore model output<a class="headerlink" href="#explore-model-output" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/mom6-tools/">mom6-tools Diagnostics</a></p></li>
+<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/carib12-eke-ts/">CARIB12 EKE Analysis</a></p></li>
+<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/">Model–Observation Comparison</a></p></li>
+</ul>
+</section>
+<section id="full-documentation">
+<h2>Full documentation<a class="headerlink" href="#full-documentation" title="Link to this heading">#</a></h2>
+<p>The complete CrocoDash reference is at <strong><a class="reference internal" href="../index.html"><span class="std std-doc">https://crocodile-cesm.github.io/CrocoDash/latest/</span></a></strong>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../get_started/installation.html"><span class="std std-doc">Installation</span></a></p></li>
+<li><p><a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grids (horizontal, topography, vertical)</span></a></p></li>
+<li><p><a class="reference internal" href="../reference/datasets.html"><span class="std std-doc">Available datasets</span></a></p></li>
+<li><p><a class="reference internal" href="../explanation/3b_process_forcings.html"><span class="std std-doc">Forcing extraction</span></a></p></li>
+<li><p><a class="reference internal" href="../explanation/3a_configure_forcings.html"><span class="std std-doc">Forcing configurations</span></a></p></li>
+<li><p><a class="reference internal" href="shareable.html"><span class="std std-doc">Bundling &amp; forking cases</span></a></p></li>
+<li><p><a class="reference internal" href="../api-docs/modules.html"><span class="std std-doc">API reference</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="case_setup.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tutorial-ocn-wav-ice.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Basic CrocoDash Tutorial: Ocean + Waves + Sea Ice</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Basic CrocoDash Tutorial: Ocean + Waves</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-generate-a-regional-mom6-domain">SECTION 1: Generate a regional MOM6 domain</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-1-horizontal-grid">Step 1.1: Horizontal Grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-2-topography">Step 1.2: Topography</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-3-vertical-grid">Step 1.3: Vertical Grid</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-create-the-cesm-case">SECTION 2: Create the CESM case</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-1-specify-case-name-and-directories">Step 2.1: Specify case name and directories:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-2-create-the-case">Step 2.2: Create the Case</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-quick-reference">Compset quick-reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-prepare-ocean-and-wave-forcing-data">Section 3: Prepare ocean and wave forcing data</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-1-configure-initial-conditions-and-forcings">Step 3.1 Configure Initial Conditions and Forcings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-3-process-forcing-data">Step 3.3: Process forcing data</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-build-and-run-the-case">Section 4: Build and run the case</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-from-here">Where to go from here?</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-more-components">Add more components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-a-different-domain">Try a different domain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#real-world-examples">Real-world examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-model-output">Explore model output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-documentation">Full documentation</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/how_to/tutorial-ocn-wav.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

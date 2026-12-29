@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Interior OBC Segments &#8212; CrocoDash  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/interior_obc_segments';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://crocodile-cesm.github.io/CrocoDash/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <link rel="icon" href="../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference/index.html" />
+    <link rel="prev" title="One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example" href="nesting_demo.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Domain</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="grids.html">Grids (Horizontal · Vertical)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bathymetry.html">Bathymetry</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="case_setup.html">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav.html">Basic CrocoDash Tutorial: Ocean + Waves</a></li>
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav-ice.html">Basic CrocoDash Tutorial: Ocean + Waves + Sea Ice</a></li>
+
+
+
+
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Forcings</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="configure_forcings.html">Configure Forcings (<code class="docutils literal notranslate"><span class="pre">case.configure_forcings</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="process_forcings.html">Process Forcings (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Run and share</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cli_workflow.html">Running CrocoDash from the CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="container.html">Running in a Container</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="nesting_demo.html">One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Interior OBC Segments</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-To Guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Interior OBC Segments</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="interior-obc-segments">
+<h1>Interior OBC Segments<a class="headerlink" href="#interior-obc-segments" title="Link to this heading">#</a></h1>
+<p>Every regional MOM6 domain has 4 <em>cardinal</em> open boundaries, the outer
+north/south/east/west edges. But sometimes the boundary you actually want is
+<strong>inside</strong> the domain: a strait behind a headland, a channel between two
+landmasses, a gap in an otherwise-closed coastline. MOM6 supports this fine.
+an OBC segment is really just “a straight line, somewhere on the grid”, but
+building one by hand exposes a few conventions that the 4 cardinal
+boundaries never make you think about, because they always land on the same
+easy special case.</p>
+<p>This notebook builds the smallest possible domain that needs one: a single
+small peninsula, with an interior segment feeding the water behind it. CrocoDash uses the regional_mom6 package to support OBCs, so this demo
+uses <code class="docutils literal notranslate"><span class="pre">regional_mom6.segment.Segment</span></code> directly (via <code class="docutils literal notranslate"><span class="pre">Case.configure_forcings</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">boundaries</span></code> argument, which accepts a mix of cardinal strings and <code class="docutils literal notranslate"><span class="pre">Segment</span></code>
+objects) rather than the legacy cardinal-only path.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>These <code class="docutils literal notranslate"><span class="pre">advanced/</span></code> notebooks can be very experimental.</strong></p>
+<p>Standalone interior segments are a <strong>draft feature</strong>, they are not in a
+released CrocoDash. To run this notebook you need the
+<code class="docutils literal notranslate"><span class="pre">interior-obc-new</span></code> branch of CrocoDash:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>interior-obc-new
+</pre></div>
+</div>
+<p>The API shown here (<code class="docutils literal notranslate"><span class="pre">Segment.from_hgrid</span></code>, passing <code class="docutils literal notranslate"><span class="pre">Segment</span></code> objects in
+<code class="docutils literal notranslate"><span class="pre">boundaries</span></code>) is still settling and may change before it merges.</p>
+</div>
+<section id="step-1-a-domain-with-something-to-cut-through">
+<h2>Step 1: A domain with something to cut through<a class="headerlink" href="#step-1-a-domain-with-something-to-cut-through" title="Link to this heading">#</a></h2>
+<p>A flat, 12x8 T-cell domain, with one 3-row-tall, 6-column-wide peninsula
+hanging down from the north edge, not spanning the full width, so the ocean
+stays connected around both sides of it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
+
+<span class="n">NX</span><span class="p">,</span> <span class="n">NY</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">8</span>
+<span class="n">RESOLUTION</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># degrees -- this domain is synthetic, so the value itself doesn't matter</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+    <span class="n">lenx</span><span class="o">=</span><span class="n">NX</span> <span class="o">*</span> <span class="n">RESOLUTION</span><span class="p">,</span>
+    <span class="n">leny</span><span class="o">=</span><span class="n">NY</span> <span class="o">*</span> <span class="n">RESOLUTION</span> <span class="o">+</span> <span class="mf">1e-6</span><span class="p">,</span>  <span class="c1"># avoid a floating-point rounding grid.ny down by 1</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="n">RESOLUTION</span><span class="p">,</span>
+    <span class="n">xstart</span><span class="o">=-</span><span class="mf">70.0</span><span class="p">,</span>
+    <span class="n">ystart</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"interior_demo"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">git</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">set_flat</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">)</span>
+
+<span class="c1"># T-cell indices (0 = south/west). The peninsula: rows 5-7 (the top 3 rows),</span>
+<span class="c1"># columns 3-8 (the middle 6 of 12) -- land everywhere else stays open ocean.</span>
+<span class="n">PENINSULA_ROWS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="n">PENINSULA_COLS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+
+<span class="n">depth</span> <span class="o">=</span> <span class="n">topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">depth</span><span class="p">[</span><span class="n">PENINSULA_ROWS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">:</span> <span class="n">PENINSULA_ROWS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">PENINSULA_COLS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">:</span> <span class="n">PENINSULA_COLS</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">depth</span> <span class="o">=</span> <span class="n">depth</span>
+
+<span class="c1"># Defensive, same as any hand-edited mask: removes one-cell-wide channels/lakes</span>
+<span class="c1"># and diagonal-only land touches, which MOM6's own mask consistency check</span>
+<span class="c1"># (see Step 5) would otherwise reject. A no-op here, but good habit.</span>
+<span class="n">topo</span><span class="o">.</span><span class="n">fill_inland_lakes_and_channels</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">topo</span><span class="o">.</span><span class="n">depth</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"T-column (I index)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"T-row (J index)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"interior_demo: ocean (blue) vs. the peninsula (white)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-2-where-exactly-does-the-interior-segment-go">
+<h2>Step 2: Where exactly does the interior segment go?<a class="headerlink" href="#step-2-where-exactly-does-the-interior-segment-go" title="Link to this heading">#</a></h2>
+<p>The natural place for an open boundary here is the peninsula’s own southern
+base: T-row 4, spanning T-columns 4-7, under the land and one column in
+from each end of the peninsula (point 4 below explains why it stops short).
+Water flowing in there feeds the water south of the peninsula, same as any
+other boundary.</p>
+<p>Building this by hand means getting four things right that a cardinal edge
+never has to worry about:</p>
+<p><strong>1. Supergrid vs. native indices.</strong> <code class="docutils literal notranslate"><span class="pre">hgrid</span></code> (what <code class="docutils literal notranslate"><span class="pre">Segment.from_hgrid</span></code> slices)
+is at <em>2x</em> MOM6’s own resolution. Even indices are cell corners, odd indices
+are T-cell centers. For T-row <code class="docutils literal notranslate"><span class="pre">k</span></code>, the supergrid index is <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">1</span></code>. Our
+strait sits at T-row 4, so <code class="docutils literal notranslate"><span class="pre">index=9</span></code>; it spans T-columns 4-7, so
+<code class="docutils literal notranslate"><span class="pre">index_range=slice(2*4+1,</span> <span class="pre">2*7+2)</span> <span class="pre">=</span> <span class="pre">slice(9,</span> <span class="pre">16)</span></code> (7 supergrid points, odd,
+which MOM6’s BRUSHCUTTER_MODE requires; <code class="docutils literal notranslate"><span class="pre">Segment</span></code> checks this for you and
+raises a clear error if you get it wrong).</p>
+<p><strong>2. T-points vs. U-/V-points.</strong> A <em>horizontal</em> line (fixed J, our case)
+sits on MOM6’s <strong>V-point</strong> grid, because the velocity component that flows
+<em>through</em> a horizontal boundary is the meridional one, V. This is baked
+into MOM6 itself (the Fortran routine that parses <code class="docutils literal notranslate"><span class="pre">&quot;J=...&quot;</span></code> strings is
+literally called <code class="docutils literal notranslate"><span class="pre">setup_v_point_obc</span></code>). A <em>vertical</em> line (fixed I) would sit
+on the <strong>U-point</strong> grid instead, for the same reason with the zonal
+component. (<code class="docutils literal notranslate"><span class="pre">axis=&quot;nyp&quot;</span></code> below means “J is fixed”, a horizontal line.)</p>
+<p><strong>3. Which side is the interior.</strong> MOM6 requires the domain interior to stay
+on the same side all the way around a segment. Our open water is <em>south</em> of
+the strait, the peninsula is <em>north</em>, so <code class="docutils literal notranslate"><span class="pre">ocean_side=&quot;south&quot;</span></code>. You
+name the interior side in plain compass terms, and the valid values follow
+the axis: a horizontal line (<code class="docutils literal notranslate"><span class="pre">axis=&quot;nyp&quot;</span></code>) takes <code class="docutils literal notranslate"><span class="pre">&quot;north&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;south&quot;</span></code>, a
+vertical one (<code class="docutils literal notranslate"><span class="pre">axis=&quot;nxp&quot;</span></code>) takes <code class="docutils literal notranslate"><span class="pre">&quot;east&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;west&quot;</span></code>. Mixing them (say
+<code class="docutils literal notranslate"><span class="pre">&quot;east&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">axis=&quot;nyp&quot;</span></code>) raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> right away rather than
+building a segment MOM6 masks on the wrong side. Get this backwards and
+MOM6 forces the wrong side to land at runtime, since it always trusts this
+direction over the bathymetry file.</p>
+<p><strong>4. Land past each end.</strong> The T-cell one step past each end of the
+segment, on the land side, must be land too. Here those are T-row 5,
+columns 3 and 8, both part of the peninsula, which is why the strait spans
+columns 4-7 rather than the peninsula’s full 3-8. If either were open water,
+it would sit in a notch against the land wall, where MOM6 produces spurious
+velocity and SSH within the first timestep. <code class="docutils literal notranslate"><span class="pre">Segment</span></code> checks this and raises
+a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the offending cell.</p>
+<p><em>(For the full, precise version of all of this, including the land-masking
+mechanics <code class="docutils literal notranslate"><span class="pre">Segment</span></code> handles for you automatically. See the “Indexing
+conventions” section of the <code class="docutils literal notranslate"><span class="pre">Segment</span></code> class docstring in
+<code class="docutils literal notranslate"><span class="pre">regional_mom6/segment.py</span></code>.)</em></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regional_mom6.segment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Segment</span>
+
+<span class="n">hgrid</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">_supergrid</span><span class="o">.</span><span class="n">to_ds</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">author</span><span class="o">=</span><span class="s2">"interior_obc_segments demo"</span><span class="p">)</span>
+
+<span class="n">strait</span> <span class="o">=</span> <span class="n">Segment</span><span class="o">.</span><span class="n">from_hgrid</span><span class="p">(</span>
+    <span class="n">hgrid</span><span class="p">,</span>
+    <span class="n">axis</span><span class="o">=</span><span class="s2">"nyp"</span><span class="p">,</span>                       <span class="c1"># J fixed -&gt; a horizontal line -&gt; V-point grid</span>
+    <span class="n">index</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>                  <span class="c1"># supergrid index for T-row 4 (9)</span>
+    <span class="n">index_range</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">7</span> <span class="o">+</span> <span class="mi">2</span><span class="p">),</span>  <span class="c1"># T-columns 4-7 (slice(9, 16))</span>
+    <span class="n">segment_name</span><span class="o">=</span><span class="s2">"strait"</span><span class="p">,</span>
+    <span class="n">topo</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span>
+    <span class="n">ocean_side</span><span class="o">=</span><span class="s2">"south"</span><span class="p">,</span>               <span class="c1"># interior (ocean) is SOUTH of this line</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">topo</span><span class="o">.</span><span class="n">depth</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="s2">"lower"</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span>  <span class="c1"># the strait's T-columns, from Step 2</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">solid_capstyle</span><span class="o">=</span><span class="s2">"butt"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"strait (interior segment)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower center"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"T-column (I index)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"T-row (J index)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"The interior segment sits at the peninsula's southern base"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-3-the-other-3-boundaries-are-just-cardinal-edges">
+<h2>Step 3: The other 3 boundaries are just cardinal edges<a class="headerlink" href="#step-3-the-other-3-boundaries-are-just-cardinal-edges" title="Link to this heading">#</a></h2>
+<p>South, east, and west are full outer edges. Nothing special about them.
+<code class="docutils literal notranslate"><span class="pre">Case.configure_forcings</span></code>’s <code class="docutils literal notranslate"><span class="pre">boundaries</span></code> list accepts a mix of plain cardinal
+strings and <code class="docutils literal notranslate"><span class="pre">Segment</span></code> objects side by side, in any order.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boundaries</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"south"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">,</span> <span class="n">strait</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-build-the-cesm-case">
+<h2>Step 4: Build the CESM case<a class="headerlink" href="#step-4-build-the-cesm-case" title="Link to this heading">#</a></h2>
+<p>Same as the <a class="reference internal" href="../get_started/tutorial.html"><span class="std std-doc">Getting Started tutorial</span></a>
+from here on, a vertical grid, then a <code class="docutils literal notranslate"><span class="pre">Case</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+
+<span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">nk</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mf">1000.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"interior_demo"</span><span class="p">)</span>
+
+<span class="n">casename</span> <span class="o">=</span> <span class="s2">"interior_obc_segments_demo"</span>
+<span class="n">cesmroot</span> <span class="o">=</span> <span class="s2">"&lt;CESM&gt;"</span>
+<span class="n">inputdir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"croc_input"</span> <span class="o">/</span> <span class="n">casename</span>
+<span class="n">caseroot</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"croc_cases"</span> <span class="o">/</span> <span class="n">casename</span>
+
+<span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span><span class="o">=</span><span class="n">cesmroot</span><span class="p">,</span>
+    <span class="n">caseroot</span><span class="o">=</span><span class="n">caseroot</span><span class="p">,</span>
+    <span class="n">inputdir</span><span class="o">=</span><span class="n">inputdir</span><span class="p">,</span>
+    <span class="n">ocn_grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span><span class="o">=</span><span class="n">vgrid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span>
+    <span class="n">compset</span><span class="o">=</span><span class="s2">"1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"</span><span class="p">,</span>
+    <span class="n">atm_grid_name</span><span class="o">=</span><span class="s2">"T62"</span><span class="p">,</span>
+    <span class="n">machine</span><span class="o">=</span><span class="s2">"&lt;MACHINE&gt;"</span><span class="p">,</span>
+    <span class="n">project</span><span class="o">=</span><span class="s2">"NCGD0011"</span><span class="p">,</span>
+    <span class="n">override</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-5-forcings">
+<h2>Step 5: Forcings<a class="headerlink" href="#step-5-forcings" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> takes the <code class="docutils literal notranslate"><span class="pre">boundaries</span></code> list from Step 3 directly, the
+interior <code class="docutils literal notranslate"><span class="pre">strait</span></code> segment goes through exactly the same download/regrid
+pipeline as the 3 cardinal ones. This is also the point where MOM6’s mask
+consistency requirement gets checked: the T-cell immediately north of the
+strait (the peninsula’s own base row) must already be land in the bathymetry
+file, or the case would fail at runtime with an “ESMF mesh and MOM6 domain
+masks are inconsistent” error. It already is here (Step 1), so nothing more
+to do, but this is the check to remember if you build your own interior
+segment and hit that error.</p>
+<p>This demo doesn’t need real ocean data, a real case would download GLORYS
+here, but since this domain doesn’t correspond to anywhere on Earth, we
+write a tiny synthetic dataset instead in the same on-disk format
+<code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> expects.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-01-03 00:00:00"</span><span class="p">],</span>
+    <span class="n">boundaries</span><span class="o">=</span><span class="n">boundaries</span><span class="p">,</span>
+    <span class="n">product_name</span> <span class="o">=</span> <span class="s2">"reference_ocean"</span><span class="p">,</span>
+    <span class="n">function_name</span> <span class="o">=</span> <span class="s2">"get_reference_ocean_data"</span>
+
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">process_forcings</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-6-reading-the-result">
+<h2>Step 6: Reading the result<a class="headerlink" href="#step-6-reading-the-result" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">process_forcings</span></code> already wrote the <code class="docutils literal notranslate"><span class="pre">OBC_SEGMENT_00N</span></code> lines into
+<code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code>, including one for <code class="docutils literal notranslate"><span class="pre">strait</span></code>. MOM6’s own numeric encoding of
+everything decided in Step 2.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">user_nl_mom</span> <span class="o">=</span> <span class="n">caseroot</span> <span class="o">/</span> <span class="s2">"user_nl_mom"</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">user_nl_mom</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"OBC_SEGMENT_00"</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">"DATA"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">and</span> <span class="s2">"TIMESCALE"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">strait</span></code> line reads <code class="docutils literal notranslate"><span class="pre">J=5,I=7:4</span></code>, not <code class="docutils literal notranslate"><span class="pre">J=4,I=7:4</span></code>. Even though we placed
+it at T-row 4. That’s not a mistake: it’s <code class="docutils literal notranslate"><span class="pre">Segment</span></code> automatically
+compensating for an asymmetry in how MOM6 masks land next to a segment like
+this one (see Step 2’s docstring pointer for the full mechanics). The number
+you get back is the row MOM6 will force to land, here, <code class="docutils literal notranslate"><span class="pre">J=5</span></code>, the
+peninsula’s own base row, exactly as intended, not the segment’s own row.
+<code class="docutils literal notranslate"><span class="pre">I=7:4</span></code> (descending) is the <code class="docutils literal notranslate"><span class="pre">ocean_side=&quot;south&quot;</span></code> from Step 2, telling
+MOM6 which direction the interior side is in.</p>
+<p>You never need to do this arithmetic by hand, pick <code class="docutils literal notranslate"><span class="pre">index</span></code>/<code class="docutils literal notranslate"><span class="pre">index_range</span></code> to
+point at the row/column you want the segment’s <em>own</em> data to come from, and
+<code class="docutils literal notranslate"><span class="pre">ocean_side</span></code> to say which side is interior; <code class="docutils literal notranslate"><span class="pre">Segment</span></code> takes care of
+the rest.</p>
+</section>
+<section id="step-7-build-and-run">
+<h2>Step 7: Build and run<a class="headerlink" href="#step-7-build-and-run" title="Link to this heading">#</a></h2>
+<p>From here it’s identical to any other CrocoDash case: review <code class="docutils literal notranslate"><span class="pre">user_nl_mom</span></code>
+in <code class="docutils literal notranslate"><span class="pre">caseroot</span></code>, then build and submit the case. CESM cases must be built and submitted on the machine you passed as <code class="docutils literal notranslate"><span class="pre">machine</span></code> when creating the <code class="docutils literal notranslate"><span class="pre">Case</span></code>. For the workshop, that’s <strong>Derecho</strong> (not Casper), so the commands start by logging in to Derecho and going to the case directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="n">derecho</span>
+<span class="n">cd</span> <span class="o">~/</span><span class="n">croc_cases</span><span class="o">/</span><span class="n">interior_obc_segments_demo</span>
+<span class="o">./</span><span class="n">case</span><span class="o">.</span><span class="n">setup</span>
+<span class="n">qcmd</span> <span class="o">-</span><span class="n">A</span> <span class="o">&lt;</span><span class="n">PROJECT</span><span class="o">&gt;</span> <span class="o">--</span> <span class="o">./</span><span class="n">case</span><span class="o">.</span><span class="n">build</span>
+<span class="o">./</span><span class="n">case</span><span class="o">.</span><span class="n">submit</span>
+</pre></div>
+</div>
+</section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<p>The full, precise version of the indexing/interior-segment conventions used in this
+notebook lives in the <code class="docutils literal notranslate"><span class="pre">Segment.from_hgrid</span></code> and <code class="docutils literal notranslate"><span class="pre">Segment.mom6_obc_position_string</span></code>
+docstrings, surfaced in the
+<a class="reference external" href="https://regional-mom6.readthedocs.io/en/latest/api.html#regional_mom6.segment.Segment.from_hgrid">regional-mom6 API reference</a>
+, a narrative walkthrough (in the style of
+<a class="reference external" href="https://regional-mom6.readthedocs.io/en/latest/angle_calculation.html">Rotated Grids and the Angle Calculation</a>)
+is on our upstream-docs wishlist but doesn’t exist yet.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="nesting_demo.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../reference/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-a-domain-with-something-to-cut-through">Step 1: A domain with something to cut through</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-where-exactly-does-the-interior-segment-go">Step 2: Where exactly does the interior segment go?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-the-other-3-boundaries-are-just-cardinal-edges">Step 3: The other 3 boundaries are just cardinal edges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-build-the-cesm-case">Step 4: Build the CESM case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-forcings">Step 5: Forcings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-reading-the-result">Step 6: Reading the result</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-build-and-run">Step 7: Build and run</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/how_to/interior_obc_segments.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
