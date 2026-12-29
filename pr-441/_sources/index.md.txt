@@ -1,18 +1,20 @@
 # CrocoDash
 
-## News
-
-**Announcements**
-
-- CrocoDash version 1.0.0 is out!
-
-**Newsletters** 
- - [December 2026](https://docs.google.com/document/d/e/2PACX-1vQhRXxgWliwD8p_BpDRYfXjyRxtMb5VbZKh_QYNiAbt93zc28NZPPRXOkFNuF1kbXFb3r6R2RFuUWX_/pub)
-
 ## Introduction
 
 ```{include} ../../README.md
 :start-line: 1
+:end-before: "## Tell us how you use CrocoDash"
+```
+
+## Newsletters
+
+- [December 2026](https://docs.google.com/document/d/e/2PACX-1vQhRXxgWliwD8p_BpDRYfXjyRxtMb5VbZKh_QYNiAbt93zc28NZPPRXOkFNuF1kbXFb3r6R2RFuUWX_/pub)
+
+## Tell us how you use CrocoDash
+
+```{include} ../../README.md
+:start-after: "## Tell us how you use CrocoDash"
 ```
 
 ```{toctree}

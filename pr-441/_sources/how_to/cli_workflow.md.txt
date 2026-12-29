@@ -21,6 +21,12 @@ Add `--machine glade` to `template` to pre-fill known dataset paths for GLADE (D
 crocodash template --output my_case.yaml --machine glade
 ```
 
+This is the starter file `crocodash template` writes, so you can also copy it from here:
+
+```{literalinclude} ../reference/starter_case.yaml
+:language: yaml
+```
+
 ---
 
 ## Round-tripping an existing case
