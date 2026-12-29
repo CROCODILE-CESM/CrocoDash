@@ -69,19 +69,26 @@ MERGE   — concatenate chunks into final OBC files           (forcing/obc.py)
 inputdir/ocn/
 ```
 
-Each CLI flag maps onto one configurator method via that class's
-`process_components` declaration:
+`forcing/driver.py`'s `run_workflow()` (what `crocodash process` calls under the
+hood) resolves the configurators present in `config.json` and dispatches to one
+method per component you request:
 
-| Flag | Configurator | Method | Module |
+Each flag maps onto a configurator method through that class's
+`process_components` declaration, so adding a forcing type surfaces its flag
+automatically:
+
+| CLI flag | Configurator (module) | Method | Chunked? |
 |---|---|---|---|
-| `--ic` | `ConditionsConfigurator` | `process_ic` | `forcing/mom6.py` |
-| `--bc` | `ConditionsConfigurator` | `process_bc` | `forcing/mom6.py` |
-| `--tides` | `TidesConfigurator` | `process` | `forcing/tides.py` |
-| `--chl` | `ChlConfigurator` | `process` | `forcing/chl.py` |
-| `--runoff` | `RunoffConfigurator` | `process` | `forcing/runoff.py` |
-| `--bgcic` | `BGCICConfigurator` | `process` | `forcing/bgc.py` |
-| `--bgcironforcing` | `BGCIronForcingConfigurator` | `process` | `forcing/bgc.py` |
-| `--bgcrivernutrients` | `BGCRiverNutrientsConfigurator` | `process` | `forcing/bgc.py` |
+| `--bc` | `ConditionsConfigurator` (`forcing/mom6.py`) | `process_bc` | Yes, in `get_step_days`/`regrid_step_days` windows, cached in `raw_data/`/`regridded_data/` |
+| `--ic` | `ConditionsConfigurator` (`forcing/mom6.py`) | `process_ic` | No (but still caches raw downloads in `raw_data/`) |
+| `--tides` | `TidesConfigurator` (`forcing/tides.py`) | `process` | No |
+| `--chl` | `ChlConfigurator` (`forcing/chl.py`) | `process` | No |
+| `--runoff` | `RunoffConfigurator` (`forcing/runoff.py`) | `process` | No |
+| `--bgcic` / `--bgcironforcing` / `--bgcrivernutrients` | `BGCIC` / `BGCIronForcing` / `BGCRiverNutrients` (`forcing/bgc.py`) | `process` | No |
+| `--cice` | `CICEConfigurator` (`forcing/cice.py`) | `process` | No (one static snapshot) |
+| `--ww3` | `WW3Configurator` (`forcing/ww3.py`) | `process` | Yes, in its own `get_step_days`/`regrid_step_days` windows |
+
+`--all` runs every component the case has configured.
 
 Adding a `process_components` entry to a new configurator surfaces its CLI flag
 automatically — there is no hand-maintained flag list.
