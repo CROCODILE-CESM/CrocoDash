@@ -39,6 +39,7 @@ architecture
 
 adding_forcing_configurations
 adding_data_access
+contributing
 edit_docs
 ```
 
