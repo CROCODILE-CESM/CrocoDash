@@ -1,0 +1,113 @@
+# Input Parameters
+
+MOM6 behavior is controlled through parameter files (namelists) and the diagnostic table. CrocoDash uses CESM's MOM_interface to generate these files with sensible defaults.
+
+For where these files and their defaults come from, see
+[Case Setup](../explanation/2_case_setup.md#input-parameters).
+
+## Customizing Parameters
+
+There are two approaches to customizing MOM6 parameters:
+
+### 1. User Namelist Modifications (What you should use!)
+
+Override specific parameters using `user_nl_mom`:
+
+```bash
+# In your case directory user_nl_mom 
+DT_BAROCLINIC = 1800  ! Change timestep
+TIDES = TRUE  ! Enable tides (internal)
+
+```
+
+Then regenerate namelists:
+```bash
+./preview_namelists
+```
+
+**Advantages:**
+- Clean, trackable changes
+- Easy to see what you modified
+- Plays well with CESM workflows
+- Can be included in case scripts
+
+### 2. SourceMods Overrides (Not Recommended)
+
+For more extensive customization (whole file replacement):
+
+1. **Generate the default file:**
+   ```bash
+   ./preview_namelists
+   ```
+
+2. **Copy to SourceMods:**
+   ```bash
+   cp CaseDocs/MOM_input SourceMods/src.mom/
+   cp CaseDocs/diag_table SourceMods/src.mom/
+   ```
+
+3. **Edit the files in SourceMods:**
+   ```bash
+   # Edit SourceMods/src.mom/MOM_input as needed
+   # Edit SourceMods/src.mom/diag_table as needed
+   ```
+
+**Advantages:**
+- Complete control over file contents
+- Good for major parameter changes, or sharing parameters with other users outside of the CESM infrastructure
+
+**Disadvantages:**
+- Can miss updates to defaults
+- Much, much less transparent about what changed
+
+## Viewing/Verifying Generated Files
+
+After running `preview_namelists`, check:
+
+```bash
+# View generated defaults
+cat CaseDocs/MOM_input
+cat CaseDocs/diag_table
+
+# View your modifications
+cat user_nl_mom
+cat SourceMods/src.mom/MOM_input  # if using SourceMods
+```
+
+## Common Customizations
+
+### Change Model Timestep
+```bash
+echo "DT_BAROCLINIC = 1800" >> user_nl_mom
+```
+
+### Adjust Diagnostic Output Frequency
+Edit `diag_table` to change output intervals or variables.
+
+
+For detailed information about MOM6 parameters:
+
+- **MOM6 Manual:** [https://mom6.readthedocs.io/](https://mom6.readthedocs.io/)
+- **MOM6 Parameters:** MOM_input file comments and MOM6 documentation
+- **CESM MOM_interface:** See CESM documentation for default coupling parameters
+
+## Integration with CrocoDash
+
+When using CrocoDash, parameter customization happens after case creation:
+
+1. **CrocoDash creates the case and adjusts parameters** with grid and forcing configurations
+2. **You customize parameters beyond CrocoDash** via user_nl_mom or SourceMods
+3. **You build and run the case** with modified parameters
+
+For configuration of forcing-specific parameters (tides, BGC, rivers, etc.), see [Configure Forcings](../explanation/3a_configure_forcings.md) instead.
+
+## Tips and Best Practices
+
+- **Start with defaults** - CrocoDash provides tested defaults; modify only what you need
+- **Document your changes** - Add comments to user_nl_mom explaining why you changed things
+- **Check compatibility** - Some parameters interact; changing one may require changing others
+
+
+
+
+You do not need to rebuild your case with parameter changes!!!

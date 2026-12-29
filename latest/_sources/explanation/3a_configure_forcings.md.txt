@@ -1,0 +1,65 @@
+# 3a. Configure Forcings (case.configure_forcings)
+
+Forcing configuration handles setup of all forcing and boundary conditions for your regional MOM6 case, including tides, biogeochemistry, runoff, initial conditions, and more.
+
+:::{admonition} Need to find a dataset?
+:class: tip
+Most arguments to `configure_forcings()` are file paths to raw data (TPXO tides,
+GLORYS ICs, GLOFAS runoff, GEBCO bathymetry, …). See
+**[Datasets](../reference/datasets.md)** for the full list of built-in data products, and
+the [Accessing Raw Data page](../reference/datasets.md#crocodash-data-access-module) for the
+`raw_data_access` helpers that can download them for you.
+:::
+
+## Overview
+
+Forcing configuration is managed by the `CrocoDash.forcing` package through a registry-based system:
+
+1. **Each configuration option** (Tides, BGC, Rivers, etc.) is a separate class that inherits from `BaseConfigurator`
+2. **The `ForcingConfigRegistry`** automatically registers all these options and determines which are required or valid based on your compset
+3. **The `Case.configure_forcings()` method** orchestrates the configuration process (see [In the Case Workflow](#in-the-case-workflow))
+
+## Helper Docs
+
+The [Forcing API Documentation](../api-docs/CrocoDash.forcing.rst) is a great way to look at all of the information provided in the helper functions.
+
+
+## In the Case Workflow
+
+When you call `case.configure_forcings(**kwargs)`, CrocoDash automatically:
+
+1. **Validates** that all required configurations are provided
+2. **Checks** that you've provided all required inputs
+3. **Instantiates** the appropriate configurators
+4. **Applies** settings to your CESM case
+5. **Serializes** configuration for use by the processing driver (`CrocoDash.forcing.driver`)
+
+If something is missing, you'll get an error message telling you exactly what's needed.
+
+## Configuration JSON Files
+
+Your configuration will be saved to JSON for reproducibility in the `extract_forcings/config.json` file in your input directory:
+
+The JSON structure organizes inputs and outputs by configurator name, allowing the processing driver to generate forcing and boundary condition files.
+
+## Understanding Your Compset
+
+Which configurations are required depends on your compset string. Common components:
+
+- **`MOM6`** - Ocean component (almost always required for regional cases)
+- **`MARBL-BIO`** - Biogeochemistry (requires BGC configuration)
+- **`CICE`** - Sea ice (may require ice configuration)
+- **`DROF%GLOFAS`** - Runoff from GLOFAS data (requires runoff mapping)
+
+Your specific compset determines which forcing configurations are triggered.
+
+## Want to add more?
+
+To add a new forcing configuration, See [Adding Forcing Configurations](../for_developers/adding_forcing_configurations.md) in the developer documentation
+
+## See Also
+
+- **Next step:** [3b. Process Forcings](3b_process_forcings.md) — actually generate the forcing files
+- [Datasets](../reference/datasets.md) — what data sources can be used
+- [Regional Compsets](../reference/compsets.md) — valid compset options
+- [Tutorials](https://crocodile-cesm.github.io/CrocoGallery/) — working examples with real cases

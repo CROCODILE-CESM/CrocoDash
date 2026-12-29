@@ -1,0 +1,250 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "title",
+   "metadata": {},
+   "source": [
+    "# Bathymetry\n",
+    "\n",
+    "Bathymetry (`Topo`) sits between the horizontal grid and the vertical grid: it needs a\n",
+    "`Grid` to attach to (see [Grids](grids.ipynb)), and its `max_depth` typically feeds the\n",
+    "vertical grid (also in [Grids](grids.ipynb)).\n",
+    "\n",
+    "CrocoDash re-exports `Topo` unmodified from [mom6_forge](https://github.com/NCAR/mom6_forge)\n",
+    ", the full API and editing mechanics live in the\n",
+    "[mom6_forge documentation](https://ncar.github.io/mom6_forge/), particularly the\n",
+    "bathymetry notebooks (`3_custom_bathy`, `4_ingest_landmask`, `5_modify_existing`,\n",
+    "`6_coarsen_existing`, `10_cressman_interpolation`) and the Topo Editor widget\n",
+    "walkthrough (`6_demo_editors`, Section 2).\n",
+    "\n",
+    "This notebook covers:\n",
+    "- [Section 1](#topo-remap): remap an existing dataset (e.g. GEBCO) onto your grid\n",
+    "- [Section 2](#topo-editor): interactive editing with `TopoEditor`\n",
+    "- [Section 3](#topo-pregenerated): load a pre-existing topo file, or build a flat/synthetic one\n",
+    "\n",
+    "📖 [CrocoDash grids docs](../explanation/1_grids.md) · 📖 [mom6_forge docs](https://ncar.github.io/mom6_forge/)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s1-h",
+   "metadata": {},
+   "source": [
+    "(topo-remap)=\n",
+    "## Section 1: Remap an Existing Bathymetry Dataset\n",
+    "\n",
+    "This needs a `Grid` to attach the bathymetry to. See [Grids](grids.ipynb) for how to\n",
+    "build one. Here we build a small throwaway grid so this notebook runs on its own."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s1-grid",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.grid import Grid\n",
+    "\n",
+    "grid = Grid(\n",
+    "  resolution = 0.05, # in degrees\n",
+    "  xstart = 278.0, # min longitude in [0, 360]\n",
+    "  lenx = 3.0, # longitude extent in degrees\n",
+    "  ystart = 7.0, # min latitude in [-90, 90]\n",
+    "  leny = 3.0, # latitude extent in degrees\n",
+    "  name = \"panama1\",\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s1-topo",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.topo import Topo\n",
+    "\n",
+    "topo = Topo(\n",
+    "    grid = grid,\n",
+    "    min_depth = 9.5, # in meters\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s1-set",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from pathlib import Path\n",
+    "\n",
+    "bathymetry_path= Path(\"<GEBCO>\")\n",
+    "\n",
+    "if not bathymetry_path.exists():\n",
+    "    raise FileNotFoundError(\"Bathymetry file not found, please replace with path to bathymetry file\")\n",
+    "\n",
+    "topo.set_from_dataset(\n",
+    "    bathymetry_path = bathymetry_path,\n",
+    "    longitude_coordinate_name=\"lon\",\n",
+    "    latitude_coordinate_name=\"lat\",\n",
+    "    vertical_coordinate_name=\"elevation\"\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s1-plot",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "topo.depth.plot()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s2-h",
+   "metadata": {},
+   "source": [
+    "(topo-editor)=\n",
+    "## Section 2: Interactive Editing (`TopoEditor`)\n",
+    "\n",
+    "`TopoEditor` is an ipywidgets-based bathymetry editor with undo/redo, version-controlled\n",
+    "edits (a per-domain `TopoLibrary/` directory records every change as a git-style\n",
+    "operation), and live plotting, useful for fixing isolated basins, carving channels, or\n",
+    "smoothing coastlines before case creation."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s2-widget",
+   "metadata": {
+    "tags": [
+     "ci-skip"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "%matplotlib ipympl\n",
+    "from CrocoDash.topo_editor import TopoEditor\n",
+    "TopoEditor(topo)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s3-h",
+   "metadata": {},
+   "source": [
+    "(topo-pregenerated)=\n",
+    "## Section 3: Pre-Generated or Flat Bathymetry\n",
+    "\n",
+    "Two more ways to get a `Topo` without remapping a dataset:\n",
+    "- **[Section 3.1](#topo-load-file)**: load a topo file that already matches your grid.\n",
+    "- **[Section 3.2](#topo-flat)**: a constant-depth ocean, useful for idealized/test cases."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s3-1-h",
+   "metadata": {},
+   "source": [
+    "(topo-load-file)=\n",
+    "### Section 3.1: Load a Pre-Generated Topo File\n",
+    "\n",
+    "Use this when you already have a topography file that matches your grid, e.g. from a\n",
+    "previous run or a shared community grid like NWA12."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s3-1-topo",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from CrocoDash.grid import Grid\n",
+    "from CrocoDash.topo import Topo\n",
+    "\n",
+    "grid = Grid.from_supergrid(\"<NWA_HGRID>\")\n",
+    "\n",
+    "bathymetry_path = \"<NWA_BATHY>\"\n",
+    "\n",
+    "topo = Topo.from_topo_file(\n",
+    "    grid=grid,\n",
+    "    topo_file_path=bathymetry_path,\n",
+    "    min_depth=5,\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s3-1-plot",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "topo.depth.plot()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "s3-2-h",
+   "metadata": {},
+   "source": [
+    "(topo-flat)=\n",
+    "### Section 3.2: Flat Bathymetry\n",
+    "\n",
+    "For idealized or test domains, skip remapping entirely and set a constant depth with\n",
+    "`topo.set_flat(depth)`, used throughout this gallery's synthetic-domain examples (e.g.\n",
+    "[Interior OBC Segments](interior_obc_segments.ipynb))."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "s3-2-topo",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "flat_topo = Topo(grid, min_depth=10.0, git=False)\n",
+    "flat_topo.set_flat(1000.0)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "next-steps",
+   "metadata": {},
+   "source": [
+    "## Next steps\n",
+    "\n",
+    "Once you have a `Grid`, `Topo`, and `VGrid` (see [Grids](grids.ipynb)), pass them to\n",
+    "`Case`. See [Case Setup](case_setup.ipynb)."
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.15"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
