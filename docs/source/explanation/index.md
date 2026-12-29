@@ -36,3 +36,9 @@ flowchart LR
 3a_configure_forcings
 3b_process_forcings
 ```
+
+```{toctree}
+:maxdepth: 1
+
+sharing
+```
