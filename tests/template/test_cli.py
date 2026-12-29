@@ -25,7 +25,7 @@ def test_template_notebook_no_machine(tmp_path):
     assert output.exists()
     nb = nbformat.read(output, as_version=4)
     code = "\n".join(c.source for c in nb.cells if c.cell_type == "code")
-    assert "<GEBCO>" in code, "Placeholders should remain when --machine is not set"
+    assert "<PROJECT>" in code, "Placeholders should remain when --machine is not set"
 
 
 def test_template_notebook_with_machine(tmp_path):
@@ -34,7 +34,7 @@ def test_template_notebook_with_machine(tmp_path):
     assert output.exists()
     nb = nbformat.read(output, as_version=4)
     code = "\n".join(c.source for c in nb.cells if c.cell_type == "code")
-    assert "<GEBCO>" not in code, "Placeholders should be replaced with --machine"
+    assert "<PROJECT>" not in code, "Placeholders should be replaced with --machine"
     # Assert *a* known path was injected (load from source rather than hardcoding)
     glade_paths = load_paths("glade")
     assert any(
@@ -50,7 +50,7 @@ def test_template_python_no_machine(tmp_path):
     run_main(["template", "--output", str(output)])
     assert output.exists()
     text = output.read_text()
-    assert "<GEBCO>" in text, "Placeholders should remain when --machine is not set"
+    assert "<PROJECT>" in text, "Placeholders should remain when --machine is not set"
     assert text.startswith("# %%"), "First cell must start with # %% marker"
 
 
@@ -59,7 +59,7 @@ def test_template_python_with_machine(tmp_path):
     run_main(["template", "--output", str(output), "--machine", "glade"])
     assert output.exists()
     text = output.read_text()
-    assert "<GEBCO>" not in text
+    assert "<PROJECT>" not in text
     glade_paths = load_paths("glade")
     assert any(v in text for v in glade_paths.values())
     assert text.startswith("# %%"), "First cell must start with # %% marker"

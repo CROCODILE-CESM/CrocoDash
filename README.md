@@ -30,13 +30,13 @@ editing and a `raw_data_access` registry for downloading public datasets.
 4. Test the installation:
    `pytest tests/test_installation.py`
 
-CrocoDash also needs a CESM install. See the [installation](https://crocodile-cesm.github.io/CrocoDash/latest/installation.html) page for the full steps.
+CrocoDash also needs a CESM install. See the [installation](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/installation.html) page for the full steps.
 
 ## Get started
 
-1. Walk through the [tutorials](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/tutorial-ocn) for an easy introduction.
+1. Walk through the [tutorials](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/tutorial.html) for an easy introduction.
 2. Browse the [gallery of demos](https://crocodile-cesm.github.io/CrocoGallery/latest/) for more use cases.
-3. Read the [user guide](https://crocodile-cesm.github.io/CrocoDash/latest/for_users/index.html) for step-by-step docs.
+3. Read the [user guide](https://crocodile-cesm.github.io/CrocoDash/latest/how_to/index.html) for step-by-step docs.
 
 ## Tell us how you use CrocoDash
 
