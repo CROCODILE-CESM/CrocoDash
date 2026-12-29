@@ -5,8 +5,9 @@ Welcome! If you want to understand, modify, or extend CrocoDash, start here.
 ## Start with the architecture
 
 The **[Architecture](architecture.md)** page covers how the modules fit
-together, which registries CrocoDash exposes, where to add new things, and how
-to run the tests. Read that first if you're new to the codebase.
+together, which registries CrocoDash exposes, and where to add new things. Read
+that first if you're new to the codebase. For running the tests, see
+[Contributing](contributing.md).
 
 ## Extension guides
 
@@ -27,14 +28,28 @@ extension points have dedicated guides:
   these docs.
 
 ```{toctree}
+:caption: Explanation
 :maxdepth: 1
 
 architecture
-adding_data_access
+```
+
+```{toctree}
+:caption: How-to
+:maxdepth: 1
+
 adding_forcing_configurations
-config_compatibility
-submodule_api_usage
+adding_data_access
+contributing
 edit_docs
+```
+
+```{toctree}
+:caption: Reference
+:maxdepth: 1
+
+submodule_api_usage
+config_compatibility
 Semi-Official ChangeLog <https://github.com/CROCODILE-CESM/CrocoDash/discussions/138>
 ```
 

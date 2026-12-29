@@ -43,36 +43,12 @@ That one call:
 :::{admonition} Picking a compset
 :class: tip
 Not sure which `compset=` to pass? See the
-**[regional compsets table in Compsets & Inputs](compsets_and_inputs.md#available-compset-aliases)**
+**[regional compsets table in Regional Compsets](../reference/compsets.md#available-compset-aliases)**
 for the aliases CrocoDash ships with (`CR_JRA`, `CR1850MARBL_JRA_GLOFAS`, `GR_JRA`, …)
 and which model components each activates.
 :::
 
-## Required arguments
-
-| Argument | Type | Meaning |
-|---|---|---|
-| `cesmroot` | path | Root of your existing CESM checkout. Must already exist. |
-| `caseroot` | path | Where the CESM case directory will be created. Must NOT already exist (unless `override=True`). |
-| `inputdir` | path | Where CrocoDash writes grid + forcing input files. Must NOT already exist (unless `override=True`). |
-| `compset` | str | Either an alias (e.g. `"CR_JRA"`) or a full long name. See [Compsets & Inputs](compsets_and_inputs.md). |
-| `ocn_grid` | `Grid` | Your horizontal grid from Step 1. |
-| `ocn_topo` | `Topo` | Your bathymetry from Step 1. |
-| `ocn_vgrid` | `VGrid` | Your vertical grid from Step 1. |
-
-## Useful optional arguments
-
-| Argument | Default | Notes |
-|---|---|---|
-| `machine` | `None` | CESM machine name (e.g. `"derecho"`). Required — `Case` raises a `ValueError` if it can't be determined. |
-| `project` | `None` | Project/account code. Required on machines that use accounting. |
-| `atm_grid_name` | `"TL319"` | Atmosphere grid (data-atmosphere resolution). |
-| `rof_grid_name` | `None` | Runoff grid. Auto-inferred from compset; required only when multiple options are available. |
-| `ntasks_ocn` | From ocean points | Number of MPI tasks for MOM6, and for CICE and WW3 when active. Without it, `configure_forcings()` gives one task per 170 ocean points (60 with MARBL). DATM, DROF and the mediator get at least 56 tasks, up to one node. |
-| `job_queue` | CESM default | Batch queue. |
-| `job_wallclock_time` | CESM default | Wallclock (`hh:mm:ss`). |
-| `ninst` | `1` | Number of model instances (ensemble size). |
-| `override` | `False` | Delete an existing `caseroot` / `inputdir` first, along with the `bld` and `run` folders a case of the same name left in `CIME_OUTPUT_ROOT/<case name>`. Nothing else there is deleted. |
+For every argument, see [Case Arguments](../reference/case_arguments.md).
 
 ## What `Case.__init__` does, in order
 
@@ -134,32 +110,35 @@ from CrocoDash.forcing.base import ForcingConfigRegistry
 required = ForcingConfigRegistry.find_required_configurators(case.compset_lname)
 ```
 
-## Compset properties on the `Case`
+## Input Parameters
 
-`Case` exposes a few convenience properties derived from your compset:
+### Generated Files
 
-| Property | True when… |
-|---|---|
-| `case.cice_in_compset` | `"CICE"` appears in the compset longname |
-| `case.runoff_in_compset` | `"SROF"` is **not** in the compset longname (i.e. active/data runoff) |
-| `case.bgc_in_compset` | `"%MARBL"` appears in the compset longname |
-| `case.ww3_in_compset` | `"WW3"` appears in the compset longname |
+When you run case preview (or setup), CESM generates several MOM6 configuration files:
 
-These are handy for branching in user scripts and are also what the forcing
-configurators use internally to decide which configurators are compatible.
+- **`MOM_input`** - Main namelist controlling MOM6 parameters
+- **`diag_table`** - Diagnostic output configuration
 
-## Common pitfalls
+These files are initially placed in the case's `CaseDocs` directory for reference.
 
-- **`Given caseroot ... already exists!`** — pass `override=True` *or* pick a fresh path. `override=True` is safe for iteration but will remove the prior case directory.
-- **`compset must be a valid CESM compset long name or alias.`** — aliases are resolved against your CESM checkout's compset list. If the alias isn't in the available compsets, you either have the wrong `cesmroot` or your CESM checkout doesn't include the CROCODILE compset fork.
-- **Only MOM6-based compsets are supported.** CrocoDash enforces `MOM6`, `SLND`, and `SGLC` in the compset longname, and rejects `DWAV`. Active land and glacier models are not supported. Waves are: use `SWAV` for stub waves or `WW3` for the active wave model.
-- **Machine requires a project.** If your machine has accounting, `project=` is not optional.
+### How Defaults Are Generated
+
+1. **MOM_interface** - CESM's bridge component for MOM6
+   - Located in: `components/mom` in CESM sandboxes
+   - Generates default files based on grid and component settings
+   - Files generated via `preview_namelists()` which calls MOM_interface to validate and generate files
+
+2. **Default Recommendations** - CrocoDash (and the %REGIONAL compset) provides tested defaults
+   - Grid-aware settings (domain size, resolution)
+   - Physics settings appropriate for regional domains
+   - Diagnostic settings for common use cases
 
 ## Next steps
 
 - **[3a. Configure Forcings](3a_configure_forcings.md)** — declare the data your case needs
 - **[3b. Process Forcings](3b_process_forcings.md)** — generate the forcing files
-- **[Compsets & Inputs](compsets_and_inputs.md)** — reference for compset aliases and MOM6 parameter tuning
+- **[Regional Compsets](../reference/compsets.md)** — reference for compset aliases
+- **[Input Parameters](../how_to/input_parameters.md)** — changing MOM6 parameters
 
 ## See also
 

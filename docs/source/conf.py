@@ -34,10 +34,29 @@ author = "CROCODILE"
 extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
-    "nbsphinx",
-    "myst_parser",
+    "myst_nb",  # Markdown (MyST) pages and notebooks
     "sphinxcontrib.mermaid",
+    "sphinx_reredirects",  # old page URLs forward to their new location
 ]
+
+# Pages that moved in the Get Started / How-To / Reference / Explanation layout.
+# Each old page becomes a small page that forwards to the new one (path is
+# relative to the old page).
+redirects = {
+    "installation": "get_started/installation.html",
+    "for_users/index": "../explanation/index.html",
+    "for_users/1_grids": "../explanation/1_grids.html",
+    "for_users/2_case_setup": "../explanation/2_case_setup.html",
+    "for_users/3a_configure_forcings": "../explanation/3a_configure_forcings.html",
+    "for_users/3b_process_forcings": "../explanation/3b_process_forcings.html",
+    "for_users/cli": "../reference/cli.html",
+    "for_users/compsets_and_inputs": "../reference/compsets.html",
+    "for_users/datasets": "../reference/datasets.html",
+    "for_users/additional_resources": "../reference/additional_resources.html",
+    "for_users/container": "../how_to/container.html",
+    "for_users/shareable": "../how_to/shareable.html",
+    "for_users/template": "../how_to/cli_workflow.html",
+}
 
 # Let MyST recognise ```{mermaid}``` fenced blocks as directives.
 myst_enable_extensions = ["colon_fence"]
@@ -54,9 +73,9 @@ exclude_patterns = []
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = "sphinx_book_theme"
+html_theme = "pydata_sphinx_theme"
 html_static_path = ["_static"]
-nbsphinx_execute = "never"
+nb_execution_mode = "off"  # notebooks are shown, not run
 html_logo = "_static/crocodile.png"
 html_favicon = "_static/crocodile.png"
 
@@ -68,7 +87,7 @@ ANNOUNCEMENT = (
     f'<a href="{USE_CASE_FORM_URL}" target="_blank" rel="noopener">2-minute form</a>.'
 )
 
-# Version dropdown in the left sidebar. Every copy of the docs reads the list
+# Version dropdown in the header. Every copy of the docs reads the list
 # published with latest. The list is written here from the git tags: latest, one
 # entry per release (tags vX.Y.Z become vX.Y), then the 2025 workshop copy.
 # deploy_sphinx_docs.yml publishes a release tag's build at /CrocoDash/vX.Y/.
@@ -114,21 +133,18 @@ DOCS_VERSION = "latest"
 if os.environ.get("GITHUB_REF_TYPE") == "tag":
     DOCS_VERSION = release_of(os.environ["GITHUB_REF_NAME"])
 
+# Header: logo, then one tab per entry of the toctree in index.md, then the
+# version dropdown, light/dark switch and GitHub icon.
 html_theme_options = {
     "announcement": ANNOUNCEMENT,
+    "logo": {"text": "CrocoDash"},
+    "github_url": "https://github.com/CROCODILE-CESM/CrocoDash",
+    "navbar_align": "left",
     "switcher": {
         "json_url": f"{PAGES_URL}/latest/_static/switcher.json",
         "version_match": DOCS_VERSION,
     },
-}
-html_sidebars = {
-    "**": [
-        "navbar-logo.html",
-        "version-switcher",
-        "icon-links.html",
-        "search-button-field.html",
-        "sbt-sidebar-nav.html",
-    ]
+    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
 }
 html_css_files = ["announcement.css"]
 html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
