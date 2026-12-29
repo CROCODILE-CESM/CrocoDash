@@ -180,3 +180,46 @@ If you `cd` into `inputdir/extract_forcings/` (the directory that contains `conf
 ## `crocodash bundle`, `fork`, `duplicate`
 
 For sharing cases with others, see [Shareable Configuration](../how_to/shareable.md).
+
+### Bundle
+
+```bash
+crocodash bundle \
+  --caseroot /path/to/case \
+  --output-dir /path/to/bundle_dir \
+  --cesmroot /path/to/cesm \
+  --machine derecho \
+  --project PROJ123
+```
+
+### Fork
+
+```bash
+# Interactive (guided YAML review + plan prompts)
+crocodash fork \
+  --bundle /path/to/bundle \
+  --caseroot /path/to/new_case \
+  --inputdir /path/to/new_inputdir \
+  --cesmroot /path/to/cesm \
+  --machine derecho \
+  --project PROJ123
+
+# Non-interactive plan (YAML review still runs)
+crocodash fork \
+  --bundle /path/to/bundle \
+  --caseroot /path/to/new_case \
+  --inputdir /path/to/new_inputdir \
+  --cesmroot /path/to/cesm \
+  --machine derecho \
+  --project PROJ123 \
+  --plan '{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'
+```
+
+### Duplicate
+
+```bash
+crocodash duplicate \
+  --source /path/to/existing_case \
+  --case /path/to/new_case \
+  --inputdir /path/to/new_inputdir
+```
