@@ -56,7 +56,7 @@ crocodash template --output my_case.py --machine glade
 # YAML config with GLADE paths pre-filled
 crocodash template --output my_case.yaml --machine glade
 
-# Start from a different gallery notebook instead of the default tutorial
+# Start from a different gallery notebook instead of the default
 crocodash template --output my_marbl_case.ipynb --machine glade \
   --notebook crocodash.projects.marbl
 
