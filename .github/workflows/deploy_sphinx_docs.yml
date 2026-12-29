@@ -3,6 +3,7 @@ name: Deploy Sphinx Documentation
 on:
   push:
     branches: [main]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]  # a release: published at /CrocoDash/vX.Y/
   pull_request:
   workflow_dispatch:
 
@@ -17,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
             submodules: recursive
+            fetch-depth: 0  # conf.py lists the versions from the git tags
       - uses: mamba-org/setup-micromamba@v2
         with:
           environment-name: CrocoDash
@@ -85,3 +87,28 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: _build/
           destination_dir: latest
+
+      - name: Release folder and version list
+        id: release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          echo "folder=${GITHUB_REF_NAME%.*}" >> "$GITHUB_OUTPUT"  # v1.1.0 -> v1.1
+          mkdir _switcher && cp _build/_static/switcher.json _switcher/
+      - name: Publish the release at /CrocoDash/vX.Y/
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          publish_branch: gh-pages
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: _build/
+          destination_dir: ${{ steps.release.outputs.folder }}
+      - name: Give latest the new version list
+        # Every copy's dropdown reads latest/_static/switcher.json.
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          publish_branch: gh-pages
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: _switcher/
+          destination_dir: latest/_static
+          keep_files: true

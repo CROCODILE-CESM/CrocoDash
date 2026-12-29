@@ -2,9 +2,11 @@
 #
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
-import sys
+import json
 import os
+import re
 import subprocess
+import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.abspath("../.."))
@@ -65,6 +67,68 @@ ANNOUNCEMENT = (
     "<strong>Using CrocoDash?</strong> Tell us about your project in a "
     f'<a href="{USE_CASE_FORM_URL}" target="_blank" rel="noopener">2-minute form</a>.'
 )
-html_theme_options = {"announcement": ANNOUNCEMENT}
+
+# Version dropdown in the left sidebar. Every copy of the docs reads the list
+# published with latest. The list is written here from the git tags: latest, one
+# entry per release (tags vX.Y.Z become vX.Y), then the 2025 workshop copy.
+# deploy_sphinx_docs.yml publishes a release tag's build at /CrocoDash/vX.Y/.
+PAGES_URL = "https://crocodile-cesm.github.io/CrocoDash"
+
+
+def release_of(tag):
+    return ".".join(tag.split(".")[:2])  # v1.0.1 -> v1.0
+
+
+tags = subprocess.run(
+    ["git", "tag", "--list", "v*"],
+    capture_output=True,
+    text=True,
+    cwd=Path(__file__).parent,
+).stdout.split()
+releases = {release_of(t) for t in tags if re.fullmatch(r"v\d+\.\d+\.\d+", t)}
+versions = [
+    {
+        "name": "latest",
+        "version": "latest",
+        "url": f"{PAGES_URL}/latest/",
+        "preferred": True,
+    }
+]
+for v in sorted(
+    releases, key=lambda v: [int(n) for n in v[1:].split(".")], reverse=True
+):
+    versions.append({"name": v, "version": v, "url": f"{PAGES_URL}/{v}/"})
+versions.append(
+    {
+        "name": "2025 workshop",
+        "version": "workshop_2025",
+        "url": f"{PAGES_URL}/workshop_2025/",
+    }
+)
+(Path(__file__).parent / "_static" / "switcher.json").write_text(
+    json.dumps(versions, indent=2)
+)
+
+# A build of a release tag marks itself as that release; everything else is latest.
+DOCS_VERSION = "latest"
+if os.environ.get("GITHUB_REF_TYPE") == "tag":
+    DOCS_VERSION = release_of(os.environ["GITHUB_REF_NAME"])
+
+html_theme_options = {
+    "announcement": ANNOUNCEMENT,
+    "switcher": {
+        "json_url": f"{PAGES_URL}/latest/_static/switcher.json",
+        "version_match": DOCS_VERSION,
+    },
+}
+html_sidebars = {
+    "**": [
+        "navbar-logo.html",
+        "version-switcher",
+        "icon-links.html",
+        "search-button-field.html",
+        "sbt-sidebar-nav.html",
+    ]
+}
 html_css_files = ["announcement.css"]
 html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
