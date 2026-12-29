@@ -24,46 +24,6 @@ Forcing configuration is managed by the `CrocoDash.forcing` package through a re
    - Applies CESM/MOM6 case settings
    - Serializes configuration for forcing extraction
 
-## Common Configuration Examples
-
-Here are typical forcing configurations you might use. Note that `date_range` is
-always required — it drives the initial and boundary condition extraction that every
-case needs, and optional configurators (like tides) derive their reference dates from it.
-
-### Tidal Forcing
-```python
-case.configure_forcings(
-    date_range=["2020-01-01 00:00:00", "2020-02-01 00:00:00"],
-    tpxo_elevation_filepath="/path/to/h_tpxo9.v1.nc",
-    tpxo_velocity_filepath="/path/to/u_tpxo9.v1.nc",
-    tidal_constituents=["M2", "K1"],
-)
-```
-
-### Biogeochemistry (BGC)
-```python
-case.configure_forcings(
-    date_range=["2020-01-01 00:00:00", "2020-02-01 00:00:00"],
-    # BGC configuration if "MARBL" in compset
-    marbl_ic_filepath="/path/to/bgc_ic.nc",
-    # ... other BGC options
-)
-```
-
-### Runoff
-```python
-case.configure_forcings(
-    date_range=["2020-01-01 00:00:00", "2020-02-01 00:00:00"],
-    # Runoff if "DROF" is in the compset: the runoff grid and mesh are the
-    # case's own (ROF_GRID / ROF_DOMAIN_MESH).
-    # Optional smoothing parameters in km — must be given together, or omitted
-    # to let CrocoDash suggest values from the ocean mesh resolution:
-    rmax=8,
-    fold=16,
-    # ... other runoff options
-)
-```
-
 ## How to Check What's Required
 
 Before calling `configure_forcings()`, you can check what configuration options are required for your compset. It will also be printed on case initialization:
