@@ -6,17 +6,7 @@ CrocoDash is part of the CROCODILE project. Please see the [project description]
 
 ## Get Started
 
-Get started with our documentation: [https://crocodile-cesm.github.io/CrocoDash/](https://crocodile-cesm.github.io/CrocoDash/)
-
-## Description
-
-CrocoDash brings regional MOM6 inside CESM. It's a lightweight package that
-orchestrates four steps, one module per step:
-
-1. **Grids** — horizontal grid, bathymetry, and vertical grid (via [mom6_forge](https://github.com/NCAR/mom6_forge))
-2. **Case setup** — create a CESM regional MOM6 case (via [VisualCaseGen](https://github.com/ESMCI/visualCaseGen))
-3. **Configure forcings** — declare tides, BGC, rivers, ICs, etc. for your case
-4. **Process forcings** — download, regrid, and format the actual data (via [regional-mom6](https://github.com/CROCODILE-CESM/regional-mom6))
+Get started with our documentation: [https://crocodile-cesm.github.io/CrocoDash/latest/get_started/index.html](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/index.html)
 
 
 ## Tell us how you use CrocoDash
