@@ -426,7 +426,7 @@
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="compsets_and_inputs.html">Regional Compsets &amp; Input Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compsets.html">Regional Compsets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="datasets.html">Accessing Raw Data (raw_data_access)</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="api.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Case Arguments and Properties</a></li>
@@ -531,7 +531,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compset</span></code></p></td>
 <td><p>str</p></td>
-<td><p>Either an alias (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code>) or a full long name. See <a class="reference internal" href="compsets_and_inputs.html"><span class="std std-doc">Compsets &amp; Inputs</span></a>.</p></td>
+<td><p>Either an alias (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code>) or a full long name. See <a class="reference internal" href="compsets.html"><span class="std std-doc">Regional Compsets</span></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ocn_grid</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Grid</span></code></p></td>
@@ -627,6 +627,27 @@
 <p>These are handy for branching in user scripts and are also what the forcing
 configurators use internally to decide which configurators are compatible.</p>
 </section>
+<section id="case-state-file">
+<h2>Case State File<a class="headerlink" href="#case-state-file" title="Link to this heading">#</a></h2>
+<p>At the end of <code class="docutils literal notranslate"><span class="pre">Case.__init__</span></code>, CrocoDash writes a <code class="docutils literal notranslate"><span class="pre">_crocodash_state.json</span></code> file into the caseroot. It records the construction parameters needed to reconstruct or inspect the case later:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"inputdir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/croc_input/mycase"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cesmroot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/CROCESM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"supergrid_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/.../ocean_hgrid_mygrid_abc123.nc"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"topo_path"</span><span class="p">:</span><span class="w">      </span><span class="s2">"/path/to/.../ocean_topog_mygrid_abc123.nc"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"vgrid_path"</span><span class="p">:</span><span class="w">     </span><span class="s2">"/path/to/.../ocean_vgrid_mygrid_abc123.nc"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"grid_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mygrid"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"session_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"compset_lname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"machine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"derecho"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NCGD0011"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"atm_grid_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TL319"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This file is read by <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">dump</span></code> to reconstruct a YAML config, and by <code class="docutils literal notranslate"><span class="pre">bundle</span></code>/<code class="docutils literal notranslate"><span class="pre">fork</span></code>/<code class="docutils literal notranslate"><span class="pre">duplicate</span></code> to avoid re-parsing CIME. It is the paired counterpart to <code class="docutils literal notranslate"><span class="pre">inputdir/extract_forcings/config.json</span></code>, which records forcing configuration written by <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code>.</p>
+<p>Both files carry a <code class="docutils literal notranslate"><span class="pre">schema_version</span></code>, each versioned on its own. Reading a file whose MAJOR.MINOR doesn’t match what the installed CrocoDash supports raises an error; recreate the case with the current CrocoDash. A <code class="docutils literal notranslate"><span class="pre">config.json</span></code> written before versioning has no <code class="docutils literal notranslate"><span class="pre">schema_version</span></code> and is read as <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>; a <code class="docutils literal notranslate"><span class="pre">_crocodash_state.json</span></code> without one is accepted with a warning.</p>
+</section>
 </section>
 
 
@@ -679,6 +700,7 @@ configurators use internally to decide which configurators are compatible.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-arguments">Required arguments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-optional-arguments">Useful optional arguments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-properties-on-the-case">Compset properties on the <code class="docutils literal notranslate"><span class="pre">Case</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-state-file">Case State File</a></li>
 </ul>
   </nav></div>
 

@@ -432,6 +432,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Case</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="case_setup.html">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input_parameters.html">Input Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav.html">Ocean + Waves</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Ocean + Waves + Sea Ice</a></li>
 </ul>
@@ -519,73 +520,9 @@
 <li><p><strong>Sea Ice Outflow conditions</strong></p></li>
 <li><p><strong>Sea Ice initial and boundary conditions</strong></p></li>
 </ol>
-<p>Recall that a typical workflow of utilizing CrocoDash consists of four main steps:</p>
-<ol class="arabic simple">
-<li><p>Generate a regional MOM6 domain.</p></li>
-<li><p>Create the CESM case.</p></li>
-<li><p>Prepare forcing data.</p></li>
-<li><p>Build and run the case.</p></li>
-</ol>
-<p>The first step in running CrocoDash is installing it! Please go to https://crocodile-cesm.github.io/CrocoDash/latest/get_started/installation.html to install CrocoDash!</p>
 <section id="section-1-generate-a-regional-mom6-domain">
 <h2>SECTION 1: Generate a regional MOM6 domain<a class="headerlink" href="#section-1-generate-a-regional-mom6-domain" title="Link to this heading">#</a></h2>
-<p>We begin by defining a regional MOM6 domain using CrocoDash. To do so, we first generate a horizontal grid. We then generate the topography by remapping an existing bathymetric dataset to our horizontal grid. Finally, we define a vertical grid.</p>
-<section id="step-1-1-horizontal-grid">
-<h3>Step 1.1: Horizontal Grid<a class="headerlink" href="#step-1-1-horizontal-grid" title="Link to this heading">#</a></h3>
-<p>📖 <a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grid documentation</span></a></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># from CrocoDash.grid import Grid</span>
-
-<span class="c1"># grid = Grid(</span>
-<span class="c1">#  resolution = 1/8, # in degrees</span>
-<span class="c1">#  xstart = 177, # min longitude in [0, 360]</span>
-<span class="c1">#  lenx = 27.0, # longitude extent in degrees</span>
-<span class="c1">#  ystart = 55.0, # min latitude in [-90, 90]</span>
-<span class="c1">#  leny = 12.0, # latitude extent in degrees</span>
-<span class="c1">#  name = "bering",</span>
-<span class="c1"># )</span>
-</pre></div>
-</div>
-</div>
-</div>
-</section>
-<section id="step-1-2-topography">
-<h3>Step 1.2: Topography<a class="headerlink" href="#step-1-2-topography" title="Link to this heading">#</a></h3>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># from CrocoDash.topo import Topo</span>
-
-<span class="c1"># topo = Topo(</span>
-<span class="c1">#     grid = grid,</span>
-<span class="c1">#     min_depth = 9.5, # in meters</span>
-<span class="c1"># )</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#from pathlib import Path</span>
-
-<span class="c1">#bathymetry_path= Path("&lt;GEBCO_LOWRES&gt;")</span>
-<span class="c1"># The GEBCO bathymetry path on Derecho is: &lt;GEBCO&gt;</span>
-
-<span class="c1">#if not bathymetry_path.exists():</span>
-<span class="c1">#    raise FileNotFoundError("Bathymetry file not found, please replace with path to bathymetry file")</span>
-
-<span class="c1">#topo.set_from_dataset(</span>
-<span class="c1">#    bathymetry_path = bathymetry_path,</span>
-<span class="c1">#    longitude_coordinate_name="lon",</span>
-<span class="c1">#    latitude_coordinate_name="lat",</span>
-<span class="c1">#    vertical_coordinate_name="elevation",</span>
-<span class="c1">#    depth_method = "xesmf",</span>
-<span class="c1">#    mask_method = "dataset"</span>
-<span class="c1">#)</span>
-</pre></div>
-</div>
-</div>
-</div>
+<p>This reuses the grid, bathymetry and vertical grid from <a class="reference internal" href="tutorial-ocn-wav.html"><span class="std std-doc">Ocean + Waves</span></a>. Run that first, then read them back in:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The grid and topography are the same as the ocean-wave tutorial (tutorial-ocn-wav.ipynb),</span>
@@ -615,48 +552,6 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">topo</span><span class="o">.</span><span class="n">basintmask</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">aspect</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">nx</span> <span class="o">/</span> <span class="n">grid</span><span class="o">.</span><span class="n">ny</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#topo.keep_largest_basin()</span>
-<span class="c1">#topo.basintmask.plot(size=4, aspect = grid.nx / grid.ny)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Optionally, uncomment the below lines to further modify the topography interactively</span>
-<span class="c1">#%matplotlib ipympl</span>
-<span class="c1">#from CrocoDash.topo_editor import TopoEditor</span>
-<span class="c1">#TopoEditor(topo)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</section>
-<section id="step-1-3-vertical-grid">
-<h3>Step 1.3: Vertical Grid<a class="headerlink" href="#step-1-3-vertical-grid" title="Link to this heading">#</a></h3>
-<p>📖 <a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grid documentation</span></a></p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#from CrocoDash.vgrid import VGrid</span>
-
-<span class="c1">#vgrid  = VGrid.hyperbolic(</span>
-<span class="c1">#    nk = 32, # number of vertical levels</span>
-<span class="c1">#    depth = topo.max_depth,</span>
-<span class="c1">#    ratio=50.0 # target ratio of top to bottom layer thicknesses</span>
-<span class="c1">#)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
 
 <span class="n">vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">ocn_wav_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"ocean_vgrid_bering_*.nc"</span><span class="p">))))</span>
@@ -664,39 +559,10 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="c1"># Create the plot</span>
-<span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="n">vgrid</span><span class="o">.</span><span class="n">zi</span><span class="p">:</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">)</span>  <span class="c1"># Horizontal lines</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">vgrid</span><span class="o">.</span><span class="n">zi</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">vgrid</span><span class="o">.</span><span class="n">zi</span><span class="p">)</span> <span class="o">-</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># Invert y-axis so deeper values go down</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Depth"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Vertical Grid"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</section>
 </section>
 <section id="section-2-create-the-cesm-case">
 <h2>SECTION 2: Create the CESM case<a class="headerlink" href="#section-2-create-the-cesm-case" title="Link to this heading">#</a></h2>
-<p>After generating the MOM6 domain, the next step is to create a CESM case using CrocoDash. This process is straightforward and involves instantiating the CrocoDash Case object. The Case object requires the following inputs:</p>
-<ul class="simple">
-<li><p>CESM Source Directory: A local path to a compatible CESM source copy. For the workshop, this is the <code class="docutils literal notranslate"><span class="pre">CESM/</span></code> folder of your CROCODILEworkspace install.</p></li>
-<li><p>Case Name: A unique name for the CESM case. For the workshop, cases go in the <code class="docutils literal notranslate"><span class="pre">croc_cases/</span></code> folder of your CROCODILEworkspace install, in a folder named after the case.</p></li>
-<li><p>Input Directory: The directory where all necessary input files will be written. You don’t need to put anything in it: CrocoDash creates it and fills it with the grid, bathymetry and forcing files automatically. For the workshop, it’s the <code class="docutils literal notranslate"><span class="pre">croc_input/</span></code> folder of your CROCODILEworkspace install.</p></li>
-<li><p>MOM6 Domain Objects: The horizontal grid, topography, and vertical grid created in the previous section.</p></li>
-<li><p>Project ID: (Optional) A project ID, if required by the machine. For the workshop, use <code class="docutils literal notranslate"><span class="pre">UCGD0009</span></code>.</p></li>
-<li><p>Compset: The set of models to be used in the Case. Standalone Ocean, Ocean-BGC, Ocean-Seaice, Ocean-Wave, etc.</p></li>
-</ul>
-<p>If you installed this notebook with CROCODILEworkspace, these paths and the project ID are already filled in for you in the code below.</p>
-<section id="step-2-1-specify-case-name-and-directories">
-<h3>Step 2.1: Specify case name and directories:<a class="headerlink" href="#step-2-1-specify-case-name-and-directories" title="Link to this heading">#</a></h3>
-<p>Begin by specifying the case name and the necessary directory paths. Ensure the CESM root directory points to your own local copy of CESM. Below is an example setup:</p>
+<p>Set the case paths as in <a class="reference internal" href="../get_started/tutorial.html"><span class="std std-doc">Section 2 of the tutorial</span></a>, with a new case name, then create the case with the new compset.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -716,15 +582,8 @@
 </div>
 </div>
 </div>
-</section>
-<section id="step-2-2-create-the-case">
-<h3>Step 2.2: Create the Case<a class="headerlink" href="#step-2-2-create-the-case" title="Link to this heading">#</a></h3>
-<p>To create the CESM case, instantiate the <code class="docutils literal notranslate"><span class="pre">Case</span></code> object as shown below. This will automatically set up the CESM case based on the provided inputs: The <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> argument specifies the path to your local CESM source directory.
-The <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> argument defines the directory where the case will be created. CrocoDash will handle all necessary namelist modifications and XML changes to align with the MOM6 domain objects generated earlier.
-The <code class="docutils literal notranslate"><span class="pre">job_queue</span></code> and <code class="docutils literal notranslate"><span class="pre">job_wallclock_time</span></code> arguments set the PBS queue and the walltime (<code class="docutils literal notranslate"><span class="pre">hh:mm:ss</span></code>) CESM requests when you submit the run; leave them out to use the machine defaults.</p>
-<p>📖 <a class="reference internal" href="../explanation/2_case_setup.html"><span class="std std-doc">Case documentation</span></a></p>
 <section id="compset-quick-reference">
-<h4>Compset quick-reference<a class="headerlink" href="#compset-quick-reference" title="Link to this heading">#</a></h4>
+<h3>Compset quick-reference<a class="headerlink" href="#compset-quick-reference" title="Link to this heading">#</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">compset</span></code> argument controls which model components are active.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -784,7 +643,6 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </div>
 </section>
 </section>
-</section>
 <section id="section-3-prepare-ocean-wave-and-sea-ice-forcing-data">
 <h2>Section 3: Prepare ocean, wave, and sea ice forcing data<a class="headerlink" href="#section-3-prepare-ocean-wave-and-sea-ice-forcing-data" title="Link to this heading">#</a></h2>
 <p>We need to cut out our ocean and waves forcing. The package expects an initial condition and one time-dependent segment per non-land boundary. Naming convention is <code class="docutils literal notranslate"><span class="pre">&quot;east_unprocessed&quot;</span></code> for segments and <code class="docutils literal notranslate"><span class="pre">&quot;ic_unprocessed&quot;</span></code> for the initial condition.</p>
@@ -814,16 +672,6 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </div>
 </div>
 <p>Notice above that we add two new arguments, <code class="docutils literal notranslate"><span class="pre">&quot;ww3_obc_product_name&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;ww3_obc_function_name&quot;</span></code> for wave boundary conditions. Additionally, we add four arguments for sea ice. <code class="docutils literal notranslate"><span class="pre">restore_ice=True</span></code> together with <code class="docutils literal notranslate"><span class="pre">cice_product_name</span></code> and <code class="docutils literal notranslate"><span class="pre">cice_function_name</span></code> turns on CICE boundary restoring; you must give all three or none. The <code class="docutils literal notranslate"><span class="pre">cice_restart</span></code> product regrids a global CICE restart (<code class="docutils literal notranslate"><span class="pre">restart_path</span></code> and its grid file <code class="docutils literal notranslate"><span class="pre">grid_path</span></code>) onto our domain with a one-cell border. That single file is both CICE’s initial condition and the state the boundary cells are restored toward.</p>
-<div class="tip admonition">
-<p class="admonition-title">Optional forcing additions</p>
-<p>You can extend <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> with any of these before calling <code class="docutils literal notranslate"><span class="pre">process_forcings</span></code>:</p>
-<ul class="simple">
-<li><p><strong>Tides</strong>: <a class="reference internal" href="configure_forcings.html#forcings-tides"><span class="std std-ref">Configure Forcings, Section 3</span></a></p></li>
-<li><p><strong>Chlorophyll</strong>: <a class="reference internal" href="configure_forcings.html#forcings-chlorophyll"><span class="std std-ref">Configure Forcings, Section 4</span></a></p></li>
-<li><p><strong>Alternative data products</strong> (not GLORYS), <a class="reference internal" href="configure_forcings.html#forcings-data-products"><span class="std std-ref">Configure Forcings, Section 2</span></a></p></li>
-<li><p><strong>Long runs / offline OBC</strong>: <a class="reference internal" href="process_forcings.html#process-offline"><span class="std std-ref">Process Forcings, Section 2</span></a></p></li>
-</ul>
-</div>
 </section>
 <section id="step-3-3-process-forcing-data">
 <h3>Step 3.3: Process forcing data<a class="headerlink" href="#step-3-3-process-forcing-data" title="Link to this heading">#</a></h3>
@@ -831,13 +679,6 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 <div class="cell tag_ci-skip docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">process_forcings</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"You can now build and run your case at"</span><span class="p">,</span><span class="n">caseroot</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -854,55 +695,6 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 <span class="o">./</span><span class="n">case</span><span class="o">.</span><span class="n">submit</span>
 </pre></div>
 </div>
-</section>
-<section id="where-to-go-from-here">
-<h2>Where to go from here?<a class="headerlink" href="#where-to-go-from-here" title="Link to this heading">#</a></h2>
-<p>This tutorial covered the basics of CrocoDash. Extend it with features or jump into a real-world example:</p>
-<section id="add-more-components">
-<h3>Add more components<a class="headerlink" href="#add-more-components" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="case_setup.html#case-cice"><span class="std std-ref">Case Setup: Coupling (CICE / BGC)</span></a>: sea ice or biogeochemistry</p></li>
-<li><p><a class="reference internal" href="configure_forcings.html#forcings-tides"><span class="std std-ref">Configure Forcings: Tides</span></a></p></li>
-<li><p><a class="reference internal" href="configure_forcings.html#forcings-chlorophyll"><span class="std std-ref">Configure Forcings: Chlorophyll</span></a></p></li>
-<li><p><a class="reference internal" href="configure_forcings.html#forcings-runoff"><span class="std std-ref">Configure Forcings: Runoff</span></a></p></li>
-</ul>
-</section>
-<section id="try-a-different-domain">
-<h3>Try a different domain<a class="headerlink" href="#try-a-different-domain" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="grids.html#grids-polar"><span class="std std-ref">Grids: Polar Projections</span></a>: Arctic &amp; Antarctic domains</p></li>
-<li><p><a class="reference internal" href="grids.html#grids-pregenerated"><span class="std std-ref">Grids: Pre-Generated or Subset</span></a>: pre-generated supergrid or global subset</p></li>
-</ul>
-</section>
-<section id="real-world-examples">
-<h3>Real-world examples<a class="headerlink" href="#real-world-examples" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary/">NWA12 (North-West Atlantic 1/12°)</a></p></li>
-<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/mom6-cice-antarctica/">Antarctic CICE coupled run</a></p></li>
-<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/use-cases/three-boundary-from-t232/">Low-resolution domain for data assimilation</a></p></li>
-</ul>
-</section>
-<section id="explore-model-output">
-<h3>Explore model output<a class="headerlink" href="#explore-model-output" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/mom6-tools/">mom6-tools Diagnostics</a></p></li>
-<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/carib12-eke-ts/">CARIB12 EKE Analysis</a></p></li>
-<li><p><a class="reference external" href="https://crocodile-cesm.github.io/CrocoGallery/latest/model2obs/">Model–Observation Comparison</a></p></li>
-</ul>
-</section>
-<section id="full-documentation">
-<h3>Full documentation<a class="headerlink" href="#full-documentation" title="Link to this heading">#</a></h3>
-<p>The complete CrocoDash reference is at <strong><a class="reference internal" href="../index.html"><span class="std std-doc">https://crocodile-cesm.github.io/CrocoDash/latest/</span></a></strong>:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="../get_started/installation.html"><span class="std std-doc">Installation</span></a></p></li>
-<li><p><a class="reference internal" href="../explanation/1_grids.html"><span class="std std-doc">Grids (horizontal, topography, vertical)</span></a></p></li>
-<li><p><a class="reference internal" href="../reference/datasets.html"><span class="std std-doc">Available datasets</span></a></p></li>
-<li><p><a class="reference internal" href="../explanation/3b_process_forcings.html"><span class="std std-doc">Forcing extraction</span></a></p></li>
-<li><p><a class="reference internal" href="../explanation/3a_configure_forcings.html"><span class="std std-doc">Forcing configurations</span></a></p></li>
-<li><p><a class="reference internal" href="shareable.html"><span class="std std-doc">Bundling &amp; forking cases</span></a></p></li>
-<li><p><a class="reference internal" href="../api-docs/modules.html"><span class="std std-doc">API reference</span></a></p></li>
-</ul>
-</section>
 </section>
 </section>
 
@@ -953,18 +745,9 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-generate-a-regional-mom6-domain">SECTION 1: Generate a regional MOM6 domain</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-1-horizontal-grid">Step 1.1: Horizontal Grid</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-2-topography">Step 1.2: Topography</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-3-vertical-grid">Step 1.3: Vertical Grid</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-generate-a-regional-mom6-domain">SECTION 1: Generate a regional MOM6 domain</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-create-the-cesm-case">SECTION 2: Create the CESM case</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-1-specify-case-name-and-directories">Step 2.1: Specify case name and directories:</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-2-create-the-case">Step 2.2: Create the Case</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-quick-reference">Compset quick-reference</a></li>
-</ul>
-</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-quick-reference">Compset quick-reference</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-prepare-ocean-wave-and-sea-ice-forcing-data">Section 3: Prepare ocean, wave, and sea ice forcing data</a><ul class="nav section-nav flex-column">
@@ -973,14 +756,6 @@ The <code class="docutils literal notranslate"><span class="pre">job_queue</span
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-build-and-run-the-case">Section 4: Build and run the case</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-from-here">Where to go from here?</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-more-components">Add more components</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-a-different-domain">Try a different domain</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-world-examples">Real-world examples</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-model-output">Explore model output</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-documentation">Full documentation</a></li>
-</ul>
-</li>
 </ul>
   </nav></div>
 
