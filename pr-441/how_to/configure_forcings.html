@@ -453,7 +453,6 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Run and share</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="cli_workflow.html">Running CrocoDash from the CLI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="container.html">Running in a Container</a></li>
 </ul>
@@ -763,6 +762,22 @@ routes:</p>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-02-01 00:00:00"</span><span class="p">],</span>
+    <span class="c1"># Runoff if "DROF" is in the compset: the runoff grid and mesh are the</span>
+    <span class="c1"># case's own (ROF_GRID / ROF_DOMAIN_MESH).</span>
+    <span class="c1"># Optional smoothing parameters in km — must be given together, or omitted</span>
+    <span class="c1"># to let CrocoDash suggest values from the ocean mesh resolution:</span>
+    <span class="n">rmax</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">fold</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="c1"># ... other runoff options</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="section-5-2-custom-runoff-product-advanced">
@@ -1104,6 +1119,25 @@ reads them (<code class="docutils literal notranslate"><span class="pre">INTERP<
 <code class="docutils literal notranslate"><span class="pre">WW3_GRID_INP_DIR</span></code> in the case XML to point at that directory.</p>
 </section>
 </section>
+<section id="troubleshooting-configuration-issues">
+<h2>Troubleshooting Configuration Issues<a class="headerlink" href="#troubleshooting-configuration-issues" title="Link to this heading">#</a></h2>
+<p><strong>“Missing required inputs” error:</strong></p>
+<ul class="simple">
+<li><p>Check what your compset requires using <code class="docutils literal notranslate"><span class="pre">find_required_configurators()</span></code></p></li>
+<li><p>Ensure you’ve provided all user-required arguments</p></li>
+<li><p>Verify file paths exist and are accessible</p></li>
+</ul>
+<p><strong>Configuration not being applied:</strong></p>
+<ul class="simple">
+<li><p>Check if it’s actually valid for your compset with <code class="docutils literal notranslate"><span class="pre">validate_compset_compatibility()</span></code></p></li>
+<li><p>Verify you haven’t misspelled configuration parameter names, because they must be exact to be triggered</p></li>
+</ul>
+<p><strong>“Configuration not active” message:</strong></p>
+<ul class="simple">
+<li><p>This is informational - the configuration isn’t required, compatible, or requested with your compset</p></li>
+<li><p>Only provide inputs for configurations you actually need</p></li>
+</ul>
+</section>
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
 <p>Once configured, move to <a class="reference internal" href="process_forcings.html"><span class="std std-doc">Process Forcings</span></a> to actually
@@ -1191,6 +1225,7 @@ generate the files.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">What it writes</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-configuration-issues">Troubleshooting Configuration Issues</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
 </ul>
   </nav></div>

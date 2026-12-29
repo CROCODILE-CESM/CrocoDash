@@ -30,7 +30,6 @@ process_forcings
 :maxdepth: 1
 
 cli_workflow
-template
 shareable
 container
 ```

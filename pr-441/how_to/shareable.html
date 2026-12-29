@@ -56,7 +56,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Running in a Container" href="container.html" />
-    <link rel="prev" title="Templates" href="template.html" />
+    <link rel="prev" title="Running CrocoDash from the CLI" href="cli_workflow.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -453,7 +453,6 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Run and share</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="cli_workflow.html">Running CrocoDash from the CLI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="template.html">Templates</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Sharing Cases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="container.html">Running in a Container</a></li>
 </ul>
@@ -523,30 +522,7 @@
                   
   <section id="sharing-cases">
 <h1>Sharing Cases<a class="headerlink" href="#sharing-cases" title="Link to this heading">#</a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">CrocoDash.shareable</span></code> module lets you share a configured regional ocean case
-with another user — across machines, institutions, or just between collaborators.</p>
-<p>It sits on top of <a class="reference internal" href="../reference/cli.html"><span class="std std-doc">recipe.py</span></a>, which handles programmatic case creation
-from YAML. The shareable layer adds case inspection, bundling, and an interactive
-guided review for the recipient.</p>
-<hr class="docutils" />
-<section id="the-model-sender-and-recipient">
-<h2>The model: sender and recipient<a class="headerlink" href="#the-model-sender-and-recipient" title="Link to this heading">#</a></h2>
-<p>The <strong>bundle folder</strong> is the artifact that crosses the user boundary.</p>
-<p><strong>Sender</strong> (Person A, has a working case):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>CaseBundle(caseroot)
-  → identify_non_standard_case_info()   # what makes this case unique?
-  → bundle(output_dir)                  # package everything up
-</pre></div>
-</div>
-<p><strong>Recipient</strong> (Person B, gets the bundle folder):</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>ForkBundle(bundle_dir)
-  → fork(cesmroot, machine, ...)        # guided recreation on their machine
-</pre></div>
-</div>
-<p>The recipient can change the compset or forcing configuration during <code class="docutils literal notranslate"><span class="pre">fork()</span></code> —
-everything else (grid, bathymetry, vertical grid, non-standard CESM state) is
-carried over from the bundle.</p>
-</section>
+<p>For how sharing works, see <a class="reference internal" href="../explanation/sharing.html"><span class="std std-doc">Sharing Cases</span></a>.</p>
 <hr class="docutils" />
 <section id="sender-casebundle">
 <h2>Sender: CaseBundle<a class="headerlink" href="#sender-casebundle" title="Link to this heading">#</a></h2>
@@ -567,41 +543,6 @@ carried over from the bundle.</p>
 <span class="n">bundle_path</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">bundle</span><span class="p">(</span><span class="s2">"/path/to/output_dir"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">identify_non_standard_case_info()</span></code> creates a temporary reference case using
-recipe.py (with <code class="docutils literal notranslate"><span class="pre">configure_only=True</span></code> so forcings are not re-processed), then
-diffs your case against it. The diff captures everything you added on top of
-what CrocoDash sets up by default:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Category</p></th>
-<th class="head"><p>What’s captured</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xml_files_missing_in_new</span></code></p></td>
-<td><p>Extra <code class="docutils literal notranslate"><span class="pre">.xml</span></code> files in your caseroot</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">user_nl_missing_params</span></code></p></td>
-<td><p>Parameters added to <code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code> files</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source_mods_missing_files</span></code></p></td>
-<td><p>Files in <code class="docutils literal notranslate"><span class="pre">SourceMods/</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xmlchanges_missing</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xmlchange</span></code> calls in <code class="docutils literal notranslate"><span class="pre">replay.sh</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">bundle()</span></code> calls <code class="docutils literal notranslate"><span class="pre">identify_non_standard_case_info()</span></code> automatically if you haven’t
-already. The bundle folder contains:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">crocodash_case.yaml</span></code> — the full recipe (grid, topo, vgrid, case, forcings)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">non_standard_case_info.json</span></code> — the diff</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ocn/</span></code> — all ocean input files and grid files</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">user_nl_*</span></code>, <code class="docutils literal notranslate"><span class="pre">replay.sh</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">xml_files/</span></code> and <code class="docutils literal notranslate"><span class="pre">SourceMods/</span></code> — any non-standard modifications</p></li>
-</ul>
 </section>
 <hr class="docutils" />
 <section id="recipient-forkbundle">
@@ -677,68 +618,6 @@ so a copy with the source’s name is refused there.</p>
 </pre></div>
 </div>
 </section>
-<hr class="docutils" />
-<section id="command-line">
-<h2>Command Line<a class="headerlink" href="#command-line" title="Link to this heading">#</a></h2>
-<section id="bundle">
-<h3>Bundle<a class="headerlink" href="#bundle" title="Link to this heading">#</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>bundle<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--caseroot<span class="w"> </span>/path/to/case<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output-dir<span class="w"> </span>/path/to/bundle_dir<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--cesmroot<span class="w"> </span>/path/to/cesm<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--machine<span class="w"> </span>derecho<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--project<span class="w"> </span>PROJ123
-</pre></div>
-</div>
-</section>
-<section id="fork">
-<h3>Fork<a class="headerlink" href="#fork" title="Link to this heading">#</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Interactive (guided YAML review + plan prompts)</span>
-crocodash<span class="w"> </span>fork<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--bundle<span class="w"> </span>/path/to/bundle<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--caseroot<span class="w"> </span>/path/to/new_case<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--inputdir<span class="w"> </span>/path/to/new_inputdir<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--cesmroot<span class="w"> </span>/path/to/cesm<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--machine<span class="w"> </span>derecho<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--project<span class="w"> </span>PROJ123
-
-<span class="c1"># Non-interactive plan (YAML review still runs)</span>
-crocodash<span class="w"> </span>fork<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--bundle<span class="w"> </span>/path/to/bundle<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--caseroot<span class="w"> </span>/path/to/new_case<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--inputdir<span class="w"> </span>/path/to/new_inputdir<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--cesmroot<span class="w"> </span>/path/to/cesm<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--machine<span class="w"> </span>derecho<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--project<span class="w"> </span>PROJ123<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--plan<span class="w"> </span><span class="s1">'{"xml_files": true, "user_nl": true, "source_mods": false, "xmlchanges": true}'</span>
-</pre></div>
-</div>
-</section>
-<section id="duplicate">
-<h3>Duplicate<a class="headerlink" href="#duplicate" title="Link to this heading">#</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crocodash<span class="w"> </span>duplicate<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--source<span class="w"> </span>/path/to/existing_case<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--case<span class="w"> </span>/path/to/new_case<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--inputdir<span class="w"> </span>/path/to/new_inputdir
-</pre></div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
-<section id="apply-helpers">
-<h2>Apply helpers<a class="headerlink" href="#apply-helpers" title="Link to this heading">#</a></h2>
-<p>The low-level transfer functions used by <code class="docutils literal notranslate"><span class="pre">ForkBundle</span></code> internally are importable
-directly for fine-grained control:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.shareable</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">copy_xml_files_from_case</span><span class="p">,</span>
-    <span class="n">copy_user_nl_params_from_case</span><span class="p">,</span>
-    <span class="n">copy_source_mods_from_case</span><span class="p">,</span>
-    <span class="n">apply_xmlchanges_to_case</span><span class="p">,</span>
-    <span class="n">copy_configurations_to_case</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</section>
 </section>
 
 
@@ -752,12 +631,12 @@ directly for fine-grained control:</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="template.html"
+       href="cli_workflow.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Templates</p>
+        <p class="prev-next-title">Running CrocoDash from the CLI</p>
       </div>
     </a>
     <a class="right-next"
@@ -788,20 +667,12 @@ directly for fine-grained control:</p>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-model-sender-and-recipient">The model: sender and recipient</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sender-casebundle">Sender: CaseBundle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recipient-forkbundle">Recipient: ForkBundle</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#non-interactive-fork">Non-interactive fork</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicate-same-user-shortcut">Duplicate (same-user shortcut)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line">Command Line</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bundle">Bundle</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fork">Fork</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#duplicate">Duplicate</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-helpers">Apply helpers</a></li>
 </ul>
   </nav></div>
 

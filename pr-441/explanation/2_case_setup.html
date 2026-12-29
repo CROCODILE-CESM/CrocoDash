@@ -948,6 +948,9 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l1"><a class="reference internal" href="3a_configure_forcings.html">3a. Configure Forcings (case.configure_forcings)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="3b_process_forcings.html">3b. Process Forcings (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>)</a></li>
 </ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sharing.html">Sharing Cases</a></li>
+</ul>
 </div>
 </nav></div>
     </div>
@@ -1054,98 +1057,7 @@ regional-MOM6 constraints</p></li>
 for the aliases CrocoDash ships with (<code class="docutils literal notranslate"><span class="pre">CR_JRA</span></code>, <code class="docutils literal notranslate"><span class="pre">CR1850MARBL_JRA_GLOFAS</span></code>, <code class="docutils literal notranslate"><span class="pre">GR_JRA</span></code>, …)
 and which model components each activates.</p>
 </div>
-</section>
-<section id="required-arguments">
-<h2>Required arguments<a class="headerlink" href="#required-arguments" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cesmroot</span></code></p></td>
-<td><p>path</p></td>
-<td><p>Root of your existing CESM checkout. Must already exist.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">caseroot</span></code></p></td>
-<td><p>path</p></td>
-<td><p>Where the CESM case directory will be created. Must NOT already exist (unless <code class="docutils literal notranslate"><span class="pre">override=True</span></code>).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inputdir</span></code></p></td>
-<td><p>path</p></td>
-<td><p>Where CrocoDash writes grid + forcing input files. Must NOT already exist (unless <code class="docutils literal notranslate"><span class="pre">override=True</span></code>).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compset</span></code></p></td>
-<td><p>str</p></td>
-<td><p>Either an alias (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;CR_JRA&quot;</span></code>) or a full long name. See <a class="reference internal" href="../reference/compsets_and_inputs.html"><span class="std std-doc">Compsets &amp; Inputs</span></a>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ocn_grid</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Grid</span></code></p></td>
-<td><p>Your horizontal grid from Step 1.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ocn_topo</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Topo</span></code></p></td>
-<td><p>Your bathymetry from Step 1.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ocn_vgrid</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">VGrid</span></code></p></td>
-<td><p>Your vertical grid from Step 1.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="useful-optional-arguments">
-<h2>Useful optional arguments<a class="headerlink" href="#useful-optional-arguments" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">machine</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>CESM machine name (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;derecho&quot;</span></code>). Required — <code class="docutils literal notranslate"><span class="pre">Case</span></code> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if it can’t be determined.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Project/account code. Required on machines that use accounting.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">atm_grid_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;TL319&quot;</span></code></p></td>
-<td><p>Atmosphere grid (data-atmosphere resolution).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rof_grid_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>Runoff grid. Auto-inferred from compset; required only when multiple options are available.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ntasks_ocn</span></code></p></td>
-<td><p>From ocean points</p></td>
-<td><p>Number of MPI tasks for MOM6, and for CICE and WW3 when active. Without it, <code class="docutils literal notranslate"><span class="pre">configure_forcings()</span></code> gives one task per 170 ocean points (60 with MARBL). DATM, DROF and the mediator get at least 56 tasks, up to one node.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">job_queue</span></code></p></td>
-<td><p>CESM default</p></td>
-<td><p>Batch queue.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">job_wallclock_time</span></code></p></td>
-<td><p>CESM default</p></td>
-<td><p>Wallclock (<code class="docutils literal notranslate"><span class="pre">hh:mm:ss</span></code>).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ninst</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
-<td><p>Number of model instances (ensemble size).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">override</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p>Delete an existing <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> / <code class="docutils literal notranslate"><span class="pre">inputdir</span></code> first, along with the <code class="docutils literal notranslate"><span class="pre">bld</span></code> and <code class="docutils literal notranslate"><span class="pre">run</span></code> folders a case of the same name left in <code class="docutils literal notranslate"><span class="pre">CIME_OUTPUT_ROOT/&lt;case</span> <span class="pre">name&gt;</span></code>. Nothing else there is deleted.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>For every argument, see <a class="reference internal" href="../reference/case_arguments.html"><span class="std std-doc">Case Arguments</span></a>.</p>
 </section>
 <section id="what-case-init-does-in-order">
 <h2>What <code class="docutils literal notranslate"><span class="pre">Case.__init__</span></code> does, in order<a class="headerlink" href="#what-case-init-does-in-order" title="Link to this heading">#</a></h2>
@@ -1199,43 +1111,6 @@ forcing. See <a class="reference internal" href="3a_configure_forcings.html"><sp
 <span class="n">required</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">case</span><span class="o">.</span><span class="n">compset_lname</span><span class="p">)</span>
 </pre></div>
 </div>
-</section>
-<section id="compset-properties-on-the-case">
-<h2>Compset properties on the <code class="docutils literal notranslate"><span class="pre">Case</span></code><a class="headerlink" href="#compset-properties-on-the-case" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Case</span></code> exposes a few convenience properties derived from your compset:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Property</p></th>
-<th class="head"><p>True when…</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">case.cice_in_compset</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;CICE&quot;</span></code> appears in the compset longname</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">case.runoff_in_compset</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;SROF&quot;</span></code> is <strong>not</strong> in the compset longname (i.e. active/data runoff)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">case.bgc_in_compset</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;%MARBL&quot;</span></code> appears in the compset longname</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">case.ww3_in_compset</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;WW3&quot;</span></code> appears in the compset longname</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>These are handy for branching in user scripts and are also what the forcing
-configurators use internally to decide which configurators are compatible.</p>
-</section>
-<section id="common-pitfalls">
-<h2>Common pitfalls<a class="headerlink" href="#common-pitfalls" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">Given</span> <span class="pre">caseroot</span> <span class="pre">...</span> <span class="pre">already</span> <span class="pre">exists!</span></code></strong> — pass <code class="docutils literal notranslate"><span class="pre">override=True</span></code> <em>or</em> pick a fresh path. <code class="docutils literal notranslate"><span class="pre">override=True</span></code> is safe for iteration but will remove the prior case directory.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">compset</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">CESM</span> <span class="pre">compset</span> <span class="pre">long</span> <span class="pre">name</span> <span class="pre">or</span> <span class="pre">alias.</span></code></strong> — aliases are resolved against your CESM checkout’s compset list. If the alias isn’t in the available compsets, you either have the wrong <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> or your CESM checkout doesn’t include the CROCODILE compset fork.</p></li>
-<li><p><strong>Only MOM6-based compsets are supported.</strong> CrocoDash enforces <code class="docutils literal notranslate"><span class="pre">MOM6</span></code>, <code class="docutils literal notranslate"><span class="pre">SLND</span></code>, and <code class="docutils literal notranslate"><span class="pre">SGLC</span></code> in the compset longname, and rejects <code class="docutils literal notranslate"><span class="pre">DWAV</span></code>. Active land and glacier models are not supported. Waves are: use <code class="docutils literal notranslate"><span class="pre">SWAV</span></code> for stub waves or <code class="docutils literal notranslate"><span class="pre">WW3</span></code> for the active wave model.</p></li>
-<li><p><strong>Machine requires a project.</strong> If your machine has accounting, <code class="docutils literal notranslate"><span class="pre">project=</span></code> is not optional.</p></li>
-</ul>
 </section>
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
@@ -1301,12 +1176,8 @@ configurators use internally to decide which configurators are compatible.</p>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minimal-example">Minimal example</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-arguments">Required arguments</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-optional-arguments">Useful optional arguments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-case-init-does-in-order">What <code class="docutils literal notranslate"><span class="pre">Case.__init__</span></code> does, in order</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-the-required-configurators-message">Reading the “required configurators” message</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-properties-on-the-case">Compset properties on the <code class="docutils literal notranslate"><span class="pre">Case</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls">Common pitfalls</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>

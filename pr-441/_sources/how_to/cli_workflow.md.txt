@@ -23,16 +23,6 @@ crocodash template --output my_case.yaml --machine glade
 
 ---
 
-## Starter Yaml
-
-The template gives you a fully annotated YAML with all available options:
-
-```{literalinclude} starter_case.yaml
-:language: yaml
-```
-
----
-
 ## Round-tripping an existing case
 
 If you already have a CrocoDash case and want to reproduce or modify it, `dump` reconstructs the YAML from the case's state files:
@@ -42,6 +32,31 @@ crocodash dump --caseroot /path/to/my_case > my_case.yaml
 ```
 
 Edit the output and re-run with `crocodash create --config my_case.yaml --override`.
+
+---
+
+## Case templates (`--kind case`)
+
+```bash
+# Jupyter notebook with <KEY> placeholders for manual editing
+crocodash template --output my_case.ipynb
+
+# Jupyter notebook with GLADE (Derecho/Casper) paths pre-filled
+crocodash template --output my_case.ipynb --machine glade
+
+# Python script with GLADE paths pre-filled
+crocodash template --output my_case.py --machine glade
+
+# YAML config with GLADE paths pre-filled
+crocodash template --output my_case.yaml --machine glade
+
+# Start from a different gallery notebook instead of the default tutorial
+crocodash template --output my_marbl_case.ipynb --machine glade \
+  --notebook crocodash.projects.marbl
+
+# See every notebook you can start from
+crocodash template --list-notebooks
+```
 
 ---
 
@@ -55,17 +70,3 @@ crocodash template --output submit_forcings.pbs
 ```
 
 Fill in your project code and caseroot, then `qsub submit_forcings.pbs`.
-
----
-
-## All subcommands
-
-| Command | Purpose |
-|---|---|
-| `crocodash template` | Write a starter case file (`--kind case`, default: `.yaml` config, `.ipynb` notebook, or `.py` script) or a PBS submission script (`--kind pbs`) |
-| `crocodash create` | Create a case from a YAML config |
-| `crocodash dump` | Reconstruct YAML from an existing case |
-| `crocodash process` | Run the forcing extraction for an existing case (`--all`, or per-component flags) |
-| `crocodash bundle` | Package a case for sharing |
-| `crocodash fork` | Create a new case from a bundle with guided editing |
-| `crocodash duplicate` | Copy an existing case to a new location |

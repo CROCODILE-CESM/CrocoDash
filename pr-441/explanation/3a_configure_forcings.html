@@ -431,6 +431,9 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">3a. Configure Forcings (case.configure_forcings)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="3b_process_forcings.html">3b. Process Forcings (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>)</a></li>
 </ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sharing.html">Sharing Cases</a></li>
+</ul>
 </div>
 </nav></div>
     </div>
@@ -518,93 +521,6 @@ the <a class="reference internal" href="../reference/datasets.html#crocodash-dat
 </li>
 </ol>
 </section>
-<section id="common-configuration-examples">
-<h2>Common Configuration Examples<a class="headerlink" href="#common-configuration-examples" title="Link to this heading">#</a></h2>
-<p>Here are typical forcing configurations you might use. Note that <code class="docutils literal notranslate"><span class="pre">date_range</span></code> is
-always required — it drives the initial and boundary condition extraction that every
-case needs, and optional configurators (like tides) derive their reference dates from it.</p>
-<section id="tidal-forcing">
-<h3>Tidal Forcing<a class="headerlink" href="#tidal-forcing" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-02-01 00:00:00"</span><span class="p">],</span>
-    <span class="n">tpxo_elevation_filepath</span><span class="o">=</span><span class="s2">"/path/to/h_tpxo9.v1.nc"</span><span class="p">,</span>
-    <span class="n">tpxo_velocity_filepath</span><span class="o">=</span><span class="s2">"/path/to/u_tpxo9.v1.nc"</span><span class="p">,</span>
-    <span class="n">tidal_constituents</span><span class="o">=</span><span class="p">[</span><span class="s2">"M2"</span><span class="p">,</span> <span class="s2">"K1"</span><span class="p">],</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="biogeochemistry-bgc">
-<h3>Biogeochemistry (BGC)<a class="headerlink" href="#biogeochemistry-bgc" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-02-01 00:00:00"</span><span class="p">],</span>
-    <span class="c1"># BGC configuration if "MARBL" in compset</span>
-    <span class="n">marbl_ic_filepath</span><span class="o">=</span><span class="s2">"/path/to/bgc_ic.nc"</span><span class="p">,</span>
-    <span class="c1"># ... other BGC options</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="runoff">
-<h3>Runoff<a class="headerlink" href="#runoff" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
-    <span class="n">date_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2020-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2020-02-01 00:00:00"</span><span class="p">],</span>
-    <span class="c1"># Runoff if "DROF" is in the compset: the runoff grid and mesh are the</span>
-    <span class="c1"># case's own (ROF_GRID / ROF_DOMAIN_MESH).</span>
-    <span class="c1"># Optional smoothing parameters in km — must be given together, or omitted</span>
-    <span class="c1"># to let CrocoDash suggest values from the ocean mesh resolution:</span>
-    <span class="n">rmax</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-    <span class="n">fold</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
-    <span class="c1"># ... other runoff options</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</section>
-</section>
-<section id="how-to-check-what-s-required">
-<h2>How to Check What’s Required<a class="headerlink" href="#how-to-check-what-s-required" title="Link to this heading">#</a></h2>
-<p>Before calling <code class="docutils literal notranslate"><span class="pre">configure_forcings()</span></code>, you can check what configuration options are required for your compset. It will also be printed on case initialization:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.forcing.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForcingConfigRegistry</span>
-
-<span class="n">compset</span> <span class="o">=</span> <span class="s2">"1850_DATM%NYF_SLND_SICE_MOM6%MARBL-BIO%REGIONAL_DROF</span><span class="si">%G</span><span class="s2">LOFAS_SGLC_SWAV"</span>
-
-<span class="c1"># Find required configurations</span>
-<span class="n">required</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">config_class</span> <span class="ow">in</span> <span class="n">required</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Required: </span><span class="si">{</span><span class="n">config_class</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">user_args</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">get_user_args</span><span class="p">(</span><span class="n">config_class</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Requires these inputs: </span><span class="si">{</span><span class="n">user_args</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># Find optional configurations</span>
-<span class="n">valid</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_valid_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">config_class</span> <span class="ow">in</span> <span class="n">valid</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">config_class</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">required</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Optional: </span><span class="si">{</span><span class="n">config_class</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="helper-functions">
-<h2>Helper Functions<a class="headerlink" href="#helper-functions" title="Link to this heading">#</a></h2>
-<p>Useful functions for understanding configuration requirements:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.forcing.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForcingConfigRegistry</span>
-
-<span class="c1"># Find required configurators for your compset</span>
-<span class="n">required</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-
-<span class="c1"># Find all valid/compatible configurators</span>
-<span class="n">valid</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_valid_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-
-<span class="c1"># Get user-required arguments for a specific configurator</span>
-<span class="n">user_args</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">get_user_args</span><span class="p">(</span><span class="n">configurator_class</span><span class="p">)</span>
-
-<span class="c1"># Find what inputs are missing</span>
-<span class="n">missing</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">return_missing_inputs</span><span class="p">(</span><span class="n">configurator_class</span><span class="p">,</span> <span class="n">inputs_dict</span><span class="p">)</span>
-
-<span class="c1"># Check if a configurator is compatible with your compset</span>
-<span class="n">is_compatible</span> <span class="o">=</span> <span class="n">configurator_class</span><span class="o">.</span><span class="n">validate_compset_compatibility</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
 <section id="helper-docs">
 <h2>Helper Docs<a class="headerlink" href="#helper-docs" title="Link to this heading">#</a></h2>
 <p>The <a class="reference internal" href="../api-docs/CrocoDash.forcing.html"><span class="std std-doc">Forcing API Documentation</span></a> is a great way to look at all of the information provided in the helper functions.</p>
@@ -636,25 +552,6 @@ case needs, and optional configurators (like tides) derive their reference dates
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">DROF%GLOFAS</span></code></strong> - Runoff from GLOFAS data (requires runoff mapping)</p></li>
 </ul>
 <p>Your specific compset determines which forcing configurations are triggered.</p>
-</section>
-<section id="troubleshooting-configuration-issues">
-<h2>Troubleshooting Configuration Issues<a class="headerlink" href="#troubleshooting-configuration-issues" title="Link to this heading">#</a></h2>
-<p><strong>“Missing required inputs” error:</strong></p>
-<ul class="simple">
-<li><p>Check what your compset requires using <code class="docutils literal notranslate"><span class="pre">find_required_configurators()</span></code></p></li>
-<li><p>Ensure you’ve provided all user-required arguments</p></li>
-<li><p>Verify file paths exist and are accessible</p></li>
-</ul>
-<p><strong>Configuration not being applied:</strong></p>
-<ul class="simple">
-<li><p>Check if it’s actually valid for your compset with <code class="docutils literal notranslate"><span class="pre">validate_compset_compatibility()</span></code></p></li>
-<li><p>Verify you haven’t misspelled configuration parameter names, because they must be exact to be triggered</p></li>
-</ul>
-<p><strong>“Configuration not active” message:</strong></p>
-<ul class="simple">
-<li><p>This is informational - the configuration isn’t required, compatible, or requested with your compset</p></li>
-<li><p>Only provide inputs for configurations you actually need</p></li>
-</ul>
 </section>
 <section id="want-to-add-more">
 <h2>Want to add more?<a class="headerlink" href="#want-to-add-more" title="Link to this heading">#</a></h2>
@@ -719,19 +616,10 @@ case needs, and optional configurators (like tides) derive their reference dates
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-configuration-examples">Common Configuration Examples</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tidal-forcing">Tidal Forcing</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#biogeochemistry-bgc">Biogeochemistry (BGC)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runoff">Runoff</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-check-what-s-required">How to Check What’s Required</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helper-functions">Helper Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helper-docs">Helper Docs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-the-case-workflow">In the Case Workflow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-json-files">Configuration JSON Files</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-your-compset">Understanding Your Compset</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-configuration-issues">Troubleshooting Configuration Issues</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#want-to-add-more">Want to add more?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See Also</a></li>
 </ul>

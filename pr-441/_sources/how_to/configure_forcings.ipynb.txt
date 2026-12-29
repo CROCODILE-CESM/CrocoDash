@@ -398,6 +398,25 @@
    ]
   },
   {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "case.configure_forcings(\n",
+    "    date_range=[\"2020-01-01 00:00:00\", \"2020-02-01 00:00:00\"],\n",
+    "    # Runoff if \"DROF\" is in the compset: the runoff grid and mesh are the\n",
+    "    # case's own (ROF_GRID / ROF_DOMAIN_MESH).\n",
+    "    # Optional smoothing parameters in km — must be given together, or omitted\n",
+    "    # to let CrocoDash suggest values from the ocean mesh resolution:\n",
+    "    rmax=8,\n",
+    "    fold=16,\n",
+    "    # ... other runoff options\n",
+    ")"
+   ],
+   "id": "runoff-smoothing"
+  },
+  {
    "cell_type": "markdown",
    "id": "s5-2-h",
    "metadata": {},
@@ -716,6 +735,27 @@
     "reads them (`INTERP = 2`, linear interpolation between stations). It also sets\n",
     "`WW3_GRID_INP_DIR` in the case XML to point at that directory."
    ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Troubleshooting Configuration Issues\n",
+    "\n",
+    "**\"Missing required inputs\" error:**\n",
+    "- Check what your compset requires using `find_required_configurators()`\n",
+    "- Ensure you've provided all user-required arguments\n",
+    "- Verify file paths exist and are accessible\n",
+    "\n",
+    "**Configuration not being applied:**\n",
+    "- Check if it's actually valid for your compset with `validate_compset_compatibility()`\n",
+    "- Verify you haven't misspelled configuration parameter names, because they must be exact to be triggered\n",
+    "\n",
+    "**\"Configuration not active\" message:**\n",
+    "- This is informational - the configuration isn't required, compatible, or requested with your compset\n",
+    "- Only provide inputs for configurations you actually need"
+   ],
+   "id": "troubleshooting-configuration"
   },
   {
    "cell_type": "markdown",

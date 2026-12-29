@@ -386,6 +386,19 @@
   },
   {
    "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Common pitfalls\n",
+    "\n",
+    "- **`Given caseroot ... already exists!`** — pass `override=True` *or* pick a fresh path. `override=True` is safe for iteration but will remove the prior case directory.\n",
+    "- **`compset must be a valid CESM compset long name or alias.`** — aliases are resolved against your CESM checkout's compset list. If the alias isn't in the available compsets, you either have the wrong `cesmroot` or your CESM checkout doesn't include the CROCODILE compset fork.\n",
+    "- **Only MOM6-based compsets are supported.** CrocoDash enforces `MOM6`, `SLND`, and `SGLC` in the compset longname, and rejects `DWAV`. Active land and glacier models are not supported. Waves are: use `SWAV` for stub waves or `WW3` for the active wave model.\n",
+    "- **Machine requires a project.** If your machine has accounting, `project=` is not optional."
+   ],
+   "id": "common-pitfalls"
+  },
+  {
+   "cell_type": "markdown",
    "id": "next-steps",
    "metadata": {},
    "source": [
