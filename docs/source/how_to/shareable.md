@@ -105,20 +105,3 @@ new_case = duplicate_case(
     bundle_dir="/path/to/bundle",
 )
 ```
-
----
-
-## Apply helpers
-
-The low-level transfer functions used by `ForkBundle` internally are importable
-directly for fine-grained control:
-
-```python
-from CrocoDash.shareable import (
-    copy_xml_files_from_case,
-    copy_user_nl_params_from_case,
-    copy_source_mods_from_case,
-    apply_xmlchanges_to_case,
-    copy_configurations_to_case,
-)
-```
