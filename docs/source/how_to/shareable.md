@@ -24,15 +24,6 @@ print(diff.source_mods_missing_files)
 bundle_path = bundle.bundle("/path/to/output_dir")
 ```
 
-`bundle()` calls `identify_non_standard_case_info()` automatically if you haven't
-already. The bundle folder contains:
-
-- `crocodash_case.yaml` — the full recipe (grid, topo, vgrid, case, forcings)
-- `non_standard_case_info.json` — the diff
-- `ocn/` — all ocean input files and grid files
-- `user_nl_*`, `replay.sh`
-- `xml_files/` and `SourceMods/` — any non-standard modifications
-
 ---
 
 ## Recipient: ForkBundle
