@@ -10,9 +10,18 @@ permissions:
   contents: write
   pull-requests: write
 
+# A newer push to the same PR cancels the build it replaces.
+concurrency:
+  group: docs-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   docs:
     runs-on: ubuntu-latest
+    env:
+      # The gh-pages folder this build goes to: pr-<N> or latest (empty: build only).
+      # conf.py reads it too, to mark the current version in the dropdown.
+      DOCS_VERSION: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.event_name == 'push' && 'latest' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,22 +61,13 @@ jobs:
           fi
         shell: bash -el {0}
       - name: Sphinx build
-        run: |
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            sphinx-build docs/source _build/pr-${{ github.event.number }}
-          else
-            sphinx-build docs/source _build
-          fi
+        run: sphinx-build -d _doctrees docs/source _build
         shell: bash -el {0}
-      - name: Deploy PR preview to GitHub Pages
-        if: github.event_name == 'pull_request'
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: _build/pr-${{ github.event.number }}
-          destination_dir: pr-${{ github.event.number }}
-          keep_files: false 
+      - name: Publish to gh-pages
+        if: env.DOCS_VERSION != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .github/scripts/publish_gh_pages.sh "$DOCS_VERSION" _build
 
       - name: Comment PR with preview link
         if: github.event_name == 'pull_request'
@@ -76,12 +76,3 @@ jobs:
           message: |
             📄 Preview your docs here:
             👉 https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-${{ github.event.number }}/index.html
-
-      - name: Deploy main to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        with:
-          publish_branch: gh-pages
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: _build/
-          destination_dir: latest

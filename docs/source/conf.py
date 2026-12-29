@@ -65,6 +65,30 @@ ANNOUNCEMENT = (
     "<strong>Using CrocoDash?</strong> Tell us about your project in a "
     f'<a href="{USE_CASE_FORM_URL}" target="_blank" rel="noopener">2-minute form</a>.'
 )
-html_theme_options = {"announcement": ANNOUNCEMENT}
+
+# Version dropdown at the top of the left sidebar. The versions are listed in
+# _static/switcher.json, and every published copy reads the list from latest, so
+# adding a version updates them all. DOCS_VERSION is set by deploy_sphinx_docs.yml:
+# latest, pr-<N>, or a frozen copy like v1.0.
+DOCS_VERSION = os.environ.get("DOCS_VERSION") or "latest"
+SWITCHER_VERSION = "latest"
+if DOCS_VERSION.startswith("pr-"):
+    SWITCHER_VERSION = DOCS_VERSION  # a PR preview shows its own copy of the list
+SWITCHER_URL = f"https://crocodile-cesm.github.io/CrocoDash/{SWITCHER_VERSION}/_static/switcher.json"
+
+html_theme_options = {
+    "announcement": ANNOUNCEMENT,
+    "switcher": {"json_url": SWITCHER_URL, "version_match": DOCS_VERSION},
+    "check_switcher": False,  # the list may not be published yet when this builds
+}
+html_sidebars = {
+    "**": [
+        "navbar-logo.html",
+        "version-switcher",
+        "icon-links.html",
+        "search-button-field.html",
+        "sbt-sidebar-nav.html",
+    ]
+}
 html_css_files = ["announcement.css"]
 html_js_files = [("announcement.js", {"data-key": ANNOUNCEMENT})]
