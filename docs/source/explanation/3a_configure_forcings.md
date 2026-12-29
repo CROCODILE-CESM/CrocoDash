@@ -58,21 +58,6 @@ Which configurations are required depends on your compset string. Common compone
 
 Your specific compset determines which forcing configurations are triggered.
 
-## Troubleshooting Configuration Issues
-
-**"Missing required inputs" error:**
-- Check what your compset requires using `find_required_configurators()`
-- Ensure you've provided all user-required arguments
-- Verify file paths exist and are accessible
-
-**Configuration not being applied:**
-- Check if it's actually valid for your compset with `validate_compset_compatibility()`
-- Verify you haven't misspelled configuration parameter names, because they must be exact to be triggered
-
-**"Configuration not active" message:**
-- This is informational - the configuration isn't required, compatible, or requested with your compset
-- Only provide inputs for configurations you actually need
-
 ## Want to add more?
 
 To add a new forcing configuration, See [Adding Forcing Configurations](../for_developers/adding_forcing_configurations.md) in the developer documentation
