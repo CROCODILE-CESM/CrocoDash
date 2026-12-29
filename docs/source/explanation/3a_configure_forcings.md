@@ -17,12 +17,7 @@ Forcing configuration is managed by the `CrocoDash.forcing` package through a re
 
 1. **Each configuration option** (Tides, BGC, Rivers, etc.) is a separate class that inherits from `BaseConfigurator`
 2. **The `ForcingConfigRegistry`** automatically registers all these options and determines which are required or valid based on your compset
-3. **The `Case.configure_forcings()` method** orchestrates the configuration process:
-   - Takes your configuration inputs (files, options, parameters)
-   - Validates required configurations are provided
-   - Instantiates active configurators
-   - Applies CESM/MOM6 case settings
-   - Serializes configuration for forcing extraction
+3. **The `Case.configure_forcings()` method** orchestrates the configuration process (see [In the Case Workflow](#in-the-case-workflow))
 
 ## Helper Docs
 
