@@ -450,6 +450,17 @@
                   
   <section id="crocodash">
 <h1>CrocoDash<a class="headerlink" href="#crocodash" title="Link to this heading">#</a></h1>
+<section id="news">
+<h2>News<a class="headerlink" href="#news" title="Link to this heading">#</a></h2>
+<p><strong>Announcements</strong></p>
+<ul class="simple">
+<li><p>CrocoDash version 1.0.0 is out!</p></li>
+</ul>
+<p><strong>Newsletters</strong></p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.google.com/document/d/e/2PACX-1vQhRXxgWliwD8p_BpDRYfXjyRxtMb5VbZKh_QYNiAbt93zc28NZPPRXOkFNuF1kbXFb3r6R2RFuUWX_/pub">December 2026</a></p></li>
+</ul>
+</section>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
 <p>CrocoDash is a Python package designed to setup regional Modular Ocean Model 6 (MOM6) cases within the Community Earth System Model (CESM).
@@ -458,13 +469,18 @@ CrocoDash is part of the CROCODILE project. Please see the <a class="reference e
 </section>
 <section id="get-started">
 <h2>Get Started<a class="headerlink" href="#get-started" title="Link to this heading">#</a></h2>
-<p>Get started with our documentation: <a class="reference external" href="https://crocodile-cesm.github.io/CrocoDash/latest/get_started/index.html">https://crocodile-cesm.github.io/CrocoDash/latest/get_started/index.html</a></p>
+<p>Get started with our documentation: <a class="reference external" href="https://crocodile-cesm.github.io/CrocoDash/">https://crocodile-cesm.github.io/CrocoDash/</a></p>
 </section>
-<section id="newsletters">
-<h2>Newsletters<a class="headerlink" href="#newsletters" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference external" href="https://docs.google.com/document/d/e/2PACX-1vQhRXxgWliwD8p_BpDRYfXjyRxtMb5VbZKh_QYNiAbt93zc28NZPPRXOkFNuF1kbXFb3r6R2RFuUWX_/pub">December 2026</a></p></li>
-</ul>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h2>
+<p>CrocoDash brings regional MOM6 inside CESM. It’s a lightweight package that
+orchestrates four steps, one module per step:</p>
+<ol class="arabic simple">
+<li><p><strong>Grids</strong> — horizontal grid, bathymetry, and vertical grid (via <a class="reference external" href="https://github.com/NCAR/mom6_forge">mom6_forge</a>)</p></li>
+<li><p><strong>Case setup</strong> — create a CESM regional MOM6 case (via <a class="reference external" href="https://github.com/ESMCI/visualCaseGen">VisualCaseGen</a>)</p></li>
+<li><p><strong>Configure forcings</strong> — declare tides, BGC, rivers, ICs, etc. for your case</p></li>
+<li><p><strong>Process forcings</strong> — download, regrid, and format the actual data (via <a class="reference external" href="https://github.com/CROCODILE-CESM/regional-mom6">regional-mom6</a>)</p></li>
+</ol>
 </section>
 <section id="tell-us-how-you-use-crocodash">
 <h2>Tell us how you use CrocoDash<a class="headerlink" href="#tell-us-how-you-use-crocodash" title="Link to this heading">#</a></h2>
@@ -531,9 +547,10 @@ CrocoDash is part of the CROCODILE project. Please see the <a class="reference e
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#news">News</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#get-started">Get Started</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#newsletters">Newsletters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tell-us-how-you-use-crocodash">Tell us how you use CrocoDash</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">License</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#citation">Citation</a></li>
