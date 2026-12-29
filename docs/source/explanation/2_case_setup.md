@@ -110,13 +110,6 @@ from CrocoDash.forcing.base import ForcingConfigRegistry
 required = ForcingConfigRegistry.find_required_configurators(case.compset_lname)
 ```
 
-## Common pitfalls
-
-- **`Given caseroot ... already exists!`** — pass `override=True` *or* pick a fresh path. `override=True` is safe for iteration but will remove the prior case directory.
-- **`compset must be a valid CESM compset long name or alias.`** — aliases are resolved against your CESM checkout's compset list. If the alias isn't in the available compsets, you either have the wrong `cesmroot` or your CESM checkout doesn't include the CROCODILE compset fork.
-- **Only MOM6-based compsets are supported.** CrocoDash enforces `MOM6`, `SLND`, and `SGLC` in the compset longname, and rejects `DWAV`. Active land and glacier models are not supported. Waves are: use `SWAV` for stub waves or `WW3` for the active wave model.
-- **Machine requires a project.** If your machine has accounting, `project=` is not optional.
-
 ## Next steps
 
 - **[3a. Configure Forcings](3a_configure_forcings.md)** — declare the data your case needs
