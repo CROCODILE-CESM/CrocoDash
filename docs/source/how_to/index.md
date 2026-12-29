@@ -46,7 +46,7 @@ interior_obc_segments
 ## Frequently needed info
 
 ### "How do I set up a regional MOM6 case?"
-Follow the four workflow pages in order, or see the [Tutorials & Gallery](https://crocodile-cesm.github.io/CrocoGallery/) for worked examples.
+Follow the [tutorial](../get_started/tutorial.ipynb), or see the [Tutorials & Gallery](https://crocodile-cesm.github.io/CrocoGallery/) for worked examples.
 
 ### "What compset should I use?"
 See [Regional Compsets](../reference/compsets.md) for the aliases CrocoDash ships with.
