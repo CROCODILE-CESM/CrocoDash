@@ -51,21 +51,6 @@ case.configure_forcings(
 )
 ```
 
-## Python API
-
-You can also call the driver directly from Python:
-
-```python
-from CrocoDash.forcing.driver import run_workflow
-
-run_workflow(
-    config_path="/glade/u/home/<user>/scratch/croc_input/mycase/extract_forcings/config.json",
-    ic=True,
-    bc=True,
-    tides=True,
-)
-```
-
 ## The Processing Pipeline
 
 ```
