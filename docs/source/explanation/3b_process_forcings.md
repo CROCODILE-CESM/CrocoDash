@@ -32,34 +32,6 @@ inputdir/
 
 See [CLI reference](../reference/cli.md#crocodash-process) for full flag documentation.
 
-```bash
-# Run all forcing extractions
-crocodash process --caseroot ~/croc_cases/mycase --all
-
-# Run only specific forcings
-crocodash process --caseroot ~/croc_cases/mycase --tides
-crocodash process --caseroot ~/croc_cases/mycase --runoff
-crocodash process --caseroot ~/croc_cases/mycase --bgcic
-
-# Run multiple forcings
-crocodash process --caseroot ~/croc_cases/mycase --tides --runoff --bgcic
-
-# Run all except certain forcings
-crocodash process --caseroot ~/croc_cases/mycase --all --skip bgcic
-crocodash process --caseroot ~/croc_cases/mycase --all --skip ic bgcic
-
-# Skip both initial and boundary conditions
-crocodash process --caseroot ~/croc_cases/mycase --all --skip ic bc
-```
-
-:::{note}
-`--skip` matches **component flag names** (`ic`, `bc`, `tides`, `chl`, `runoff`,
-`bgcic`, `bgcironforcing`, `bgcrivernutrients`), not configurator names. Passing a
-configurator name such as `--skip conditions` is silently ignored — the flags it
-answers to are `ic` and `bc`. There is also no bare `--bgc` flag: BGC is three
-separate components.
-:::
-
 This flexibility lets you:
 - Test individual components without running everything
 - Re-run one forcing type if your source data changed
@@ -68,7 +40,7 @@ This flexibility lets you:
 
 ## Large datasets
 
-Large regional domains require large datasets. CrocoDash automatically switches to parallel downloading and regridding of Glorys data if multiple CPUs are available and a regridding step is provided in `config.json` ([see example here](https://crocodile-cesm.github.io/CrocoGallery/latest/crocodash/process-forcings/)). External infrastructure may set limits: for example, if using `get_glorys_data_from_cds_api`, Copernicus Marine Services may throw a "Too many requests" error if too many CPUs are used and they all contact the server at once. `get_glorys_data_from_rda` does not have this limitation but implies permission to access to NCAR's RDA repository. Regridding has no limitations per se.
+Large regional domains require large datasets. CrocoDash automatically switches to parallel downloading and regridding of Glorys data if multiple CPUs are available and a regridding step is provided in `config.json` ([see example here](../how_to/process_forcings.ipynb)). External infrastructure may set limits: for example, if using `get_glorys_data_from_cds_api`, Copernicus Marine Services may throw a "Too many requests" error if too many CPUs are used and they all contact the server at once. `get_glorys_data_from_rda` does not have this limitation but implies permission to access to NCAR's RDA repository. Regridding has no limitations per se.
 
 `get_glorys_data_from_rda` reads GDEX's copy of GLORYS by default. To read another copy laid out the same way (one folder per year of daily files), give its folder in `configure_forcings`:
 

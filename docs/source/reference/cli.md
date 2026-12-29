@@ -171,6 +171,14 @@ crocodash process --all
 | `--chl` | Chlorophyll processing. |
 | `--skip NAME...` | Skip one or more components by name (case-insensitive). |
 
+:::{note}
+`--skip` matches **component flag names** (`ic`, `bc`, `tides`, `chl`, `runoff`,
+`bgcic`, `bgcironforcing`, `bgcrivernutrients`), not configurator names. Passing a
+configurator name such as `--skip conditions` is silently ignored — the flags it
+answers to are `ic` and `bc`. There is also no bare `--bgc` flag: BGC is three
+separate components.
+:::
+
 ### Auto-detection
 
 If you `cd` into `inputdir/extract_forcings/` (the directory that contains `config.json`), you can run `crocodash process` without specifying `--caseroot` — it finds `config.json` in the current directory automatically.
