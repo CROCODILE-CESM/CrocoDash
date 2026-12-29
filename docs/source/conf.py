@@ -36,7 +36,27 @@ extensions = [
     "sphinx.ext.napoleon",
     "myst_nb",  # Markdown (MyST) pages and notebooks
     "sphinxcontrib.mermaid",
+    "sphinx_reredirects",  # old page URLs forward to their new location
 ]
+
+# Pages that moved in the Get Started / How-To / Reference / Explanation layout.
+# Each old page becomes a small page that forwards to the new one (path is
+# relative to the old page).
+redirects = {
+    "installation": "get_started/installation.html",
+    "for_users/index": "../explanation/index.html",
+    "for_users/1_grids": "../explanation/1_grids.html",
+    "for_users/2_case_setup": "../explanation/2_case_setup.html",
+    "for_users/3a_configure_forcings": "../explanation/3a_configure_forcings.html",
+    "for_users/3b_process_forcings": "../explanation/3b_process_forcings.html",
+    "for_users/cli": "../reference/cli.html",
+    "for_users/compsets_and_inputs": "../reference/compsets_and_inputs.html",
+    "for_users/datasets": "../reference/datasets.html",
+    "for_users/additional_resources": "../reference/additional_resources.html",
+    "for_users/container": "../how_to/container.html",
+    "for_users/shareable": "../how_to/shareable.html",
+    "for_users/template": "../how_to/cli_workflow.html",
+}
 
 # Let MyST recognise ```{mermaid}``` fenced blocks as directives.
 myst_enable_extensions = ["colon_fence"]

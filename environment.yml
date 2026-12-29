@@ -27,4 +27,5 @@ dependencies:
     - -e ./gallery/
     - myst_parser>=4.0.0,<4.1.0
     - pydata-sphinx-theme>=0.15,<0.17
+    - sphinx-reredirects>=1.0,<2
     - -e ./
