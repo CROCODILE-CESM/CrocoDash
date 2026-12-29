@@ -110,6 +110,29 @@ from CrocoDash.forcing.base import ForcingConfigRegistry
 required = ForcingConfigRegistry.find_required_configurators(case.compset_lname)
 ```
 
+## Input Parameters
+
+### Generated Files
+
+When you run case preview (or setup), CESM generates several MOM6 configuration files:
+
+- **`MOM_input`** - Main namelist controlling MOM6 parameters
+- **`diag_table`** - Diagnostic output configuration
+
+These files are initially placed in the case's `CaseDocs` directory for reference.
+
+### How Defaults Are Generated
+
+1. **MOM_interface** - CESM's bridge component for MOM6
+   - Located in: `components/mom` in CESM sandboxes
+   - Generates default files based on grid and component settings
+   - Files generated via `preview_namelists()` which calls MOM_interface to validate and generate files
+
+2. **Default Recommendations** - CrocoDash (and the %REGIONAL compset) provides tested defaults
+   - Grid-aware settings (domain size, resolution)
+   - Physics settings appropriate for regional domains
+   - Diagnostic settings for common use cases
+
 ## Next steps
 
 - **[3a. Configure Forcings](3a_configure_forcings.md)** — declare the data your case needs
