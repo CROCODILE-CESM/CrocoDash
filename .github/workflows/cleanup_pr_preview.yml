@@ -1,4 +1,4 @@
-name: Remove PR docs preview
+name: Cleanup PR Preview
 
 on:
   pull_request:
@@ -11,11 +11,24 @@ jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          sparse-checkout: .github/scripts
-      - name: Delete gh-pages/pr-<N>
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: .github/scripts/publish_gh_pages.sh "pr-${{ github.event.number }}"
+          ref: gh-pages
+
+      - name: Delete PR preview directory
+        run: |
+          PR_DIR="pr-${{ github.event.number }}"
+          if [ -d "$PR_DIR" ]; then
+            git rm -rf "$PR_DIR"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "Clean up preview for PR #${{ github.event.number }}"
+            for i in 1 2 3; do
+              git pull --rebase && git push && break
+              echo "Push attempt $i failed, retrying..."
+              sleep 5
+            done
+          else
+            echo "No preview directory found for PR #${{ github.event.number }}, skipping."
+          fi

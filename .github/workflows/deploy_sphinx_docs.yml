@@ -65,9 +65,12 @@ jobs:
         shell: bash -el {0}
       - name: Publish to gh-pages
         if: env.DOCS_VERSION != ''
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: .github/scripts/publish_gh_pages.sh "$DOCS_VERSION" _build
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: _build
+          destination_dir: ${{ env.DOCS_VERSION }}
 
       - name: Comment PR with preview link
         if: github.event_name == 'pull_request'
