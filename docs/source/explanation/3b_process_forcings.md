@@ -28,6 +28,20 @@ inputdir/
     └── ...
 ```
 
+`inputdir/extract_forcings/` only holds data and config *for this case*, the actual
+processing code (`driver.py` and the modules it calls) lives in the installed
+CrocoDash package and is never copied per-case:
+
+- **config.json** – written by `configure_forcings()`; the region-specific
+  requirements and run parameters `crocodash process`/`run_workflow()` read back.
+- **raw_data/** – downloaded-but-unprocessed chunks, created during `process_forcings()`
+  for both the initial condition (`--ic`) and boundary conditions (`--bc`).
+- **regridded_data/** – regridded OBC chunks, created during `process_forcings()` for
+  boundary conditions (`--bc`) only.
+
+Both cache directories let a re-run skip work that already succeeded instead of
+starting over from scratch.
+
 ## Command-Line Interface
 
 See [CLI reference](../reference/cli.md#crocodash-process) for full flag documentation.
