@@ -39,6 +39,12 @@ crocodash dump --caseroot /path/to/my_case > my_case.yaml
 
 Edit the output and re-run with `crocodash create --config my_case.yaml --override`.
 
+:::{warning}
+`--override` deletes the existing `caseroot` and `inputdir` first, generated forcings
+included. To keep the original case, change `caseroot` and `inputdir` in the YAML
+before re-running.
+:::
+
 ---
 
 ## Case templates (`--kind case`)
