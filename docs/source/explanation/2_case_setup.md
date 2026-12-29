@@ -114,7 +114,8 @@ required = ForcingConfigRegistry.find_required_configurators(case.compset_lname)
 
 - **[3a. Configure Forcings](3a_configure_forcings.md)** — declare the data your case needs
 - **[3b. Process Forcings](3b_process_forcings.md)** — generate the forcing files
-- **[Regional Compsets](../reference/compsets.md)** — reference for compset aliases and MOM6 parameter tuning
+- **[Regional Compsets](../reference/compsets.md)** — reference for compset aliases
+- **[Input Parameters](../how_to/input_parameters.md)** — changing MOM6 parameters
 
 ## See also
 
