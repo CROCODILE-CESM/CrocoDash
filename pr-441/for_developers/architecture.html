@@ -55,7 +55,7 @@
     <link rel="icon" href="../_static/crocodile.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Adding Data to the Data Access Module" href="adding_data_access.html" />
+    <link rel="next" title="Adding Forcing Configurations" href="adding_forcing_configurations.html" />
     <link rel="prev" title="Developer Guide" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -424,13 +424,21 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Explanation</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Architecture</a></li>
-<li class="toctree-l1"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">How-to</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="adding_forcing_configurations.html">Adding Forcing Configurations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
-<li class="toctree-l1"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adding_data_access.html">Adding Data to the Data Access Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="edit_docs.html">Write Documentation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="submodule_api_usage.html">Submodule API Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config_compatibility.html">config.json Compatibility</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://github.com/CROCODILE-CESM/CrocoDash/discussions/138">Semi-Official ChangeLog</a></li>
 </ul>
 </div>
@@ -691,82 +699,8 @@ lives in three submodules:</p>
 </div>
 <p>For the exact function-by-function call list, see
 <a class="reference internal" href="submodule_api_usage.html"><span class="std std-doc">Submodule API Usage</span></a>.</p>
-</section>
-<section id="testing">
-<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading">#</a></h2>
-<p>CrocoDash uses <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. Run from the repo root:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Full suite (mocked / fast)</span>
-pytest<span class="w"> </span>--ignore<span class="o">=</span>CrocoDash/visualCaseGen<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not workflow"</span>
-
-<span class="c1"># Workflow tests (slower, may hit real data)</span>
-pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"workflow"</span>
-
-<span class="c1"># With coverage report</span>
-pytest<span class="w"> </span>--ignore<span class="o">=</span>CrocoDash/visualCaseGen<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not workflow"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--cov<span class="o">=</span>CrocoDash<span class="w"> </span>--cov-report<span class="o">=</span>xml<span class="w"> </span>--cov-branch
-</pre></div>
-</div>
-<p>Other useful flags:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Flag</p></th>
-<th class="head"><p>Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span></code></p></td>
-<td><p>verbose per-test names</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-x</span></code></p></td>
-<td><p>stop on first failure</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span></code></p></td>
-<td><p>don’t swallow <code class="docutils literal notranslate"><span class="pre">print()</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-k</span> <span class="pre">EXPR</span></code></p></td>
-<td><p>only run tests whose name matches <code class="docutils literal notranslate"><span class="pre">EXPR</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>When developing the <code class="docutils literal notranslate"><span class="pre">forcing</span></code> package:</p>
-<ul class="simple">
-<li><p>Use small date ranges and small domains</p></li>
-<li><p>Set <code class="docutils literal notranslate"><span class="pre">preview:</span> <span class="pre">true</span></code> under <code class="docutils literal notranslate"><span class="pre">conditions.outputs</span></code> in <code class="docutils literal notranslate"><span class="pre">config.json</span></code> to dry-run</p></li>
-<li><p>Use the <code class="docutils literal notranslate"><span class="pre">--skip</span></code> flag on <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">process</span></code> to iterate on one component</p></li>
-</ul>
-<p>When developing <code class="docutils literal notranslate"><span class="pre">raw_data_access</span></code>:</p>
-<ul class="simple">
-<li><p>New dataset classes must inherit from the right base (<code class="docutils literal notranslate"><span class="pre">MOM6ForcingProduct</span></code>
-for OBC/IC products, <code class="docutils literal notranslate"><span class="pre">BaseProduct</span></code> or <code class="docutils literal notranslate"><span class="pre">DatedBaseProduct</span></code> otherwise) and
-declare all <code class="docutils literal notranslate"><span class="pre">required_metadata</span></code> / <code class="docutils literal notranslate"><span class="pre">required_args</span></code>, including a <code class="docutils literal notranslate"><span class="pre">Calendar</span></code>.</p></li>
-<li><p>Validation runs at import time — if metadata is missing, your tests will
-fail on import, which is the intended behaviour.</p></li>
-</ul>
-</section>
-<section id="common-workflows">
-<h2>Common workflows<a class="headerlink" href="#common-workflows" title="Link to this heading">#</a></h2>
-<section id="adding-a-new-feature">
-<h3>Adding a new feature<a class="headerlink" href="#adding-a-new-feature" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">feature/my-feature</span></code></p></li>
-<li><p>Make your code changes with proper docstrings and type hints</p></li>
-<li><p>Add tests</p></li>
-<li><p>Run <code class="docutils literal notranslate"><span class="pre">pytest</span></code> locally</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">docs</span> <span class="pre">&amp;&amp;</span> <span class="pre">make</span> <span class="pre">html</span></code> to confirm docs build</p></li>
-<li><p>Open a PR</p></li>
-</ol>
-</section>
-<section id="fixing-a-bug">
-<h3>Fixing a bug<a class="headerlink" href="#fixing-a-bug" title="Link to this heading">#</a></h3>
-<ol class="arabic simple">
-<li><p>Find or file the issue</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">fix/issue-description</span></code></p></li>
-<li><p>Write a test that reproduces the bug</p></li>
-<li><p>Fix until the test passes</p></li>
-<li><p>Open a PR referencing the issue</p></li>
-</ol>
-</section>
+<p>For running the tests and the steps for a pull request, see
+<a class="reference internal" href="contributing.html"><span class="std std-doc">Contributing</span></a>.</p>
 </section>
 <section id="see-also">
 <h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
@@ -799,11 +733,11 @@ upstream function CrocoDash calls.</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="adding_data_access.html"
+       href="adding_forcing_configurations.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Adding Data to the Data Access Module</p>
+        <p class="prev-next-title">Adding Forcing Configurations</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -837,12 +771,6 @@ upstream function CrocoDash calls.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-flow">Data flow</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-add-what">Where to add what</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-crocodash-does-not-do-itself">What CrocoDash does NOT do itself</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing">Testing</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-workflows">Common workflows</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-a-new-feature">Adding a new feature</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixing-a-bug">Fixing a bug</a></li>
-</ul>
-</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>
