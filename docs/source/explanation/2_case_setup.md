@@ -110,20 +110,6 @@ from CrocoDash.forcing.base import ForcingConfigRegistry
 required = ForcingConfigRegistry.find_required_configurators(case.compset_lname)
 ```
 
-## Compset properties on the `Case`
-
-`Case` exposes a few convenience properties derived from your compset:
-
-| Property | True when… |
-|---|---|
-| `case.cice_in_compset` | `"CICE"` appears in the compset longname |
-| `case.runoff_in_compset` | `"SROF"` is **not** in the compset longname (i.e. active/data runoff) |
-| `case.bgc_in_compset` | `"%MARBL"` appears in the compset longname |
-| `case.ww3_in_compset` | `"WW3"` appears in the compset longname |
-
-These are handy for branching in user scripts and are also what the forcing
-configurators use internally to decide which configurators are compatible.
-
 ## Common pitfalls
 
 - **`Given caseroot ... already exists!`** — pass `override=True` *or* pick a fresh path. `override=True` is safe for iteration but will remove the prior case directory.

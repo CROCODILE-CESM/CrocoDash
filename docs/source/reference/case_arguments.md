@@ -1,4 +1,4 @@
-# Case Arguments
+# Case Arguments and Properties
 
 ## Required arguments
 
@@ -25,3 +25,17 @@
 | `job_wallclock_time` | CESM default | Wallclock (`hh:mm:ss`). |
 | `ninst` | `1` | Number of model instances (ensemble size). |
 | `override` | `False` | Delete an existing `caseroot` / `inputdir` first, along with the `bld` and `run` folders a case of the same name left in `CIME_OUTPUT_ROOT/<case name>`. Nothing else there is deleted. |
+
+## Compset properties on the `Case`
+
+`Case` exposes a few convenience properties derived from your compset:
+
+| Property | True when… |
+|---|---|
+| `case.cice_in_compset` | `"CICE"` appears in the compset longname |
+| `case.runoff_in_compset` | `"SROF"` is **not** in the compset longname (i.e. active/data runoff) |
+| `case.bgc_in_compset` | `"%MARBL"` appears in the compset longname |
+| `case.ww3_in_compset` | `"WW3"` appears in the compset longname |
+
+These are handy for branching in user scripts and are also what the forcing
+configurators use internally to decide which configurators are compatible.
