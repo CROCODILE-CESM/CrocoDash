@@ -8,6 +8,9 @@ CrocoDash is part of the CROCODILE project. Please see the [project description]
 
 Get started with our documentation: [https://crocodile-cesm.github.io/CrocoDash/latest/get_started/index.html](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/index.html)
 
+## Newsletters
+
+- [December 2026](https://docs.google.com/document/d/e/2PACX-1vQhRXxgWliwD8p_BpDRYfXjyRxtMb5VbZKh_QYNiAbt93zc28NZPPRXOkFNuF1kbXFb3r6R2RFuUWX_/pub)
 
 ## Tell us how you use CrocoDash
 
