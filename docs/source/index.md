@@ -2,17 +2,14 @@
 
 ## News
 
-% Home base for news. Newest first, one dated line each. Newsletter issues link
-% to the Google Doc. For something everyone should see for a while, also put
-% it in ANNOUNCEMENT in conf.py (the banner at the top of every page).
-
 **Announcements**
 
-- No announcements yet.
+- CrocoDash version 1.0.0 is out!
 
-**Newsletter** (quarterly)
+**Newsletters** 
+ - [December 2026](https://docs.google.com/document/d/e/2PACX-1vQhRXxgWliwD8p_BpDRYfXjyRxtMb5VbZKh_QYNiAbt93zc28NZPPRXOkFNuF1kbXFb3r6R2RFuUWX_/pub)
 
-- No issues yet.
+## Introduction
 
 ```{include} ../../README.md
 :start-line: 1

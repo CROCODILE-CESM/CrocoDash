@@ -4,7 +4,9 @@ CrocoDash is a Python package designed to setup regional Modular Ocean Model 6 (
 CrocoDash takes advantage and integrates several MOM6 and CESM tools into an unified workflow for regional MOM6 case configuration.
 CrocoDash is part of the CROCODILE project. Please see the [project description](https://github.com/CROCODILE-CESM) for scientific motivation.
 
-Full documentation: [https://crocodile-cesm.github.io/CrocoDash/](https://crocodile-cesm.github.io/CrocoDash/)
+## Get Started
+
+Get started with our documentation: [https://crocodile-cesm.github.io/CrocoDash/](https://crocodile-cesm.github.io/CrocoDash/)
 
 ## Description
 
@@ -16,27 +18,6 @@ orchestrates four steps, one module per step:
 3. **Configure forcings** — declare tides, BGC, rivers, ICs, etc. for your case
 4. **Process forcings** — download, regrid, and format the actual data (via [regional-mom6](https://github.com/CROCODILE-CESM/regional-mom6))
 
-CrocoDash also ships helpers like an interactive `TopoEditor` for bathymetry
-editing and a `raw_data_access` registry for downloading public datasets.
-
-## Quick install
-
-1. Clone *with* the submodules:
-   `git clone --recurse-submodules https://github.com/CROCODILE-CESM/CrocoDash.git -b v1.0.0`
-2. Create the environment (this fails if the submodules aren't cloned):
-   `conda env create -f environment.yml --yes`
-3. Activate the environment:
-   `conda activate CrocoDash`
-4. Test the installation:
-   `pytest tests/test_installation.py`
-
-CrocoDash also needs a CESM install. See the [installation](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/installation.html) page for the full steps.
-
-## Get started
-
-1. Walk through the [tutorials](https://crocodile-cesm.github.io/CrocoDash/latest/get_started/tutorial.html) for an easy introduction.
-2. Browse the [gallery of demos](https://crocodile-cesm.github.io/CrocoGallery/latest/) for more use cases.
-3. Read the [user guide](https://crocodile-cesm.github.io/CrocoDash/latest/how_to/index.html) for step-by-step docs.
 
 ## Tell us how you use CrocoDash
 
