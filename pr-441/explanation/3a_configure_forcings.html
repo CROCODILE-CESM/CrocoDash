@@ -510,15 +510,7 @@ the <a class="reference internal" href="../reference/datasets.html#crocodash-dat
 <ol class="arabic simple">
 <li><p><strong>Each configuration option</strong> (Tides, BGC, Rivers, etc.) is a separate class that inherits from <code class="docutils literal notranslate"><span class="pre">BaseConfigurator</span></code></p></li>
 <li><p><strong>The <code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry</span></code></strong> automatically registers all these options and determines which are required or valid based on your compset</p></li>
-<li><p><strong>The <code class="docutils literal notranslate"><span class="pre">Case.configure_forcings()</span></code> method</strong> orchestrates the configuration process:</p>
-<ul class="simple">
-<li><p>Takes your configuration inputs (files, options, parameters)</p></li>
-<li><p>Validates required configurations are provided</p></li>
-<li><p>Instantiates active configurators</p></li>
-<li><p>Applies CESM/MOM6 case settings</p></li>
-<li><p>Serializes configuration for forcing extraction</p></li>
-</ul>
-</li>
+<li><p><strong>The <code class="docutils literal notranslate"><span class="pre">Case.configure_forcings()</span></code> method</strong> orchestrates the configuration process (see <a class="reference internal" href="#in-the-case-workflow">In the Case Workflow</a>)</p></li>
 </ol>
 </section>
 <section id="helper-docs">

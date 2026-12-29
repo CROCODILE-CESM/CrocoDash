@@ -39,6 +39,12 @@ crocodash dump --caseroot /path/to/my_case > my_case.yaml
 
 Edit the output and re-run with `crocodash create --config my_case.yaml --override`.
 
+:::{warning}
+`--override` deletes the existing `caseroot` and `inputdir` first, generated forcings
+included. To keep the original case, change `caseroot` and `inputdir` in the YAML
+before re-running.
+:::
+
 ---
 
 ## Case templates (`--kind case`)
@@ -56,7 +62,7 @@ crocodash template --output my_case.py --machine glade
 # YAML config with GLADE paths pre-filled
 crocodash template --output my_case.yaml --machine glade
 
-# Start from a different gallery notebook instead of the default tutorial
+# Start from a different gallery notebook instead of the default
 crocodash template --output my_marbl_case.ipynb --machine glade \
   --notebook crocodash.projects.marbl
 

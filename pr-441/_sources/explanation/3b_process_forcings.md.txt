@@ -104,8 +104,6 @@ automatically:
 
 `--all` runs every component the case has configured.
 
-Adding a `process_components` entry to a new configurator surfaces its CLI flag
-automatically — there is no hand-maintained flag list.
 
 ## Design Philosophy
 

@@ -82,7 +82,7 @@ crocodash template --list-notebooks                        # available sources
 
 For `--kind case`, the output *format* is picked by `--output`'s suffix: `.yaml`/`.yml` for a config, `.ipynb` for a notebook, anything else for a `.py` script.
 
-The `.py` output extracts code cells directly from the gallery tutorial notebook — no separate template file to maintain. Cell boundaries are marked with `# %%`, making the file compatible with Jupytext and VS Code interactive Python.
+The `.py` output extracts code cells directly from the gallery notebook — no separate template file to maintain. Cell boundaries are marked with `# %%`, making the file compatible with Jupytext and VS Code interactive Python.
 
 ### `--machine`
 
@@ -93,7 +93,7 @@ A few `known_paths.json` keys (`CESM`, `inputdir`, `casedir`) are also placehold
 ### `--notebook` and `--list-notebooks`
 
 `--kind case` templates are rendered from a **gallery notebook**, so you can
-start from any of them rather than just the default tutorial
+start from any of them rather than just the default
 (`crocodash.projects.ocean_only`):
 
 ```bash

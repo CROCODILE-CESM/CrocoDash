@@ -2,26 +2,8 @@
 
 MOM6 behavior is controlled through parameter files (namelists) and the diagnostic table. CrocoDash uses CESM's MOM_interface to generate these files with sensible defaults.
 
-## Generated Files
-
-When you run case preview (or setup), CESM generates several MOM6 configuration files:
-
-- **`MOM_input`** - Main namelist controlling MOM6 parameters
-- **`diag_table`** - Diagnostic output configuration
-
-These files are initially placed in the case's `CaseDocs` directory for reference.
-
-## How Defaults Are Generated
-
-1. **MOM_interface** - CESM's bridge component for MOM6
-   - Located in: `components/mom` in CESM sandboxes
-   - Generates default files based on grid and component settings
-   - Files generated via `preview_namelists()` which calls MOM_interface to validate and generate files
-
-2. **Default Recommendations** - CrocoDash (and the %REGIONAL compset) provides tested defaults
-   - Grid-aware settings (domain size, resolution)
-   - Physics settings appropriate for regional domains
-   - Diagnostic settings for common use cases
+For where these files and their defaults come from, see
+[Case Setup](../explanation/2_case_setup.md#input-parameters).
 
 ## Customizing Parameters
 

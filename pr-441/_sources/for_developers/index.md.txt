@@ -5,8 +5,9 @@ Welcome! If you want to understand, modify, or extend CrocoDash, start here.
 ## Start with the architecture
 
 The **[Architecture](architecture.md)** page covers how the modules fit
-together, which registries CrocoDash exposes, where to add new things, and how
-to run the tests. Read that first if you're new to the codebase.
+together, which registries CrocoDash exposes, and where to add new things. Read
+that first if you're new to the codebase. For running the tests, see
+[Contributing](contributing.md).
 
 ## Extension guides
 

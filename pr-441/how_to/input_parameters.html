@@ -514,34 +514,8 @@
   <section id="input-parameters">
 <h1>Input Parameters<a class="headerlink" href="#input-parameters" title="Link to this heading">#</a></h1>
 <p>MOM6 behavior is controlled through parameter files (namelists) and the diagnostic table. CrocoDash uses CESM’s MOM_interface to generate these files with sensible defaults.</p>
-<section id="generated-files">
-<h2>Generated Files<a class="headerlink" href="#generated-files" title="Link to this heading">#</a></h2>
-<p>When you run case preview (or setup), CESM generates several MOM6 configuration files:</p>
-<ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">MOM_input</span></code></strong> - Main namelist controlling MOM6 parameters</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">diag_table</span></code></strong> - Diagnostic output configuration</p></li>
-</ul>
-<p>These files are initially placed in the case’s <code class="docutils literal notranslate"><span class="pre">CaseDocs</span></code> directory for reference.</p>
-</section>
-<section id="how-defaults-are-generated">
-<h2>How Defaults Are Generated<a class="headerlink" href="#how-defaults-are-generated" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
-<li><p><strong>MOM_interface</strong> - CESM’s bridge component for MOM6</p>
-<ul class="simple">
-<li><p>Located in: <code class="docutils literal notranslate"><span class="pre">components/mom</span></code> in CESM sandboxes</p></li>
-<li><p>Generates default files based on grid and component settings</p></li>
-<li><p>Files generated via <code class="docutils literal notranslate"><span class="pre">preview_namelists()</span></code> which calls MOM_interface to validate and generate files</p></li>
-</ul>
-</li>
-<li><p><strong>Default Recommendations</strong> - CrocoDash (and the %REGIONAL compset) provides tested defaults</p>
-<ul class="simple">
-<li><p>Grid-aware settings (domain size, resolution)</p></li>
-<li><p>Physics settings appropriate for regional domains</p></li>
-<li><p>Diagnostic settings for common use cases</p></li>
-</ul>
-</li>
-</ol>
-</section>
+<p>For where these files and their defaults come from, see
+<a class="reference internal" href="../explanation/2_case_setup.html#input-parameters"><span class="std std-ref">Case Setup</span></a>.</p>
 <section id="customizing-parameters">
 <h2>Customizing Parameters<a class="headerlink" href="#customizing-parameters" title="Link to this heading">#</a></h2>
 <p>There are two approaches to customizing MOM6 parameters:</p>
@@ -699,8 +673,6 @@ cat<span class="w"> </span>SourceMods/src.mom/MOM_input<span class="w">  </span>
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-files">Generated Files</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-defaults-are-generated">How Defaults Are Generated</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-parameters">Customizing Parameters</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#user-namelist-modifications-what-you-should-use">1. User Namelist Modifications (What you should use!)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sourcemods-overrides-not-recommended">2. SourceMods Overrides (Not Recommended)</a></li>

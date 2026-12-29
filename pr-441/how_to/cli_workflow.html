@@ -619,6 +619,12 @@ crocodash<span class="w"> </span>create<span class="w"> </span>--config<span cla
 </pre></div>
 </div>
 <p>Edit the output and re-run with <code class="docutils literal notranslate"><span class="pre">crocodash</span> <span class="pre">create</span> <span class="pre">--config</span> <span class="pre">my_case.yaml</span> <span class="pre">--override</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">--override</span></code> deletes the existing <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> and <code class="docutils literal notranslate"><span class="pre">inputdir</span></code> first, generated forcings
+included. To keep the original case, change <code class="docutils literal notranslate"><span class="pre">caseroot</span></code> and <code class="docutils literal notranslate"><span class="pre">inputdir</span></code> in the YAML
+before re-running.</p>
+</div>
 </section>
 <hr class="docutils" />
 <section id="case-templates-kind-case">
@@ -635,7 +641,7 @@ crocodash<span class="w"> </span>template<span class="w"> </span>--output<span c
 <span class="c1"># YAML config with GLADE paths pre-filled</span>
 crocodash<span class="w"> </span>template<span class="w"> </span>--output<span class="w"> </span>my_case.yaml<span class="w"> </span>--machine<span class="w"> </span>glade
 
-<span class="c1"># Start from a different gallery notebook instead of the default tutorial</span>
+<span class="c1"># Start from a different gallery notebook instead of the default</span>
 crocodash<span class="w"> </span>template<span class="w"> </span>--output<span class="w"> </span>my_marbl_case.ipynb<span class="w"> </span>--machine<span class="w"> </span>glade<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--notebook<span class="w"> </span>crocodash.projects.marbl
 
