@@ -100,7 +100,7 @@ def get_my_data(output_folder, output_filename, dates, variables,
 
 `@accessmethod` wraps the function in a `staticmethod` for you, which is why it
 takes neither `self` nor `cls`. Its `description` and `type` are what appear in
-the generated [Datasets](../for_users/datasets.md) table.
+the generated [Datasets](../reference/datasets.md) table.
 
 ## Step 4: Set required metadata.
 

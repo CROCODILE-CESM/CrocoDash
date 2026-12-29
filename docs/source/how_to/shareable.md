@@ -3,7 +3,7 @@
 The `CrocoDash.shareable` module lets you share a configured regional ocean case
 with another user — across machines, institutions, or just between collaborators.
 
-It sits on top of [recipe.py](cli.md), which handles programmatic case creation
+It sits on top of [recipe.py](../reference/cli.md), which handles programmatic case creation
 from YAML. The shareable layer adds case inspection, bundling, and an interactive
 guided review for the recipient.
 

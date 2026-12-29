@@ -43,7 +43,7 @@ That one call:
 :::{admonition} Picking a compset
 :class: tip
 Not sure which `compset=` to pass? See the
-**[regional compsets table in Compsets & Inputs](compsets_and_inputs.md#available-compset-aliases)**
+**[regional compsets table in Compsets & Inputs](../reference/compsets_and_inputs.md#available-compset-aliases)**
 for the aliases CrocoDash ships with (`CR_JRA`, `CR1850MARBL_JRA_GLOFAS`, `GR_JRA`, …)
 and which model components each activates.
 :::
@@ -55,7 +55,7 @@ and which model components each activates.
 | `cesmroot` | path | Root of your existing CESM checkout. Must already exist. |
 | `caseroot` | path | Where the CESM case directory will be created. Must NOT already exist (unless `override=True`). |
 | `inputdir` | path | Where CrocoDash writes grid + forcing input files. Must NOT already exist (unless `override=True`). |
-| `compset` | str | Either an alias (e.g. `"CR_JRA"`) or a full long name. See [Compsets & Inputs](compsets_and_inputs.md). |
+| `compset` | str | Either an alias (e.g. `"CR_JRA"`) or a full long name. See [Compsets & Inputs](../reference/compsets_and_inputs.md). |
 | `ocn_grid` | `Grid` | Your horizontal grid from Step 1. |
 | `ocn_topo` | `Topo` | Your bathymetry from Step 1. |
 | `ocn_vgrid` | `VGrid` | Your vertical grid from Step 1. |
@@ -159,7 +159,7 @@ configurators use internally to decide which configurators are compatible.
 
 - **[3a. Configure Forcings](3a_configure_forcings.md)** — declare the data your case needs
 - **[3b. Process Forcings](3b_process_forcings.md)** — generate the forcing files
-- **[Compsets & Inputs](compsets_and_inputs.md)** — reference for compset aliases and MOM6 parameter tuning
+- **[Compsets & Inputs](../reference/compsets_and_inputs.md)** — reference for compset aliases and MOM6 parameter tuning
 
 ## See also
 

@@ -6,8 +6,8 @@ Forcing configuration handles setup of all forcing and boundary conditions for y
 :class: tip
 Most arguments to `configure_forcings()` are file paths to raw data (TPXO tides,
 GLORYS ICs, GLOFAS runoff, GEBCO bathymetry, …). See
-**[Datasets](datasets.md)** for the full list of built-in data products, and
-the [Accessing Raw Data page](datasets.md#crocodash-data-access-module) for the
+**[Datasets](../reference/datasets.md)** for the full list of built-in data products, and
+the [Accessing Raw Data page](../reference/datasets.md#crocodash-data-access-module) for the
 `raw_data_access` helpers that can download them for you.
 :::
 
@@ -166,6 +166,6 @@ To add a new forcing configuration, See [Adding Forcing Configurations](../for_d
 ## See Also
 
 - **Next step:** [3b. Process Forcings](3b_process_forcings.md) — actually generate the forcing files
-- [Datasets](datasets.md) — what data sources can be used
-- [Compsets & Inputs](compsets_and_inputs.md) — valid compset options
+- [Datasets](../reference/datasets.md) — what data sources can be used
+- [Compsets & Inputs](../reference/compsets_and_inputs.md) — valid compset options
 - [Tutorials](https://crocodile-cesm.github.io/CrocoGallery/) — working examples with real cases

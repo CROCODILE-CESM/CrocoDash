@@ -118,7 +118,7 @@ The dumped YAML uses `supergrid_path`/`from_file` references pointing at the exi
 ## `crocodash template`
 
 Writes a ready-to-use starter file — a YAML config, a notebook, a Python script,
-or a PBS submission script. See **[Templates](template.md)** for the full page.
+or a PBS submission script. See **[Templates](../how_to/template.md)** for the full page.
 
 ```bash
 crocodash template --output my_case.yaml --machine glade   # starter config
@@ -181,4 +181,4 @@ If you `cd` into `inputdir/extract_forcings/` (the directory that contains `conf
 
 ## `crocodash bundle`, `fork`, `duplicate`
 
-For sharing cases with others, see [Shareable Configuration](shareable.md).
+For sharing cases with others, see [Shareable Configuration](../how_to/shareable.md).

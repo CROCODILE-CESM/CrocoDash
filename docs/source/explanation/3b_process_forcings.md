@@ -30,7 +30,7 @@ inputdir/
 
 ## Command-Line Interface
 
-See [CLI reference](cli.md#crocodash-process) for full flag documentation.
+See [CLI reference](../reference/cli.md#crocodash-process) for full flag documentation.
 
 ```bash
 # Run all forcing extractions
@@ -149,6 +149,6 @@ For more detail on OBC regridding, see the
 ## See also
 
 - [3a. Configure Forcings](3a_configure_forcings.md) — the step that writes the `config.json` this driver consumes
-- [Datasets](datasets.md) — the raw data sources the driver downloads from
+- [Datasets](../reference/datasets.md) — the raw data sources the driver downloads from
 - [Architecture](../for_developers/architecture.md) — where `CrocoDash.forcing` lives in the code and how to extend it
 - [Submodule API Usage](../for_developers/submodule_api_usage.md) — exact `regional-mom6` / `mom6_forge` functions called during processing
