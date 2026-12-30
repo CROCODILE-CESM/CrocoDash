@@ -205,13 +205,17 @@ def render_page(form, show_recipe=False):
     """The whole page: the form filled in from form, and the recipe below it
     when show_recipe."""
     checkboxes = "".join(
-        f'<label><input type="checkbox" name="case.{c}"'
+        f'<label class="check"><input type="checkbox" name="case.{c}"'
         f'{" checked" if f"case.{c}" in form else ""}> {label}</label>'
         for c, label in COMPONENTS.items()
     )
     sections = "".join(
         f"<fieldset><legend>{section}</legend>"
-        + (checkboxes if section == "case" else "")
+        + (
+            f'<div class="components">Components: {checkboxes}</div>'
+            if section == "case"
+            else ""
+        )
         + "".join(
             render_field(f"{section}.{name}", spec, form)
             for name, spec in fields.items()
@@ -222,15 +226,17 @@ def render_page(form, show_recipe=False):
     recipe = render_recipe(recipe_from_form(form)) if show_recipe else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>CrocoDash recipe builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>{CSS}</style></head><body>
-<h1>CrocoDash recipe builder</h1>
-<p>Writes a recipe for <code>crocodash create</code>. After changing a checkbox or a
-choice, press Update. Fields marked * are needed; empty ones are written as
-<code>{FILL_IN}</code>. date_range is [start, end], e.g. [2020-01-01, 2020-01-31].</p>
+<header><h1>CrocoDash recipe builder</h1>
+<p>Writes a recipe for <code>crocodash create</code>.</p></header>
+<main><p class="help">After changing a checkbox or a choice, press Update. Fields marked
+* are needed; empty ones are written as <code>{FILL_IN}</code>. date_range is
+[start, end], e.g. [2020-01-01, 2020-01-31].</p>
 <form method="post">{sections}
-<p><button name="action" value="update">Update</button>
-<button name="action" value="recipe">Write recipe</button></p>
-</form>{recipe}
+<nav><button name="action" value="update">Update</button>
+<button name="action" value="recipe" class="primary">Write recipe</button></nav>
+</form>{recipe}</main>
 </body></html>"""
 
 
@@ -260,20 +266,44 @@ def render_recipe(recipe):
     text = yaml.safe_dump(recipe, sort_keys=False)
     todo = unfilled(recipe)
     todo_note = f" Fill in before running: <code>{escape(', '.join(todo))}</code>"
-    return f"""<h2>recipe.yaml</h2>
-<p><a download="recipe.yaml" href="data:text/yaml;charset=utf-8,{quote(text)}">Download</a>
-{todo_note if todo else ""}</p>
+    return f"""<section class="recipe"><h2>recipe.yaml</h2>
+<p><a class="download" download="recipe.yaml"
+href="data:text/yaml;charset=utf-8,{quote(text)}">Download recipe.yaml</a>
+<span class="todo">{todo_note if todo else ""}</span></p>
 <pre>{escape(text)}</pre>
-<p>Then run <code>crocodash create --config recipe.yaml</code>.</p>"""
+<p>Then run <code>crocodash create --config recipe.yaml</code>.</p></section>"""
 
 
 CSS = """
-body { font-family: sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
-fieldset { margin: 1rem 0; }
-legend { font-weight: bold; }
-label { display: block; margin: 0.4rem 0; }
-input, select { min-width: 16rem; }
-input[type=checkbox] { min-width: 0; }
-small { color: #555; }
-pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+:root { --ocean: #0b4f6c; --sea: #01baef; --sand: #f6f1e7; --ink: #1d2a33; }
+body { font-family: system-ui, sans-serif; color: var(--ink); background: var(--sand);
+       margin: 0; }
+header { background: linear-gradient(120deg, var(--ocean), var(--sea)); color: white;
+         padding: 1.5rem 2rem; }
+header h1 { margin: 0; } header p { margin: 0.3rem 0 0; opacity: 0.9; }
+main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+.help { color: #4a5a66; }
+fieldset, .recipe { background: white; border: none; border-radius: 12px;
+                    padding: 1.2rem 2rem; margin: 1rem 0;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+legend { background: var(--ocean); color: white; border-radius: 999px;
+         padding: 0.2rem 0.9rem; font-weight: 600; }
+.recipe h2 { margin-top: 0; color: var(--ocean); }
+label { display: grid; grid-template-columns: 14rem 18rem 1fr; gap: 0.8rem;
+        align-items: center; margin: 0.5rem 0; }
+label.check { display: inline-flex; gap: 0.3rem; margin-right: 1.2rem; }
+.components { margin: 0.5rem 0 1rem; font-weight: 600; }
+input, select { padding: 0.4rem 0.5rem; border: 1px solid #c9d6de; border-radius: 6px;
+                font: inherit; }
+small { color: #6b7b86; }
+nav { display: flex; gap: 0.6rem; justify-content: flex-end; }
+nav button { padding: 0.5rem 1.2rem; border-radius: 6px; border: 1px solid #c9d6de;
+             background: white; cursor: pointer; font: inherit; }
+nav button.primary, .download { background: var(--ocean); color: white;
+                                border-color: var(--ocean); }
+.download { display: inline-block; padding: 0.5rem 1.2rem; border-radius: 6px;
+            text-decoration: none; margin-right: 1rem; }
+.todo { color: #b4541a; }
+pre { background: #0f2230; color: #d7ecf5; padding: 1rem; border-radius: 8px;
+      overflow-x: auto; }
 """
