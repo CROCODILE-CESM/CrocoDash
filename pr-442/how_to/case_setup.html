@@ -1,0 +1,946 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Case Setup (Case object) &amp; Coupling &#8212; CrocoDash  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/case_setup';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://crocodile-cesm.github.io/CrocoDash/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <link rel="icon" href="../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Input Parameters" href="input_parameters.html" />
+    <link rel="prev" title="Bathymetry" href="bathymetry.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Domain</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="grids.html">Grids (Horizontal · Vertical)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bathymetry.html">Bathymetry</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input_parameters.html">Input Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav.html">Ocean + Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav-ice.html">Ocean + Waves + Sea Ice</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Forcings</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="configure_forcings.html">Configure Forcings (<code class="docutils literal notranslate"><span class="pre">case.configure_forcings</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="process_forcings.html">Process Forcings (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Run and share</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cli_workflow.html">Running CrocoDash from the CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="container.html">Running in a Container</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="nesting_demo.html">One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interior_obc_segments.html">Interior OBC Segments</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-To Guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="case-setup-case-object-coupling">
+<h1>Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling<a class="headerlink" href="#case-setup-case-object-coupling" title="Link to this heading">#</a></h1>
+<p>Once your grids are ready (see <a class="reference internal" href="grids.html"><span class="std std-doc">Grids</span></a> and <a class="reference internal" href="bathymetry.html"><span class="std std-doc">Bathymetry</span></a>),
+the next step is creating a <code class="docutils literal notranslate"><span class="pre">Case</span></code>, CrocoDash’s orchestration object that ties your
+grid definition into CESM. <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> also decides, from your chosen <code class="docutils literal notranslate"><span class="pre">compset</span></code>, which
+additional forcings you’re on the hook for in <a class="reference internal" href="configure_forcings.html"><span class="std std-doc">Configure Forcings</span></a>.</p>
+<p>This notebook covers:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#case-standalone">Section 1</a>: the standalone-ocean case (<code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> basics, compset reference table)</p></li>
+<li><p><a class="reference internal" href="#case-compset-requires">Section 2</a>: how to discover what a compset requires, <em>before</em> calling <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code></p></li>
+<li><p><a class="reference internal" href="#case-cice">Section 3</a>: coupling: sea ice (CICE6)</p></li>
+<li><p><a class="reference internal" href="#case-marbl">Section 4</a>: coupling: biogeochemistry (MARBL)</p></li>
+<li><p><a class="reference internal" href="#case-ww3">Section 5</a>: coupling: waves (WW3)</p></li>
+</ul>
+<p>📖 <a class="reference internal" href="../explanation/2_case_setup.html"><span class="std std-doc">CrocoDash case setup docs</span></a></p>
+<section id="section-1-create-a-standalone-ocean-case">
+<span id="case-standalone"></span><h2>Section 1: Create a Standalone-Ocean Case<a class="headerlink" href="#section-1-create-a-standalone-ocean-case" title="Link to this heading">#</a></h2>
+<p>After generating the MOM6 domain, the next step is to create a CESM case using
+CrocoDash. This process is straightforward and involves instantiating the CrocoDash
+<code class="docutils literal notranslate"><span class="pre">Case</span></code> object. The <code class="docutils literal notranslate"><span class="pre">Case</span></code> object requires the following inputs:</p>
+<ul class="simple">
+<li><p>CESM Source Directory: A local path to a compatible CESM source copy. For the workshop, this is the <code class="docutils literal notranslate"><span class="pre">CESM/</span></code> folder of your CROCODILEworkspace install.</p></li>
+<li><p>Case Name: A unique name for the CESM case. For the workshop, cases go in the <code class="docutils literal notranslate"><span class="pre">croc_cases/</span></code> folder of your CROCODILEworkspace install, in a folder named after the case.</p></li>
+<li><p>Input Directory: The directory where all necessary input files will be written. You don’t need to put anything in it: CrocoDash creates it and fills it with the grid, bathymetry and forcing files automatically. For the workshop, it’s the <code class="docutils literal notranslate"><span class="pre">croc_input/</span></code> folder of your CROCODILEworkspace install.</p></li>
+<li><p>MOM6 Domain Objects: the <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Topo</span></code>, and <code class="docutils literal notranslate"><span class="pre">VGrid</span></code> created in <a class="reference internal" href="grids.html"><span class="std std-doc">Grids</span></a> and <a class="reference internal" href="bathymetry.html"><span class="std std-doc">Bathymetry</span></a>.</p></li>
+<li><p>Project ID: (Optional) A project ID, if required by the machine. For the workshop, use <code class="docutils literal notranslate"><span class="pre">UCGD0009</span></code>.</p></li>
+<li><p>Compset: The set of models to be used in the Case. Standalone Ocean, Ocean-BGC, Ocean-Seaice, Ocean-Runoff.</p></li>
+</ul>
+<p>If you installed this notebook with CROCODILEworkspace, these paths and the project ID are already filled in for you in the code below.</p>
+<p>Begin by specifying the case name and the necessary directory paths. Ensure the CESM
+root directory points to your own local copy of CESM.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># CESM case (experiment) name</span>
+<span class="n">casename</span> <span class="o">=</span> <span class="s2">"panama-not"</span>
+
+<span class="c1"># CESM source root (Update this path accordingly!!!)</span>
+<span class="n">cesmroot</span> <span class="o">=</span> <span class="s2">"&lt;CESM&gt;"</span>
+
+<span class="c1"># Place where all your input files go</span>
+<span class="n">inputdir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;inputdir&gt;"</span><span class="p">)</span> <span class="o">/</span> <span class="n">casename</span>
+
+<span class="c1"># CESM case directory</span>
+<span class="n">caseroot</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;casedir&gt;"</span><span class="p">)</span> <span class="o">/</span> <span class="n">casename</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="compset-quick-reference">
+<h3>Compset quick-reference<a class="headerlink" href="#compset-quick-reference" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">compset</span></code> argument controls which model components are active. Start with the
+ocean-only default and swap or add stubs as needed:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you want</p></th>
+<th class="head"><p>Change in <code class="docutils literal notranslate"><span class="pre">compset=</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ocean only (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compset=&quot;CR_JRA&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>+ Sea ice (CICE6)</p></td>
+<td><p>change <code class="docutils literal notranslate"><span class="pre">CR_JRA</span></code> → <code class="docutils literal notranslate"><span class="pre">GR_JRA</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>+ Biogeochemistry (MARBL)</p></td>
+<td><p>add <code class="docutils literal notranslate"><span class="pre">%MARBL-BIO</span></code> to the MOM6 component, e.g. <code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>+ Waves (WW3)</p></td>
+<td><p>swap the stub <code class="docutils literal notranslate"><span class="pre">SWAV</span></code> → <code class="docutils literal notranslate"><span class="pre">WW3</span></code> in the long name</p></td>
+</tr>
+<tr class="row-even"><td><p>+ Data runoff (GLOFAS)</p></td>
+<td><p>use <code class="docutils literal notranslate"><span class="pre">CR_JRA_GLOFAS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>+ Data runoff (JRA)</p></td>
+<td><p>use <code class="docutils literal notranslate"><span class="pre">CR_JRA</span></code> with <code class="docutils literal notranslate"><span class="pre">DROF%JRA</span></code> (see <a class="reference internal" href="configure_forcings.html#forcings-runoff"><span class="std std-ref">Configure Forcings, Section 5</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a deeper dive into each option:</p>
+<ul class="simple">
+<li><p><strong>CICE, BGC, or WW3</strong>: <a class="reference internal" href="#case-cice">Sections 3–5 below</a></p></li>
+<li><p><strong>Runoff (GLOFAS / JRA / custom)</strong>: <a class="reference internal" href="configure_forcings.html#forcings-runoff"><span class="std std-ref">Configure Forcings, Section 5</span></a></p></li>
+</ul>
+<div class="cell tag_ci-skip docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+
+<span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span> <span class="o">=</span> <span class="n">cesmroot</span><span class="p">,</span>
+    <span class="n">caseroot</span> <span class="o">=</span> <span class="n">caseroot</span><span class="p">,</span>
+    <span class="n">inputdir</span> <span class="o">=</span> <span class="n">inputdir</span><span class="p">,</span>
+    <span class="n">ocn_grid</span> <span class="o">=</span> <span class="n">grid</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span> <span class="o">=</span> <span class="n">vgrid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span> <span class="o">=</span> <span class="n">topo</span><span class="p">,</span>
+    <span class="n">project</span> <span class="o">=</span> <span class="s1">'&lt;PROJECT&gt;'</span><span class="p">,</span>
+    <span class="n">override</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">machine</span> <span class="o">=</span> <span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">compset</span> <span class="o">=</span> <span class="s2">"CR_JRA"</span> <span class="c1"># This is the alias of the compset, the longname (which is printed when you run this command) is 1850_DATM%JRA_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV. Feel free to use either way!</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="section-2-discover-what-a-compset-requires">
+<span id="case-compset-requires"></span><h2>Section 2: Discover What a Compset Requires<a class="headerlink" href="#section-2-discover-what-a-compset-requires" title="Link to this heading">#</a></h2>
+<p>Right after <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> succeeds, it prints a summary of any <strong>required</strong> forcing
+configurations you still owe for the compset you chose. These become your keyword
+arguments to <code class="docutils literal notranslate"><span class="pre">case.configure_forcings(...)</span></code> in the next step. A <code class="docutils literal notranslate"><span class="pre">MARBL</span></code> compset, for
+example, requires <code class="docutils literal notranslate"><span class="pre">BGC</span></code>, <code class="docutils literal notranslate"><span class="pre">BGCIC</span></code> (which needs <code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">BGCIronForcing</span></code>. A <code class="docutils literal notranslate"><span class="pre">DROF</span></code> compset additionally requires <code class="docutils literal notranslate"><span class="pre">Runoff</span></code>, which takes no
+arguments of its own.</p>
+<p>Two entries show up for nearly every case: <code class="docutils literal notranslate"><span class="pre">conditions</span></code> (required by any <code class="docutils literal notranslate"><span class="pre">MOM6</span></code>
+compset – it drives IC/OBC extraction, and its arguments all default on
+<code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> itself) and <code class="docutils literal notranslate"><span class="pre">StreamYears</span></code> (required by any <code class="docutils literal notranslate"><span class="pre">DATM%JRA</span></code>
+compset, no arguments).</p>
+<p>What pulls in a configurator is the compset component, not the data product: any
+<code class="docutils literal notranslate"><span class="pre">DROF</span></code> compset requires <code class="docutils literal notranslate"><span class="pre">Runoff</span></code> whether or not you use <code class="docutils literal notranslate"><span class="pre">%GLOFAS</span></code>.</p>
+<p>You don’t have to build a real <code class="docutils literal notranslate"><span class="pre">Case</span></code> to see this. The same registry the constructor
+calls is available standalone, keyed off any compset <strong>long name</strong> string:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.forcing.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForcingConfigRegistry</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_required</span><span class="p">(</span><span class="n">compset</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">compset</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">config_class</span> <span class="ow">in</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">compset</span><span class="p">):</span>
+        <span class="n">user_args</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">get_user_args</span><span class="p">(</span><span class="n">config_class</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Required: </span><span class="si">{</span><span class="n">config_class</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">  (needs: </span><span class="si">{</span><span class="n">user_args</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'no arguments'</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+
+<span class="c1"># Section 4 below builds a Case with this compset (MARBL, no active runoff):</span>
+<span class="n">print_required</span><span class="p">(</span><span class="s2">"1850_DATM%NYF_SLND_SICE_MOM6%MARBL-BIO%REGIONAL_SROF_SGLC_SWAV"</span><span class="p">)</span>
+
+<span class="c1"># Switching SROF to DROF adds a Runoff configurator to the required list:</span>
+<span class="n">print_required</span><span class="p">(</span><span class="s2">"1850_DATM%NYF_SLND_SICE_MOM6%MARBL-BIO%REGIONAL_DROF</span><span class="si">%G</span><span class="s2">LOFAS_SGLC_SWAV"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>On a live <code class="docutils literal notranslate"><span class="pre">Case</span></code>, <code class="docutils literal notranslate"><span class="pre">case.compset_lname</span></code> gives you the resolved long name CrocoDash
+already validated against, so you can run the same check without retyping it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">required</span> <span class="o">=</span> <span class="n">ForcingConfigRegistry</span><span class="o">.</span><span class="n">find_required_configurators</span><span class="p">(</span><span class="n">case</span><span class="o">.</span><span class="n">compset_lname</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="configure_forcings.html"><span class="std std-doc">Configure Forcings</span></a> for how each required configurator
+maps onto a <code class="docutils literal notranslate"><span class="pre">configure_forcings()</span></code> keyword. Two more introspection helpers worth
+knowing: <code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.find_valid_configurators(compset)</span></code> (same pattern as
+<code class="docutils literal notranslate"><span class="pre">find_required_configurators</span></code>, but returns everything <em>compatible</em> with the compset,
+not just what’s required), and, per configurator class rather than on the registry
+itself, <code class="docutils literal notranslate"><span class="pre">configurator_cls.validate_compset_compatibility(compset)</span></code> /
+<code class="docutils literal notranslate"><span class="pre">ForcingConfigRegistry.return_missing_inputs(configurator_cls,</span> <span class="pre">inputs_dict)</span></code> (checked
+against a specific configurator class + an inputs dict, not a plain compset string).</p>
+</section>
+<section id="section-3-coupling-sea-ice-cice6">
+<span id="case-cice"></span><h2>Section 3: Coupling: Sea Ice (CICE6)<a class="headerlink" href="#section-3-coupling-sea-ice-cice6" title="Link to this heading">#</a></h2>
+<p>Swap the stub <code class="docutils literal notranslate"><span class="pre">SICE</span></code> (stub sea ice) for <code class="docutils literal notranslate"><span class="pre">CICE</span></code> in the compset. Everything else, grid,
+topo, vgrid, forcings, is identical to the standalone run.</p>
+<div class="cell tag_ci-skip docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+
+<span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span><span class="o">=</span><span class="n">cesmroot</span><span class="p">,</span>
+    <span class="n">caseroot</span><span class="o">=</span><span class="n">caseroot</span><span class="p">,</span>
+    <span class="n">inputdir</span><span class="o">=</span><span class="n">inputdir</span><span class="p">,</span>
+    <span class="n">ocn_grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span><span class="o">=</span><span class="n">vgrid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span>
+    <span class="n">project</span><span class="o">=</span><span class="s2">"&lt;PROJECT&gt;"</span><span class="p">,</span>
+    <span class="n">override</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">machine</span><span class="o">=</span><span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">compset</span><span class="o">=</span><span class="s2">"GR_JRA"</span><span class="p">,</span>  <span class="c1"># GR_JRA = 1850_DATM%JRA_SLND_CICE_MOM6%REGIONAL_SROF_SGLC_SWAV</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="optional-warm-start-from-cice-restart-files">
+<h3>Optional: Warm start from CICE restart files<a class="headerlink" href="#optional-warm-start-from-cice-restart-files" title="Link to this heading">#</a></h3>
+<p>After a first run you can use CICE restart files as the ice initial condition instead
+of CICE’s default (its own latitude/SST-based initialization). This gives a more realistic sea-ice state at the start of
+subsequent runs.</p>
+<ol class="arabic simple">
+<li><p>Find restart files in your archive: <code class="docutils literal notranslate"><span class="pre">&lt;caseroot&gt;/archive/rest/&lt;year&gt;/</span></code>, look for <code class="docutils literal notranslate"><span class="pre">*.cice.r.*.nc</span></code>.
+If unsure of the archive path, run <code class="docutils literal notranslate"><span class="pre">./xmlquery</span> <span class="pre">DOUT_S_ROOT</span></code> in the case directory.</p></li>
+<li><p>Copy the file to your run directory: <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">&lt;restart_file&gt;</span> <span class="pre">&lt;run_dir&gt;/</span></code>.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">user_nl_cice</span></code> and change its <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> line to <code class="docutils literal notranslate"><span class="pre">ice_ic</span> <span class="pre">=</span> <span class="pre">&quot;&lt;restart_filename&gt;&quot;</span></code>.
+CrocoDash’s CICE configuration already writes an <code class="docutils literal notranslate"><span class="pre">ice_ic</span></code> line there, so edit that one
+rather than adding a second.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>History files (<code class="docutils literal notranslate"><span class="pre">.h</span></code> / <code class="docutils literal notranslate"><span class="pre">.h1</span></code>) <strong>cannot</strong> be used as CICE initial conditions, only <code class="docutils literal notranslate"><span class="pre">.r</span></code> restart files.</p>
+</div>
+</section>
+</section>
+<section id="section-4-coupling-biogeochemistry-marbl">
+<span id="case-marbl"></span><h2>Section 4: Coupling: Biogeochemistry (MARBL)<a class="headerlink" href="#section-4-coupling-biogeochemistry-marbl" title="Link to this heading">#</a></h2>
+<p>MARBL (the Marine Biogeochemistry Library) is bundled with CESM. Activating it requires:</p>
+<ol class="arabic simple">
+<li><p>A compset that includes <code class="docutils literal notranslate"><span class="pre">MOM6%REGIONAL%MARBL-BIO</span></code>.</p></li>
+<li><p>A MARBL global initial-condition file.</p></li>
+<li><p>Passing BGC-specific kwargs to <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> (see <a class="reference internal" href="configure_forcings.html#forcings-bgc"><span class="std std-ref">Configure Forcings, Section 6</span></a>).</p></li>
+</ol>
+<p>Optionally, combine with river nutrients by also enabling GLOFAS runoff.</p>
+<div class="cell tag_ci-skip docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+
+<span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span><span class="o">=</span><span class="n">cesmroot</span><span class="p">,</span>
+    <span class="n">caseroot</span><span class="o">=</span><span class="n">caseroot</span><span class="p">,</span>
+    <span class="n">inputdir</span><span class="o">=</span><span class="n">inputdir</span><span class="p">,</span>
+    <span class="n">ocn_grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span><span class="o">=</span><span class="n">vgrid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span>
+    <span class="n">project</span><span class="o">=</span><span class="s2">"&lt;PROJECT&gt;"</span><span class="p">,</span>
+    <span class="n">override</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">machine</span><span class="o">=</span><span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">compset</span><span class="o">=</span><span class="s2">"CR1850MARBL_JRA"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Once this <code class="docutils literal notranslate"><span class="pre">Case</span></code> exists, rerun Section 2’s discovery check against <code class="docutils literal notranslate"><span class="pre">case.compset_lname</span></code>
+to confirm exactly which <code class="docutils literal notranslate"><span class="pre">configure_forcings</span></code> kwargs you owe, for this compset that’s
+<code class="docutils literal notranslate"><span class="pre">marbl_ic_filepath</span></code> (matching the first <code class="docutils literal notranslate"><span class="pre">print_required(...)</span></code> call above, and the printed
+report <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> already gave you).</p>
+</section>
+<section id="section-5-coupling-waves-ww3">
+<span id="case-ww3"></span><h2>Section 5: Coupling: Waves (WW3)<a class="headerlink" href="#section-5-coupling-waves-ww3" title="Link to this heading">#</a></h2>
+<p>Swap the stub <code class="docutils literal notranslate"><span class="pre">SWAV</span></code> (stub waves) for <code class="docutils literal notranslate"><span class="pre">WW3</span></code> in the compset. The CROCODILE CESM
+fork ships regional wave-coupled aliases, <code class="docutils literal notranslate"><span class="pre">CWR_JRA</span></code> (ocean + waves) and
+<code class="docutils literal notranslate"><span class="pre">GWR_JRA</span></code> (ocean + CICE + waves), plus <code class="docutils literal notranslate"><span class="pre">_GLOFAS</span></code> and <code class="docutils literal notranslate"><span class="pre">MARBL</span></code> variants. <code class="docutils literal notranslate"><span class="pre">CW_JRA</span></code>
+and <code class="docutils literal notranslate"><span class="pre">GW_JRA</span></code> are the <em>global</em> MOM6 ones, so don’t reach for those.</p>
+<p>The example below passes a long name directly instead, because it uses <code class="docutils literal notranslate"><span class="pre">NYF</span></code>
+rather than <code class="docutils literal notranslate"><span class="pre">JRA</span></code> data atmosphere – any long name works wherever an alias
+does:</p>
+<div class="cell tag_ci-skip docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+
+<span class="n">case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span><span class="o">=</span><span class="n">cesmroot</span><span class="p">,</span>
+    <span class="n">caseroot</span><span class="o">=</span><span class="n">caseroot</span><span class="p">,</span>
+    <span class="n">inputdir</span><span class="o">=</span><span class="n">inputdir</span><span class="p">,</span>
+    <span class="n">ocn_grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span><span class="o">=</span><span class="n">vgrid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span><span class="o">=</span><span class="n">topo</span><span class="p">,</span>
+    <span class="n">project</span><span class="o">=</span><span class="s2">"&lt;PROJECT&gt;"</span><span class="p">,</span>
+    <span class="n">override</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">machine</span><span class="o">=</span><span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">compset</span><span class="o">=</span><span class="s2">"1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_WW3_SESP"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"WW3 in compset:"</span><span class="p">,</span> <span class="n">case</span><span class="o">.</span><span class="n">ww3_in_compset</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SESP</span></code> on the end is CESM’s stub external-system-processing component, unrelated to
+waves, it’s simply what a compset long name carries after an active WAV component.
+Dropping it (<code class="docutils literal notranslate"><span class="pre">..._SGLC_WW3</span></code>) also works.</p>
+<p>With WW3 active, <code class="docutils literal notranslate"><span class="pre">Case(...)</span></code> writes WW3’s grid-preprocessor input files into
+<code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/wav/</span></code>, beside the MOM6 grid files in <code class="docutils literal notranslate"><span class="pre">&lt;inputdir&gt;/ocn/</span></code>:
+<code class="docutils literal notranslate"><span class="pre">ww3_grid.inp</span></code> plus
+<code class="docutils literal notranslate"><span class="pre">&lt;grid_name&gt;_x.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">_y.inp</span></code>, <code class="docutils literal notranslate"><span class="pre">_bottom.inp</span></code>, and <code class="docutils literal notranslate"><span class="pre">_mapsta.inp</span></code>, derived from the same
+<code class="docutils literal notranslate"><span class="pre">Topo</span></code> you already built. WW3’s <code class="docutils literal notranslate"><span class="pre">mod_def</span></code> step reads these before runtime, so the wave
+model runs on your ocean grid and land/sea mask, with no separate wave grid to build.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Data wave models (<code class="docutils literal notranslate"><span class="pre">DWAV</span></code>) are not supported: use <code class="docutils literal notranslate"><span class="pre">SWAV</span></code> for stub waves or <code class="docutils literal notranslate"><span class="pre">WW3</span></code> for the
+active model.</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">case.ww3_in_compset</span></code> is the same check CrocoDash uses internally, and is worth printing
+if you’re unsure whether your long name actually activated the wave model.</p>
+<p>Wave forcing itself, boundary spectra flowing in through the open boundaries, is covered
+in <a class="reference internal" href="configure_forcings.html#forcings-ww3"><span class="std std-ref">Configure Forcings, Section 8</span></a>.</p>
+</section>
+<section id="common-pitfalls">
+<h2>Common pitfalls<a class="headerlink" href="#common-pitfalls" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Given</span> <span class="pre">caseroot</span> <span class="pre">...</span> <span class="pre">already</span> <span class="pre">exists!</span></code></strong> — pass <code class="docutils literal notranslate"><span class="pre">override=True</span></code> <em>or</em> pick a fresh path. <code class="docutils literal notranslate"><span class="pre">override=True</span></code> is safe for iteration but will remove the prior case directory.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">compset</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">CESM</span> <span class="pre">compset</span> <span class="pre">long</span> <span class="pre">name</span> <span class="pre">or</span> <span class="pre">alias.</span></code></strong> — aliases are resolved against your CESM checkout’s compset list. If the alias isn’t in the available compsets, you either have the wrong <code class="docutils literal notranslate"><span class="pre">cesmroot</span></code> or your CESM checkout doesn’t include the CROCODILE compset fork.</p></li>
+<li><p><strong>Only MOM6-based compsets are supported.</strong> CrocoDash enforces <code class="docutils literal notranslate"><span class="pre">MOM6</span></code>, <code class="docutils literal notranslate"><span class="pre">SLND</span></code>, and <code class="docutils literal notranslate"><span class="pre">SGLC</span></code> in the compset longname, and rejects <code class="docutils literal notranslate"><span class="pre">DWAV</span></code>. Active land and glacier models are not supported. Waves are: use <code class="docutils literal notranslate"><span class="pre">SWAV</span></code> for stub waves or <code class="docutils literal notranslate"><span class="pre">WW3</span></code> for the active wave model.</p></li>
+<li><p><strong>Machine requires a project.</strong> If your machine has accounting, <code class="docutils literal notranslate"><span class="pre">project=</span></code> is not optional.</p></li>
+</ul>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
+<p>Continue to <a class="reference internal" href="configure_forcings.html"><span class="std std-doc">Configure Forcings</span></a> to fill in the BGC/runoff
+arguments this compset requires, or jump to <a class="reference internal" href="process_forcings.html"><span class="std std-doc">Process Forcings</span></a>
+once configured.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="bathymetry.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bathymetry</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="input_parameters.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Input Parameters</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-create-a-standalone-ocean-case">Section 1: Create a Standalone-Ocean Case</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compset-quick-reference">Compset quick-reference</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-discover-what-a-compset-requires">Section 2: Discover What a Compset Requires</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-coupling-sea-ice-cice6">Section 3: Coupling: Sea Ice (CICE6)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-warm-start-from-cice-restart-files">Optional: Warm start from CICE restart files</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-coupling-biogeochemistry-marbl">Section 4: Coupling: Biogeochemistry (MARBL)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-5-coupling-waves-ww3">Section 5: Coupling: Waves (WW3)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls">Common pitfalls</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/how_to/case_setup.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

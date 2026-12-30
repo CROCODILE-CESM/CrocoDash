@@ -1,0 +1,1141 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example &#8212; CrocoDash  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/announcement.css?v=6bf2414c" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'how_to/nesting_demo';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://crocodile-cesm.github.io/CrocoDash/latest/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script data-key="&lt;strong&gt;Using CrocoDash?&lt;/strong&gt; Tell us about your project in a &lt;a href=&quot;https://forms.gle/UsgxpqCTyHGn4sLJ9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2-minute form&lt;/a&gt;." src="../_static/announcement.js?v=0d48301c"></script>
+    <link rel="icon" href="../_static/crocodile.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Interior OBC Segments" href="interior_obc_segments.html" />
+    <link rel="prev" title="Running in a Container" href="container.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><strong>Using CrocoDash?</strong> Tell us about your project in a <a href="https://forms.gle/UsgxpqCTyHGn4sLJ9" target="_blank" rel="noopener">2-minute form</a>.</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/crocodile.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/crocodile.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">CrocoDash</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../get_started/index.html">
+    Get Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    How-To Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../explanation/index.html">
+    Explanation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../for_developers/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://crocodile-cesm.github.io/CrocoGallery/">
+    Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://bb.cgd.ucar.edu/cesm/threads/common-regional-mom6-errors.12345/">
+    Common Errors
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/CROCODILE-CESM/CrocoDash" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Domain</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="grids.html">Grids (Horizontal · Vertical)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bathymetry.html">Bathymetry</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Case</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="case_setup.html">Case Setup (<code class="docutils literal notranslate"><span class="pre">Case</span></code> object) &amp; Coupling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input_parameters.html">Input Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav.html">Ocean + Waves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial-ocn-wav-ice.html">Ocean + Waves + Sea Ice</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Forcings</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="configure_forcings.html">Configure Forcings (<code class="docutils literal notranslate"><span class="pre">case.configure_forcings</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="process_forcings.html">Process Forcings (<code class="docutils literal notranslate"><span class="pre">case.process_forcings</span></code>)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Run and share</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cli_workflow.html">Running CrocoDash from the CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shareable.html">Sharing Cases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="container.html">Running in a Container</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interior_obc_segments.html">Interior OBC Segments</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">How-To Guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="one-way-nesting-a-regional-ocean-model-strait-of-gibraltar-example">
+<h1>One Way Nesting a Regional Ocean Model: Strait of Gibraltar Example<a class="headerlink" href="#one-way-nesting-a-regional-ocean-model-strait-of-gibraltar-example" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates MOM6-in-CESM <strong>domain nesting</strong>: running progressively finer child domains whose open-boundary conditions (OBCs) come from the next coarser parent, rather than from a global reanalysis like GLORYS.</p>
+<p>Feature: the <strong>Strait of Gibraltar</strong>, the narrow (~14 km wide) sill connecting the Atlantic and the Mediterranean. Warm, salty Mediterranean water sinks over the <strong>Camarinal Sill</strong> (~300 m) and cascades down the Gulf of Cadiz slope as <strong>Mediterranean Overflow Water</strong>, spinning off eddies (“Meddies”), a classic hydraulic-control/overflow process that only shows up once resolution is fine enough to resolve the sill itself.</p>
+<p>Each level in this hierarchy refines by <strong>4×</strong> (the max recommended child:parent ratio), so the tiny child reaches sub-kilometer, “hyper-resolution”, while every domain stays small enough to build and run on ~10 cores.</p>
+<hr class="docutils" />
+<section id="domain-hierarchy">
+<h2>Domain hierarchy<a class="headerlink" href="#domain-hierarchy" title="Link to this heading">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Parent      (gibraltar_parent)      1/12°   (~7.5-9 km)   -8.0→-2.0 lon,  34.5→37.0 lat   (Gulf of Cadiz + Alboran approach)
+│  4× refinement
+└── Middle child                     1/48°   (~1.9-2.3 km) -6.0→-5.0 lon,  35.75→36.25 lat  (strait mouth)
+    │  4× refinement
+    └── Tiny child                   1/192°  (~0.47-0.58 km) -5.9→-5.65 lon, 35.83→35.955 lat  (Camarinal Sill)
+</pre></div>
+</div>
+<p><strong>Rule of thumb</strong>: each child should be no more than 4× finer than its parent (4:1 ratio). This
+hierarchy now sits right at that maximum every step, rather than the more conservative 2× used
+previously. The parent alone (1/12°) can’t resolve the 14 km-wide strait at all; the middle
+child (1/48°) resolves the strait mouth with several points across it; the tiny child (1/192°)
+zooms in tight enough to resolve the Camarinal Sill itself at sub-kilometer resolution.</p>
+</section>
+<hr class="docutils" />
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading">#</a></h2>
+<p>The three domains are built up <strong>together, step by step</strong>, rather than one domain at a time. Each step below does the same thing for the parent and both children, since the calls are basically identical across domains:</p>
+<ol class="arabic simple">
+<li><p><strong>Paths</strong>: case/input paths for all three domains</p></li>
+<li><p><strong>Grids</strong>: horizontal grid for all three (created fresh. There’s no existing reference case for Gibraltar, unlike a production run)</p></li>
+<li><p><strong>Topography</strong>: bathymetry for all three, from GEBCO</p></li>
+<li><p><strong>Vertical grids</strong>: hyperbolic vertical grid for all three</p></li>
+<li><p><strong>CESM cases</strong>: create all three cases. Each pinned to a small <code class="docutils literal notranslate"><span class="pre">NTASKS_OCN</span></code> (~10 cores or fewer)</p></li>
+<li><p><strong>Forcings</strong>: configure OBCs for all three: parent from GLORYS, children from <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT.get_mom6_output_data()</span></code> reading their parent’s nesting output</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>These <code class="docutils literal notranslate"><span class="pre">advanced/</span></code> notebooks can be very experimental.</strong></p>
+<p>Domain nesting is a <strong>draft feature</strong>. It is available on CrocoDash <code class="docutils literal notranslate"><span class="pre">main</span></code>,
+so no branch switch is needed, but the API shown here is still settling and
+may change.</p>
+</div>
+</section>
+<section id="setup-imports">
+<h2>Setup: imports<a class="headerlink" href="#setup-imports" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">load_ext</span> autoreload
+<span class="o">%</span><span class="k">autoreload</span> 2
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Grid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.topo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.vgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">VGrid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">CrocoDash.case</span><span class="w"> </span><span class="kn">import</span> <span class="n">Case</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-1-paths-parent-middle-child-tiny-child">
+<h2>Step 1: Paths (parent, middle child, tiny child)<a class="headerlink" href="#step-1-paths-parent-middle-child-tiny-child" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CESMROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/work/installs/CROCESM_workshop_2025"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="n">PROJECT</span>  <span class="o">=</span> <span class="s2">"ncgd0011"</span>
+<span class="n">GEBCO</span>    <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;GEBCO&gt;"</span><span class="p">)</span>
+
+<span class="c1"># --- Parent (Gulf of Cadiz + Alboran approach, 1/12°) ---</span>
+<span class="n">PARENT_CASE</span>  <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/croc_cases/gibraltar_parent"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="n">PARENT_INPUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;inputdir&gt;/gibraltar_parent"</span><span class="p">)</span>
+
+<span class="c1"># --- Middle child (strait mouth, 1/24°) ---</span>
+<span class="n">MID_CASE</span>  <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/croc_cases/gibraltar_mid_child"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="n">MID_INPUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;inputdir&gt;/gibraltar_mid_child"</span><span class="p">)</span>
+
+<span class="c1"># --- Tiny child (Camarinal Sill / Tarifa Narrows, 1/48°) ---</span>
+<span class="n">TINY_CASE</span>  <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/croc_cases/gibraltar_tiny_child"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="n">TINY_INPUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"&lt;inputdir&gt;/gibraltar_tiny_child"</span><span class="p">)</span>
+
+<span class="c1"># --- Nesting sources (each child's OBC comes from the next coarser domain's own MOM6 output) ---</span>
+<span class="c1"># See the note in Step 6 for what this directory should actually contain -- it's not just</span>
+<span class="c1"># "point this at wherever the parent archives its history output."</span>
+<span class="n">PARENT_NESTING_OUTPUT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/scratch/archive/gibraltar_parent/ocn/hist/z_files"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="n">MID_NESTING_OUTPUT</span>    <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/scratch/archive/gibraltar_mid_child/ocn/hist/z_files"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-2-horizontal-grids-parent-middle-child-tiny-child">
+<h2>Step 2: Horizontal grids (parent, middle child, tiny child)<a class="headerlink" href="#step-2-horizontal-grids-parent-middle-child-tiny-child" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Parent: 1/12°, Gulf of Cadiz + western Alboran Sea approach to the strait</span>
+<span class="n">parent_grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+    <span class="n">resolution</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">12</span><span class="p">,</span>
+    <span class="n">xstart</span>     <span class="o">=</span> <span class="o">-</span><span class="mf">8.0</span><span class="p">,</span>
+    <span class="n">lenx</span>       <span class="o">=</span> <span class="mf">6.0</span><span class="p">,</span>    <span class="c1"># -8.0 → -2.0</span>
+    <span class="n">ystart</span>     <span class="o">=</span> <span class="mf">34.5</span><span class="p">,</span>
+    <span class="n">leny</span>       <span class="o">=</span> <span class="mf">2.5</span><span class="p">,</span>    <span class="c1"># 34.5 → 37.0</span>
+    <span class="n">name</span>       <span class="o">=</span> <span class="s2">"gibraltar_parent"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Middle child: 1/48°, 4× refinement over the parent, zoomed on the strait mouth</span>
+<span class="n">mid_grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+    <span class="n">resolution</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">48</span><span class="p">,</span>
+    <span class="n">xstart</span>     <span class="o">=</span> <span class="o">-</span><span class="mf">6.0</span><span class="p">,</span>
+    <span class="n">lenx</span>       <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>    <span class="c1"># -6.0 → -5.0</span>
+    <span class="n">ystart</span>     <span class="o">=</span> <span class="mf">35.75</span><span class="p">,</span>
+    <span class="n">leny</span>       <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span>    <span class="c1"># 35.75 → 36.25</span>
+    <span class="n">name</span>       <span class="o">=</span> <span class="s2">"gibraltar_mid_child"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Tiny child: 1/192°, 4× refinement over the middle child, zoomed on the Camarinal Sill</span>
+<span class="n">tiny_grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span>
+    <span class="n">resolution</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mi">192</span><span class="p">,</span>
+    <span class="n">xstart</span>     <span class="o">=</span> <span class="o">-</span><span class="mf">5.9</span><span class="p">,</span>
+    <span class="n">lenx</span>       <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>   <span class="c1"># -5.9 → -5.65</span>
+    <span class="n">ystart</span>     <span class="o">=</span> <span class="mf">35.83</span><span class="p">,</span>
+    <span class="n">leny</span>       <span class="o">=</span> <span class="mf">0.125</span><span class="p">,</span>  <span class="c1"># 35.83 → 35.955</span>
+    <span class="n">name</span>       <span class="o">=</span> <span class="s2">"gibraltar_tiny_child"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parent grid: </span><span class="si">{</span><span class="n">parent_grid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Middle child grid: </span><span class="si">{</span><span class="n">mid_grid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tiny child grid: </span><span class="si">{</span><span class="n">tiny_grid</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-3-bathymetry-topography-parent-middle-child-tiny-child">
+<h2>Step 3: Bathymetry / topography (parent, middle child, tiny child)<a class="headerlink" href="#step-3-bathymetry-topography-parent-middle-child-tiny-child" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Parent: from GEBCO</span>
+<span class="n">parent_topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">parent_grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">parent_topo</span><span class="o">.</span><span class="n">set_from_dataset</span><span class="p">(</span>
+    <span class="n">bathymetry_path</span>           <span class="o">=</span> <span class="n">GEBCO</span><span class="p">,</span>
+    <span class="n">longitude_coordinate_name</span> <span class="o">=</span> <span class="s2">"lon"</span><span class="p">,</span>
+    <span class="n">latitude_coordinate_name</span>  <span class="o">=</span> <span class="s2">"lat"</span><span class="p">,</span>
+    <span class="n">vertical_coordinate_name</span>  <span class="o">=</span> <span class="s2">"elevation"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">parent_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parent topo depth range: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">parent_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> – </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">parent_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+
+<span class="c1"># Middle child: from GEBCO</span>
+<span class="n">mid_topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">mid_grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">mid_topo</span><span class="o">.</span><span class="n">set_from_dataset</span><span class="p">(</span>
+    <span class="n">bathymetry_path</span>           <span class="o">=</span> <span class="n">GEBCO</span><span class="p">,</span>
+    <span class="n">longitude_coordinate_name</span> <span class="o">=</span> <span class="s2">"lon"</span><span class="p">,</span>
+    <span class="n">latitude_coordinate_name</span>  <span class="o">=</span> <span class="s2">"lat"</span><span class="p">,</span>
+    <span class="n">vertical_coordinate_name</span>  <span class="o">=</span> <span class="s2">"elevation"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">mid_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># Tiny child: from GEBCO; at 1/192° this should clearly resolve the Camarinal Sill (~300 m)</span>
+<span class="c1"># rising out of the deeper strait channel on either side</span>
+<span class="n">tiny_topo</span> <span class="o">=</span> <span class="n">Topo</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">tiny_grid</span><span class="p">,</span> <span class="n">min_depth</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">tiny_topo</span><span class="o">.</span><span class="n">set_from_dataset</span><span class="p">(</span>
+    <span class="n">bathymetry_path</span>           <span class="o">=</span> <span class="n">GEBCO</span><span class="p">,</span>
+    <span class="n">longitude_coordinate_name</span> <span class="o">=</span> <span class="s2">"lon"</span><span class="p">,</span>
+    <span class="n">latitude_coordinate_name</span>  <span class="o">=</span> <span class="s2">"lat"</span><span class="p">,</span>
+    <span class="n">vertical_coordinate_name</span>  <span class="o">=</span> <span class="s2">"elevation"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">tiny_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-vertical-grids-parent-middle-child-tiny-child">
+<h2>Step 4: Vertical grids (parent, middle child, tiny child)<a class="headerlink" href="#step-4-vertical-grids-parent-middle-child-tiny-child" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Parent: 20 levels, hyperbolic stretching</span>
+<span class="n">parent_vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">hyperbolic</span><span class="p">(</span>
+    <span class="n">nk</span>    <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">parent_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Middle child: 30 levels, hyperbolic stretching</span>
+<span class="n">mid_vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">hyperbolic</span><span class="p">(</span>
+    <span class="n">nk</span>    <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">mid_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Tiny child: 40 levels, hyperbolic stretching (finer near-surface resolution to capture the overflow layer)</span>
+<span class="n">tiny_vgrid</span> <span class="o">=</span> <span class="n">VGrid</span><span class="o">.</span><span class="n">hyperbolic</span><span class="p">(</span>
+    <span class="n">nk</span>    <span class="o">=</span> <span class="mi">40</span><span class="p">,</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tiny_topo</span><span class="o">.</span><span class="n">depth</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-5-create-the-cesm-cases-parent-middle-child-tiny-child">
+<h2>Step 5: Create the CESM cases (parent, middle child, tiny child)<a class="headerlink" href="#step-5-create-the-cesm-cases-parent-middle-child-tiny-child" title="Link to this heading">#</a></h2>
+<p>All three grids are small enough that <code class="docutils literal notranslate"><span class="pre">NTASKS_OCN</span></code> is pinned to 10 cores or fewer. This
+demo is meant to build and run quickly, not to scale up.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">COMPSET</span> <span class="o">=</span> <span class="s2">"1850_DATM%NYF_SLND_SICE_MOM6%REGIONAL_SROF_SGLC_SWAV"</span>
+
+<span class="n">parent_case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span>      <span class="o">=</span> <span class="n">CESMROOT</span><span class="p">,</span>
+    <span class="n">caseroot</span>      <span class="o">=</span> <span class="n">PARENT_CASE</span><span class="p">,</span>
+    <span class="n">inputdir</span>      <span class="o">=</span> <span class="n">PARENT_INPUT</span><span class="p">,</span>
+    <span class="n">compset</span>       <span class="o">=</span> <span class="n">COMPSET</span><span class="p">,</span>
+    <span class="n">ocn_grid</span>      <span class="o">=</span> <span class="n">parent_grid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span>      <span class="o">=</span> <span class="n">parent_topo</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span>     <span class="o">=</span> <span class="n">parent_vgrid</span><span class="p">,</span>
+    <span class="n">machine</span>       <span class="o">=</span> <span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">project</span>       <span class="o">=</span> <span class="n">PROJECT</span><span class="p">,</span>
+    <span class="n">ntasks_ocn</span>    <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">override</span>      <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">atm_grid_name</span> <span class="o">=</span> <span class="s2">"T62"</span>
+<span class="p">)</span>
+
+<span class="n">mid_case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span>      <span class="o">=</span> <span class="n">CESMROOT</span><span class="p">,</span>
+    <span class="n">caseroot</span>      <span class="o">=</span> <span class="n">MID_CASE</span><span class="p">,</span>
+    <span class="n">inputdir</span>      <span class="o">=</span> <span class="n">MID_INPUT</span><span class="p">,</span>
+    <span class="n">compset</span>       <span class="o">=</span> <span class="n">COMPSET</span><span class="p">,</span>
+    <span class="n">ocn_grid</span>      <span class="o">=</span> <span class="n">mid_grid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span>      <span class="o">=</span> <span class="n">mid_topo</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span>     <span class="o">=</span> <span class="n">mid_vgrid</span><span class="p">,</span>
+    <span class="n">machine</span>       <span class="o">=</span> <span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">project</span>       <span class="o">=</span> <span class="n">PROJECT</span><span class="p">,</span>
+    <span class="n">ntasks_ocn</span>    <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+    <span class="n">override</span>      <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">atm_grid_name</span> <span class="o">=</span> <span class="s2">"T62"</span>
+<span class="p">)</span>
+
+<span class="n">tiny_case</span> <span class="o">=</span> <span class="n">Case</span><span class="p">(</span>
+    <span class="n">cesmroot</span>      <span class="o">=</span> <span class="n">CESMROOT</span><span class="p">,</span>
+    <span class="n">caseroot</span>      <span class="o">=</span> <span class="n">TINY_CASE</span><span class="p">,</span>
+    <span class="n">inputdir</span>      <span class="o">=</span> <span class="n">TINY_INPUT</span><span class="p">,</span>
+    <span class="n">compset</span>       <span class="o">=</span> <span class="n">COMPSET</span><span class="p">,</span>
+    <span class="n">ocn_grid</span>      <span class="o">=</span> <span class="n">tiny_grid</span><span class="p">,</span>
+    <span class="n">ocn_topo</span>      <span class="o">=</span> <span class="n">tiny_topo</span><span class="p">,</span>
+    <span class="n">ocn_vgrid</span>     <span class="o">=</span> <span class="n">tiny_vgrid</span><span class="p">,</span>
+    <span class="n">machine</span>       <span class="o">=</span> <span class="s2">"derecho"</span><span class="p">,</span>
+    <span class="n">project</span>       <span class="o">=</span> <span class="n">PROJECT</span><span class="p">,</span>
+    <span class="n">ntasks_ocn</span>    <span class="o">=</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="n">override</span>      <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">atm_grid_name</span> <span class="o">=</span> <span class="s2">"T62"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-6-configure-and-process-forcings-parent-middle-child-tiny-child">
+<h2>Step 6: Configure and process forcings (parent, middle child, tiny child)<a class="headerlink" href="#step-6-configure-and-process-forcings-parent-middle-child-tiny-child" title="Link to this heading">#</a></h2>
+<p>The parent gets its OBCs from GLORYS (there’s no existing reference case to reuse for Gibraltar,
+unlike a production run). Both children instead read their <strong>parent’s</strong> nesting output as OBCs,
+via <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT.get_mom6_output_data</span></code>.</p>
+<blockquote>
+<div><p><strong>Note</strong>: <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT</span></code> (<code class="docutils literal notranslate"><span class="pre">CrocoDash/raw_data_access/datasets/cesm_ocean_output.py</span></code>)
+is a dedicated product for native MOM6 output, with MOM6-native variable/coordinate
+metadata (<code class="docutils literal notranslate"><span class="pre">thetao</span></code>/<code class="docutils literal notranslate"><span class="pre">so</span></code>/<code class="docutils literal notranslate"><span class="pre">uo</span></code>/<code class="docutils literal notranslate"><span class="pre">vo</span></code>/<code class="docutils literal notranslate"><span class="pre">zos</span></code> on <code class="docutils literal notranslate"><span class="pre">xh</span></code>/<code class="docutils literal notranslate"><span class="pre">yh</span></code>/<code class="docutils literal notranslate"><span class="pre">xq</span></code>/<code class="docutils literal notranslate"><span class="pre">yq</span></code>/<code class="docutils literal notranslate"><span class="pre">z_l</span></code>), split out from
+the CESM-POP-oriented <code class="docutils literal notranslate"><span class="pre">CESM_POP_OUTPUT</span></code> product so the two don’t share a mismatched
+metadata set. It has two access methods: <code class="docutils literal notranslate"><span class="pre">get_mom6_output_data</span></code> (multi-variable-per-
+file history/diag_table output, used below) and <code class="docutils literal notranslate"><span class="pre">get_mom6_single_variable_data</span></code> (if a
+parent run’s output is instead organized in the CESM single-variable-per-file/tseries
+convention). <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT</span></code> has no universal default <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> (it’s meant to
+point at any user-supplied directory). Each child passes its own parent’s nesting
+output directory in via <code class="docutils literal notranslate"><span class="pre">function_overrides={&quot;dataset_path&quot;:</span> <span class="pre">...}</span></code>
+(<code class="docutils literal notranslate"><span class="pre">raw_data_access_flexible_default_args</span></code>), instead of hand-editing <code class="docutils literal notranslate"><span class="pre">config.json</span></code>
+between <code class="docutils literal notranslate"><span class="pre">configure_forcings()</span></code> and <code class="docutils literal notranslate"><span class="pre">process_forcings()</span></code>.</p>
+<p><strong>What actually needs to be in that directory</strong>: <code class="docutils literal notranslate"><span class="pre">get_mom6_output_data</span></code>’s default
+<code class="docutils literal notranslate"><span class="pre">variables</span></code> list is <code class="docutils literal notranslate"><span class="pre">[&quot;zos&quot;,</span> <span class="pre">&quot;thetao&quot;,</span> <span class="pre">&quot;so&quot;,</span> <span class="pre">&quot;uo&quot;,</span> <span class="pre">&quot;vo&quot;]</span></code>. Sea surface height, temperature,
+salinity, and the two horizontal velocity components. That’s the complete set MOM6’s OBC
+segments need (<code class="docutils literal notranslate"><span class="pre">SSH</span></code>/<code class="docutils literal notranslate"><span class="pre">TEMP</span></code>/<code class="docutils literal notranslate"><span class="pre">SALT</span></code>/<code class="docutils literal notranslate"><span class="pre">U</span></code>/<code class="docutils literal notranslate"><span class="pre">V</span></code> in the <code class="docutils literal notranslate"><span class="pre">OBC_SEGMENT_*_DATA</span></code> namelist, plus the
+same five for the initial condition). A parent run’s full history output, the <code class="docutils literal notranslate"><span class="pre">.mom6.h.z.*</span></code>
+and <code class="docutils literal notranslate"><span class="pre">.mom6.h.native.*</span></code> files used elsewhere in this notebook. Carries dozens of other
+diagnostics (<code class="docutils literal notranslate"><span class="pre">h</span></code>, <code class="docutils literal notranslate"><span class="pre">rhopot0</span></code>/<code class="docutils literal notranslate"><span class="pre">rhopot2</span></code>, <code class="docutils literal notranslate"><span class="pre">difvho</span></code>/<code class="docutils literal notranslate"><span class="pre">difvso</span></code>, <code class="docutils literal notranslate"><span class="pre">Kv_u</span></code>/<code class="docutils literal notranslate"><span class="pre">Kv_v</span></code>, transport terms,
+mixed-layer diagnostics, etc.) that a child domain has no use for and that just make the
+directory <code class="docutils literal notranslate"><span class="pre">get_mom6_output_data</span></code> has to read through far larger than it needs to be, the
+equivalent single-month file for the nesting demo
+is ~30 GB for exactly this reason. When you set up a parent run whose purpose is to feed a
+nested child, add a dedicated <code class="docutils literal notranslate"><span class="pre">diag_table</span></code> stream restricted to just those 5 fields (3D
+<code class="docutils literal notranslate"><span class="pre">uo</span></code>/<code class="docutils literal notranslate"><span class="pre">vo</span></code>/<code class="docutils literal notranslate"><span class="pre">thetao</span></code>/<code class="docutils literal notranslate"><span class="pre">so</span></code> plus 2D <code class="docutils literal notranslate"><span class="pre">zos</span></code>) and point <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> at <em>that</em> stream’s output
+directory, not at the full-history one. This demo’s parent/mid cases predate that setup and
+use their full <code class="docutils literal notranslate"><span class="pre">z_files</span></code> output (which happens to already isolate just the <code class="docutils literal notranslate"><span class="pre">sfc</span></code>- and
+<code class="docutils literal notranslate"><span class="pre">z</span></code>-level files, though still with extra variables beyond the 5 needed). Fine at this
+toy domain’s file sizes, but not a pattern to copy at production scale.&lt;/cell id=”cell-13”&gt;</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PARENT_DATES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-01-15 00:00:00"</span><span class="p">]</span>
+<span class="n">MID_DATES</span>    <span class="o">=</span> <span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-01-15 00:00:00"</span><span class="p">]</span>
+<span class="n">TINY_DATES</span>   <span class="o">=</span> <span class="p">[</span><span class="s2">"2000-01-01 00:00:00"</span><span class="p">,</span> <span class="s2">"2000-01-15 00:00:00"</span><span class="p">]</span>
+
+<span class="n">parent_case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span><span class="n">date_range</span><span class="o">=</span><span class="n">PARENT_DATES</span><span class="p">,</span> <span class="n">function_name</span> <span class="o">=</span> <span class="s2">"get_glorys_data_from_rda"</span><span class="p">)</span>
+
+<span class="c1"># dataset_path is CESM_MOM_OUTPUT's one non-required arg with no universal default (it's</span>
+<span class="c1"># meant to point at any user-supplied directory), so each child passes its own parent's</span>
+<span class="c1"># nesting-output directory in via function_overrides -- see the note above for what that</span>
+<span class="c1"># directory should contain. function_overrides is written straight to config.json, so its</span>
+<span class="c1"># values must be JSON-serializable (plain str), not a Path.</span>
+<span class="n">mid_case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span>         <span class="o">=</span> <span class="n">MID_DATES</span><span class="p">,</span>
+    <span class="n">product_name</span>       <span class="o">=</span> <span class="s2">"cesm_mom_output"</span><span class="p">,</span>
+    <span class="n">function_name</span>      <span class="o">=</span> <span class="s2">"get_mom6_output_data"</span><span class="p">,</span>
+    <span class="n">function_overrides</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dataset_path"</span><span class="p">:</span> <span class="n">PARENT_NESTING_OUTPUT</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()},</span>
+<span class="p">)</span>
+
+<span class="n">tiny_case</span><span class="o">.</span><span class="n">configure_forcings</span><span class="p">(</span>
+    <span class="n">date_range</span>         <span class="o">=</span> <span class="n">TINY_DATES</span><span class="p">,</span>
+    <span class="n">product_name</span>       <span class="o">=</span> <span class="s2">"cesm_mom_output"</span><span class="p">,</span>
+    <span class="n">function_name</span>      <span class="o">=</span> <span class="s2">"get_mom6_output_data"</span><span class="p">,</span>
+    <span class="n">function_overrides</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dataset_path"</span><span class="p">:</span> <span class="n">MID_NESTING_OUTPUT</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()},</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parent_case</span><span class="o">.</span><span class="n">process_forcings</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-7-visualize-the-nested-current-fields">
+<h2>Step 7: Visualize the nested current fields<a class="headerlink" href="#step-7-visualize-the-nested-current-fields" title="Link to this heading">#</a></h2>
+<p>All three domains actually ran to completion (see <code class="docutils literal notranslate"><span class="pre">~/scratch/archive/gibraltar_*</span></code>), so we can pull
+real surface-current output (<code class="docutils literal notranslate"><span class="pre">speed</span></code>) and land-mask (<code class="docutils literal notranslate"><span class="pre">geolon</span></code>/<code class="docutils literal notranslate"><span class="pre">geolat</span></code>/<code class="docutils literal notranslate"><span class="pre">wet</span></code>) from each domain’s
+<code class="docutils literal notranslate"><span class="pre">mom6.h.sfc</span></code> and <code class="docutils literal notranslate"><span class="pre">mom6.h.static</span></code> history files and paint all three directly on top of one another,
+in the same map, at each domain’s true geographic location, parent on the bottom, middle child on
+top of it, tiny child on top of that, with a thin white outline marking where each child’s
+footprint actually starts. One shared color scale across all three, and the displayed window is
+cropped in around the strait so the nested children aren’t tiny slivers in the full parent extent.
+We also animate it over the run so you can watch the Gibraltar jet meander day by day.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.animation</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">animation</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpatches</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Normalize</span>
+
+<span class="n">ARCHIVE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"~/scratch/archive"</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<span class="n">DOMAINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"gibraltar_parent"</span><span class="p">,</span> <span class="s2">"gibraltar_mid_child"</span><span class="p">,</span> <span class="s2">"gibraltar_tiny_child"</span><span class="p">]</span>
+<span class="n">LABELS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"gibraltar_parent"</span><span class="p">:</span> <span class="s2">"1/12°"</span><span class="p">,</span> <span class="s2">"gibraltar_mid_child"</span><span class="p">:</span> <span class="s2">"1/48°"</span><span class="p">,</span> <span class="s2">"gibraltar_tiny_child"</span><span class="p">:</span> <span class="s2">"1/192°"</span><span class="p">}</span>
+<span class="n">TRIM</span> <span class="o">=</span> <span class="mi">2</span>       <span class="c1"># crop the outermost OBC nudging-zone cells (they host single-cell corner artifacts)</span>
+<span class="n">N_FRAMES</span> <span class="o">=</span> <span class="mi">12</span>  <span class="c1"># common to all three domains (tiny child is the shortest run)</span>
+
+<span class="c1"># crop the displayed window so the nested children aren't tiny slivers in the full parent extent</span>
+<span class="n">LON_CROP</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">7.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.3</span><span class="p">)</span>
+<span class="n">LAT_CROP</span> <span class="o">=</span> <span class="p">(</span><span class="mf">34.9</span><span class="p">,</span> <span class="mf">37.0</span><span class="p">)</span>
+
+<span class="n">sfc</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">ARCHIVE</span> <span class="o">/</span> <span class="n">d</span> <span class="o">/</span> <span class="s2">"ocn/hist"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">.mom6.h.sfc.2000-01.nc"</span><span class="p">,</span> <span class="n">decode_timedelta</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">}</span>
+<span class="n">static</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">ARCHIVE</span> <span class="o">/</span> <span class="n">d</span> <span class="o">/</span> <span class="s2">"ocn/hist"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">.mom6.h.static.nc"</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">}</span>
+<span class="n">sl2</span> <span class="o">=</span> <span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="n">TRIM</span><span class="p">,</span> <span class="o">-</span><span class="n">TRIM</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="n">TRIM</span><span class="p">,</span> <span class="o">-</span><span class="n">TRIM</span><span class="p">))</span>
+<span class="n">geo</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">lon</span><span class="o">=</span><span class="n">static</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">geolon</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">sl2</span><span class="p">],</span> <span class="n">lat</span><span class="o">=</span><span class="n">static</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">geolat</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">sl2</span><span class="p">],</span>
+               <span class="n">wet</span><span class="o">=</span><span class="n">static</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">wet</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">sl2</span><span class="p">])</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">}</span>
+
+<span class="n">all_speed</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_FRAMES</span><span class="p">):</span>
+        <span class="n">speed</span> <span class="o">=</span> <span class="n">sfc</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time</span><span class="o">=</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">speed</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">sl2</span><span class="p">]</span>
+        <span class="n">all_speed</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">geo</span><span class="p">[</span><span class="n">d</span><span class="p">][</span><span class="s2">"wet"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">))</span>
+
+<span class="c1"># one shared color scale across all three nested domains</span>
+<span class="n">pooled</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">all_speed</span><span class="p">[</span><span class="n">d</span><span class="p">])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">])</span>
+<span class="n">norm</span> <span class="o">=</span> <span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">pooled</span><span class="p">,</span> <span class="mi">99</span><span class="p">))</span>
+<span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">"RdBu_r"</span><span class="p">)</span>
+<span class="n">dates</span> <span class="o">=</span> <span class="n">sfc</span><span class="p">[</span><span class="s2">"gibraltar_parent"</span><span class="p">]</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="n">N_FRAMES</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bounds</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">geo</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lon"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lon"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">))</span>
+
+<span class="c1"># paint each domain directly on top of the last, at its true lon/lat location -- no zoom-box</span>
+<span class="c1"># callouts, just higher resolution layered over the lower-resolution domain beneath it, with a</span>
+<span class="c1"># thin white outline marking where each child's footprint actually starts</span>
+<span class="n">pms</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">DOMAINS</span><span class="p">):</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">geo</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="n">land</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"wet"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lon"</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">],</span> <span class="n">land</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Greys"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="n">z</span><span class="p">)</span>
+    <span class="n">pms</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lon"</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">"lat"</span><span class="p">],</span> <span class="n">all_speed</span><span class="p">[</span><span class="n">d</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="n">z</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"gibraltar_mid_child"</span><span class="p">,</span> <span class="s2">"gibraltar_tiny_child"</span><span class="p">]:</span>
+    <span class="n">lon0</span><span class="p">,</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">lat0</span><span class="p">,</span> <span class="n">lat1</span> <span class="o">=</span> <span class="n">bounds</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">mpatches</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">lon0</span><span class="p">,</span> <span class="n">lat0</span><span class="p">),</span> <span class="n">lon1</span> <span class="o">-</span> <span class="n">lon0</span><span class="p">,</span> <span class="n">lat1</span> <span class="o">-</span> <span class="n">lat0</span><span class="p">,</span>
+                                     <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">geo</span><span class="p">[</span><span class="s2">"gibraltar_mid_child"</span><span class="p">][</span><span class="s2">"lon"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">geo</span><span class="p">[</span><span class="s2">"gibraltar_mid_child"</span><span class="p">][</span><span class="s2">"lat"</span><span class="p">])</span> <span class="o">+</span> <span class="mf">0.02</span><span class="p">,</span>
+        <span class="n">LABELS</span><span class="p">[</span><span class="s2">"gibraltar_mid_child"</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">geo</span><span class="p">[</span><span class="s2">"gibraltar_tiny_child"</span><span class="p">][</span><span class="s2">"lon"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmin</span><span class="p">(</span><span class="n">geo</span><span class="p">[</span><span class="s2">"gibraltar_tiny_child"</span><span class="p">][</span><span class="s2">"lat"</span><span class="p">])</span> <span class="o">-</span> <span class="mf">0.015</span><span class="p">,</span>
+        <span class="n">LABELS</span><span class="p">[</span><span class="s2">"gibraltar_tiny_child"</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">LON_CROP</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.15</span><span class="p">,</span> <span class="n">LAT_CROP</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"1/12°"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"top"</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">*</span><span class="n">LON_CROP</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">*</span><span class="n">LAT_CROP</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">LAT_CROP</span><span class="p">))))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"lon"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"lat"</span><span class="p">)</span>
+
+<span class="n">cb</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pms</span><span class="p">[</span><span class="s2">"gibraltar_parent"</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.035</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
+<span class="n">cb</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="s2">"surface current speed (m/s)"</span><span class="p">)</span>
+<span class="n">title</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Strait of Gibraltar nested domains"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="n">out_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"nesting_hierarchy_viz.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># animate over the run so the Gibraltar jet's day-to-day meander is visible</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DOMAINS</span><span class="p">:</span>
+        <span class="n">pms</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="n">all_speed</span><span class="p">[</span><span class="n">d</span><span class="p">][</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+    <span class="n">title</span><span class="o">.</span><span class="n">set_text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Strait of Gibraltar nested domains, </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">dates</span><span class="p">[</span><span class="n">t</span><span class="p">])[:</span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">pms</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">+</span> <span class="p">[</span><span class="n">title</span><span class="p">]</span>
+
+<span class="n">anim</span> <span class="o">=</span> <span class="n">animation</span><span class="o">.</span><span class="n">FuncAnimation</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">update</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="n">N_FRAMES</span><span class="p">,</span> <span class="n">blit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"nesting_hierarchy_movie.gif"</span><span class="p">,</span> <span class="n">writer</span><span class="o">=</span><span class="n">animation</span><span class="o">.</span><span class="n">PillowWriter</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">anim</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"nesting_hierarchy_movie.mp4"</span><span class="p">,</span> <span class="n">writer</span><span class="o">=</span><span class="n">animation</span><span class="o">.</span><span class="n">FFMpegWriter</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">bitrate</span><span class="o">=</span><span class="mi">3000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"saved nesting_hierarchy_viz.png, nesting_hierarchy_movie.gif, nesting_hierarchy_movie.mp4"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>This notebook walked through a full 3-level nesting hierarchy over the Strait of Gibraltar,
+building all three domains together at each step, refining by 4× at each level (the max
+recommended child:parent ratio) so the tiny child reaches sub-kilometer resolution, and
+kept every domain small enough to build and run on ~10 cores or fewer:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Domain</p></th>
+<th class="head"><p>Resolution</p></th>
+<th class="head"><p>lon</p></th>
+<th class="head"><p>lat</p></th>
+<th class="head"><p>Grid size</p></th>
+<th class="head"><p>NTASKS_OCN</p></th>
+<th class="head"><p>OBC source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Parent (gibraltar_parent)</p></td>
+<td><p>1/12° (~8 km)</p></td>
+<td><p>-8.0→-2.0</p></td>
+<td><p>34.5→37.0</p></td>
+<td><p>~72×30</p></td>
+<td><p>10</p></td>
+<td><p>GLORYS</p></td>
+</tr>
+<tr class="row-odd"><td><p>Middle child</p></td>
+<td><p>1/48° (~2 km)</p></td>
+<td><p>-6.0→-5.0</p></td>
+<td><p>35.75→36.25</p></td>
+<td><p>~48×24</p></td>
+<td><p>8</p></td>
+<td><p>Parent nesting output</p></td>
+</tr>
+<tr class="row-even"><td><p>Tiny child</p></td>
+<td><p>1/192° (~0.5 km)</p></td>
+<td><p>-5.9→-5.65</p></td>
+<td><p>35.83→35.955</p></td>
+<td><p>~48×24</p></td>
+<td><p>6</p></td>
+<td><p>Middle-child nesting output</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each level runs independently once its case is built. Once the parent finishes, the middle child can start;<br />
+once the middle child finishes, the tiny child can start.</p>
+<p>See <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT</span></code> (<code class="docutils literal notranslate"><span class="pre">CrocoDash/raw_data_access/datasets/cesm_ocean_output.py</span></code>) for the
+native-MOM6-output readers used above, <code class="docutils literal notranslate"><span class="pre">get_mom6_output_data</span></code> (multi-variable-per-file
+history/diag_table output) and <code class="docutils literal notranslate"><span class="pre">get_mom6_single_variable_data</span></code> (CESM tseries-style
+output), and their docstrings for direct-call usage. <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT</span></code> is a separate
+product from <code class="docutils literal notranslate"><span class="pre">CESM_POP_OUTPUT</span></code> specifically because they need different variable/
+coordinate metadata (native MOM6 names vs. CESM-POP names). Each child’s <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code>
+is threaded through per-call via <code class="docutils literal notranslate"><span class="pre">configure_forcings(function_overrides={&quot;dataset_path&quot;:</span> <span class="pre">...})</span></code>
+rather than sourced from class-level metadata, since <code class="docutils literal notranslate"><span class="pre">CESM_MOM_OUTPUT</span></code> has no single
+universal default (it’s meant to point at whichever parent run produced its OBC source).
+see the note in Step 6 for why that directory should hold only the 5 OBC-relevant fields
+(<code class="docutils literal notranslate"><span class="pre">zos</span></code>, <code class="docutils literal notranslate"><span class="pre">thetao</span></code>, <code class="docutils literal notranslate"><span class="pre">so</span></code>, <code class="docutils literal notranslate"><span class="pre">uo</span></code>, <code class="docutils literal notranslate"><span class="pre">vo</span></code>) rather than a parent’s full history output.</p>
+<p>A larger, Caribbean 3-level nesting demo (loading an existing reference case for the
+parent instead of building it from scratch) is kept in <code class="docutils literal notranslate"><span class="pre">dev/nesting_caribbean_demo/</span></code> for
+reference.&lt;/cell id=”cell-15”&gt;</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="container.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Running in a Container</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="interior_obc_segments.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Interior OBC Segments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#domain-hierarchy">Domain hierarchy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-imports">Setup: imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-paths-parent-middle-child-tiny-child">Step 1: Paths (parent, middle child, tiny child)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-horizontal-grids-parent-middle-child-tiny-child">Step 2: Horizontal grids (parent, middle child, tiny child)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-bathymetry-topography-parent-middle-child-tiny-child">Step 3: Bathymetry / topography (parent, middle child, tiny child)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-vertical-grids-parent-middle-child-tiny-child">Step 4: Vertical grids (parent, middle child, tiny child)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-create-the-cesm-cases-parent-middle-child-tiny-child">Step 5: Create the CESM cases (parent, middle child, tiny child)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-6-configure-and-process-forcings-parent-middle-child-tiny-child">Step 6: Configure and process forcings (parent, middle child, tiny child)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-7-visualize-the-nested-current-fields">Step 7: Visualize the nested current fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/how_to/nesting_demo.ipynb.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, CROCODILE.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
