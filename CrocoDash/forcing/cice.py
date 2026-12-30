@@ -362,6 +362,9 @@ class CICEConfigurator(BaseConfigurator):
                     "(CICE's restoring forcing). If this is a MOM6 initial/boundary condition "
                     "product, pass it as product_name instead."
                 )
+            ProductRegistry.check_access_method(
+                product_name, kwargs["cice_function_name"]
+            )
 
     def _resolve_forcing_source(self):
         """(product_name, function_name) for the restoring forcing, or

@@ -54,6 +54,8 @@ from CrocoDash.recipe import (
     build_topo,
     build_vgrid,
     case_to_yaml,
+    FILL_IN,
+    forcing_args,
     load_config,
     validate_config_structure,
     generate_configure_forcing_args,
@@ -212,6 +214,26 @@ def test_load_config_valid_file(tmp_path):
     loaded = load_config(config_file)
     assert loaded["vgrid"]["type"] == "uniform"
     assert loaded["case"]["machine"] == "derecho"
+
+
+def test_load_config_unfilled_paths(tmp_path):
+    config = {
+        **MINIMAL_VALID_CONFIG,
+        "case": {**MINIMAL_VALID_CONFIG["case"], "cesmroot": FILL_IN},
+    }
+    config_file = tmp_path / "case.yaml"
+    config_file.write_text(yaml.dump(config))
+    with pytest.raises(ValueError, match="case.cesmroot"):
+        load_config(config_file)
+
+
+def test_forcing_args_follow_the_compset():
+    plain = "1850_DATM%JRA_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV"
+    waves = plain.replace("SWAV", "WW3")
+    assert forcing_args(plain)["date_range"]["required"]
+    assert "ww3_obc_product_name" not in forcing_args(plain)
+    assert "ww3_obc_product_name" in forcing_args(waves)
+    assert "glorys" in forcing_args(plain)["product_name"]["choices"]
 
 
 def test_load_config_invalid_file_raises(tmp_path):

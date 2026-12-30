@@ -47,6 +47,16 @@ class ProductRegistry:
         return list(product._access_methods.keys())
 
     @classmethod
+    def check_access_method(cls, product_name, method_name):
+        """Raise ValueError unless method_name is one of the product's access methods."""
+        methods = cls.list_access_methods(product_name)
+        if method_name not in methods:
+            raise ValueError(
+                f"'{method_name}' is not an access method of {product_name}; "
+                f"it has {methods}."
+            )
+
+    @classmethod
     def get_access_function(cls, product_name, method_name):
         """Return the raw function (unbound), even if staticmethod."""
         product = cls.get_product(product_name)
@@ -71,6 +81,7 @@ class ProductRegistry:
         """Return a dict of {param: default} for all non-required parameters of
         an access method; with serializable, as config.json stores them
         (json_safe)."""
+        cls.check_access_method(product_name, function_name)
         product = cls.get_product(product_name)
         func = product._access_methods[function_name].__func__
         sig = inspect.signature(func)

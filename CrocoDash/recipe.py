@@ -7,6 +7,7 @@ The YAML file can be generated from an existing case using the case_to_yaml func
 
 """
 
+import inspect
 from datetime import datetime
 from pathlib import Path
 
@@ -21,6 +22,11 @@ from CrocoDash.forcing.base import (
     iter_configurator_entries,
     read_config,
 )
+from CrocoDash.raw_data_access.base import (
+    CICEForcingProduct,
+    MOM6ForcingProduct,
+    WW3ForcingProduct,
+)
 from CrocoDash.raw_data_access.registry import ProductRegistry
 from CrocoDash.grid import Grid
 from CrocoDash.topo import Topo
@@ -32,13 +38,82 @@ logger = setup_logger(__name__)
 _TOPO_SOURCE_TYPES = {"flat", "dataset", "from_file"}
 _VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
 
+# A recipe holds this in place of a value the user hasn't given yet.
+FILL_IN = "FILL IN WHEN READY"
+
+# The product arguments, and the kind of product each takes.
+_PRODUCT_TYPES = {
+    "product_name": MOM6ForcingProduct,
+    "cice_product_name": CICEForcingProduct,
+    "ww3_obc_product_name": WW3ForcingProduct,
+}
+
+# Configurator arguments that configure_forcings fills in, not the user.
+_NOT_USER_ARGS = {"self", "compset", "start_date", "end_date", "function_args"}
+
+
+def unfilled(config, prefix=""):
+    """Keys (``case.cesmroot``, ...) whose value still starts with `FILL_IN`."""
+    if isinstance(config, dict):
+        items = config.items()
+    elif isinstance(config, list):
+        items = enumerate(config)
+    else:
+        return [prefix] if str(config).startswith(FILL_IN) else []
+    return [k for key, v in items for k in unfilled(v, f"{prefix}.{key}".lstrip("."))]
+
 
 def load_config(path):
     """Read a YAML case config file, validate its structure, and return the config dict."""
     with open(path) as f:
         config = yaml.safe_load(f)
+    todo = unfilled(config)
+    if todo:
+        raise ValueError(f"Fill in {', '.join(todo)} in {path} first.")
     validate_config_structure(config)
     return config
+
+
+def forcing_args(compset):
+    """The forcings section's arguments for a compset long name, as
+    {name: {"required", "default", "comment"}}, plus "choices" (product names)
+    for the product arguments. A product's access methods, which its function
+    argument takes, are `ProductRegistry.list_access_methods`.
+
+    configure_forcings' own arguments come first, then those of each forcing
+    configurator the compset requires or allows. An optional configurator's
+    arguments are never required: it is active only when they are given.
+    """
+    ProductRegistry.load()
+    args = {}
+    sources = [(Case.configure_forcings, True, {})] + [
+        (cfg.__init__, cfg.is_required(compset), cfg.input_params)
+        for cfg in ForcingConfigRegistry.registered_types
+        if cfg.is_required(compset) or cfg.validate_compset_compatibility(compset)
+    ]
+    for func, required, input_params in sources:
+        comments = {p.name: p.comment for p in input_params}
+        for name, p in inspect.signature(func).parameters.items():
+            if (
+                name in args
+                or name in _NOT_USER_ARGS
+                or name.startswith("case_")
+                or p.kind is p.VAR_KEYWORD
+            ):
+                continue
+            args[name] = {
+                "required": required and p.default is p.empty,
+                "default": None if p.default is p.empty else p.default,
+                "comment": comments.get(name),
+            }
+    for name, product_type in _PRODUCT_TYPES.items():
+        if name in args:
+            args[name]["choices"] = [
+                product
+                for product in ProductRegistry.list_products()
+                if ProductRegistry.product_is_of_type(product, product_type)
+            ]
+    return args
 
 
 def validate_config_structure(config):
