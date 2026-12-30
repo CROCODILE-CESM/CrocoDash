@@ -84,14 +84,16 @@ def forcing_arg(param, required, comment=None):
         "required": required and empty,
         "default": None if empty else param.default,
         "comment": comment,
+        "choices": None,
     }
 
 
 def forcing_args(compset):
     """The forcings section's arguments for a compset long name, as
-    {name: {"required", "default", "comment"}}, plus "choices" (product names)
-    for the product arguments. A product's access methods, which its function
-    argument takes, are `ProductRegistry.list_access_methods`.
+    {name: {"required", "default", "comment", "choices"}}. choices lists the
+    products of the right kind for a product argument, and is None for the
+    rest; a product's access methods, which its function argument takes, are
+    `ProductRegistry.list_access_methods`.
 
     configure_forcings' own arguments come first, then those of each forcing
     configurator the compset requires or allows. An optional configurator's
