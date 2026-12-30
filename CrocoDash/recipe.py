@@ -13,6 +13,14 @@ from pathlib import Path
 
 import xarray as xr
 import yaml
+from mom6_forge.yaml_schema import (
+    GRID_YAML_SOURCES,
+    TOPO_YAML_SOURCES,
+    VGRID_YAML_TYPES,
+    grid_from_yaml,
+    topo_from_yaml,
+    vgrid_from_yaml,
+)
 
 from CrocoDash.case import Case
 from CrocoDash import case_state
@@ -35,8 +43,6 @@ from CrocoDash.logging import setup_logger
 
 logger = setup_logger(__name__)
 
-_TOPO_SOURCE_TYPES = {"flat", "dataset", "from_file"}
-_VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
 
 # A recipe holds this in place of a value the user hasn't given yet.
 FILL_IN = "FILL IN WHEN READY"
@@ -127,15 +133,13 @@ def validate_config_structure(config):
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
 
-    topo_cfg = config.get("topo", {})
-    source_cfg = topo_cfg.get("source", {})
-    if "source" in topo_cfg and source_cfg.get("type") not in _TOPO_SOURCE_TYPES:
-        raise ValueError(f"topo.source.type must be one of {_TOPO_SOURCE_TYPES}")
-
-    vgrid_cfg = config.get("vgrid", {})
-    vgrid_type = vgrid_cfg.get("type")
-    if vgrid_type is not None and vgrid_type not in _VGRID_TYPES:
-        raise ValueError(f"vgrid.type must be one of {_VGRID_TYPES}")
+    for section, key, allowed in (
+        ("grid", "source", GRID_YAML_SOURCES),
+        ("topo", "source", TOPO_YAML_SOURCES),
+        ("vgrid", "type", VGRID_YAML_TYPES),
+    ):
+        if _current_format(section, config[section])[key] not in allowed:
+            raise ValueError(f"{section}.{key} must be one of {list(allowed)}")
 
     forcings_cfg = config["forcings"]
     if "date_range" not in forcings_cfg:
@@ -156,54 +160,67 @@ def validate_config_structure(config):
                 )
 
 
+def _current_format(section, cfg):
+    """A grid, topo or vgrid section in mom6_forge's yaml_schema format, with
+    the older recipe format (``supergrid_path``, ``topo.source.type``, vgrid
+    ``from_file``) rewritten into it."""
+    cfg = dict(cfg or {})
+    if section == "grid":
+        if "supergrid_path" in cfg:
+            cfg["source"] = "from_supergrid_file"
+            cfg["file_path"] = cfg.pop("supergrid_path")
+        cfg.setdefault("source", "box")
+    elif section == "topo":
+        source = cfg.get("source", "flat")
+        if isinstance(source, dict):
+            source = dict(source)
+            kind = source.pop("type", "flat")
+            if kind == "flat":
+                source = {"source": "flat", "D": source["depth"]}
+            elif kind == "dataset":
+                source = {"source": "from_dataset", **source}
+            elif kind == "from_file":
+                source = {
+                    "source": "depth_via_topog_file",
+                    "file_path": source["topo_file_path"],
+                }
+            else:
+                source = {"source": kind}
+            cfg.update(source)
+        else:
+            cfg["source"] = source
+    elif section == "vgrid":
+        cfg.setdefault("type", "uniform")
+        if cfg["type"] == "from_file":
+            cfg["type"] = "from_vgrid_file"
+            cfg["file_path"] = cfg.pop("filename")
+    return cfg
+
+
 def build_grid(grid_cfg):
-    """Build a Grid from a config dict. Uses supergrid_path for file-based grids."""
-    if "supergrid_path" in grid_cfg:
-        grid = Grid.from_supergrid(grid_cfg["supergrid_path"])
-        if grid_cfg.get("name"):
-            grid.name = grid_cfg["name"]
-        return grid
-    return Grid(**grid_cfg)
+    """Build the horizontal grid from a config's ``grid`` section: ``source``
+    (default ``box``) names a `mom6_forge.yaml_schema.GRID_YAML_SOURCES` entry,
+    the other keys are its arguments."""
+    return grid_from_yaml(_current_format("grid", grid_cfg))
 
 
 def build_topo(topo_cfg, grid):
-    """Build a Topo from a config dict. Dispatches on topo.source.type."""
-    min_depth = topo_cfg["min_depth"]
-    source = topo_cfg.get("source", {})
-    source_type = source.get("type", "flat")
-
-    if source_type == "from_file":
-        return Topo.from_topo_file(grid, source["topo_file_path"], min_depth=min_depth)
-
-    topo = Topo(grid, min_depth)
-
-    if source_type == "flat":
-        topo.set_flat(source["depth"])
-    elif source_type == "dataset":
-        topo.set_from_dataset(**{k: v for k, v in source.items() if k != "type"})
-    else:
-        raise ValueError(f"Unknown topo.source.type: '{source_type}'")
-
-    return topo
+    """Build the topography from a config's ``topo`` section: ``min_depth``,
+    and ``source`` (default ``flat``) naming a
+    `mom6_forge.yaml_schema.TOPO_YAML_SOURCES` entry, whose arguments are the
+    other keys."""
+    return topo_from_yaml(_current_format("topo", topo_cfg), grid)
 
 
 def build_vgrid(vgrid_cfg, topo):
-    """Build a VGrid from a config dict. If depth is omitted, uses topo.max_depth."""
-    vgrid_type = vgrid_cfg.get("type", "uniform")
-
-    if vgrid_type == "from_file":
-        return VGrid.from_file(**{k: v for k, v in vgrid_cfg.items() if k != "type"})
-
-    depth = vgrid_cfg.get("depth") or topo.max_depth
-    kwargs = {k: v for k, v in vgrid_cfg.items() if k not in ("type", "depth")}
-    kwargs["depth"] = depth
-
-    if vgrid_type == "uniform":
-        return VGrid.uniform(**kwargs)
-    elif vgrid_type == "hyperbolic":
-        return VGrid.hyperbolic(**kwargs)
-    else:
-        raise ValueError(f"Unknown vgrid.type: '{vgrid_type}'")
+    """Build the vertical grid from a config's ``vgrid`` section: ``type``
+    (default ``uniform``) names a `mom6_forge.yaml_schema.VGRID_YAML_TYPES`
+    entry, the other keys are its arguments. For ``uniform`` and
+    ``hyperbolic``, ``depth`` defaults to the topography's maximum depth."""
+    cfg = _current_format("vgrid", vgrid_cfg)
+    if cfg["type"] in ("uniform", "hyperbolic") and not cfg.get("depth"):
+        cfg["depth"] = topo.max_depth
+    return vgrid_from_yaml(cfg)
 
 
 def create_case_from_yaml(config, override=False, configure_only=False):
@@ -331,19 +348,18 @@ def case_to_yaml(caseroot):
 
     config = {
         "grid": {
-            "supergrid_path": state["supergrid_path"],
             "name": state["grid_name"],
+            "source": "from_supergrid_file",
+            "file_path": state["supergrid_path"],
         },
         "topo": {
             "min_depth": min_depth,
-            "source": {
-                "type": "from_file",
-                "topo_file_path": state["topo_path"],
-            },
+            "source": "depth_via_topog_file",
+            "file_path": state["topo_path"],
         },
         "vgrid": {
-            "type": "from_file",
-            "filename": state["vgrid_path"],
+            "type": "from_vgrid_file",
+            "file_path": state["vgrid_path"],
         },
         "case": {
             # Derived/resolved fields — require explicit mapping from state keys
