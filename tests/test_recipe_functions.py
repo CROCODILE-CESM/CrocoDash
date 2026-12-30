@@ -592,3 +592,36 @@ def test_recipe_builder_writes_what_load_config_reads(tmp_path):
         config[section][name] = dates if name == "date_range" else "1"
     config_file.write_text(yaml.safe_dump(config))
     assert load_config(config_file)["case"]["compset"].endswith("WW3")
+
+
+def test_recipe_builder_redraws_when_a_choice_changes():
+    """The builder's only JavaScript: a changed dropdown sends the form."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    import threading
+    import time
+
+    import uvicorn
+
+    from CrocoDash.server import app
+
+    server = uvicorn.Server(uvicorn.Config(app, port=0, log_level="error"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.1)
+    port = server.servers[0].sockets[0].getsockname()[1]
+    try:
+        with sync_api.sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(error))
+            page.goto(f"http://127.0.0.1:{port}/")
+            with page.expect_navigation():
+                page.select_option('select[name="topo.source"]', "from_dataset")
+            assert page.locator('input[name="topo.bathymetry_path"]').count() == 1
+            assert not errors
+            browser.close()
+    finally:
+        server.should_exit = True
+        thread.join()
