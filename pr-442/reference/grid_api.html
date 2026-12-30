@@ -746,18 +746,24 @@ Example: angle_deg=45 places the x-axis along a NE–SW estuary mouth.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_esmf_mesh">
-<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_esmf_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.from_esmf_mesh" title="Link to this definition">#</a></dt>
-<dd><p>Create a Grid instance from a supergrid file.</p>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_esmf_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_esmf_mesh" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.grid.Grid.from_esmf_mesh_file" title="CrocoDash.grid.Grid.from_esmf_mesh_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_esmf_mesh_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_esmf_mesh_file">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_esmf_mesh_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.from_esmf_mesh_file" title="Link to this definition">#</a></dt>
+<dd><p>Create a Grid instance from an ESMF mesh file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<em>str</em>) – Path to the supergrid file to be written</p></li>
+<li><p><strong>file_path</strong> (<em>str</em><em> or </em><em>xr.Dataset</em>) – Path to the ESMF mesh file to be read, or an already-opened Dataset.</p></li>
 <li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the new grid. If provided, it will be used as the name of the grid.
 If not provided, the name will be derived from the file name.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The Grid instance created from the supergrid file.</p>
+<dd class="field-even"><p>The Grid instance created from the ESMF mesh file.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#CrocoDash.grid.Grid" title="CrocoDash.grid.Grid">Grid</a></p>
@@ -798,14 +804,19 @@ latitudes where RectilinearCartesianSupergrid degrades.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_supergrid">
-<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid" title="Link to this definition">#</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.grid.Grid.from_supergrid_file" title="CrocoDash.grid.Grid.from_supergrid_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_supergrid_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_supergrid_ds">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_supergrid_ds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid_ds" title="Link to this definition">#</a></dt>
 <dd><p>Create a Grid instance from a supergrid file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<em>str</em>) – Path to the supergrid file to be written</p></li>
-<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the new grid. If provided, it will be used as the name of the grid.
-If not provided, the name will be derived from the file name.</p></li>
+<li><p><strong>ds</strong> (<em>xr.Dataset</em>) – xarray Dataset of the supergrid file to be written</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the new grid. If provided, it will be used as the name of the grid.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -818,14 +829,15 @@ If not provided, the name will be derived from the file name.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_supergrid_ds">
-<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_supergrid_ds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid_ds" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.from_supergrid_file">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_supergrid_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.from_supergrid_file" title="Link to this definition">#</a></dt>
 <dd><p>Create a Grid instance from a supergrid file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>ds</strong> (<em>xr.Dataset</em>) – xarray Dataset of the supergrid file to be written</p></li>
-<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the new grid. If provided, it will be used as the name of the grid.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to the supergrid file to be read</p></li>
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the new grid. If provided, it will be used as the name of the grid.
+If not provided, the name will be derived from the file name.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -875,6 +887,10 @@ box, so the pair always names a contiguous eastward arc and
 <code class="docutils literal notranslate"><span class="pre">lon_min</span> <span class="pre">&lt;=</span> <span class="pre">lon</span> <span class="pre">&lt;=</span> <span class="pre">lon_max</span></code> from a source on [-180, 180] has to
 branch on that flag and take the two pieces separately. Wrapping
 <code class="docutils literal notranslate"><span class="pre">lon_max</span></code> down to -170 first and comparing would select nothing.</p>
+<p>On a cyclic-x grid, such as a band that wraps all the way around
+the globe, the “ic”, “north” and “south” boxes always span the
+full circle, -180 to 180, wherever the grid starts. “east” and
+“west” are then the same seam meridian.</p>
 </p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
@@ -1012,12 +1028,12 @@ Warning: cartopy module must be installed seperately</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.grid.Grid.subgrid_from_supergrid">
-<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">subgrid_from_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">llc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.subgrid_from_supergrid" title="Link to this definition">#</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">subgrid_from_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">llc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">urc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><span class="pre">Grid</span></a></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.subgrid_from_supergrid" title="Link to this definition">#</a></dt>
 <dd><p>Create a Grid instance from a subset of a supergrid file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<em>str</em>) – Path to the full supergrid file to be carved out.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to the full supergrid file to be carved out.</p></li>
 <li><p><strong>llc</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em>) – Lower left corner coordinates (lat, lon) of the subdomain to extract</p></li>
 <li><p><strong>urc</strong> (<em>tuple</em><em>[</em><em>float</em><em>, </em><em>float</em><em>]</em>) – Upper right corner coordinates (lat, lon) of the subset to extract</p></li>
 <li><p><strong>name</strong> (<em>str</em>) – Name of the subgrid</p></li>
@@ -1057,15 +1073,27 @@ also updates the nominal grid coordinates and metrics.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.grid.Grid.write_supergrid">
-<span class="sig-name descname"><span class="pre">write_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.write_supergrid" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">write_supergrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.grid.Grid.write_supergrid" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.grid.Grid.write_supergrid_file" title="CrocoDash.grid.Grid.write_supergrid_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_supergrid_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.grid.Grid.write_supergrid_file">
+<span class="sig-name descname"><span class="pre">write_supergrid_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dataset</span></span></span><a class="headerlink" href="#CrocoDash.grid.Grid.write_supergrid_file" title="Link to this definition">#</a></dt>
 <dd><p>Write supergrid to a netcdf file. The supergrid file is to be read in by MOM6
 during runtime.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<em>str</em><em>, </em><em>optional</em>) – Path to the supergrid file to be written.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to the supergrid file to be written.</p></li>
 <li><p><strong>author</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the author. If provided, the name will appear in files as metadata.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The supergrid dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1245,11 +1273,17 @@ weights are kept in memory and nothing is written.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.from_esmf_mesh">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_esmf_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6371000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version_control_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'TopoLibrary'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">git</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.from_esmf_mesh" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.topo.Topo.from_esmf_mesh_file" title="CrocoDash.topo.Topo.from_esmf_mesh_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_esmf_mesh_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.topo.Topo.from_esmf_mesh_file">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_esmf_mesh_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6371000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version_control_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'TopoLibrary'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">git</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.from_esmf_mesh_file" title="Link to this definition">#</a></dt>
 <dd><p>Construct a topo object from the ESMF mesh + Mask, there is no depth associated with this</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>mesh_path</strong> (<em>str</em><em> or </em><em>xr.Dataset</em>) – Path to ESMF mesh file to read, or an already-opened Dataset.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em><em> or </em><em>xr.Dataset</em>) – Path to ESMF mesh file to read, or an already-opened Dataset.</p></li>
 <li><p><strong>radius</strong> (<em>float</em><em>, </em><em>optional</em>) – Radius of the Earth (m). Default is _DEFAULT_RADIUS.</p></li>
 <li><p><strong>min_depth</strong> (<em>float</em><em>, </em><em>optional</em>) – Minimum water column depth (m). Columns with shallower depths are to be masked out. Default is 0.0.</p></li>
 <li><p><strong>git</strong> (<em>bool</em><em>, </em><em>optional</em>) – Passed through to Topo.__init__. See Topo docstring for details. Default is False.</p></li>
@@ -1260,13 +1294,13 @@ weights are kept in memory and nothing is written.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.from_topo_file">
-<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_topo_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topo_file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'depth'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version_control_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'TopoLibrary'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">git</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_widths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.from_topo_file" title="Link to this definition">#</a></dt>
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_topo_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'depth'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version_control_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'TopoLibrary'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">git</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel_widths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.from_topo_file" title="Link to this definition">#</a></dt>
 <dd><p>Create a bathymetry object from an existing topog file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>grid</strong> (<a class="reference internal" href="#CrocoDash.grid.Grid" title="mom6_forge.grid.Grid"><em>mom6_forge.grid.Grid</em></a>) – horizontal grid instance for which the bathymetry is to be created.</p></li>
-<li><p><strong>topo_file_path</strong> (<em>str</em>) – Path to an existing MOM6 topog file.</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to an existing MOM6 topog file.</p></li>
 <li><p><strong>min_depth</strong> (<em>float</em><em>, </em><em>optional</em>) – Minimum water column depth (m). Columns with shallower depths are to be masked out.</p></li>
 <li><p><strong>varname</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the variable representing ocean depth in the dataset. Default is “depth”.</p></li>
 <li><p><strong>git</strong> (<em>bool</em><em>, </em><em>optional</em>) – Passed through to Topo.__init__. See Topo docstring for details.</p></li>
@@ -1506,12 +1540,12 @@ Default: <code class="docutils literal notranslate"><span class="pre">'bilinear'
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.set_depth_via_topog_file">
-<span class="sig-name descname"><span class="pre">set_depth_via_topog_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topog_file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'depth'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_version_control</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.set_depth_via_topog_file" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">set_depth_via_topog_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'depth'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_version_control</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.set_depth_via_topog_file" title="Link to this definition">#</a></dt>
 <dd><p>Apply a bathymetry read from an existing topog file</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>topog_file_path</strong> (<em>str</em>) – absolute path to an existing MOM6 topog file</p></li>
+<li><p><strong>file_path</strong> (<em>str</em>) – absolute path to an existing MOM6 topog file</p></li>
 <li><p><strong>varname</strong> (<em>str</em>) – Name of the variable representing ocean depth in the dataset.</p></li>
 </ul>
 </dd>
@@ -1648,11 +1682,23 @@ When set, the depth property applies masking: ocean cells enforced greater than 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_cice_grid">
 <span class="sig-name descname"><span class="pre">write_cice_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_cice_grid" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.topo.Topo.write_cice_grid_file" title="CrocoDash.topo.Topo.write_cice_grid_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_cice_grid_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_cice_grid_file">
+<span class="sig-name descname"><span class="pre">write_cice_grid_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_cice_grid_file" title="Link to this definition">#</a></dt>
 <dd><p>Write the CICE grid file in netcdf format. The written file is
 to be read in by CICE during runtime.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>file_path</strong> (<em>str</em>) – Path to CICE grid file to be written.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The CICE grid dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1660,6 +1706,12 @@ to be read in by CICE during runtime.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_esmf_mesh">
 <span class="sig-name descname"><span class="pre">write_esmf_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_esmf_mesh" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.topo.Topo.write_esmf_mesh_file" title="CrocoDash.topo.Topo.write_esmf_mesh_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_esmf_mesh_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_esmf_mesh_file">
+<span class="sig-name descname"><span class="pre">write_esmf_mesh_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_esmf_mesh_file" title="Link to this definition">#</a></dt>
 <dd><p>Write the ESMF mesh file</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1668,12 +1720,24 @@ to be read in by CICE during runtime.</p>
 <li><p><strong>title</strong> (<em>str</em><em>, </em><em>optional</em>) – File title.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The ESMF mesh dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_scrip_grid">
 <span class="sig-name descname"><span class="pre">write_scrip_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_scrip_grid" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.topo.Topo.write_scrip_grid_file" title="CrocoDash.topo.Topo.write_scrip_grid_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_scrip_grid_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_scrip_grid_file">
+<span class="sig-name descname"><span class="pre">write_scrip_grid_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_scrip_grid_file" title="Link to this definition">#</a></dt>
 <dd><p>Write the SCRIP grid file. In latest CESM versions, SCRIP grid files are
 no longer required and are replaced by ESMF mesh files. However, SCRIP
 files are still needed to generate custom ocean-runoff mapping files.</p>
@@ -1684,12 +1748,24 @@ files are still needed to generate custom ocean-runoff mapping files.</p>
 <li><p><strong>title</strong> (<em>str</em><em>, </em><em>optional</em>) – File title.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The SCRIP grid dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_topo">
 <span class="sig-name descname"><span class="pre">write_topo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_topo" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.topo.Topo.write_topo_file" title="CrocoDash.topo.Topo.write_topo_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_topo_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.topo.Topo.write_topo_file">
+<span class="sig-name descname"><span class="pre">write_topo_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.topo.Topo.write_topo_file" title="Link to this definition">#</a></dt>
 <dd><p>Write the TOPO_FILE (bathymetry file) in netcdf format. The written file is
 to be read in by MOM6 during runtime.</p>
 <dl class="field-list simple">
@@ -1698,6 +1774,12 @@ to be read in by MOM6 during runtime.</p>
 <li><p><strong>file_path</strong> (<em>str</em>) – Path to TOPO_FILE to be written.</p></li>
 <li><p><strong>title</strong> (<em>str</em><em>, </em><em>optional</em>) – File title.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bathymetry dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
 </dd>
 </dl>
 <div class="admonition note">
@@ -1823,14 +1905,20 @@ default. <code class="docutils literal notranslate"><span class="pre">dtmax</spa
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.vgrid.VGrid.from_file">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dz'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'layer_thickness'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'cell_center'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'cell_interface'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'layer_thickness'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.vgrid.VGrid.from_file" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.vgrid.VGrid.from_vgrid_file" title="CrocoDash.vgrid.VGrid.from_vgrid_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_vgrid_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.vgrid.VGrid.from_vgrid_file">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_vgrid_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'dz'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'layer_thickness'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'cell_center'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'cell_interface'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'layer_thickness'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.vgrid.VGrid.from_vgrid_file" title="Link to this definition">#</a></dt>
 <dd><p>Create a vertical grid from an existing vertical grid file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>filename</strong> (<em>str</em>) – Name of the NetCDF file containing the vertical grid</p></li>
-<li><p><strong>coordinate_name</strong> (<em>str</em><em>, </em><em>default: &quot;dz&quot;</em>) – Name of the variable to access within the given NetCDF file to get
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to the NetCDF file containing the vertical grid</p></li>
+<li><p><strong>variable_name</strong> (<em>str</em><em>, </em><em>default: &quot;dz&quot;</em>) – Name of the variable to access within the given NetCDF file to get
 a vertical coordinate.</p></li>
-<li><p><strong>coordinate_type</strong> (<em>{&quot;layer_thickness&quot;</em><em>, </em><em>&quot;cell_center&quot;</em><em>, </em><em>&quot;cell_interface&quot;}</em><em>, </em><em>default: &quot;layer_thickness&quot;</em>) – <p>Type of vertical coordinate information given by the file and variable.</p>
+<li><p><strong>variable_type</strong> (<em>{&quot;layer_thickness&quot;</em><em>, </em><em>&quot;cell_center&quot;</em><em>, </em><em>&quot;cell_interface&quot;}</em><em>, </em><em>default: &quot;layer_thickness&quot;</em>) – <p>Type of vertical coordinate information given by the file and variable.</p>
 <ul>
 <li><p>layer_thickness: specifies the thickness of each layer in the vertical grid. Size of n for n layers.</p></li>
 <li><p>cell_center: gives the depth at the center of each vertical cell. Size of n for n layers.</p></li>
@@ -1882,21 +1970,43 @@ a vertical coordinate.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.vgrid.VGrid.write">
 <span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.vgrid.VGrid.write" title="Link to this definition">#</a></dt>
+<dd><p>Deprecated alias for <a class="reference internal" href="#CrocoDash.vgrid.VGrid.write_vgrid_file" title="CrocoDash.vgrid.VGrid.write_vgrid_file"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write_vgrid_file()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="CrocoDash.vgrid.VGrid.write_vgrid_file">
+<span class="sig-name descname"><span class="pre">write_vgrid_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.vgrid.VGrid.write_vgrid_file" title="Link to this definition">#</a></dt>
 <dd><p>Write the vertical grid (in thickness) to a NetCDF file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) – Name of the NetCDF file to write</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path</strong> (<em>str</em>) – Path to the NetCDF file to write</p></li>
+<li><p><strong>message</strong> (<em>str</em><em>, </em><em>optional</em>) – Free-text message stored as a file attribute.</p></li>
+<li><p><strong>author</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the author, stored as a file attribute.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The vertical grid dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="CrocoDash.vgrid.VGrid.write_z_file">
-<span class="sig-name descname"><span class="pre">write_z_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.vgrid.VGrid.write_z_file" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">write_z_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.vgrid.VGrid.write_z_file" title="Link to this definition">#</a></dt>
 <dd><p>Write the vertical grid to a NetCDF file with interface and midpoints depths</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) – Name of the NetCDF file to write</p>
+<dd class="field-odd"><p><strong>file_path</strong> (<em>str</em>) – Path to the NetCDF file to write</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The interface and midpoint depth dataset written to <code class="docutils literal notranslate"><span class="pre">file_path</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xr.Dataset</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2165,9 +2275,11 @@ Allows creation, editing, saving, and loading of vertical grid profiles.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.check_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.check_supergrid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_center"><code class="docutils literal notranslate"><span class="pre">Grid.from_center()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_esmf_mesh"><code class="docutils literal notranslate"><span class="pre">Grid.from_esmf_mesh()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_esmf_mesh_file"><code class="docutils literal notranslate"><span class="pre">Grid.from_esmf_mesh_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_projection"><code class="docutils literal notranslate"><span class="pre">Grid.from_projection()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.from_supergrid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_supergrid_ds"><code class="docutils literal notranslate"><span class="pre">Grid.from_supergrid_ds()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.from_supergrid_file"><code class="docutils literal notranslate"><span class="pre">Grid.from_supergrid_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.get_bounding_boxes"><code class="docutils literal notranslate"><span class="pre">Grid.get_bounding_boxes()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.get_esmf_ready_tracer_ds"><code class="docutils literal notranslate"><span class="pre">Grid.get_esmf_ready_tracer_ds()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.get_indices"><code class="docutils literal notranslate"><span class="pre">Grid.get_indices()</span></code></a></li>
@@ -2186,6 +2298,7 @@ Allows creation, editing, saving, and loading of vertical grid profiles.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.supergrid</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.update_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.update_supergrid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.write_supergrid"><code class="docutils literal notranslate"><span class="pre">Grid.write_supergrid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.grid.Grid.write_supergrid_file"><code class="docutils literal notranslate"><span class="pre">Grid.write_supergrid_file()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo"><code class="docutils literal notranslate"><span class="pre">Topo</span></code></a><ul class="nav section-nav flex-column">
@@ -2202,6 +2315,7 @@ Allows creation, editing, saving, and loading of vertical grid profiles.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.erase_selected_basin"><code class="docutils literal notranslate"><span class="pre">Topo.erase_selected_basin()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.fill_inland_lakes_and_channels"><code class="docutils literal notranslate"><span class="pre">Topo.fill_inland_lakes_and_channels()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.from_esmf_mesh"><code class="docutils literal notranslate"><span class="pre">Topo.from_esmf_mesh()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.from_esmf_mesh_file"><code class="docutils literal notranslate"><span class="pre">Topo.from_esmf_mesh_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.from_topo_file"><code class="docutils literal notranslate"><span class="pre">Topo.from_topo_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.from_version_control"><code class="docutils literal notranslate"><span class="pre">Topo.from_version_control()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.gen_topo_ds"><code class="docutils literal notranslate"><span class="pre">Topo.gen_topo_ds()</span></code></a></li>
@@ -2234,9 +2348,13 @@ Allows creation, editing, saving, and loading of vertical grid profiles.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.user_mask"><code class="docutils literal notranslate"><span class="pre">Topo.user_mask</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.vmask"><code class="docutils literal notranslate"><span class="pre">Topo.vmask</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_cice_grid"><code class="docutils literal notranslate"><span class="pre">Topo.write_cice_grid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_cice_grid_file"><code class="docutils literal notranslate"><span class="pre">Topo.write_cice_grid_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_esmf_mesh"><code class="docutils literal notranslate"><span class="pre">Topo.write_esmf_mesh()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_esmf_mesh_file"><code class="docutils literal notranslate"><span class="pre">Topo.write_esmf_mesh_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_scrip_grid"><code class="docutils literal notranslate"><span class="pre">Topo.write_scrip_grid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_scrip_grid_file"><code class="docutils literal notranslate"><span class="pre">Topo.write_scrip_grid_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_topo"><code class="docutils literal notranslate"><span class="pre">Topo.write_topo()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_topo_file"><code class="docutils literal notranslate"><span class="pre">Topo.write_topo_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.write_ww3_input"><code class="docutils literal notranslate"><span class="pre">Topo.write_ww3_input()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.ww3_min_grid_spacing"><code class="docutils literal notranslate"><span class="pre">Topo.ww3_min_grid_spacing()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.topo.Topo.ww3_timesteps"><code class="docutils literal notranslate"><span class="pre">Topo.ww3_timesteps()</span></code></a></li>
@@ -2249,10 +2367,12 @@ Allows creation, editing, saving, and loading of vertical grid profiles.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.z"><code class="docutils literal notranslate"><span class="pre">VGrid.z</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id0"><code class="docutils literal notranslate"><span class="pre">VGrid.depth</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.from_file"><code class="docutils literal notranslate"><span class="pre">VGrid.from_file()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.from_vgrid_file"><code class="docutils literal notranslate"><span class="pre">VGrid.from_vgrid_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.hyperbolic"><code class="docutils literal notranslate"><span class="pre">VGrid.hyperbolic()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1"><code class="docutils literal notranslate"><span class="pre">VGrid.nk</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.uniform"><code class="docutils literal notranslate"><span class="pre">VGrid.uniform()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.write"><code class="docutils literal notranslate"><span class="pre">VGrid.write()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.write_vgrid_file"><code class="docutils literal notranslate"><span class="pre">VGrid.write_vgrid_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.write_z_file"><code class="docutils literal notranslate"><span class="pre">VGrid.write_z_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.zi"><code class="docutils literal notranslate"><span class="pre">VGrid.zi</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.vgrid.VGrid.zl"><code class="docutils literal notranslate"><span class="pre">VGrid.zl</span></code></a></li>

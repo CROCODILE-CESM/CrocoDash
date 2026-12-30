@@ -1186,19 +1186,27 @@ The YAML file can be generated from an existing case using the case_to_yaml func
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.build_grid">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">build_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid_cfg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.build_grid" title="Link to this definition">#</a></dt>
-<dd><p>Build a Grid from a config dict. Uses supergrid_path for file-based grids.</p>
+<dd><p>Build the horizontal grid from a config’s <code class="docutils literal notranslate"><span class="pre">grid</span></code> section: <code class="docutils literal notranslate"><span class="pre">source</span></code>
+(default <code class="docutils literal notranslate"><span class="pre">box</span></code>) names a <cite>mom6_forge.yaml_schema.GRID_YAML_SOURCES</cite> entry,
+the other keys are its arguments.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.build_topo">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">build_topo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">topo_cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.build_topo" title="Link to this definition">#</a></dt>
-<dd><p>Build a Topo from a config dict. Dispatches on topo.source.type.</p>
+<dd><p>Build the topography from a config’s <code class="docutils literal notranslate"><span class="pre">topo</span></code> section: <code class="docutils literal notranslate"><span class="pre">min_depth</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">source</span></code> (default <code class="docutils literal notranslate"><span class="pre">flat</span></code>) naming a
+<cite>mom6_forge.yaml_schema.TOPO_YAML_SOURCES</cite> entry, whose arguments are the
+other keys.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.build_vgrid">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">build_vgrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vgrid_cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topo</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.build_vgrid" title="Link to this definition">#</a></dt>
-<dd><p>Build a VGrid from a config dict. If depth is omitted, uses topo.max_depth.</p>
+<dd><p>Build the vertical grid from a config’s <code class="docutils literal notranslate"><span class="pre">vgrid</span></code> section: <code class="docutils literal notranslate"><span class="pre">type</span></code>
+(default <code class="docutils literal notranslate"><span class="pre">uniform</span></code>) names a <cite>mom6_forge.yaml_schema.VGRID_YAML_TYPES</cite>
+entry, the other keys are its arguments. For <code class="docutils literal notranslate"><span class="pre">uniform</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hyperbolic</span></code>, <code class="docutils literal notranslate"><span class="pre">depth</span></code> defaults to the topography’s maximum depth.</p>
 </dd></dl>
 
 <dl class="py function">
