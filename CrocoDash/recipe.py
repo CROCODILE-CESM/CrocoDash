@@ -110,7 +110,8 @@ def forcing_args(compset):
         params = inspect.signature(cfg.__init__).parameters
         comments = {p.name: p.comment for p in cfg.input_params}
         for name in ForcingConfigRegistry.get_user_args(cfg, optional=True):
-            args.setdefault(name, _arg(params[name], required, comments.get(name)))
+            arg = args.setdefault(name, _arg(params[name], required))
+            arg["comment"] = arg["comment"] or comments.get(name)
     for name, product_type in _PRODUCT_TYPES.items():
         if name in args:
             args[name]["choices"] = [
