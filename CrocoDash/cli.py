@@ -190,6 +190,13 @@ def _fork(args):
     )
 
 
+def _explore(args):
+    import uvicorn
+
+    print(f"Recipe builder at http://{args.host}:{args.port} (Ctrl-C stops it)")
+    uvicorn.run("CrocoDash.server:app", host=args.host, port=args.port)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="crocodash")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -387,6 +394,17 @@ def main():
         help="Print all available gallery notebook IDs and exit.",
     )
     template_parser.set_defaults(func=_template, subparser=template_parser)
+
+    # --- explore ---
+    explore_parser = subparsers.add_parser(
+        "explore",
+        help="Open the recipe builder, a web form that writes a create --config YAML.",
+    )
+    explore_parser.add_argument("--port", type=int, default=8000)
+    explore_parser.add_argument(
+        "--host", default="127.0.0.1", help="0.0.0.0 to serve other machines too."
+    )
+    explore_parser.set_defaults(func=_explore)
 
     args = parser.parse_args()
     try:

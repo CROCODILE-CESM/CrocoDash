@@ -57,6 +57,7 @@ from CrocoDash.recipe import (
     FILL_IN,
     forcing_args,
     load_config,
+    unfilled,
     validate_config_structure,
     generate_configure_forcing_args,
 )
@@ -568,3 +569,26 @@ def test_configure_forcing_args_missing_required_arg_raises(sample_forcing_confi
 
     with pytest.raises(ValueError, match="marbl_ic_filepath"):
         generate_configure_forcing_args(forcing_config)
+
+
+def test_recipe_builder_writes_what_load_config_reads(tmp_path):
+    pytest.importorskip("fastapi")
+    pytest.importorskip("httpx")
+    from fastapi.testclient import TestClient
+
+    from CrocoDash.server import app, recipe_from_form
+
+    form = {"action": "recipe", "case.ww3": "on"}
+    assert "recipe.yaml" in TestClient(app).post("/", data=form).text
+
+    config = recipe_from_form(form)
+    config_file = tmp_path / "recipe.yaml"
+    config_file.write_text(yaml.safe_dump(config))
+    with pytest.raises(ValueError, match="case.cesmroot"):
+        load_config(config_file)
+    for key in unfilled(config):
+        section, name = key.split(".", 1)
+        dates = ["2020-01-01", "2020-01-31"]
+        config[section][name] = dates if name == "date_range" else "1"
+    config_file.write_text(yaml.safe_dump(config))
+    assert load_config(config_file)["case"]["compset"].endswith("WW3")
