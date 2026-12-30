@@ -200,6 +200,10 @@ class WorkflowContext:
         )
 
 
+# Configurator arguments that configure_forcings fills in, not the user.
+_FILLED_BY_CONFIGURE_FORCINGS = {"compset", "start_date", "end_date", "function_args"}
+
+
 class ForcingConfigRegistry:
     registered_types: List[type] = []
 
@@ -272,10 +276,16 @@ class ForcingConfigRegistry:
         return args, required_args
 
     @classmethod
-    def get_user_args(cls, configurator_cls):
+    def get_user_args(cls, configurator_cls, optional=False):
+        """The constructor arguments a user gives: those without a default, or
+        with optional all of them. The case_* ones, which the Case fills in,
+        and those configure_forcings fills in are left out."""
         args, required_args = cls.get_ctor_signature(configurator_cls)
-        user_args = [arg for arg in required_args if not arg.startswith("case_")]
-        return user_args
+        return [
+            arg
+            for arg in (args if optional else required_args)
+            if not arg.startswith("case_") and arg not in _FILLED_BY_CONFIGURE_FORCINGS
+        ]
 
     @classmethod
     def return_missing_inputs(cls, configurator_cls, inputs):

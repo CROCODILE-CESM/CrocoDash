@@ -383,3 +383,12 @@ def test_two_cases_in_one_process_each_write_to_their_own_caseroot(tmp_path):
     for caseroot in caseroots:
         assert "ice_a = 0" in (caseroot / "user_nl_cice").read_text()
     assert [call.kwargs["cwd"] for call in run.call_args_list] == caseroots
+
+
+def test_user_args_leave_out_what_configure_forcings_fills_in():
+    from CrocoDash.forcing.mom6 import ConditionsConfigurator
+
+    required = ForcingConfigRegistry.get_user_args(ConditionsConfigurator)
+    every = ForcingConfigRegistry.get_user_args(ConditionsConfigurator, optional=True)
+    assert "product_name" in required and "compset" not in required
+    assert "date_range" in every and "function_args" not in every

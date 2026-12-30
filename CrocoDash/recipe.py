@@ -48,9 +48,6 @@ _PRODUCT_TYPES = {
     "ww3_obc_product_name": WW3ForcingProduct,
 }
 
-# Configurator arguments that configure_forcings fills in, not the user.
-_NOT_USER_ARGS = {"self", "compset", "start_date", "end_date", "function_args"}
-
 
 def unfilled(config, prefix=""):
     """Keys (``case.cesmroot``, ...) whose value still starts with `FILL_IN`."""
@@ -74,6 +71,16 @@ def load_config(path):
     return config
 
 
+def _arg(param, required, comment=None):
+    """forcing_args' entry for a signature parameter."""
+    empty = param.default is param.empty
+    return {
+        "required": required and empty,
+        "default": None if empty else param.default,
+        "comment": comment,
+    }
+
+
 def forcing_args(compset):
     """The forcings section's arguments for a compset long name, as
     {name: {"required", "default", "comment"}}, plus "choices" (product names)
@@ -85,27 +92,19 @@ def forcing_args(compset):
     arguments are never required: it is active only when they are given.
     """
     ProductRegistry.load()
-    args = {}
-    sources = [(Case.configure_forcings, True, {})] + [
-        (cfg.__init__, cfg.is_required(compset), cfg.input_params)
-        for cfg in ForcingConfigRegistry.registered_types
-        if cfg.is_required(compset) or cfg.validate_compset_compatibility(compset)
-    ]
-    for func, required, input_params in sources:
-        comments = {p.name: p.comment for p in input_params}
-        for name, p in inspect.signature(func).parameters.items():
-            if (
-                name in args
-                or name in _NOT_USER_ARGS
-                or name.startswith("case_")
-                or p.kind is p.VAR_KEYWORD
-            ):
-                continue
-            args[name] = {
-                "required": required and p.default is p.empty,
-                "default": None if p.default is p.empty else p.default,
-                "comment": comments.get(name),
-            }
+    args = {
+        name: _arg(p, True)
+        for name, p in inspect.signature(Case.configure_forcings).parameters.items()
+        if name != "self" and p.kind is not p.VAR_KEYWORD
+    }
+    for cfg in ForcingConfigRegistry.registered_types:
+        required = cfg.is_required(compset)
+        if not (required or cfg.validate_compset_compatibility(compset)):
+            continue
+        params = inspect.signature(cfg.__init__).parameters
+        comments = {p.name: p.comment for p in cfg.input_params}
+        for name in ForcingConfigRegistry.get_user_args(cfg, optional=True):
+            args.setdefault(name, _arg(params[name], required, comments.get(name)))
     for name, product_type in _PRODUCT_TYPES.items():
         if name in args:
             args[name]["choices"] = [
