@@ -10,10 +10,10 @@ How it works:
   for case, and `CrocoDash.recipe.forcing_args` for forcings.
 - Every field is described by the same small dict (`field_spec`), so one
   function draws all of them and one function writes them into the recipe.
-- Both buttons post the whole form back. Update redraws the page, with the
-  fields that the checkboxes and dropdowns now call for; Write recipe also
-  shows the YAML. Nothing is kept between requests, so several copies of the
-  server can run side by side.
+- Changing a dropdown or checkbox posts the whole form back, and the page is
+  redrawn with the fields the new choice calls for; Write recipe also shows
+  the YAML. Nothing is kept between requests, so several copies of the server
+  can run side by side.
 - A form field is named ``<section>.<argument>``, e.g. ``grid.lenx``: the
   recipe section it goes in and the argument it sets.
 """
@@ -56,6 +56,10 @@ CASE_ARGS_NOT_ASKED = (
     "ocn_vgrid",
     "override",
 )
+
+# The page's only JavaScript: a changed dropdown or checkbox sends the form, so
+# the page is redrawn with the fields that the new choice calls for.
+SUBMIT_ON_CHANGE = 'onchange="this.form.submit()"'
 
 # Each forcing function argument, and the product argument whose access
 # methods are its choices.
@@ -205,7 +209,7 @@ def render_page(form, show_recipe=False):
     """The whole page: the form filled in from form, and the recipe below it
     when show_recipe."""
     checkboxes = "".join(
-        f'<label class="check"><input type="checkbox" name="case.{c}"'
+        f'<label class="check"><input type="checkbox" name="case.{c}" {SUBMIT_ON_CHANGE}'
         f'{" checked" if f"case.{c}" in form else ""}> {label}</label>'
         for c, label in COMPONENTS.items()
     )
@@ -230,12 +234,11 @@ def render_page(form, show_recipe=False):
 <style>{CSS}</style></head><body>
 <header><h1>CrocoDash recipe builder</h1>
 <p>Writes a recipe for <code>crocodash create</code>.</p></header>
-<main><p class="help">After changing a checkbox or a choice, press Update. Fields marked
+<main><p class="help">The form redraws when a checkbox or a choice changes. Fields marked
 * are needed; empty ones are written as <code>{FILL_IN}</code>. date_range is
 [start, end], e.g. [2020-01-01, 2020-01-31].</p>
 <form method="post">{sections}
-<nav><button name="action" value="update">Update</button>
-<button name="action" value="recipe" class="primary">Write recipe</button></nav>
+<nav><button name="action" value="recipe" class="primary">Write recipe</button></nav>
 </form>{recipe}</main>
 </body></html>"""
 
@@ -251,7 +254,7 @@ def render_field(key, spec, form):
             f"<option{' selected' if c.lower() == value.lower() else ''}>{escape(c)}</option>"
             for c in spec["choices"]
         )
-        box = f'<select name="{key}">{options}</select>'
+        box = f'<select name="{key}" {SUBMIT_ON_CHANGE}>{options}</select>'
     else:
         box = f'<input name="{key}" value="{escape(value)}">'
     hint = spec["comment"] or ""
