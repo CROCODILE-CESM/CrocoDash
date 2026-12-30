@@ -201,7 +201,7 @@ class WorkflowContext:
 
 
 # Configurator arguments that configure_forcings fills in, not the user.
-_FILLED_BY_CONFIGURE_FORCINGS = {"compset", "start_date", "end_date", "function_args"}
+FILLED_BY_CONFIGURE_FORCINGS = {"compset", "start_date", "end_date", "function_args"}
 
 
 class ForcingConfigRegistry:
@@ -284,7 +284,7 @@ class ForcingConfigRegistry:
         return [
             arg
             for arg in (args if optional else required_args)
-            if not arg.startswith("case_") and arg not in _FILLED_BY_CONFIGURE_FORCINGS
+            if not arg.startswith("case_") and arg not in FILLED_BY_CONFIGURE_FORCINGS
         ]
 
     @classmethod

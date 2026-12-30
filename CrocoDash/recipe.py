@@ -48,7 +48,7 @@ logger = setup_logger(__name__)
 FILL_IN = "FILL IN WHEN READY"
 
 # The product arguments, and the kind of product each takes.
-_PRODUCT_TYPES = {
+PRODUCT_TYPES = {
     "product_name": MOM6ForcingProduct,
     "cice_product_name": CICEForcingProduct,
     "ww3_obc_product_name": WW3ForcingProduct,
@@ -77,7 +77,7 @@ def load_config(path):
     return config
 
 
-def _arg(param, required, comment=None):
+def forcing_arg(param, required, comment=None):
     """forcing_args' entry for a signature parameter."""
     empty = param.default is param.empty
     return {
@@ -99,7 +99,7 @@ def forcing_args(compset):
     """
     ProductRegistry.load()
     args = {
-        name: _arg(p, True)
+        name: forcing_arg(p, True)
         for name, p in inspect.signature(Case.configure_forcings).parameters.items()
         if name != "self" and p.kind is not p.VAR_KEYWORD
     }
@@ -110,9 +110,9 @@ def forcing_args(compset):
         params = inspect.signature(cfg.__init__).parameters
         comments = {p.name: p.comment for p in cfg.input_params}
         for name in ForcingConfigRegistry.get_user_args(cfg, optional=True):
-            arg = args.setdefault(name, _arg(params[name], required))
+            arg = args.setdefault(name, forcing_arg(params[name], required))
             arg["comment"] = arg["comment"] or comments.get(name)
-    for name, product_type in _PRODUCT_TYPES.items():
+    for name, product_type in PRODUCT_TYPES.items():
         if name in args:
             args[name]["choices"] = [
                 product
@@ -139,7 +139,7 @@ def validate_config_structure(config):
         ("topo", "source", TOPO_YAML_SOURCES),
         ("vgrid", "type", VGRID_YAML_TYPES),
     ):
-        if _current_format(section, config[section])[key] not in allowed:
+        if upgrade_section(section, config[section])[key] not in allowed:
             raise ValueError(f"{section}.{key} must be one of {list(allowed)}")
 
     forcings_cfg = config["forcings"]
@@ -161,7 +161,7 @@ def validate_config_structure(config):
                 )
 
 
-def _current_format(section, cfg):
+def upgrade_section(section, cfg):
     """A grid, topo or vgrid section in mom6_forge's yaml_schema format, with
     the older recipe format (``supergrid_path``, ``topo.source.type``, vgrid
     ``from_file``) rewritten into it."""
@@ -202,7 +202,7 @@ def build_grid(grid_cfg):
     """Build the horizontal grid from a config's ``grid`` section: ``source``
     (default ``box``) names a `mom6_forge.yaml_schema.GRID_YAML_SOURCES` entry,
     the other keys are its arguments."""
-    return grid_from_yaml(_current_format("grid", grid_cfg))
+    return grid_from_yaml(upgrade_section("grid", grid_cfg))
 
 
 def build_topo(topo_cfg, grid):
@@ -210,7 +210,7 @@ def build_topo(topo_cfg, grid):
     and ``source`` (default ``flat``) naming a
     `mom6_forge.yaml_schema.TOPO_YAML_SOURCES` entry, whose arguments are the
     other keys."""
-    return topo_from_yaml(_current_format("topo", topo_cfg), grid)
+    return topo_from_yaml(upgrade_section("topo", topo_cfg), grid)
 
 
 def build_vgrid(vgrid_cfg, topo):
@@ -218,7 +218,7 @@ def build_vgrid(vgrid_cfg, topo):
     (default ``uniform``) names a `mom6_forge.yaml_schema.VGRID_YAML_TYPES`
     entry, the other keys are its arguments. For ``uniform`` and
     ``hyperbolic``, ``depth`` defaults to the topography's maximum depth."""
-    cfg = _current_format("vgrid", vgrid_cfg)
+    cfg = upgrade_section("vgrid", vgrid_cfg)
     if cfg["type"] in ("uniform", "hyperbolic") and not cfg.get("depth"):
         cfg["depth"] = topo.max_depth
     return vgrid_from_yaml(cfg)
