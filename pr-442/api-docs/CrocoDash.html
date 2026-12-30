@@ -1236,12 +1236,19 @@ the expensive forcing extraction step.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.recipe.forcing_arg">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">forcing_arg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.forcing_arg" title="Link to this definition">#</a></dt>
+<dd><p>forcing_args’ entry for a signature parameter.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="CrocoDash.recipe.forcing_args">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">forcing_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">compset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.forcing_args" title="Link to this definition">#</a></dt>
 <dd><p>The forcings section’s arguments for a compset long name, as
-{name: {“required”, “default”, “comment”}}, plus “choices” (product names)
-for the product arguments. A product’s access methods, which its function
-argument takes, are <cite>ProductRegistry.list_access_methods</cite>.</p>
+{name: {“required”, “default”, “comment”, “choices”}}. choices lists the
+products of the right kind for a product argument, and is None for the
+rest; a product’s access methods, which its function argument takes, are
+<cite>ProductRegistry.list_access_methods</cite>.</p>
 <p>configure_forcings’ own arguments come first, then those of each forcing
 configurator the compset requires or allows. An optional configurator’s
 arguments are never required: it is active only when they are given.</p>
@@ -1263,6 +1270,14 @@ arguments are never required: it is active only when they are given.</p>
 <dt class="sig sig-object py" id="CrocoDash.recipe.unfilled">
 <span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">unfilled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.unfilled" title="Link to this definition">#</a></dt>
 <dd><p>Keys (<code class="docutils literal notranslate"><span class="pre">case.cesmroot</span></code>, …) whose value still starts with <cite>FILL_IN</cite>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="CrocoDash.recipe.upgrade_section">
+<span class="sig-prename descclassname"><span class="pre">CrocoDash.recipe.</span></span><span class="sig-name descname"><span class="pre">upgrade_section</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CrocoDash.recipe.upgrade_section" title="Link to this definition">#</a></dt>
+<dd><p>A grid, topo or vgrid section in mom6_forge’s yaml_schema format, with
+the older recipe format (<code class="docutils literal notranslate"><span class="pre">supergrid_path</span></code>, <code class="docutils literal notranslate"><span class="pre">topo.source.type</span></code>, vgrid
+<code class="docutils literal notranslate"><span class="pre">from_file</span></code>) rewritten into it.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1576,10 +1591,12 @@ its own name: CIME keeps each case’s bld and run dirs in
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.build_vgrid"><code class="docutils literal notranslate"><span class="pre">build_vgrid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.case_to_yaml"><code class="docutils literal notranslate"><span class="pre">case_to_yaml()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.create_case_from_yaml"><code class="docutils literal notranslate"><span class="pre">create_case_from_yaml()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.forcing_arg"><code class="docutils literal notranslate"><span class="pre">forcing_arg()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.forcing_args"><code class="docutils literal notranslate"><span class="pre">forcing_args()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.generate_configure_forcing_args"><code class="docutils literal notranslate"><span class="pre">generate_configure_forcing_args()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.load_config"><code class="docutils literal notranslate"><span class="pre">load_config()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.unfilled"><code class="docutils literal notranslate"><span class="pre">unfilled()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.upgrade_section"><code class="docutils literal notranslate"><span class="pre">upgrade_section()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#CrocoDash.recipe.validate_config_structure"><code class="docutils literal notranslate"><span class="pre">validate_config_structure()</span></code></a></li>
 </ul>
 </li>
