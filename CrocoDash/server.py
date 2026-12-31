@@ -1,7 +1,8 @@
 """The recipe builder: a web form that writes a ``crocodash create`` recipe.
 
 One page, drawn on the server, with no JavaScript. Run it with
-``crocodash explore``.
+``crocodash explore --web``. `ask_for_recipe` asks the same fields as
+questions instead, for ``crocodash explore``.
 
 How it works:
 
@@ -21,6 +22,7 @@ How it works:
 import datetime
 import inspect
 from html import escape
+from pathlib import Path
 from urllib.parse import parse_qsl, quote
 
 import yaml
@@ -31,6 +33,7 @@ from mom6_forge.yaml_schema import REQUIRED, grid_sources, topo_sources, vgrid_t
 from CrocoDash.case import Case
 from CrocoDash.raw_data_access.registry import ProductRegistry
 from CrocoDash.recipe import FILL_IN, forcing_args, unfilled
+from CrocoDash.shareable import ask_string, ask_yes_no
 
 app = FastAPI(title="CrocoDash recipe builder")
 
@@ -183,6 +186,43 @@ def recipe_from_form(form):
                 recipe[section][name] = FILL_IN
     recipe["case"]["compset"] = compset_from_form(form)
     return recipe
+
+
+def ask_for_recipe(path="recipe.yaml"):
+    """Ask for a recipe one question at a time (terminal, Python or Jupyter)
+    and write it to path. Asks the components, then each section's required
+    fields and dropdowns; the other fields keep their defaults."""
+    form = {}
+    for component, label in COMPONENTS.items():
+        if ask_yes_no(f"Include {label}?", default=False):
+            form[f"case.{component}"] = "on"
+    for section in form_fields(form):
+        print(f"== {section} ==")
+        asked = set()
+        # Fields are worked out again after each answer: a choice can add fields.
+        while todo := [
+            (name, spec)
+            for name, spec in form_fields(form)[section].items()
+            if (spec["required"] or spec["choices"]) and name not in asked
+        ]:
+            name, spec = todo[0]
+            asked.add(name)
+            default = starting_value(spec)
+            notes = [spec["comment"], ", ".join(spec["choices"] or [])]
+            hint = "".join(f" ({note})" for note in notes if note)
+            answer = ask_string(f"  {name}{hint} [{default}]: ", default)
+            while spec["choices"] and answer and answer not in spec["choices"]:
+                answer = ask_string(f"  Pick one of {', '.join(spec['choices'])}: ")
+            form[f"{section}.{name}"] = answer
+    recipe = recipe_from_form(form)
+    Path(path).write_text(yaml.safe_dump(recipe, sort_keys=False))
+    todo = unfilled(recipe)
+    if todo:
+        print(f"Wrote {path}. Fill in {', '.join(todo)}, then run:")
+    else:
+        print(f"Wrote {path}. Next:")
+    print(f"  crocodash create --config {path}")
+    return path
 
 
 def starting_value(spec):

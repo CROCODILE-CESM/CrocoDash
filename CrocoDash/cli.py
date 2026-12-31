@@ -191,6 +191,11 @@ def _fork(args):
 
 
 def _explore(args):
+    if not args.web:
+        from CrocoDash.server import ask_for_recipe
+
+        ask_for_recipe()
+        return
     import uvicorn
 
     print(f"Recipe builder at http://{args.host}:{args.port} (Ctrl-C stops it)")
@@ -398,9 +403,13 @@ def main():
     # --- explore ---
     explore_parser = subparsers.add_parser(
         "explore",
-        help="Open the recipe builder, a web form that writes a create --config YAML.",
+        help="Write a create --config YAML by answering questions, or with --web "
+        "in a web form.",
     )
-    explore_parser.add_argument("--port", type=int, default=8000)
+    explore_parser.add_argument(
+        "--web", action="store_true", help="Serve the recipe builder's web form."
+    )
+    explore_parser.add_argument("--port", type=int, default=8000, help="With --web.")
     explore_parser.add_argument(
         "--host", default="127.0.0.1", help="0.0.0.0 to serve other machines too."
     )
