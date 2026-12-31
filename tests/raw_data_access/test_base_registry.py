@@ -70,6 +70,12 @@ def test_list_access_methods():
     assert "dummy_method" in methods
 
 
+def test_check_access_method_names_the_valid_ones():
+    ProductRegistry.check_access_method("dummy", "dummy_method")
+    with pytest.raises(ValueError, match="dummy_method"):
+        ProductRegistry.check_access_method("dummy", "dummy_mehtod")
+
+
 def test_call_access_method_success_basic():
     result = ProductRegistry.call(
         "dummy",

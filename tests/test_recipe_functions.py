@@ -54,6 +54,8 @@ from CrocoDash.recipe import (
     build_topo,
     build_vgrid,
     case_to_yaml,
+    FILL_IN,
+    forcing_args,
     load_config,
     validate_config_structure,
     generate_configure_forcing_args,
@@ -212,6 +214,26 @@ def test_load_config_valid_file(tmp_path):
     loaded = load_config(config_file)
     assert loaded["vgrid"]["type"] == "uniform"
     assert loaded["case"]["machine"] == "derecho"
+
+
+def test_load_config_unfilled_paths(tmp_path):
+    config = {
+        **MINIMAL_VALID_CONFIG,
+        "case": {**MINIMAL_VALID_CONFIG["case"], "cesmroot": FILL_IN},
+    }
+    config_file = tmp_path / "case.yaml"
+    config_file.write_text(yaml.dump(config))
+    with pytest.raises(ValueError, match="case.cesmroot"):
+        load_config(config_file)
+
+
+def test_forcing_args_follow_the_compset():
+    plain = "1850_DATM%JRA_SLND_DICE%SSMI_MOM6%REGIONAL_DROF%GLOFAS_SGLC_SWAV"
+    waves = plain.replace("SWAV", "WW3")
+    assert forcing_args(plain)["date_range"]["required"]
+    assert "ww3_obc_product_name" not in forcing_args(plain)
+    assert "ww3_obc_product_name" in forcing_args(waves)
+    assert "glorys" in forcing_args(plain)["product_name"]["choices"]
 
 
 def test_load_config_invalid_file_raises(tmp_path):
@@ -396,10 +418,10 @@ def test_case_to_yaml_structure(get_CrocoDash_case):
     config = case_to_yaml(case.caseroot)
 
     assert set(config.keys()) >= {"grid", "topo", "vgrid", "case"}
-    assert "supergrid_path" in config["grid"]
+    assert "file_path" in config["grid"]
     assert "min_depth" in config["topo"]
-    assert config["topo"]["source"]["type"] == "from_file"
-    assert config["vgrid"]["type"] == "from_file"
+    assert config["topo"]["source"] == "depth_via_topog_file"
+    assert config["vgrid"]["type"] == "from_vgrid_file"
     assert "cesmroot" in config["case"]
     assert "caseroot" in config["case"]
     assert "inputdir" in config["case"]
@@ -415,7 +437,7 @@ def test_case_to_yaml_values_match_case(get_CrocoDash_case):
     assert config["case"]["machine"] == case.machine
     assert config["case"]["caseroot"] == str(case.caseroot)
     assert config["case"]["inputdir"] == str(case.inputdir)
-    assert config["grid"]["supergrid_path"] == case.supergrid_path
+    assert config["grid"]["file_path"] == case.supergrid_path
 
 
 def test_case_to_yaml_with_forcings(get_case_with_cf):
@@ -454,12 +476,8 @@ def test_case_to_yaml_round_trip(get_case_with_cf, tmp_path):
 
     assert reloaded["case"]["compset"] == config["case"]["compset"]
     assert reloaded["case"]["machine"] == config["case"]["machine"]
-    assert reloaded["grid"]["supergrid_path"] == config["grid"]["supergrid_path"]
-    assert (
-        reloaded["topo"]["source"]["topo_file_path"]
-        == config["topo"]["source"]["topo_file_path"]
-    )
-    assert reloaded["vgrid"]["filename"] == config["vgrid"]["filename"]
+    for section in ("grid", "topo", "vgrid"):
+        assert reloaded[section]["file_path"] == config[section]["file_path"]
     assert reloaded["forcings"]["date_range"] == config["forcings"]["date_range"]
     assert reloaded["forcings"]["boundaries"] == config["forcings"]["boundaries"]
     assert reloaded["forcings"]["product_name"] == config["forcings"]["product_name"]

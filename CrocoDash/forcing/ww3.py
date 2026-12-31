@@ -556,6 +556,7 @@ class WW3Configurator(BaseConfigurator):
             raise ValueError(
                 "ww3_obc_product_name was given but ww3_obc_function_name was not."
             )
+        ProductRegistry.check_access_method(product_name, function_name)
 
     def configure(self):
         self.set_output_param(

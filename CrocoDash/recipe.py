@@ -7,11 +7,20 @@ The YAML file can be generated from an existing case using the case_to_yaml func
 
 """
 
+import inspect
 from datetime import datetime
 from pathlib import Path
 
 import xarray as xr
 import yaml
+from mom6_forge.yaml_schema import (
+    GRID_YAML_SOURCES,
+    TOPO_YAML_SOURCES,
+    VGRID_YAML_TYPES,
+    grid_from_yaml,
+    topo_from_yaml,
+    vgrid_from_yaml,
+)
 
 from CrocoDash.case import Case
 from CrocoDash import case_state
@@ -21,6 +30,11 @@ from CrocoDash.forcing.base import (
     iter_configurator_entries,
     read_config,
 )
+from CrocoDash.raw_data_access.base import (
+    CICEForcingProduct,
+    MOM6ForcingProduct,
+    WW3ForcingProduct,
+)
 from CrocoDash.raw_data_access.registry import ProductRegistry
 from CrocoDash.grid import Grid
 from CrocoDash.topo import Topo
@@ -29,16 +43,88 @@ from CrocoDash.logging import setup_logger
 
 logger = setup_logger(__name__)
 
-_TOPO_SOURCE_TYPES = {"flat", "dataset", "from_file"}
-_VGRID_TYPES = {"uniform", "hyperbolic", "from_file"}
+
+# A recipe holds this in place of a value the user hasn't given yet.
+FILL_IN = "FILL IN WHEN READY"
+
+# The product arguments, and the kind of product each takes.
+PRODUCT_TYPES = {
+    "product_name": MOM6ForcingProduct,
+    "cice_product_name": CICEForcingProduct,
+    "ww3_obc_product_name": WW3ForcingProduct,
+}
+
+
+def unfilled(config, prefix=""):
+    """Keys (``case.cesmroot``, ...) whose value still starts with `FILL_IN`."""
+    if isinstance(config, dict):
+        items = config.items()
+    elif isinstance(config, list):
+        items = enumerate(config)
+    else:
+        return [prefix] if str(config).startswith(FILL_IN) else []
+    return [k for key, v in items for k in unfilled(v, f"{prefix}.{key}".lstrip("."))]
 
 
 def load_config(path):
     """Read a YAML case config file, validate its structure, and return the config dict."""
     with open(path) as f:
         config = yaml.safe_load(f)
+    todo = unfilled(config)
+    if todo:
+        raise ValueError(f"Fill in {', '.join(todo)} in {path} first.")
     validate_config_structure(config)
     return config
+
+
+def forcing_arg(param, required, comment=None):
+    """forcing_args' entry for a signature parameter."""
+    empty = param.default is param.empty
+    return {
+        "required": required and empty,
+        "default": None if empty else param.default,
+        "comment": comment,
+        "choices": None,
+    }
+
+
+def forcing_args(compset):
+    """The forcings section's arguments for a compset long name, as
+    {name: {"required", "default", "comment", "choices"}}. choices lists the
+    products of the right kind for a product argument, and is None for the
+    rest; a product's access methods, which its function argument takes, are
+    `ProductRegistry.list_access_methods`.
+
+    configure_forcings' own arguments come first, then those of each forcing
+    configurator the compset requires or allows. An optional configurator's
+    arguments are never required: it is active only when they are given.
+    """
+    ProductRegistry.load()
+    args = {
+        name: forcing_arg(p, True)
+        for name, p in inspect.signature(Case.configure_forcings).parameters.items()
+        if name != "self" and p.kind is not p.VAR_KEYWORD
+    }
+    for cfg in ForcingConfigRegistry.registered_types:
+        required = cfg.is_required(compset)
+        if not (required or cfg.validate_compset_compatibility(compset)):
+            continue
+        params = inspect.signature(cfg.__init__).parameters
+        comments = {p.name: p.comment for p in cfg.input_params}
+        for name in ForcingConfigRegistry.get_user_args(cfg, optional=True):
+            arg = args.setdefault(name, forcing_arg(params[name], required))
+            arg["comment"] = arg["comment"] or comments.get(name)
+    for name, product_type in PRODUCT_TYPES.items():
+        if name in args:
+            args[name]["choices"] = [
+                product
+                for product in ProductRegistry.list_products()
+                if ProductRegistry.product_is_of_type(product, product_type)
+            ]
+            # The registry stores names in lower case (GLORYS -> glorys).
+            if isinstance(args[name]["default"], str):
+                args[name]["default"] = args[name]["default"].lower()
+    return args
 
 
 def validate_config_structure(config):
@@ -53,15 +139,13 @@ def validate_config_structure(config):
         if key not in case_cfg:
             raise ValueError(f"case.{key} is required")
 
-    topo_cfg = config.get("topo", {})
-    source_cfg = topo_cfg.get("source", {})
-    if "source" in topo_cfg and source_cfg.get("type") not in _TOPO_SOURCE_TYPES:
-        raise ValueError(f"topo.source.type must be one of {_TOPO_SOURCE_TYPES}")
-
-    vgrid_cfg = config.get("vgrid", {})
-    vgrid_type = vgrid_cfg.get("type")
-    if vgrid_type is not None and vgrid_type not in _VGRID_TYPES:
-        raise ValueError(f"vgrid.type must be one of {_VGRID_TYPES}")
+    for section, key, allowed in (
+        ("grid", "source", GRID_YAML_SOURCES),
+        ("topo", "source", TOPO_YAML_SOURCES),
+        ("vgrid", "type", VGRID_YAML_TYPES),
+    ):
+        if upgrade_section(section, config[section])[key] not in allowed:
+            raise ValueError(f"{section}.{key} must be one of {list(allowed)}")
 
     forcings_cfg = config["forcings"]
     if "date_range" not in forcings_cfg:
@@ -82,54 +166,67 @@ def validate_config_structure(config):
                 )
 
 
+def upgrade_section(section, cfg):
+    """A grid, topo or vgrid section in mom6_forge's yaml_schema format, with
+    the older recipe format (``supergrid_path``, ``topo.source.type``, vgrid
+    ``from_file``) rewritten into it."""
+    cfg = dict(cfg or {})
+    if section == "grid":
+        if "supergrid_path" in cfg:
+            cfg["source"] = "from_supergrid_file"
+            cfg["file_path"] = cfg.pop("supergrid_path")
+        cfg.setdefault("source", "box")
+    elif section == "topo":
+        source = cfg.get("source", "flat")
+        if isinstance(source, dict):
+            source = dict(source)
+            kind = source.pop("type", "flat")
+            if kind == "flat":
+                source = {"source": "flat", "D": source["depth"]}
+            elif kind == "dataset":
+                source = {"source": "from_dataset", **source}
+            elif kind == "from_file":
+                source = {
+                    "source": "depth_via_topog_file",
+                    "file_path": source["topo_file_path"],
+                }
+            else:
+                source = {"source": kind}
+            cfg.update(source)
+        else:
+            cfg["source"] = source
+    elif section == "vgrid":
+        cfg.setdefault("type", "uniform")
+        if cfg["type"] == "from_file":
+            cfg["type"] = "from_vgrid_file"
+            cfg["file_path"] = cfg.pop("filename")
+    return cfg
+
+
 def build_grid(grid_cfg):
-    """Build a Grid from a config dict. Uses supergrid_path for file-based grids."""
-    if "supergrid_path" in grid_cfg:
-        grid = Grid.from_supergrid(grid_cfg["supergrid_path"])
-        if grid_cfg.get("name"):
-            grid.name = grid_cfg["name"]
-        return grid
-    return Grid(**grid_cfg)
+    """Build the horizontal grid from a config's ``grid`` section: ``source``
+    (default ``box``) names a `mom6_forge.yaml_schema.GRID_YAML_SOURCES` entry,
+    the other keys are its arguments."""
+    return grid_from_yaml(upgrade_section("grid", grid_cfg))
 
 
 def build_topo(topo_cfg, grid):
-    """Build a Topo from a config dict. Dispatches on topo.source.type."""
-    min_depth = topo_cfg["min_depth"]
-    source = topo_cfg.get("source", {})
-    source_type = source.get("type", "flat")
-
-    if source_type == "from_file":
-        return Topo.from_topo_file(grid, source["topo_file_path"], min_depth=min_depth)
-
-    topo = Topo(grid, min_depth)
-
-    if source_type == "flat":
-        topo.set_flat(source["depth"])
-    elif source_type == "dataset":
-        topo.set_from_dataset(**{k: v for k, v in source.items() if k != "type"})
-    else:
-        raise ValueError(f"Unknown topo.source.type: '{source_type}'")
-
-    return topo
+    """Build the topography from a config's ``topo`` section: ``min_depth``,
+    and ``source`` (default ``flat``) naming a
+    `mom6_forge.yaml_schema.TOPO_YAML_SOURCES` entry, whose arguments are the
+    other keys."""
+    return topo_from_yaml(upgrade_section("topo", topo_cfg), grid)
 
 
 def build_vgrid(vgrid_cfg, topo):
-    """Build a VGrid from a config dict. If depth is omitted, uses topo.max_depth."""
-    vgrid_type = vgrid_cfg.get("type", "uniform")
-
-    if vgrid_type == "from_file":
-        return VGrid.from_file(**{k: v for k, v in vgrid_cfg.items() if k != "type"})
-
-    depth = vgrid_cfg.get("depth") or topo.max_depth
-    kwargs = {k: v for k, v in vgrid_cfg.items() if k not in ("type", "depth")}
-    kwargs["depth"] = depth
-
-    if vgrid_type == "uniform":
-        return VGrid.uniform(**kwargs)
-    elif vgrid_type == "hyperbolic":
-        return VGrid.hyperbolic(**kwargs)
-    else:
-        raise ValueError(f"Unknown vgrid.type: '{vgrid_type}'")
+    """Build the vertical grid from a config's ``vgrid`` section: ``type``
+    (default ``uniform``) names a `mom6_forge.yaml_schema.VGRID_YAML_TYPES`
+    entry, the other keys are its arguments. For ``uniform`` and
+    ``hyperbolic``, ``depth`` defaults to the topography's maximum depth."""
+    cfg = upgrade_section("vgrid", vgrid_cfg)
+    if cfg["type"] in ("uniform", "hyperbolic") and not cfg.get("depth"):
+        cfg["depth"] = topo.max_depth
+    return vgrid_from_yaml(cfg)
 
 
 def create_case_from_yaml(config, override=False, configure_only=False):
@@ -257,19 +354,18 @@ def case_to_yaml(caseroot):
 
     config = {
         "grid": {
-            "supergrid_path": state["supergrid_path"],
             "name": state["grid_name"],
+            "source": "from_supergrid_file",
+            "file_path": state["supergrid_path"],
         },
         "topo": {
             "min_depth": min_depth,
-            "source": {
-                "type": "from_file",
-                "topo_file_path": state["topo_path"],
-            },
+            "source": "depth_via_topog_file",
+            "file_path": state["topo_path"],
         },
         "vgrid": {
-            "type": "from_file",
-            "filename": state["vgrid_path"],
+            "type": "from_vgrid_file",
+            "file_path": state["vgrid_path"],
         },
         "case": {
             # Derived/resolved fields — require explicit mapping from state keys
