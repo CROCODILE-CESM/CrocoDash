@@ -121,6 +121,9 @@ def forcing_args(compset):
                 for product in ProductRegistry.list_products()
                 if ProductRegistry.product_is_of_type(product, product_type)
             ]
+            # The registry stores names in lower case (GLORYS -> glorys).
+            if isinstance(args[name]["default"], str):
+                args[name]["default"] = args[name]["default"].lower()
     return args
 
 
